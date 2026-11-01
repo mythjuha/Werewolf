@@ -82,7 +82,7 @@ namespace Werewolf_Node.Helpers
                 return name;
             //if (!String.IsNullOrEmpty(player.TeleUser.Username))
             if (!dead)
-                return $"<a href=\"tg://user?id={player.TeleUser.Id}\">{name.FormatHTML()}</a>";
+                return $"<a href=\"tg://user?id={player.User.Id}\">{name.FormatHTML()}</a>";
 
             return name.ToBold();
         }

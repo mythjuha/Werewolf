@@ -1,19 +1,24 @@
-using Telegram.Bot.Requests;
-using Database;
-using System.Text.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+
+using Telegram.Bot.Requests;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
+
 using Werewolf_Node.Helpers;
 using Werewolf_Node.Models;
+
+using Database;
 using Shared;
+using Shared.Interfaces;
+using TelegramPlatform;
 using Telegram.Bot;
 
 // ReSharper disable PossibleMultipleEnumeration warning
@@ -23,33 +28,38 @@ namespace Werewolf_Node
 {
     public class Werewolf : IDisposable
     {
-        public long ChatId;
-        public int GameDay, GameId;
-        private int _secondsToAdd = 0;
+        public IGamePlatform Platform { get; }
+        public IChannel Channel { get; }
+        public IUser User { get; }
+
+        public Int32 GameDay;
+        public Int32 GameId;
+        public String Guid;
+        public GameMode GameMode;
+
+        private Int32 _secondsToAdd = 0;
         public List<IPlayer> Players = new List<IPlayer>();
-        public bool IsRunning,
+        public Boolean IsRunning,
             IsJoining = true,
             KillTimer,
             IsInitializing,
             MessageQueueing = true,
             WolfCubKilled,
             NoOneCastLynch;
-        public GameMode GameMode;
-        public string Guid;
         private readonly InlineKeyboardMarkup _requestPMButton;
         public DateTime LastPlayersOutput = DateTime.Now;
         public GameTime Time;
-        public string Language = "English SFW", ChatGroup;
+        public String Language = "English SFW";
         public Locale Locale;
         public Locale Fallback;
         public Group DbGroup;
-        private bool _playerListChanged = true, _silverSpread, _sandmanSleep, _pacifistUsed, _doubleLynch;
+        private Boolean _playerListChanged = true, _silverSpread, _sandmanSleep, _pacifistUsed, _doubleLynch;
         private DateTime _timeStarted;
         private TimeSpan? _timePlayed = null;
         public readonly IRole[] WolfRoles = { IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Lycan };
         public List<long> HaveExtended = new List<long>();
         private readonly List<IPlayer> _joined = new List<IPlayer>();
-        private readonly int _joinMsgId;
+        private readonly IMessage _joinMessage;
         private readonly string FirstMessage = "";
         private DateTime LastJoinButtonShowed = DateTime.MinValue;
         private readonly InlineKeyboardMarkup _joinButton;
@@ -99,8 +109,12 @@ namespace Werewolf_Node
         /// <param name="u">User that started the game</param>
         /// <param name="chatGroup">Name of the group starting the game</param>
         /// <param name="chaos">Chaos mode yes or no</param>
-        public Werewolf(long chatid, User u, string chatGroup, GameMode gameMode)
+        public Werewolf(IGamePlatform gamePlatform, IChannel channel, IUser user, GameMode gameMode)
         {
+            this.Platform = gamePlatform;
+            this.Channel = channel;
+            this.User = user;
+
             try
             {
                 do
@@ -125,35 +139,37 @@ namespace Werewolf_Node
                 BurnToDeath = Settings.BurnToDeath.ToList();
 
                 new Thread(GroupQueue).Start();
+
                 using (var db = new WWCoreContext())
                 {
-                    ChatGroup = chatGroup;
-                    ChatId = chatid;
-                    DbGroup = db.Groups.FirstOrDefault(x => x.GroupId == ChatId);
+                    DbGroup = db.Groups.FirstOrDefault(x => x.GroupId == this.Channel.Id);
 
                     if (DbGroup == null)
                     {
                         MessageQueueing = false;
-                        Program.RemoveGame(this);
+                        Node.RemoveGame(this);
                         return;
                     }
+
                     try
                     {
-                        var memberCount = Program.Bot.SendRequest(new GetChatMemberCountRequest { ChatId = chatid }).Result;
+                        var memberCount = gamePlatform.GetChannelMemberCount(this.Channel); // Program.Bot.SendRequest(new GetChatMemberCountRequest { ChatId = chatid }).Result;
                         DbGroup.MemberCount = memberCount;
-
                         db.SaveChanges();
                     }
                     catch
                     {
                         // ignored
                     }
+
                     AllowNSFW = DbGroup.HasFlag(GroupConfig.AllowNSFW);
 
-                    var player = db.Players.FirstOrDefault(x => x.TelegramId == u.Id);
+                    var player = db.Players.FirstOrDefault(x => x.TelegramId == this.User.Id);
+
                     if (player?.CustomGifSet != null)
                     {
                         var gifset = JsonSerializer.Deserialize<CustomGifData>(player.CustomGifSet);
+
                         if (gifset.Approved == true)
                         {
                             if (!(gifset.NSFW == true && !AllowNSFW))
@@ -163,6 +179,7 @@ namespace Werewolf_Node
                                     StartChaosGame.Clear();
                                     StartChaosGame.Add(gifset.StartChaosGame);
                                 }
+
                                 if (gifset.StartGame != null)
                                 {
                                     StartGame.Clear();
@@ -179,18 +196,21 @@ namespace Werewolf_Node
                     db.SaveChanges();
 
                     var modes = Enum.GetValues(typeof(GameMode)).Cast<GameMode>();
+
                     if (RandomMode)
                     {
-                        GameMode = modes.ElementAt(Program.R.Next(modes.Count()));
+                        GameMode = modes.ElementAt(Random.Shared.Next(modes.Count()));
 
-                        ThiefFull = Program.R.Next(100) < 50;
-                        SecretLynch = Program.R.Next(100) < 50;
-                        ShowRolesOnDeath = Program.R.Next(100) < 50;
-                        SecretLynchShowVotes = Program.R.Next(100) < 50;
-                        SecretLynchShowVoters = Program.R.Next(100) < 50;
-                        AllowArsonist = Program.R.Next(100) < 50;
-                        BurningOverkill = Program.R.Next(100) < 1;
-                        var r = Program.R.Next(100);
+                        ThiefFull = Random.Shared.Next(100) < 50;
+                        SecretLynch = Random.Shared.Next(100) < 50;
+                        ShowRolesOnDeath = Random.Shared.Next(100) < 50;
+                        SecretLynchShowVotes = Random.Shared.Next(100) < 50;
+                        SecretLynchShowVoters = Random.Shared.Next(100) < 50;
+                        AllowArsonist = Random.Shared.Next(100) < 50;
+                        BurningOverkill = Random.Shared.Next(100) < 1;
+
+                        var r = Random.Shared.Next(100);
+
                         if (r < 33)
                             ShowRolesEnd = "None";
                         else if (r < 67)
@@ -213,38 +233,64 @@ namespace Werewolf_Node
                         BurningOverkill = DbGroup.HasFlag(GroupConfig.BurningOverkill);
                     }
 
-
                     LoadLanguage(DbGroup.Language, DbGroup.HasFlag(GroupConfig.RandomLangVariant));
 
-                    _requestPMButton = new InlineKeyboardMarkup(new[] { InlineKeyboardButton.WithUrl("Start Me", "http://t.me/" + Program.Me.Username) });
+                    _requestPMButton = new InlineKeyboardMarkup(new[] { InlineKeyboardButton.WithUrl("Start Me", "http://t.me/" + Node.Me.Username) });
                     //AddPlayer(u);
                 }
 
                 var deeplink = $"{Program.ClientId}{Guid}";
+
                 //create our button
                 _joinButton = new InlineKeyboardMarkup(new[]
                 {
-                    InlineKeyboardButton.WithUrl(GetLocaleString("JoinButton"),$"https://t.me/{Program.Me.Username}?start=join" + deeplink)
+                    InlineKeyboardButton.WithUrl(GetLocaleString("JoinButton"),$"https://t.me/{Node.Me.Username}?start=join" + deeplink)
                 });
 
                 switch (GameMode)
                 {
                     case GameMode.Chaos:
-                        FirstMessage = GetLocaleString("PlayerStartedChaosGame", u.FirstName);
+                        FirstMessage = GetLocaleString("PlayerStartedChaosGame", this.User.Username); //.FirstName);
+
 #if RELEASE
-                        _joinMsgId = Program.Bot.SendDocumentAsync(chatId: ChatId, document: new InputFileId(GetRandomImage(StartChaosGame)), caption: FirstMessage, replyMarkup: _joinButton).Result.MessageId;
+                        // TODO: Send Document instead of Send Message?
+
+                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
+                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
+                            {
+                                ReplyMarkup = _joinButton,
+                                Caption= FirstMessage,
+                                Document= new InputFileId(GetRandomImage(StartChaosGame))
+                            });
+
+                        //_joinMsgId = Program.Bot.SendDocumentAsync(chatId: ChatId, document: new InputFileId(GetRandomImage(StartChaosGame)), caption: FirstMessage, replyMarkup: _joinButton).Result.MessageId;
 #else
-                        _joinMsgId = Program.Bot.SendTextMessageAsync(chatId: chatid, text: $"<a href='{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", replyMarkup: _joinButton, parseMode: ParseMode.Html).Result.MessageId;
+                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
+                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
+                            { ReplyMarkup = _joinButton });
+
+                        //_joinMessage = Program.Bot.SendTextMessageAsync(chatId: chatid, text: $"<a href='{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", replyMarkup: _joinButton, parseMode: ParseMode.Html).Result.MessageId;
 #endif
                         break;
 
 
                     default:
-                        FirstMessage = GetLocaleString("PlayerStartedGame", u.FirstName);
+                        FirstMessage = GetLocaleString("PlayerStartedGame", this.User.Username); //.FirstName);
 #if RELEASE
-                        _joinMsgId = Program.Bot.SendDocumentAsync(chatId: ChatId, document: new InputFileId(GetRandomImage(StartGame)), caption: FirstMessage, replyMarkup: _joinButton).Result.MessageId;
+                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
+                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
+                            {
+                                ReplyMarkup = _joinButton,
+                                Caption = FirstMessage,
+                                Document = new InputFileId(GetRandomImage(StartGame))
+                            });
+
+                        //_joinMsgId = Program.Bot.SendDocumentAsync(chatId: ChatId, document: new InputFileId(GetRandomImage(StartGame)), caption: FirstMessage, replyMarkup: _joinButton).Result.MessageId;
 #else
-                        _joinMsgId = Program.Bot.SendTextMessageAsync(chatId: chatid, text: $"<a href='{GifPrefix}{GetRandomImage(StartGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", replyMarkup: _joinButton, parseMode: ParseMode.Html).Result.MessageId;
+                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
+                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
+                            { ReplyMarkup = _joinButton });
+                        //_joinMessage = Program.Bot.SendTextMessageAsync(chatId: chatid, text: $"<a href='{GifPrefix}{GetRandomImage(StartGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", replyMarkup: _joinButton, parseMode: ParseMode.Html).Result.MessageId;
 #endif
                         break;
                 }
@@ -257,21 +303,19 @@ namespace Werewolf_Node
             }
             catch (Exception ex)
             {
-
                 while (ex.InnerException != null)
                     ex = ex.InnerException;
-                Program.Send("Hmm.. something went wrong, please try starting the game again...\n" + ex.Message, chatid);
-#if DEBUG
-                Send(ex.StackTrace);
-#else
-                Send(
-                    Program.Version.FileVersion +
-                    $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}",
-                    Program.ErrorGroup);
-#endif
-                Program.RemoveGame(this);
-            }
 
+                this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Hmm.. something went wrong, please try starting the game again...\n" + ex.Message));
+
+#if DEBUG
+                this.Platform.SendMessageToChannel(this.Channel, new GameMessage(ex.StackTrace));
+#else
+                this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, 
+                    new GameMessage(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}"));
+#endif
+                Node.RemoveGame(this);
+            }
         }
 
 
@@ -288,12 +332,12 @@ namespace Werewolf_Node
             {
                 if (randomVariant)
                 {
-                    var langfiles = Program.Languages.Select(x => x.Value);
+                    var langfiles = Node.Languages.Select(x => x.Value);
                     var langbase = langfiles.First(x => x.FileName == language).Base;
                     var baseFiles = langfiles.Where(x => x.Base == langbase);
                     if (baseFiles.Any(x => x.FileName.IndexOf("nsfw", StringComparison.InvariantCultureIgnoreCase) < 0))
                         baseFiles = baseFiles.Where(x => x.FileName.IndexOf("nsfw", StringComparison.InvariantCultureIgnoreCase) < 0);
-                    var chosen = baseFiles.ElementAt(Program.R.Next(baseFiles.Count()));
+                    var chosen = baseFiles.ElementAt(Random.Shared.Next(baseFiles.Count()));
 
                     Locale = new Locale
                     {
@@ -308,7 +352,7 @@ namespace Werewolf_Node
                 }
                 else
                 {
-                    var file = Program.Languages[language];
+                    var file = Node.Languages[language];
                     Locale = new Locale
                     {
                         Language = language,
@@ -325,9 +369,9 @@ namespace Werewolf_Node
                     Language fallback = db.Language.FirstOrDefault(x => x.Base == Locale.Base && x.FileName != language && x.IsDefault);
                     if (fallback != null)
                     {
-                        if (Program.Languages.ContainsKey(fallback.FileName))
+                        if (Node.Languages.ContainsKey(fallback.FileName))
                         {
-                            var file = Program.Languages[fallback.FileName];
+                            var file = Node.Languages[fallback.FileName];
                             Fallback = new Locale
                             {
                                 Language = fallback.FileName,
@@ -369,11 +413,12 @@ namespace Werewolf_Node
 
                 var strings = Locale.File.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key) ??
                               Fallback?.File.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key) ??
-                              Program.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
+                              Node.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
+
                 if (strings != null)
                 {
                     var values = strings.Descendants("value");
-                    var choice = Program.R.Next(values.Count());
+                    var choice = Random.Shared.Next(values.Count());
                     var selected = values.ElementAt(choice).Value;
 
                     //disable bluetexting /join!
@@ -382,9 +427,9 @@ namespace Werewolf_Node
 
                     if (String.IsNullOrWhiteSpace(selected))
                     {
-                        strings = Program.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
+                        strings = Node.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
                         values = strings.Descendants("value");
-                        choice = Program.R.Next(values.Count());
+                        choice = Random.Shared.Next(values.Count());
                         selected = values.ElementAt(choice).Value;
                     }
 
@@ -400,24 +445,24 @@ namespace Werewolf_Node
                 try
                 {
                     //try the english string to be sure
-                    var strings =
-                        Program.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
+                    var strings = Node.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
                     var values = strings?.Descendants("value");
+
                     if (values != null)
                     {
-                        var choice = Program.R.Next(values.Count());
+                        var choice = Random.Shared.Next(values.Count());
                         var selected = values.ElementAt(choice).Value;
                         // ReSharper disable once AssignNullToNotNullAttribute
                         return String.Format(selected.FormatHTML(), args).Replace("\\n", Environment.NewLine);
                     }
                     else
+                    {
                         throw new Exception("Cannot load english string for fallback");
+                    }
                 }
                 catch
                 {
-                    throw new Exception(
-                        $"Error getting string {key} with parameters {(args != null && args.Length > 0 ? args.Aggregate((a, b) => a + "," + b.ToString()) : "none")}",
-                        e);
+                    throw new Exception($"Error getting string {key} with parameters {(args != null && args.Length > 0 ? args.Aggregate((a, b) => a + "," + b.ToString()) : "none")}", e);
                 }
             }
         }
@@ -435,6 +480,7 @@ namespace Werewolf_Node
                 //start with the joining time
                 var count = Players.Count;
                 int secondsElapsed = 0;
+
                 for (var i = 0; i < Settings.GameJoinTime; i++)
                 {
                     if (Players == null) //killed extra game
@@ -456,21 +502,23 @@ namespace Werewolf_Node
 
                     if (secondsElapsed++ % 30 == 0 && _joined.Any()) //every 30 seconds, say in group who have joined
                     {
-                        SendWithQueue(GetLocaleString("HaveJoined", _joined.Aggregate("", (cur, p) => cur + p.GetName() + (ShowIDs ? $" (ID: <code>{p.TeleUser.Id}</code>)\n" : ", ")).TrimEnd(',', ' ') + (ShowIDs ? "" : " ")));
+                        SendWithQueue(GetLocaleString("HaveJoined", _joined.Aggregate("", (cur, p) => cur + p.GetName() + (ShowIDs ? $" (ID: <code>{p.User.Id}</code>)\n" : ", ")).TrimEnd(',', ' ') + (ShowIDs ? "" : " ")));
                         _joined.Clear();
                     }
 
                     try
                     {
-                        Telegram.Bot.Types.Message r = null;
+                        IMessage r = null;
 
                         var importantSeconds = new[] { 10, 30, 60 }; //notify when time is running out
+
                         foreach (var s in importantSeconds)
                         {
                             if (i == Settings.GameJoinTime - s)
                             {
                                 var str = s == 60 ? GetLocaleString("MinuteLeftToJoin") : GetLocaleString("SecondsLeftToJoin", s.ToString().ToBold());
-                                r = Program.Bot.SendTextMessageAsync(chatId: ChatId, text: str, parseMode: ParseMode.Html, replyMarkup: _joinButton).Result;
+                                r = this.Platform.SendMessageToChannel(this.Channel, new TelegramMessage(str, TextMode.Html) { ReplyMarkup = _joinButton });
+                                //r = Program.Bot.SendTextMessageAsync(chatId: this.Channel, text: str, parseMode: ParseMode.Html, replyMarkup: _joinButton).Result;
                                 break;
                             }
                         }
@@ -480,40 +528,57 @@ namespace Werewolf_Node
                             i = Math.Max(i - _secondsToAdd, Settings.GameJoinTime - Settings.MaxJoinTime);
 
                             if (Settings.GameJoinTime > i)
-                                r = Program.Bot.SendTextMessageAsync(
-                                    chatId: ChatId,
-                                    text: GetLocaleString(
+                            {
+                                r = this.Platform.SendMessageToChannel(this.Channel, new TelegramMessage(GetLocaleString(
                                         _secondsToAdd > 0 ? "SecondsAdded" : "SecondsRemoved",
                                         Math.Abs(_secondsToAdd).ToString().ToBold(),
                                         TimeSpan.FromSeconds(Settings.GameJoinTime - i).ToString(@"mm\:ss").ToBold()
-                                    ), parseMode: ParseMode.Html, replyMarkup: _joinButton
-                                ).Result;
+                                    ), TextMode.Html) { ReplyMarkup = _joinButton });
+
+                                //r = Program.Bot.SendTextMessageAsync(
+                                //    chatId: this.Channel,
+                                //    text: GetLocaleString(
+                                //        _secondsToAdd > 0 ? "SecondsAdded" : "SecondsRemoved",
+                                //        Math.Abs(_secondsToAdd).ToString().ToBold(),
+                                //        TimeSpan.FromSeconds(Settings.GameJoinTime - i).ToString(@"mm\:ss").ToBold()
+                                //    ), parseMode: ParseMode.Html, replyMarkup: _joinButton
+                                //).Result;
+                            }
 
                             _secondsToAdd = 0;
                         }
-                        if (r != null)
-                        {
-                            _joinButtons.Add(r.MessageId);
-                        }
+
+                        if (r?.Id != null)
+                            _joinButtons.Add(r.Id.Value);
                     }
                     catch
                     {
                         // ignored
                     }
+
                     Thread.Sleep(1000);
                 }
-                Program.Bot.SendRequest(new EditMessageReplyMarkupRequest { ChatId = ChatId, MessageId = _joinMsgId });
+
+                if (_joinMessage is TelegramMessage telegramMessage)
+                    telegramMessage.ReplyMarkup = null;
+
+                this.Platform.ModifyMessage(this.Channel, _joinMessage);
+
+                //Program.Bot.SendRequest(new EditMessageReplyMarkupRequest { ChatId = this.Channel, MessageId = _joinMessage });
+
                 IsJoining = false;
                 IsInitializing = true;
 
                 Thread.Sleep(2000); //wait for last second joins
+
                 CleanupButtons();
+
                 //check we have enough players...
                 if (Players.Count < Settings.MinPlayers)
                 {
                     SendWithQueue(GetLocaleString("NotEnoughPlayers"));
 
-                    Program.RemoveGame(this);
+                    Node.RemoveGame(this);
                     return;
                 }
 
@@ -551,24 +616,29 @@ namespace Werewolf_Node
                         ArsonistWins = customs.Where(x => x.GifPack.ArsonistWins != null).Select(x => x.GifPack.ArsonistWins).ToList();
                     if (customs.Any(x => x.GifPack.BurnToDeath != null))
                         BurnToDeath = customs.Where(x => x.GifPack.BurnToDeath != null).Select(x => x.GifPack.BurnToDeath).ToList();
+                    
                     foreach (var p in customs)
                     {
                         cMsg += p.GetName() + Environment.NewLine;
                     }
-                    Send(cMsg);
+
+                    this.Platform.SendMessageToChannel(this.Channel, new GameMessage(cMsg));
+
+                    //Send(cMsg);
                 }
 
                 IsRunning = true;
                 AssignRoles();
+
                 //create new game for database
                 using (var db = new WWCoreContext())
                 {
                     _timeStarted = DateTime.Now;
                     var game = new Database.Game
                     {
-                        GroupName = ChatGroup,
+                        GroupName = this.Channel.Name,
                         TimeStarted = _timeStarted,
-                        GroupId = ChatId,
+                        GroupId = this.Channel.Id,
                         GrpId = int.Parse(DbGroup.Id.ToString()),
                         Mode = GameMode.ToString(),
 #if BETA
@@ -590,7 +660,7 @@ namespace Werewolf_Node
                             db.Players.Add(dbp);
                         }
                         dbp.Name = p.Name;
-                        dbp.UserName = p.TeleUser.Username;
+                        dbp.UserName = p.User.Username;
 
                         p.Language = dbp.Language;
 
@@ -607,9 +677,9 @@ namespace Werewolf_Node
                         //new Task(() => { ImageHelper.GetUserImage(p.TeleUser.Id); }).Start();
                     }
 
-                    GameId = db.Games.Where(x => x.GroupId == ChatId).OrderByDescending(x => x.Id).FirstOrDefault()?.Id ?? 0;
+                    GameId = db.Games.Where(x => x.GroupId == this.Channel.Id).OrderByDescending(x => x.Id).FirstOrDefault()?.Id ?? 0;
 
-                    db.ExecuteSql($"DELETE FROM NotifyGame WHERE GroupId = {ChatId}");
+                    db.ExecuteSql($"DELETE FROM NotifyGame WHERE GroupId = {this.Channel.Id}");
                 }
                 IsInitializing = false;
 
@@ -623,6 +693,7 @@ namespace Werewolf_Node
                 NotifyRoles();
 
                 Time = GameTime.Night;
+
                 while (IsRunning)
                 {
                     GameDay++;
@@ -646,19 +717,23 @@ namespace Werewolf_Node
                 if (ex.InnerException != null)
                     msg += ex.InnerException.Message;
 
-
-                Send("Something just went terribly wrong, I had to cancel the game....");
-                Send(
+                this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Something just went terribly wrong, I had to cancel the game...."));
+                this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage(
                     Program.Version.FileVersion +
-                    $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{msg}\n{ex.StackTrace}",
-                    Program.ErrorGroup);
+                    $"\nGroup: {this.Channel.Id} ({this.Channel.Name})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{msg}\n{ex.StackTrace}"));
+
+                //Send("Something just went terribly wrong, I had to cancel the game....");
+                //Send(
+                //    Program.Version.FileVersion +
+                //    $"\nGroup: {this.Channel.Id} ({this.Channel.Name})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{msg}\n{ex.StackTrace}",
+                //    Program.ErrorGroup);
             }
             catch (Exception ex)
             {
                 LogAllExceptions(ex);
-                Send("Something just went terribly wrong, I had to cancel the game....\n" + ex.Message);
+                this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Something just went terribly wrong, I had to cancel the game....\n" + ex.Message));
 #if DEBUG
-                Send(ex.StackTrace);
+                this.Platform.SendMessageToChannel(this.Platform.DebugChannel, new GameMessage(ex.StackTrace));
 #else
                 //this would be a duplicate
                 //Send(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}", Program.ErrorGroup);
@@ -667,16 +742,17 @@ namespace Werewolf_Node
             }
             finally
             {
-                Program.RemoveGame(this);
+                Node.RemoveGame(this);
             }
 
         }
+
         /// <summary>
         /// Add (Join) a player to the game
         /// </summary>
         /// <param name="u">Telegram user who is joining</param>
         /// <param name="notify">Should we announce the join?</param>
-        public void AddPlayer(User u)
+        public void AddPlayer(IUser u)
         {
             try
             {
@@ -685,6 +761,7 @@ namespace Werewolf_Node
                     //SendWithQueue(GetLocaleString("NoJoinGameRunning"));
                     return;
                 }
+
                 //first check the player hasn't already joined
                 if (Players.Any(x => x.Id == u.Id))
                 {
@@ -692,15 +769,14 @@ namespace Werewolf_Node
                     return;
                 }
 
-
                 var p = new IPlayer
                 {
-                    TeleUser = u,
+                    User = u,
                     HasPM = false,
-                    Name = $"{u.FirstName} {u.LastName}"
+                    Name = u.Username // $"{u.FirstName} {u.LastName}"
                 };
                 p.Name = p.Name.Replace("\n", "").Trim();
-                p.Id = p.TeleUser.Id;
+                p.Id = p.User.Id;
                 //if ()
                 //{
                 //    var dbuser = GetDBPlayer(p);
@@ -711,29 +787,39 @@ namespace Werewolf_Node
                 //        Send(GetLocaleString("BannedForExploit", p.Name));
                 //    }
                 //}
+
                 if (p.Name.StartsWith("/") || String.IsNullOrEmpty(p.Name) || p.Name.Trim().ToLower() == "skip" || p.Name.Trim().ToLower() == GetLocaleString("Skip").ToLower())
                 {
-                    Send(GetLocaleString("ChangeNameToJoin",
-                        String.IsNullOrWhiteSpace(u.Username) ? u.FirstName + " " + u.LastName : "@" + u.Username), p.Id);
+                    this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("ChangeNameToJoin", u.Username)));
+                    //Send(GetLocaleString("ChangeNameToJoin",
+                    //    String.IsNullOrWhiteSpace(u.Username) ? u.FirstName + " " + u.LastName : "@" + u.Username), p.Id);
                     return;
                 }
+
                 if (Players.Any(x => x.Name == p.Name))
                 {
-                    Send(GetLocaleString("NameExists", p.GetName(), p.TeleUser.Username), p.Id);
+                    this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("NameExists", p.GetName(), p.User.Username)));
                     return;
                 }
+
                 if (Players.Count >= Settings.MaxPlayers)
                 {
-                    Send(GetLocaleString("PlayerLimitReached"), p.Id);
+                    this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("PlayerLimitReached")));
                     return;
                 }
+
                 //check one more time
-                if (IsInitializing || !IsJoining) return;
+                if (IsInitializing || !IsJoining) 
+                    return;
+
                 //add player
                 Players.Add(p);
                 _joined.Add(p);
-                var groupname = String.IsNullOrWhiteSpace(DbGroup.GroupLink) ? ChatGroup : $"<a href=\"{DbGroup.GroupLink}\">{ChatGroup.FormatHTML()}</a>";
-                Send(GetLocaleString("YouJoined", groupname), p.Id);
+
+                var groupname = String.IsNullOrWhiteSpace(DbGroup.GroupLink) ? this.Channel.Name : $"<a href=\"{DbGroup.GroupLink}\">{this.Channel.Name.FormatHTML()}</a>";
+
+                this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("YouJoined", groupname)));
+                //Send(GetLocaleString("YouJoined", groupname), p.Id);
 
                 //var msg = GetLocaleString("PlayerJoined", p.GetName(), Players.Count.ToBold(), Settings.MinPlayers.ToBold(),
                 //    DbGroup.MaxPlayers.ToBold() ?? Settings.MaxPlayers.ToBold());
@@ -743,6 +829,7 @@ namespace Werewolf_Node
                 using (var db = new WWCoreContext())
                 {
                     var user = db.Players.FirstOrDefault(x => x.TelegramId == u.Id);
+
                     if (user == null)
                     {
                         user = new Player
@@ -753,86 +840,59 @@ namespace Werewolf_Node
                             HasPM2 = false,
                             HasDebugPM = false
                         };
+
                         db.Players.Add(user);
                     }
+
                     p.DonationLevel = user.DonationLevel ?? 0;
                     p.Founder = user.Founder ?? false;
                     user.UserName = u.Username;
-                    user.Name = $"{u.FirstName} {u.LastName}".Trim();
+                    user.Name = u.Username; // $"{u.FirstName} {u.LastName}".Trim();
+
                     if (!String.IsNullOrEmpty(user.CustomGifSet))
                         p.GifPack = JsonSerializer.Deserialize<CustomGifData>(user.CustomGifSet);
+
                     if (user.NewAchievements == null)
                         user.NewAchievements = new BitArray(200).ToByteArray();
-                    // switch achv system
-                    //SwitchAchievementsSystem(p);
-
-                    /* 
-                     * Executrix will do this job for now, that will hopefully work better than this did before
-                     * 
-                    if (ChatId == Settings.VeteranChatId)
-                    {
-                        if (!(p.NewAchievements.HasFlag(AchievementsReworked.Veteran)))
-                        {
-                            Helpers.Helpers.KickChatMember(ChatId, user.TelegramId);
-                            Players.Remove(p);
-                            return;
-                        }
-                    }
-                    */
 
                     db.SaveChanges();
 
-                    var botname = "@" + Program.Me.Username;
+                    var botname = "@" + Node.Me.Username;
                 }
 
-                //now, attempt to PM the player
-                //try
-                //{
-                // ReSharper disable once UnusedVariable
-                //var result = Send(GetLocaleString("YouJoined", ChatGroup.FormatHTML()), u.Id).Result;
-                //}
-                //catch (Exception)
-                //{
-                //var botname = "@" + Program.Me.Username;
-                //if (!sendPM)
-                //    msg = GetLocaleString("PMTheBot", p.GetName(), botname);
-                ////unable to PM
-                //sendPM = true;
-                //}
-
-                //SendWithQueue(msg, requestPM: sendPM);
-
-                //if (sendPM) //don't allow them to join
-                //{
-                //    Players.Remove(p);
-                //}
                 _playerListChanged = true;
+
                 if (Players.Count == (DbGroup.MaxPlayers ?? Settings.MaxPlayers))
                     KillTimer = true;
-
             }
             catch (Exception e)
             {
                 Console.WriteLine($"Error in AddPlayer: {e.Message}");
             }
         }
+
         /// <summary>
         /// Removes (flees) player from the game
         /// </summary>
         /// <param name="u">The telegram user to remove</param>
-        public void RemovePlayer(User u)
+        public void RemovePlayer(IUser u)
         {
-
             try
             {
-                if (IsInitializing) throw new Exception("Cannot flee while game is initializing.  Try again once game is done starting.");
+                if (IsInitializing) 
+                    throw new Exception("Cannot flee while game is initializing.  Try again once game is done starting.");
+                
                 if (!DbGroup.HasFlag(GroupConfig.AllowFlee) && !IsJoining && IsRunning)
                 {
                     SendWithQueue(GetLocaleString("FleeDisabled"));
                     return;
                 }
+
                 var p = Players.FirstOrDefault(x => x.Id == u.Id);
-                if (p == null) return;
+
+                if (p == null) 
+                    return;
+
                 if (p.IsDead)
                 {
                     SendWithQueue(GetLocaleString("DeadFlee"));
@@ -840,12 +900,14 @@ namespace Werewolf_Node
                 }
 
                 SendWithQueue(GetLocaleString("Flee", p.GetName()));
+
                 if (IsRunning)
                 {
                     //kill the player
                     p.IsDead = true;
                     p.TimeDied = DateTime.Now;
                     p.Fled = true;
+
                     if (DbGroup.HasFlag(GroupConfig.ShowRolesDeath))
                         SendWithQueue(GetLocaleString("PlayerRoleWas", p.GetName(), GetDescription(p.PlayerRole)));
 
@@ -992,7 +1054,7 @@ namespace Werewolf_Node
 
                 if (qtype == QuestionType.Lynch && player.PlayerRole == IRole.ClumsyGuy && player.CurrentQuestion.QType == QuestionType.Lynch)
                 {
-                    if (Program.R.Next(100) < 50)
+                    if (Random.Shared.Next(100) < 50)
                     {
                         //pick a random target
                         var clumsy = ChooseRandomPlayerId(player, false);
@@ -1009,36 +1071,43 @@ namespace Werewolf_Node
                 {
                     player.Choice = -2;
                     //Program.MessagesSent++;
-                    ReplyToCallback(query,
-                        GetLocaleString("ChoiceAccepted") + $" - {GetLocaleString("Spark")}");
+                    ReplyToCallback(query, GetLocaleString("ChoiceAccepted") + $" - {GetLocaleString("Spark")}");
                     player.CurrentQuestion = null;
                     return;
                 }
 
                 var target = Players.FirstOrDefault(x => player.CurrentQuestion.QType == QuestionType.Kill2 ? x.Id == player.Choice2 : x.Id == player.Choice);
+
                 if (target == null)
                 {
-                    Send(GetLocaleString("NoPlayerName"), query.From.Id);
+                    this.Platform.SendMessageToUser(query.From.Id, new GameMessage(GetLocaleString("NoPlayerName")));
+                    //Send(GetLocaleString("NoPlayerName"), query.From.Id);
                     return;
                 }
 
                 if (qtype == QuestionType.Kill2 && WolfRoles.Contains(player.PlayerRole) && player.CurrentQuestion.QType == QuestionType.Kill2)
                 {
                     var others = Players.GetPlayersForRoles(WolfRoles, exceptPlayer: player);
+
                     foreach (var w in others)
                     {
-                        Send(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName()), w.Id);
+                        this.Platform.SendMessageToUser(w.User, new GameMessage(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName())));
+                        //Send(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName()), w.Id);
                     }
                 }
 
                 var clearCurrent = true;
+
                 if (qtype == QuestionType.Kill && WolfRoles.Contains(player.PlayerRole) && player.CurrentQuestion.QType == QuestionType.Kill)
                 {
                     var others = Players.GetPlayersForRoles(WolfRoles, exceptPlayer: player);
+
                     foreach (var w in others)
                     {
-                        Send(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName()), w.Id);
+                        this.Platform.SendMessageToUser(w.User, new GameMessage(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName())));
+                        //Send(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName()), w.Id);
                     }
+
                     if (WolfCubKilled)
                     {
                         //need to let them have another menu for second kill
@@ -1051,11 +1120,13 @@ namespace Werewolf_Node
                         clearCurrent = false;
                     }
                 }
+
                 if (qtype == QuestionType.RoleModel && player.PlayerRole == IRole.WildChild && player.CurrentQuestion.QType == QuestionType.RoleModel)
                 {
                     player.RoleModel = target.Id;
                     player.Choice = -1;
                 }
+
                 if (qtype == QuestionType.Lover1 && player.PlayerRole == IRole.Cupid && player.CurrentQuestion.QType == QuestionType.Lover1)
                 {
                     var lover1 = Players.FirstOrDefault(x => x.Id == player.Choice);
@@ -1064,6 +1135,7 @@ namespace Werewolf_Node
                     {
                         if (lover1.Id == player.Id)
                             AddAchievement(player, AchievementsReworked.SelfLoving);
+
                         lover1.InLove = true;
                         //send menu for second choice....
                         var secondChoices = Players.Where(x => !x.IsDead && x.Id != lover1.Id).ToList();
@@ -1079,6 +1151,7 @@ namespace Werewolf_Node
                     }
                     return;
                 }
+
                 if (qtype == QuestionType.Lover2 && player.PlayerRole == IRole.Cupid && player.CurrentQuestion.QType == QuestionType.Lover2)
                 {
                     var lover11 = Players.FirstOrDefault(x => x.InLove);
@@ -1111,10 +1184,10 @@ namespace Werewolf_Node
                             x => !x.IsDead && x.PlayerRole == IRole.Cultist && x.Id != player.Id);
                     foreach (var w in others)
                     {
-                        Send(GetLocaleString("CultistVotedConvert", player.GetName(), target.GetName()), w.Id);
+                        this.Platform.SendMessageToUser(w.User, new GameMessage(GetLocaleString("CultistVotedConvert", player.GetName(), target.GetName())));
+                        //Send(GetLocaleString("CultistVotedConvert", player.GetName(), target.GetName()), w.Id);
                     }
                 }
-
 
                 if (qtype == QuestionType.Lynch && player.CurrentQuestion.QType == QuestionType.Lynch)
                 {
@@ -1143,9 +1216,11 @@ namespace Werewolf_Node
                         AddAchievement(player, AchievementsReworked.FirstStone);
                     }
                 }
+
                 //Program.MessagesSent++;
                 ReplyToCallback(query,
                         GetLocaleString("ChoiceAccepted") + " - " + target.GetName(true));
+
                 if (clearCurrent)
                     player.CurrentQuestion = null;
             }
@@ -1156,12 +1231,13 @@ namespace Werewolf_Node
             }
         }
 
-        private Task<Telegram.Bot.Types.Message> Send(string message, long id = 0, bool clearKeyboard = false, InlineKeyboardMarkup menu = null, bool notify = false, bool preview = false)
-        {
-            if (id == 0)
-                id = ChatId;
-            return Program.Send(message, id, clearKeyboard, menu, game: this, notify: notify, preview: preview);
-        }
+        //private Task<Telegram.Bot.Types.Message> Send(string message, long id = 0, bool clearKeyboard = false, InlineKeyboardMarkup menu = null, bool notify = false, bool preview = false)
+        //{
+        //    if (id == 0)
+        //        id = this.Channel.Id;
+
+        //    return Program.Send(message, id, clearKeyboard, menu, game: this, notify: notify, preview: preview);
+        //}
 
         private void SendGif(string text, string image, long id = 0)
         {
@@ -1524,7 +1600,7 @@ namespace Werewolf_Node
                 Send($"Error while assigning roles: {ex.Message}\nPlease start a new game");
                 LogException(ex);
                 Thread.Sleep(1000);
-                Program.RemoveGame(this);
+                Node.RemoveGame(this);
             }
         }
 
@@ -2261,6 +2337,7 @@ namespace Werewolf_Node
                     #endregion
             }
             #endregion
+
             #region General
             switch (p.PlayerRole)
             {
@@ -2521,16 +2598,16 @@ namespace Werewolf_Node
         public void ExtendTime(long id, bool admin, int seconds)
         {
             if (!IsJoining) return;
-            var p = Players.FirstOrDefault(x => x.TeleUser.Id == id);
+            var p = Players.FirstOrDefault(x => x.User.Id == id);
             if (p != null)
             {
-                if (HaveExtended.Contains(p.TeleUser.Id) && !admin)
+                if (HaveExtended.Contains(p.User.Id) && !admin)
                 {
                     SendWithQueue(GetLocaleString("CantExtend"));
                     return;
                 }
                 _secondsToAdd = seconds;
-                HaveExtended.Add(p.TeleUser.Id);
+                HaveExtended.Add(p.User.Id);
             }
             return;
         }
@@ -2676,7 +2753,7 @@ namespace Werewolf_Node
                         {
                             // ignored
                         }
-                        SendWithQueue(GetLocaleString("IdleKill", p.GetName(), (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}\n" : "") + GetLocaleString("IdleCount", p.GetName() + $"(id: <code>{p.TeleUser.Id}</code>)", idles24 + 1) + " " + GetLocaleString("GroupIdleCount", groupIdles24 + 1)));
+                        SendWithQueue(GetLocaleString("IdleKill", p.GetName(), (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}\n" : "") + GetLocaleString("IdleCount", p.GetName() + $"(id: <code>{p.User.Id}</code>)", idles24 + 1) + " " + GetLocaleString("GroupIdleCount", groupIdles24 + 1)));
 
                         //if hunter has died from AFK, too bad....
                         KillPlayer(p, KillMthd.Idle, killer: p, isNight: false, hunterFinalShot: false);
@@ -2806,7 +2883,7 @@ namespace Werewolf_Node
 #else
                     LogException(e);
 #endif
-                    Program.RemoveGame(this);
+                    Node.RemoveGame(this);
                 }
             }
             while (lynchAttempt < (doubleLynch ? 2 : 1));
@@ -3930,9 +4007,9 @@ namespace Werewolf_Node
                 {
                     if (harlot.LoverId == target.Id)
                         AddAchievement(harlot, AchievementsReworked.Affectionate);
-                    if (harlot.PlayersVisited.Contains(target.TeleUser.Id))
+                    if (harlot.PlayersVisited.Contains(target.User.Id))
                         harlot.HasRepeatedVisit = true;
-                    harlot.PlayersVisited.Add(target.TeleUser.Id);
+                    harlot.PlayersVisited.Add(target.User.Id);
                 }
                 else harlot.HasStayedHome = true;
 
@@ -4680,7 +4757,7 @@ namespace Werewolf_Node
                         if (WolfRoles.Contains(other.PlayerRole) || other.PlayerRole == IRole.SnowWolf)
                         {
                             var hunter = alivePlayers.First(x => x.PlayerRole == IRole.Hunter);
-                            if (Program.R.Next(100) < Settings.HunterKillWolfChanceBase)
+                            if (Random.Shared.Next(100) < Settings.HunterKillWolfChanceBase)
                             {
                                 SendWithQueue(GetLocaleString("HunterKillsWolfEnd", hunter.GetName(), other.GetName()));
                                 KillPlayer(other, KillMthd.HunterShot, killer: hunter, isNight: false);
@@ -4704,8 +4781,10 @@ namespace Werewolf_Node
                     if (alivePlayers.Any(x => x.PlayerRole == IRole.Cultist))
                     {
                         var other = alivePlayers.FirstOrDefault(x => x.PlayerRole != IRole.Cultist);
+
                         if (other == null) //two cults
                             return DoGameEnd(ITeam.Cult);
+
                         switch (other.PlayerRole)
                         {
                             case IRole.Wolf:
@@ -5078,7 +5157,7 @@ namespace Werewolf_Node
                 //}
 
                 Thread.Sleep(10000);
-                Program.RemoveGame(this);
+                Node.RemoveGame(this);
                 return true;
             }
         }
@@ -5131,11 +5210,11 @@ namespace Werewolf_Node
                 catch (AggregateException ex)
                 {
                     var e = ex.InnerExceptions.First();
-                    Console.WriteLine($"Error getting menu send result: {e.Message} {to.TeleUser.Username} {to.Name}");
+                    Console.WriteLine($"Error getting menu send result: {e.Message} {to.User.Username} {to.Name}");
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine($"Error getting menu send result: {e.Message} {to.TeleUser.Username} {to.Name}");
+                    Console.WriteLine($"Error getting menu send result: {e.Message} {to.User.Username} {to.Name}");
                 }
                 to.CurrentQuestion = (new QuestionAsked
                 {
@@ -5506,6 +5585,7 @@ namespace Werewolf_Node
         {
             foreach (var id in _joinButtons)
             {
+
                 Program.Bot.SendRequest(new DeleteMessageRequest { ChatId = ChatId, MessageId = id });
                 Thread.Sleep(500);
             }
@@ -5552,19 +5632,19 @@ namespace Werewolf_Node
             try
             {
                 if (IsJoining) //try to remove the joining button...
-                    Program.Bot.SendRequest(new EditMessageReplyMarkupRequest { ChatId = ChatId, MessageId = _joinMsgId });
+                    Program.Bot.SendRequest(new EditMessageReplyMarkupRequest { ChatId = ChatId, MessageId = _joinMessage });
             }
             catch
             {
                 //ignored
             }
             Send("Game removed");
-            Program.RemoveGame(this);
+            Node.RemoveGame(this);
         }
 
         private string GetRandomImage(List<string> input)
         {
-            return input[Program.R.Next(0, input.Count)];
+            return input[Random.Shared.Next(0, input.Count)];
         }
 
         public void SkipVote()

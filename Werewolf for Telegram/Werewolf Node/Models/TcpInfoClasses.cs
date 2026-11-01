@@ -33,7 +33,7 @@ namespace Werewolf_Node.Models
     public class PlayerJoinInfo
     {
         public string JType { get; set; } = "PlayerJoinInfo";
-        public User User { get; set; }
+        public Int32 UserId { get; set; }
         public string GameId { get; set; }
     }
 
@@ -41,8 +41,9 @@ namespace Werewolf_Node.Models
     {
         public string JType { get; set; } = "GameStartInfo";
         public GameMode GameMode { get; set; }
-        public User User { get; set; }
-        public Chat Chat { get; set; }
+        public Int32 UserId { get; set; }
+        public Int64 ChannelId { get; set; }
+        public String ChannelName { get; set; } // TODO: Check if this property is needed, or can be retrieved through the game platform
     }
 
     public class GameEndInfo
@@ -74,7 +75,7 @@ namespace Werewolf_Node.Models
     public class PlayerFleeInfo
     {
         public string JType { get; set; } = "PlayerFleeInfo";
-        public User User { get; set; }
+        public Int32 UserId { get; set; }
         public long GroupId { get; set; }
     }
 
@@ -94,9 +95,10 @@ namespace Werewolf_Node.Models
     public class PlayerSmiteInfo
     {
         public string JType { get; set; } = "PlayerSmiteInfo";
-        public long UserId { get; set; }
+        public Int32 UserId { get; set; }
         public long GroupId { get; set; }
     }
+
     public class CallbackInfo
     {
         public string JType { get; set; } = "CallbackInfo";
@@ -109,6 +111,7 @@ namespace Werewolf_Node.Models
         public string JType { get; set; } = "SkipVoteInfo";
         public long GroupId { get; set; }
     }
+
     public class GameKillInfo
     {
         public string JType { get; set; } = "GameKillInfo";
@@ -119,9 +122,9 @@ namespace Werewolf_Node.Models
     {
         public string JType { get; set; } = "ExtendTimeInfo";
         public long GroupId { get; set; }
-        public long User { get; set; }
+        public Int32 User { get; set; }
         public bool Admin { get; set; }
-        public int Seconds { get; set; }
+        public Int32 Seconds { get; set; }
     }
 
     public class JoinButtonRequestInfo

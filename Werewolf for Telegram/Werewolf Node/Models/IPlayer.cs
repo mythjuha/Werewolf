@@ -4,15 +4,17 @@ using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Telegram.Bot.Types;
 using Shared;
+using Shared.Interfaces;
 
 namespace Werewolf_Node.Models
 {
     public class IPlayer
     {
         /// <summary>
-        /// Reference to the telegram user
+        /// Reference to the user
         /// </summary>
-        public User TeleUser { get; set; }
+        public IUser User { get; set; }
+
         /// <summary>
         /// The players role
         /// </summary>
