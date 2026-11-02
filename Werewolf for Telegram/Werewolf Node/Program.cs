@@ -1,14 +1,20 @@
+using Database;
+using DevPlayerPlatform;
+using DiscordPlatform;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Shared.Helpers;
+using Shared.Interfaces;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-
-using Database;
+using System.Threading.Tasks;
 using TelegramPlatform;
+using Werewolf_Node.Interfaces;
 
 namespace Werewolf_Node
 {
@@ -28,7 +34,7 @@ namespace Werewolf_Node
 
         internal static String RootDirectory => AppContext.BaseDirectory;
 
-        static async void Main(string[] args)
+        static async Task Main(string[] args)
         {
             //set up exception logging.  It appears nodes are crashing and I'm not getting any output
             AppDomain.CurrentDomain.UnhandledException += (sender, eventArgs) =>
@@ -49,19 +55,22 @@ namespace Werewolf_Node
                 }
             };
 
+            var defaultPlatform = args.ElementAtOrDefault(0) ?? DiscordPlatform.Platform.Name;
+
             do
             {
                 ClientId = Convert.ToBase64String(Guid.NewGuid().ToByteArray()).Substring(0, 22); // Since a GUID is always 128 bits, we can omit the "==" that we know will always be present at the end
             }
             while (!ClientId.All(x => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".Contains(x)));
 
-            Console.Title = $"{ClientId} - {Version.FileVersion}";
+            Console.Title = $"Node - {defaultPlatform} - {ClientId} - {Version.FileVersion}";
 
             var builder = Host.CreateDefaultBuilder(args)
                 .ConfigureAppConfiguration((hostingContext, config) =>
                 {
                     config.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
                     config.AddJsonFile($"appsettings.{hostingContext.HostingEnvironment.EnvironmentName}.json", optional: true, reloadOnChange: true);
+                    config.AddJsonFile("appsettings.user.json", optional: false, reloadOnChange: true);
                     config.AddEnvironmentVariables();
                 })
                 .ConfigureServices((hostContext, services) =>
@@ -75,11 +84,35 @@ namespace Werewolf_Node
 
                     WWCoreContext.Configure(connectionString);
 
-                    services.AddTransient(o => new TelegramSettings(hostContext.Configuration.GetValue<String>("Telegram:ApiToken")));
+                    var platforms = hostContext.Configuration.GetSection("Platforms").GetChildren();
 
-                    services.AddHostedService<Node>();
-                })
-                .UseTelegram();
+                    foreach (var platform in platforms)
+                    {
+                        switch(platform.Key.ToLower())
+                        {
+                            case "telegram":
+                                var telegramBotToken = platform.GetValue<String>("BotToken");
+
+                                if (!String.IsNullOrWhiteSpace(telegramBotToken))
+                                    services.UseTelegram(telegramBotToken);
+                                break;
+                            case "discord":
+                                var discordBotToken = platform.GetValue<String>("BotToken");
+
+                                if (!String.IsNullOrWhiteSpace(discordBotToken))
+                                    services.UseDiscord(discordBotToken);
+                                break;
+                        }
+                    }
+
+                    services.UseDevPlayerPlatform(DevPlayerPlatform.Hosting.DevPlatformSource.Node);
+                    services.AddSingleton(sp => sp.GetRequiredKeyedService<IGamePlatform>(defaultPlatform));
+
+                    services.AddInterfaceHandlers(typeof(INodeCallbackHandler<>), Assembly.GetExecutingAssembly());
+                    services.AddInterfaceHandlers(typeof(IGameCallbackHandler<>), Assembly.GetExecutingAssembly());
+                    services.AddSingleton<Node>();
+                    services.AddHostedService(sp => sp.GetRequiredService<Node>());
+                });
 
             await builder.Build().RunAsync();
         }

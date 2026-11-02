@@ -1,48 +1,56 @@
-﻿using Shared;
+﻿using Shared.Extensions;
 using Shared.Interfaces;
 using Telegram.Bot;
 using Telegram.Bot.Requests;
 using TelegramPlatform.Extensions;
+using TelegramPlatform.Factories;
 
 namespace TelegramPlatform
 {
-    public class Platform : IGamePlatform<TelegramChannel, TelegramMessage, TelegramUser>
+    public class Platform : GamePlatform<TelegramChannel, TelegramMessage, TelegramUser, InteractionCallbackSource>
     {
+        public static String Name => "Telegram";
+        public override String PlatformName => Platform.Name;
+
         internal static Int64 ErrorChannelId = -1001098399855;
         internal static Int64 DebugChannelId = -1001077134233;
 
         private TelegramBotClient TelegramBot { get; }
-        public IChannel ErrorChannel { get; }
-        public IChannel DebugChannel { get; }
 
-        public Int32 MessagesSent { get; private set; }
+        public override IChannelFactory ChannelFactory { get; }
+        public override IMessageFactory MessageFactory { get; }
+        public override IUserFactory UserFactory { get; }
+        public override ICallbackSourceFactory CallbackSourceFactory { get; }
 
-        public Platform(String apiToken)
+        public override IChannel ErrorChannel { get; }
+        public override IChannel DebugChannel { get; }
+
+        public Platform(TelegramSettings settings, TelegramChannelFactory channelFactory, TelegramMessageFactory messageFactory, TelegramUserFactory userFactory, InteractionCallbackSourceFactory callbackSourceFactory)
         {
-            this.TelegramBot = new TelegramBotClient(apiToken);
+            this.ChannelFactory = channelFactory;
+            this.MessageFactory = messageFactory;
+            this.UserFactory = userFactory;
+            this.CallbackSourceFactory = callbackSourceFactory;
+
+            this.TelegramBot = new TelegramBotClient(settings.ApiToken);
             this.TelegramBot.OnMakingApiRequest += Bot_OnMakingApiRequest;
 
-            this.ErrorChannel = new TelegramChannel(ErrorChannelId);
-            this.DebugChannel = new TelegramChannel(DebugChannelId);
+            this.ErrorChannel = this.ChannelFactory.GetChannel(ErrorChannelId, "Error Channel");
+            this.DebugChannel = this.ChannelFactory.GetChannel(DebugChannelId, "Debug Channel");
         }
 
-        public async Task<IUser> GetCurrentUser()
+        public override String GetUserHandle(IUser user)
+        {
+            return $"<a href=\"tg://user?id={user.PlatformId}\">{user.Name.FormatHTML()}</a>";
+        }
+
+        public override async Task<IUser> GetBotInformation()
         {
             var user = await this.TelegramBot.SendRequest(new GetMeRequest(), default);
-            return new TelegramUser(user);
+            return new TelegramUser(this, user);
         }
 
-        public IMessage SendMessageToChannel(IChannel channel, IMessage message)
-        {
-            if (!(channel is TelegramChannel telegramChannel))
-            {
-                throw new ArgumentException("Channel must be a TelegramChannel", nameof(channel));
-            }
-
-            return this.SendMessageToChannel(telegramChannel, message);
-        }
-
-        internal IMessage SendMessageToChannel(TelegramChannel channel, IMessage message)
+        protected override async Task<IMessage> SendMessageToChannel(TelegramChannel channel, IMessage message)
         {
             Telegram.Bot.Types.Message response;
 
@@ -50,16 +58,16 @@ namespace TelegramPlatform
             {
                 if (telegramMessage.Document != null)
                 {
-                    response = this.TelegramBot.SendDocument(chatId: channel.ChannelId, document: telegramMessage.Document, caption: telegramMessage.Caption, parseMode: telegramMessage.Mode.ToParseMode(), replyMarkup: telegramMessage.ReplyMarkup).Result;
+                    response = await this.TelegramBot.SendDocument(chatId: channel.Id, document: telegramMessage.Document, caption: telegramMessage.Caption, parseMode: telegramMessage.Mode.ToParseMode(), replyMarkup: telegramMessage.ReplyMarkup);
                 }
                 else
                 {
-                    response = this.TelegramBot.SendTextMessageAsync(chatId: channel.ChannelId, text: telegramMessage.Text, parseMode: telegramMessage.Mode.ToParseMode(), replyMarkup: telegramMessage.ReplyMarkup).Result;
+                    response = await this.TelegramBot.SendTextMessageAsync(chatId: channel.Id, text: telegramMessage.Text, parseMode: telegramMessage.Mode.ToParseMode(), replyMarkup: telegramMessage.ReplyMarkup);
                 }
             }
             else
             {
-                response = this.TelegramBot.SendTextMessageAsync(chatId: channel.ChannelId, text: message.Text, parseMode: message.Mode.ToParseMode()).Result;
+                response = await this.TelegramBot.SendTextMessageAsync(chatId: channel.Id, text: message.Text, parseMode: message.Mode.ToParseMode());
             }
 
             message.Id = response.MessageId;
@@ -67,97 +75,62 @@ namespace TelegramPlatform
             return message;
         }
 
-        public IMessage SendMessageToUser(IUser user, IMessage message)
-        {
-            if (!(user is TelegramUser telegramUser))
-            {
-                throw new ArgumentException("User must be a TelegramUser", nameof(user));
-            }
-
-            return this.SendMessageToUser(telegramUser, message);
-        }
-
-        internal IMessage SendMessageToUser(TelegramUser user, IMessage message)
+        protected override async Task<IMessage> SendMessageToUser(TelegramUser user, IMessage message)
         {
             throw new NotImplementedException();
         }
-        
-        public IMessage ModifyMessage(IChannel channel, IMessage message)
-        {
-            if (!(channel is TelegramChannel telegramChannel))
-            {
-                throw new ArgumentException("Channel must be a TelegramChannel", nameof(channel));
-            }
 
-            return this.ModifyMessage(telegramChannel, message);
-        }
-
-        internal IMessage ModifyMessage(TelegramChannel channel, IMessage message)
+        protected override async Task<IMessage> ModifyMessage(TelegramChannel channel, TelegramMessage message)
         {
             if (message?.Id == null)
                 throw new ArgumentException("Message must have an Id to be modified", nameof(message));
 
-            Telegram.Bot.Types.Message response;
-
-            if (message is TelegramMessage telegramMessage)
+            await this.TelegramBot.SendRequest(new EditMessageTextRequest
             {
-                this.TelegramBot.SendRequest(new EditMessageTextRequest
-                {
-                    ChatId = channel.ChannelId,
-                    MessageId = telegramMessage.Id.Value,
-                    Text = telegramMessage.Text,
-                    ParseMode = telegramMessage.Mode.ToParseMode(),
-                    ReplyMarkup = telegramMessage.ReplyMarkup
-                }).Wait();
-            }
-            else
-            {
-                this.TelegramBot.SendRequest(new EditMessageTextRequest
-                {
-                    ChatId = channel.ChannelId,
-                    MessageId = message.Id.Value,
-                    Text = message.Text,
-                    ParseMode = message.Mode.ToParseMode()
-                }).Wait();
-            }
+                ChatId = channel.Id,
+                MessageId = Convert.ToInt32(message.Id.Value),
+                Text = message.Text,
+                ParseMode = message.Mode.ToParseMode(),
+                ReplyMarkup = message.ReplyMarkup
+            });
 
             return message;
         }
 
-        public void DeleteMessageFromChannel(IChannel channel, IMessage message)
+        protected override async Task<IMessage> ModifyPlayerMessage(TelegramUser user, TelegramMessage message)
         {
-            if (!(channel is TelegramChannel telegramChannel))
-            {
-                throw new ArgumentException("Channel must be a TelegramChannel", nameof(channel));
-            }
+            if (message?.Id == null)
+                throw new ArgumentException("Message must have an Id to be modified", nameof(message));
 
-            if (!(message is TelegramMessage telegramMessage))
+            await this.TelegramBot.SendRequest(new EditMessageTextRequest
             {
-                throw new ArgumentException("Message must be a TelegramMessage", nameof(message));
-            }
+                ChatId = user.PlatformId,
+                MessageId = Convert.ToInt32(message.Id.Value),
+                Text = message.Text,
+                ParseMode = message.Mode.ToParseMode(),
+                ReplyMarkup = message.ReplyMarkup
+            });
 
-            this.DeleteMessageFromChannel(telegramChannel, telegramMessage);
+            return message;
         }
 
-        internal void DeleteMessageFromChannel(TelegramChannel channel, TelegramMessage message)
+        protected override async Task DeleteMessageFromChannel(TelegramChannel channel, TelegramMessage message)
         {
-            this.TelegramBot.SendRequest(new DeleteMessageRequest { ChatId = channel.ChannelId, MessageId = message.MessageId });
+            if (message.Id == null)
+                return;
+
+            await this.TelegramBot.SendRequest(new DeleteMessageRequest { ChatId = channel.Id, MessageId = Convert.ToInt32(message.Id.Value) });
         }
 
-        public Int32 GetChannelMemberCount(IChannel channel)
+        protected override async Task<Int32> GetChannelMemberCount(TelegramChannel channel)
         {
-            if (!(channel is TelegramChannel telegramChannel))
-            {
-                throw new ArgumentException("Channel must be a TelegramChannel", nameof(channel));
-            }
-
-            return this.GetChannelMemberCount(telegramChannel);
-        }
-
-        internal Int32 GetChannelMemberCount(TelegramChannel channel)
-        {
-            var memberCount = this.TelegramBot.SendRequest(new GetChatMemberCountRequest { ChatId = channel.ChannelId }).Result;
+            var memberCount = await this.TelegramBot.SendRequest(new GetChatMemberCountRequest { ChatId = channel.Id });
             return memberCount;
+        }
+
+        protected override async Task LeaveChannel(TelegramChannel channel)
+        {
+            await this.TelegramBot.LeaveChat(channel.Id);
         }
 
         private ValueTask Bot_OnMakingApiRequest(ITelegramBotClient botClient, Telegram.Bot.Args.ApiRequestEventArgs args, CancellationToken cancellationToken = default(CancellationToken))
@@ -170,6 +143,11 @@ namespace TelegramPlatform
             }
 
             return new ValueTask();
+        }
+
+        public override Task<Boolean> IsUserChannelAdministrator(TelegramUser user, TelegramChannel channel)
+        {
+            throw new NotImplementedException();
         }
     }
 }

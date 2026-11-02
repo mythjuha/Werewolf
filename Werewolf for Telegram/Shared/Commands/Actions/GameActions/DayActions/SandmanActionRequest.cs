@@ -1,0 +1,29 @@
+﻿using System;
+
+namespace Shared.Commands.Actions.GameActions.DayActions
+{
+    public class SandmanActionRequest : CommandActionRequest
+    {
+        public const String ActionId = "Sandman";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public SandmanActionRequest()
+        {
+        }
+
+        public SandmanActionRequest(String commandText) : base(commandText)
+        {
+        }
+    }
+
+    public class SandmanActionResponseCallback : NodeActionCallback<SandmanActionRequest>
+    {
+
+    }
+
+    public class SandmanActionResponse: ActionResponse<SandmanActionRequest, SandmanActionResponseCallback>
+    {
+
+    }
+}

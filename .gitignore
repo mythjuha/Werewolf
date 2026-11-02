@@ -6,6 +6,7 @@
 *.user
 *.userosscache
 *.sln.docstates
+*.user.json
 
 #Internal settings (passwords, api keys, etc)
 Interal.settings
@@ -255,3 +256,4 @@ ModelManifest.xml
 *.pubxml
 
 Update.exe
+/Werewolf for Telegram/Werewolf Control/appsettings.user.json

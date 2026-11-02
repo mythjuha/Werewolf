@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Shared.Commands.Actions.GameActions
+{
+    public class CupidFirstPickActionRequest : SelectionActionRequest
+    {
+        public const String ActionId = "CupidFirstPick";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public CupidFirstPickActionRequest()
+        {
+        }
+
+        public CupidFirstPickActionRequest(IEnumerable<Option> options) : base(options)
+        {
+        }
+    }
+
+    public class CupidFirstPickActionResponseCallback : NodeActionCallback<CupidFirstPickActionRequest>
+    {
+    }
+
+    public class CupidFirstPickActionResponse : ActionResponse<CupidFirstPickActionRequest, CupidFirstPickActionResponseCallback>
+    {
+    }
+}

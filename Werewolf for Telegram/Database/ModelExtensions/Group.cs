@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,17 +9,20 @@ namespace Database
 {
     public partial class Group
     {
+        [NotMapped]
         public bool? ShowRolesDeath
         {
             get { return ShowRoles; }
             set { ShowRoles = value; }
         }
 
+        [NotMapped]
         public bool? AllowFlee
         {
             get { return DisableFlee == false; }
             set { DisableFlee = !value; }
         }
+
         //TODO: add properties which grab the flag enum
         public void UpdateFlags()
         {
@@ -26,9 +30,12 @@ namespace Database
             {
                 Flags = 0;
             }
+
             if (!HasFlag(GroupConfig.Update)) //special flag indicating group needs to be updated.
                 return;
+
             RemoveFlag(GroupConfig.Update);
+
             foreach (var flag in Enum.GetValues(typeof(GroupConfig)).Cast<GroupConfig>().Where(x => x.IsEditable()))
             {
                 try

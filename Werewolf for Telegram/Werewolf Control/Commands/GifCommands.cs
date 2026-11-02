@@ -15,6 +15,7 @@ using Telegram.Bot.Types.Payments;
 using Telegram.Bot.Types.ReplyMarkups;
 using Werewolf_Control.Helpers;
 using Werewolf_Control.Models;
+using Shared.Extensions;
 
 #pragma warning disable IDE0060 // Remove unused parameter
 
@@ -27,7 +28,7 @@ namespace Werewolf_Control
         {
             // Donations disabled as of 2024-06-08
             var link = $"<a href=\"https://t.me/greywolfdev/1318\">currently disabled</a>";
-            Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: $"Donations are {link}, sorry!", parseMode: ParseMode.Html, disableWebPagePreview: true).Wait();
+            StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: $"Donations are {link}, sorry!", parseMode: ParseMode.Html, disableWebPagePreview: true).Wait();
             return;
 
             //Bot.Api.SendTextMessageAsync(u.Message.Chat.Id, 
@@ -53,7 +54,7 @@ namespace Werewolf_Control
             }
             var markup = menu.CreateMarkupFromMenu();
             var txt = $"Want to help keep Werewolf Moderator online? Donate now and gets: {"Custom gifs".ToBold()} and {"Badges".ToBold()}!\n\nClick the button below to donate!!\n\nMore Info: https://telegra.ph/Custom-Gif-Packs-and-Donation-Levels-06-27";
-            Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: txt, replyMarkup: markup, parseMode: ParseMode.Html, disableWebPagePreview: true, messageThreadId: u.Message.MessageThreadId);
+            StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: txt, replyMarkup: markup, parseMode: ParseMode.Html, disableWebPagePreview: true, messageThreadId: u.Message.MessageThreadId);
         }
 
         [Attributes.Command(Trigger = "donatenew", DevOnly = true)]
@@ -75,7 +76,7 @@ namespace Werewolf_Control
             }
             var markup = menu.CreateMarkupFromMenu();
             var txt = $"Want to help keep Werewolf Moderator online? Donate now and gets: {"Custom gifs".ToBold()} and {"Badges".ToBold()}!\n\nClick the button below to donate!!\n\nMore Info: https://telegra.ph/Custom-Gif-Packs-and-Donation-Levels-06-27";
-            Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: txt, replyMarkup: markup, parseMode: ParseMode.Html, disableWebPagePreview: true, messageThreadId: u.Message.MessageThreadId);
+            StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: txt, replyMarkup: markup, parseMode: ParseMode.Html, disableWebPagePreview: true, messageThreadId: u.Message.MessageThreadId);
         }
 
 
@@ -89,11 +90,11 @@ namespace Werewolf_Control
             //check player has access!
             using (var db = new WWCoreContext())
             {
-                var p = db.Players.FirstOrDefault(x => x.TelegramId == u.Message.From.Id);
+                var p = db.Players.FirstOrDefault(x => x.PlatformId == u.Message.From.Id);
                 var json = p?.CustomGifSet;
                 if ((p?.DonationLevel ?? 0) < 10)
                 {
-                    Bot.Send("You have not unlocked a custom GIF pack.  Please use /donate", u.Message.From.Id);
+                    StaticBot.SendMessageToChannel("You have not unlocked a custom GIF pack.  Please use /donate", u.Message.From.Id);
                     return;
                 }
 
@@ -116,7 +117,7 @@ namespace Werewolf_Control
                 //    return;
                 //}
 
-                Bot.Api.SendTextMessageAsync(chatId: u.Message.From.Id,
+                StaticBot.Api.SendTextMessageAsync(chatId: u.Message.From.Id,
                     text: "Ready to build your custom gif pack? Great! Before we begin, a few notes you should be aware of:\n" +
                     "• Your pack will be submitted for approval.  An admin will check it, and once approved, you can start using it in games\n" +
                     "• NSFW packs will be marked NSFW, and only groups that allow them will use it.  Check with your group admin first.\n" +
@@ -137,15 +138,15 @@ namespace Werewolf_Control
                         msg += "Pending";
                         break;
                     case true:
-                        var by = db.Players.FirstOrDefault(x => x.TelegramId == data.ApprovedBy);
+                        var by = db.Players.FirstOrDefault(x => x.PlatformId == data.ApprovedBy);
                         msg += "Approved By " + by.Name;
                         break;
                     case false:
-                        var dby = db.Players.FirstOrDefault(x => x.TelegramId == data.ApprovedBy);
+                        var dby = db.Players.FirstOrDefault(x => x.PlatformId == data.ApprovedBy);
                         msg += "Disapproved By " + dby.Name + " for: " + data.DenyReason;
                         break;
                 }
-                Bot.Send(msg, u.Message.From.Id);
+                StaticBot.SendMessageToChannel(msg, u.Message.From.Id);
             }
 
         }
@@ -224,35 +225,35 @@ namespace Werewolf_Control
 
         public static void RequestGif(CallbackQuery q)
         {
-            Bot.Api.DeleteMessageAsync(chatId: q.From.Id, messageId: q.Message.MessageId);
+            StaticBot.Api.DeleteMessageAsync(chatId: q.From.Id, messageId: q.Message.MessageId);
             var choice = q.Data.Split('|')[1].Split(' ')[0];
             if (choice == "submit")
             {
                 using (var db = new WWCoreContext())
                 {
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == q.From.Id);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == q.From.Id);
                     if (p != null)
                     {
                         var json = p?.CustomGifSet;
                         if ((p.DonationLevel ?? 0) < 10)
                         {
-                            Bot.Send("You have not unlocked a custom GIF pack.  Please use /donate", q.From.Id);
+                            StaticBot.SendMessageToChannel("You have not unlocked a custom GIF pack.  Please use /donate", q.From.Id);
                             return;
                         }
                         var data = JsonSerializer.Deserialize<CustomGifData>(json);
                         if (data.Approved != null)
                         {
-                            Bot.Send($"Your current GIF pack has already been {(data.Approved == true ? "" : "dis")}approved! You can't submit it again without any changes!", q.From.Id, customMenu: GetGifMenu(data));
+                            StaticBot.SendMessageToChannel($"Your current GIF pack has already been {(data.Approved == true ? "" : "dis")}approved! You can't submit it again without any changes!", q.From.Id, customMenu: GetGifMenu(data));
                             return;
                         }
                         if (new[] { data.CultWins, data.LoversWin, data.NoWinner, data.SerialKillerWins, data.SKKilled, data.StartChaosGame, data.StartGame, data.TannerWin, data.VillagerDieImage, data.VillagersWin, data.WolfWin, data.WolvesWin, data.ArsonistWins, data.BurnToDeath }.All(x => string.IsNullOrEmpty(x)))
                         {
-                            Bot.Send($"Please set at least one GIF before you submit your pack!", q.From.Id, customMenu: GetGifMenu(data));
+                            StaticBot.SendMessageToChannel($"Please set at least one GIF before you submit your pack!", q.From.Id, customMenu: GetGifMenu(data));
                             return;
                         }
                         if (data.LastSubmit.AddMinutes(60) >= DateTime.UtcNow)
                         {
-                            Bot.Send($"You have already submitted your GIF pack in the last hour! If you submit your GIFs and then change something before it gets approved, you don't have to submit it again! Please wait patiently while your GIFs are being reviewed.", q.From.Id, customMenu: GetGifMenu(data));
+                            StaticBot.SendMessageToChannel($"You have already submitted your GIF pack in the last hour! If you submit your GIFs and then change something before it gets approved, you don't have to submit it again! Please wait patiently while your GIFs are being reviewed.", q.From.Id, customMenu: GetGifMenu(data));
                             return;
                         }
                         data.Submitted = true;
@@ -266,18 +267,18 @@ namespace Werewolf_Control
                 menu.Buttons.Add(InlineKeyboardButton.WithCallbackData("Dismiss", $"dismiss|" + q.From.Id));
                 menu.Buttons.Add(InlineKeyboardButton.WithCallbackData("Approved: SFW", "approvesfw|" + q.From.Id));
                 menu.Buttons.Add(InlineKeyboardButton.WithCallbackData("Approved: NSFW", "approvensfw|" + q.From.Id));
-                Bot.Send($"User {q.From.Id} - {(q.From.Username == null ? q.From.FirstName : $"@{q.From.Username}")} - has submitted a gif pack for approval", Settings.AdminChatId, customMenu: menu.CreateMarkupFromMenu());
-                Bot.Send("Your GIF pack has been submitted to the admins for approval!\n\nPlease keep in mind that admins have a huge number of GIF packs to review, hence this process may take up to 2-5 working days.\n\nOur admins will keep track of the submitted GIF packs, you don’t have to PM them directly. Thank you for your patience!", q.From.Id);
+                StaticBot.SendMessageToChannel($"User {q.From.Id} - {(q.From.Username == null ? q.From.FirstName : $"@{q.From.Username}")} - has submitted a gif pack for approval", Settings.AdminChatId, customMenu: menu.CreateMarkupFromMenu());
+                StaticBot.SendMessageToChannel("Your GIF pack has been submitted to the admins for approval!\n\nPlease keep in mind that admins have a huge number of GIF packs to review, hence this process may take up to 2-5 working days.\n\nOur admins will keep track of the submitted GIF packs, you don’t have to PM them directly. Thank you for your patience!", q.From.Id);
                 return;
             }
             if (choice == "togglebadge")
             {
                 using (var db = new WWCoreContext())
                 {
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == q.From.Id);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == q.From.Id);
                     if ((p.DonationLevel ?? 0) < 10)
                     {
-                        Bot.Send("You have not unlocked a custom GIF pack.  Please use /donate", q.From.Id);
+                        StaticBot.SendMessageToChannel("You have not unlocked a custom GIF pack.  Please use /donate", q.From.Id);
                         return;
                     }
                     var json = p?.CustomGifSet;
@@ -285,7 +286,7 @@ namespace Werewolf_Control
                     data.ShowBadge = !data.ShowBadge;
                     p.CustomGifSet = JsonSerializer.Serialize(data);
                     db.SaveChanges();
-                    Bot.Send($"Your badge will {(data.ShowBadge ? "" : "not ")}be shown.", q.From.Id, customMenu: GetGifMenu(data));
+                    StaticBot.SendMessageToChannel($"Your badge will {(data.ShowBadge ? "" : "not ")}be shown.", q.From.Id, customMenu: GetGifMenu(data));
                     return;
                 }
             }
@@ -294,21 +295,21 @@ namespace Werewolf_Control
                 var menu = new Menu();
                 menu.Buttons.Add(InlineKeyboardButton.WithCallbackData("❗️ CONFIRM RESET ❗️", "customgif|confirmreset"));
                 menu.Buttons.Add(InlineKeyboardButton.WithCallbackData("Cancel", "customgif|cancelreset"));
-                Bot.Send("You are about to reset your custom GIF set! All your saved GIFs will be deleted! You can set them again, but you will not be able to restore your current GIFs. Are you sure you want to continue?", q.From.Id, customMenu: menu.CreateMarkupFromMenu());
+                StaticBot.SendMessageToChannel("You are about to reset your custom GIF set! All your saved GIFs will be deleted! You can set them again, but you will not be able to restore your current GIFs. Are you sure you want to continue?", q.From.Id, customMenu: menu.CreateMarkupFromMenu());
                 return;
             }
             if (choice == "confirmreset")
             {
                 using (var db = new WWCoreContext())
                 {
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == q.From.Id);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == q.From.Id);
                     var data = new CustomGifData
                     {
                         HasPurchased = true
                     };
                     p.CustomGifSet = JsonSerializer.Serialize(data);
                     db.SaveChanges();
-                    Bot.Send("Your custom GIFs have successfully been reset.", q.From.Id, customMenu: GetGifMenu(data));
+                    StaticBot.SendMessageToChannel("Your custom GIFs have successfully been reset.", q.From.Id, customMenu: GetGifMenu(data));
                     return;
                 }
             }
@@ -316,14 +317,14 @@ namespace Werewolf_Control
             {
                 using (var db = new WWCoreContext())
                 {
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == q.From.Id);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == q.From.Id);
                     var json = p?.CustomGifSet;
                     var data = JsonSerializer.Deserialize<CustomGifData>(json);
-                    Bot.Send($"You cancelled resetting your GIFs.", q.From.Id, customMenu: GetGifMenu(data));
+                    StaticBot.SendMessageToChannel($"You cancelled resetting your GIFs.", q.From.Id, customMenu: GetGifMenu(data));
                     return;
                 }
             }
-            Bot.Api.SendTextMessageAsync(chatId: q.From.Id,
+            StaticBot.Api.SendTextMessageAsync(chatId: q.From.Id,
                 text: q.Data.Split('|')[1] + "\nOk, send me the GIF you want to use for this situation, as a reply\n" +
                 "#" + choice,
                 replyMarkup: new ForceReplyMarkup());
@@ -333,18 +334,18 @@ namespace Werewolf_Control
         {
             using (var db = new WWCoreContext())
             {
-                var p = db.Players.FirstOrDefault(x => x.TelegramId == m.From.Id);
+                var p = db.Players.FirstOrDefault(x => x.PlatformId == m.From.Id);
                 var json = p?.CustomGifSet;
 
                 if (String.IsNullOrEmpty(json) || (p.DonationLevel ?? 0) < 10)
                 {
-                    Bot.Send("You have not unlocked a custom GIF pack.  Please use /donate", m.From.Id);
+                    StaticBot.SendMessageToChannel("You have not unlocked a custom GIF pack.  Please use /donate", m.From.Id);
                     return;
                 }
                 var data = JsonSerializer.Deserialize<CustomGifData>(json);
                 if (!data.HasPurchased)
                 {
-                    Bot.Send("You have not unlocked a custom GIF pack.  Please use /donate", m.From.Id);
+                    StaticBot.SendMessageToChannel("You have not unlocked a custom GIF pack.  Please use /donate", m.From.Id);
                     return;
                 }
 
@@ -355,7 +356,7 @@ namespace Werewolf_Control
 				
                 if (m.Animation == null && m.Document != null)
                 {
-                    Bot.Api.SendTextMessageAsync(chatId: m.From.Id, text: "This GIF is in old .gif format, but since iOS " +
+                    StaticBot.Api.SendTextMessageAsync(chatId: m.From.Id, text: "This GIF is in old .gif format, but since iOS " +
                         "users are unable to view them, we require you to use telegram's " +
                         "[new GIFs in .mp4 format](https://telegram.org/blog/gif-revolution). " +
                         "To fix this, try reuploading the GIF, your telegram app should then render it as .mp4. " +
@@ -364,7 +365,7 @@ namespace Werewolf_Control
                 }
 				if (m.Animation.FileSize >= 1048576) // Maximum size is 1 MB
 				{
-					Bot.Api.SendTextMessageAsync(chatId: m.From.Id, text: "This GIF is too large, the maximum allowed size is 1MB.\n\n" + 
+					StaticBot.Api.SendTextMessageAsync(chatId: m.From.Id, text: "This GIF is too large, the maximum allowed size is 1MB.\n\n" + 
 					"Please send me the GIF you want to use for this situation, as a reply\n#" + gifchoice, 
 					replyMarkup: new ForceReplyMarkup());
 					return;
@@ -420,7 +421,7 @@ namespace Werewolf_Control
                 data.ApprovedBy = 0;
                 p.CustomGifSet = JsonSerializer.Serialize(data);
                 db.SaveChanges();
-                Bot.Send("Got it! Any more?", m.From.Id, customMenu: GetGifMenu(data));
+                StaticBot.SendMessageToUser("Got it! Any more?", m.From.Id, customMenu: GetGifMenu(data));
             }
         }
 
@@ -430,7 +431,7 @@ namespace Werewolf_Control
             data.User.Id.Value = from.Id.ToString();
             data.User.Name.Value = from.FirstName;
             data.Settings.Currency = "USD";
-            data.Settings.ProjectId = Program.xsollaProjId.Value;
+            data.Settings.ProjectId = Control.xsollaProjId.Value;
             data.Settings.Ui.Theme = "dark";
             var res = JsonSerializer.Serialize(data, new JsonSerializerOptions
             {
@@ -449,7 +450,7 @@ namespace Werewolf_Control
         {
             // Donations disabled as of 2024-06-08
             var link = $"<a href=\"https://t.me/greywolfdev/1318\">currently disabled</a>";
-            Bot.Api.SendTextMessageAsync(chatId: (q?.Message ?? m).Chat.Id, text: $"Donations are {link}, sorry!", parseMode: ParseMode.Html, disableWebPagePreview: true).Wait();
+            StaticBot.Api.SendTextMessageAsync(chatId: (q?.Message ?? m).Chat.Id, text: $"Donations are {link}, sorry!", parseMode: ParseMode.Html, disableWebPagePreview: true).Wait();
             return;
 
             var from = q?.From ?? m?.From;
@@ -457,7 +458,7 @@ namespace Werewolf_Control
             InlineKeyboardMarkup markup = null;
             try
             {
-                var res = Program.xsollaClient.PostAsync(Program.XsollaLink, new StringContent(CreateXsollaJson(from), Encoding.UTF8, "application/json")).Result;
+                var res = Control.xsollaClient.PostAsync(Control.XsollaLink, new StringContent(CreateXsollaJson(from), Encoding.UTF8, "application/json")).Result;
                 var token = JsonSerializer.Deserialize<Dictionary<string, string>>(res.Content.ReadAsStringAsync().Result)["token"];
                 txt = $"Please click the button below to donate via Xsolla.\nPlease note that this link is ONLY for you and valid for 24 hours.";
                 markup = new InlineKeyboardMarkup(new InlineKeyboardButton[][] { new InlineKeyboardButton[] { InlineKeyboardButton.WithUrl("Donate Now!", $"https://tgwerewolf.com/donate/xsolla?uid={from.Id}&token={token}") } });
@@ -471,11 +472,11 @@ namespace Werewolf_Control
 
             if (q != null)
             {
-                Bot.Api.EditMessageTextAsync(chatId: q.Message.Chat.Id, messageId: q.Message.MessageId, text: txt, disableWebPagePreview: true, replyMarkup: markup);
+                StaticBot.Api.EditMessageTextAsync(chatId: q.Message.Chat.Id, messageId: q.Message.MessageId, text: txt, disableWebPagePreview: true, replyMarkup: markup);
             }
             else if (m != null)
             {
-                Bot.Api.SendTextMessageAsync(chatId: from.Id, text: txt, disableWebPagePreview: true, replyMarkup: markup, replyToMessageId: m.MessageId);
+                StaticBot.Api.SendTextMessageAsync(chatId: from.Id, text: txt, disableWebPagePreview: true, replyMarkup: markup, replyToMessageId: m.MessageId);
             }
         }
 
@@ -483,11 +484,11 @@ namespace Werewolf_Control
         {
             // Donations disabled as of 2024-06-08
             var link = $"<a href=\"https://t.me/greywolfdev/1318\">currently disabled</a>";
-            Bot.Api.SendTextMessageAsync(chatId: q?.From.Id ?? m.From.Id, text: $"Donations are {link}, sorry!", parseMode: ParseMode.Html, disableWebPagePreview: true).Wait();
+            StaticBot.Api.SendTextMessageAsync(chatId: q?.From.Id ?? m.From.Id, text: $"Donations are {link}, sorry!", parseMode: ParseMode.Html, disableWebPagePreview: true).Wait();
             return;
 
             var menu = new Menu();
-            Bot.Api.SendTextMessageAsync(chatId: q?.From.Id ?? m.From.Id,
+            StaticBot.Api.SendTextMessageAsync(chatId: q?.From.Id ?? m.From.Id,
                 text: "How much would you like to donate?  Please enter a whole number, in US Dollars (USD), in reply to this message",
                 replyMarkup: new ForceReplyMarkup());
         }
@@ -496,7 +497,7 @@ namespace Werewolf_Control
         {
             // Donations re-enable preparation 2025-08-08
             var menu = new Menu();
-            Bot.Api.SendTextMessageAsync(chatId: q?.From.Id ?? m.From.Id,
+            StaticBot.Api.SendTextMessageAsync(chatId: q?.From.Id ?? m.From.Id,
                 text: "How much would you like to donate?  Please enter a whole number, in Telegram Stars, in reply to this message",
                 replyMarkup: new ForceReplyMarkup());
         }
@@ -508,18 +509,18 @@ namespace Werewolf_Control
             if (int.TryParse(input, out amt))
             {
 #if DEBUG
-                var api = Program.Configuration["DebugStripeTestAPI"];
+                var api = Control.Configuration["DebugStripeTestAPI"];
 #elif BETA
-                var api = Program.Configuration["BetaStripeProdAPI"];
+                var api = Control.Configuration["BetaStripeProdAPI"];
 #elif RELEASE
-                var api = Program.Configuration["MainStripeProdAPI"];
+                var api = Control.Configuration["MainStripeProdAPI"];
 #endif
-                Bot.Api.SendInvoiceAsync(chatId: m.From.Id, title: "Werewolf Donation", description: "Make a donation to Werewolf to help keep us online", payload: "somepayloadtest", providerToken: api,
+                StaticBot.Api.SendInvoiceAsync(chatId: m.From.Id, title: "Werewolf Donation", description: "Make a donation to Werewolf to help keep us online", payload: "somepayloadtest", providerToken: api,
                     currency: "USD", prices: new[] { new LabeledPrice("Donation", amt * 100) }, startParameter: "donatetg").Wait();
             }
             else
             {
-                Bot.Api.SendTextMessageAsync(chatId: m.From.Id,
+                StaticBot.Api.SendTextMessageAsync(chatId: m.From.Id,
                     text: "Invalid input.\n" +
                     "How much would you like to donate?  Please enter a whole number, in US Dollars (USD), in reply to this message",
                     replyMarkup: new ForceReplyMarkup());
@@ -534,18 +535,18 @@ namespace Werewolf_Control
             if (int.TryParse(input, out amt))
             {
 #if DEBUG
-                var api = Program.Configuration["DebugStripeTestAPI"];
+                var api = Control.Configuration["DebugStripeTestAPI"];
 #elif BETA
-                var api = Program.Configuration["BetaStripeProdAPI"];
+                var api = Control.Configuration["BetaStripeProdAPI"];
 #elif RELEASE
-                var api = Program.Configuration["MainStripeProdAPI"];
+                var api = Control.Configuration["MainStripeProdAPI"];
 #endif
-                Bot.Api.SendInvoiceAsync(chatId: m.From.Id, title: "Werewolf Donation", description: "Make a donation to Werewolf to help keep us online", payload: "somepayloadtest", providerToken: "",
+                StaticBot.Api.SendInvoiceAsync(chatId: m.From.Id, title: "Werewolf Donation", description: "Make a donation to Werewolf to help keep us online", payload: "somepayloadtest", providerToken: "",
                     currency: "XTR", prices: new[] { new LabeledPrice("Donation", amt) }, startParameter: "donatetgnew").Wait();
             }
             else
             {
-                Bot.Api.SendTextMessageAsync(chatId: m.From.Id,
+                StaticBot.Api.SendTextMessageAsync(chatId: m.From.Id,
                     text: "Invalid input.\n" +
                     "How much would you like to donate?  Please enter a whole number, in Telegram Stars, in reply to this message",
                     replyMarkup: new ForceReplyMarkup());

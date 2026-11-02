@@ -5,6 +5,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Database;
+using Shared;
+using Shared.Extensions;
+using Shared.Helpers;
 using Telegram.Bot;
 using Telegram.Bot.Exceptions;
 using Telegram.Bot.Types;
@@ -13,6 +16,8 @@ using Telegram.Bot.Types.ReplyMarkups;
 
 using Werewolf_Control.Attributes;
 using Werewolf_Control.Helpers;
+using Werewolf_Control.Models;
+using Command = Werewolf_Control.Attributes.Command;
 
 #pragma warning disable IDE0060 // Remove unused parameter
 
@@ -26,13 +31,13 @@ namespace Werewolf_Control
             var ts = DateTime.UtcNow - update.Message.Date;
             var send = DateTime.UtcNow;
             var message = GetLocaleString("PingInfo", GetLanguage(update.Message.From.Id), $"{ts:mm\\:ss\\.ff}",
-                $"\n{Program.MessageRxPerSecond.ToString("F0")} MAX IN | {Program.MessageTxPerSecond.ToString("F0")} MAX OUT");
-            message += $"\nActually processed per second: {Program.MessagePxPerSecond}";
-            message += $"\nIN last min: {Program.MessagesReceived.Sum()}\nOUT last min: {Program.MessagesSent.Sum()}";
-            var result = Bot.Send(message, update.Message.Chat.Id).Result;
+                $"\n{Control.MessageRxPerSecond.ToString("F0")} MAX IN | {Control.MessageTxPerSecond.ToString("F0")} MAX OUT");
+            message += $"\nActually processed per second: {Control.MessagePxPerSecond}";
+            message += $"\nIN last min: {Control.MessagesReceived.Sum()}\nOUT last min: {Control.MessagesSent.Sum()}";
+            var result = StaticBot.SendMessageToChannel(message, update.Message.Chat.Id).Result;
             ts = DateTime.UtcNow - send;
             message += "\n" + GetLocaleString("Ping2", GetLanguage(update.Message.From.Id), $"{ts:mm\\:ss\\.ff}");
-            Bot.Api.EditMessageTextAsync(chatId: update.Message.Chat.Id, messageId: result.MessageId, text: message);
+            StaticBot.Api.EditMessageTextAsync(chatId: update.Message.Chat.Id, messageId: result.MessageId, text: message);
 
         }
 #if (BETA || DEBUG)
@@ -47,7 +52,7 @@ namespace Werewolf_Control
         {
             if (args[1] == null) //only send the message if there is no extra args (otherwise it's more likely for other bots)
             {
-                Bot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: "[Website](https://www.tgwerewolf.com/?referrer=help)\n/rolelist (don't forget to /setlang first!)\n[Telegram Werewolf Support Group](http://telegram.me/greywolfsupport)\n[Telegram Werewolf Dev Channel](https://telegram.me/greywolfdev)",
+                StaticBot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: "[Website](https://www.tgwerewolf.com/?referrer=help)\n/rolelist (don't forget to /setlang first!)\n[Telegram Werewolf Support Group](http://telegram.me/greywolfsupport)\n[Telegram Werewolf Dev Channel](https://telegram.me/greywolfdev)",
                                                             parseMode: ParseMode.Markdown, disableWebPagePreview: true, messageThreadId: update.Message.MessageThreadId);
             }
         }
@@ -70,10 +75,10 @@ namespace Werewolf_Control
         {
             var result = "*Run information*\n";
             result +=
-                $"Uptime: {DateTime.UtcNow - Bot.StartTime}\nConnected Nodes: {Bot.Nodes.Count}\n" +
-                $"Current Games: {Bot.Nodes.Sum(x => x.CurrentGames)}\n" +
-                $"Current Players: {Bot.Nodes.Sum(x => x.CurrentPlayers)}";
-            Bot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: result, parseMode: ParseMode.Markdown, messageThreadId: update.Message.MessageThreadId);
+                $"Uptime: {DateTime.UtcNow - StaticBot.StartTime}\nConnected Nodes: {StaticBot.Nodes.Count}\n" +
+                $"Current Games: {StaticBot.Nodes.Sum(x => x.CurrentGames)}\n" +
+                $"Current Players: {StaticBot.Nodes.Sum(x => x.CurrentPlayers)}";
+            StaticBot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: result, parseMode: ParseMode.Markdown, messageThreadId: update.Message.MessageThreadId);
         }
 
         [Command(Trigger = "getstatus")]
@@ -85,18 +90,19 @@ namespace Werewolf_Control
                 //    db.BotStatus.ToList().Where(x => x.BotName != "Bot 2").Select(x => $"[{x.BotName.Replace("Bot 1", "Moderator")}](https://t.me/{x.BotLink}): *{x.BotStatus}* ").ToList()
                 //        .Aggregate((a, b) => a + "\n" + b);
                 var msg = "Command currently disabled, sorry";
-                Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: msg, parseMode: ParseMode.Markdown, disableWebPagePreview: true, messageThreadId: u.Message.MessageThreadId);
+                StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: msg, parseMode: ParseMode.Markdown, disableWebPagePreview: true, messageThreadId: u.Message.MessageThreadId);
             }
         }
 
         [Command(Trigger = "version")]
         public static void Version(Update update, string[] args)
         {
-            var version = Program.GetVersion();
+            var version = Control.GetVersion();
+
             try
             {
                 var node =
-                    Bot.Nodes.ToList().FirstOrDefault(x => x.Games.Any(g => g.GroupId == update.Message.Chat.Id));
+                    StaticBot.Nodes.ToList().FirstOrDefault(x => x.Games.Any(g => g.ChannelId == update.Message.Chat.Id));
 
                 version += !String.IsNullOrWhiteSpace(node?.Version)
                     ? $"\nNode Version: {node?.Version}\nNode Id: {node?.ClientId}"
@@ -115,7 +121,7 @@ namespace Werewolf_Control
             Player p = null;
             using (var db = new WWCoreContext())
             {
-                p = db.Players.FirstOrDefault(x => x.TelegramId == update.Message.From.Id);
+                p = db.Players.FirstOrDefault(x => x.PlatformId == update.Message.From.Id);
 
                 if (p == null)
                 {
@@ -123,7 +129,7 @@ namespace Werewolf_Control
 
                     p = new Player
                     {
-                        TelegramId = update.Message.From.Id,
+                        PlatformId = update.Message.From.Id,
                         Language = "English",
 #if RELEASE
                         HasPM = update.Message.Chat.Type == ChatType.Private
@@ -157,8 +163,7 @@ namespace Werewolf_Control
 
             }
             //user wants to pick personal language
-            var langs = LanguageHelper.GetAllLanguages(); // Directory.GetFiles(Bot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
-
+            var langs = LanguageHelper.Languages.Values; // Directory.GetFiles(Bot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
 
             List<InlineKeyboardButton> buttons = langs.Select(x => x.Base).Distinct().OrderBy(x => x).Select(x => InlineKeyboardButton.WithCallbackData(x, $"setlang|{update.Message.From.Id}|{x}|null|base")).ToList();
 
@@ -178,214 +183,215 @@ namespace Werewolf_Control
 
             var curLangFileName = GetLanguage(update.Message.From.Id);
             var curLang = langs.First(x => x.FileName == curLangFileName);
-            Bot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: GetLocaleString("WhatLang", curLangFileName, curLang.Base),
+            StaticBot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: GetLocaleString("WhatLang", curLangFileName, curLang.Base),
                 replyMarkup: menu);
             if (update.Message.Chat.Type != ChatType.Private)
                 Send(GetLocaleString("SentPrivate", GetLanguage(update.Message.From.Id)), update.Message.Chat.Id);
         }
 
-        [Command(Trigger = "start")]
-        public static void Start(Update u, string[] args)
-        {
-            if (u.Message.Chat.Type == ChatType.Private && u.Message.From != null)
-            {
-                using (var db = new WWCoreContext())
-                {
-                    var p = GetDBPlayer(u.Message.From.Id, db);
-                    if (p == null)
-                    {
-                        var usr = u.Message.From;
-                        p = new Player
-                        {
-                            UserName = usr.Username,
-                            Name = (usr.FirstName + " " + usr.LastName).Trim(),
-                            TelegramId = usr.Id,
-                            Language = "English"
-                        };
-                        db.Players.Add(p);
-                        db.SaveChanges();
-                        p = GetDBPlayer(u.Message.From.Id, db);
-                    }
-#if RELEASE
-                        p.HasPM = true;
-#elif RELEASE2
-                        p.HasPM2 = true;
-#elif BETA
-                        p.HasDebugPM = true;
-#endif
-                    db.SaveChanges();
+//        [Command(Trigger = "start")]
+//        public static void Start(Update u, string[] args)
+//        {
+//            if (u.Message.Chat.Type == ChatType.Private && u.Message.From != null)
+//            {
+//                using (var db = new WWCoreContext())
+//                {
+//                    var p = GetDBPlayer(u.Message.From.Id, db, null); // TODO: Fix or remove
 
-                    if (String.IsNullOrEmpty(args[1]))
-                    {
-                        var msg = $"Hi there! I'm @{Bot.Me.Username}, and I moderate games of Werewolf." +
-                                  $"\nJoin the main group @werewolfgame, or to find a group to play in, you can use /grouplist." +
-                                  $"\nFor role information, use /rolelist." +
-                                  $"\nIf you want to set your default language, use /setlang." +
-                                  $"\nBe sure to stop by <a href=\"https://telegram.me/greywolfsupport\">Werewolf Support</a> for any questions, and subscribe to @greywolfdev for updates from the developer." +
-                                  $"\nMore infomation can be found <a href=\"https://www.tgwerewolf.com/?referrer=start\">here</a>!";
-                        Bot.Send(msg, u.Message.Chat.Id);
-                        return;
-                    }
+//                    if (p == null)
+//                    {
+//                        var usr = u.Message.From;
+//                        p = new Player
+//                        {
+//                            UserName = usr.Username,
+//                            Name = (usr.FirstName + " " + usr.LastName).Trim(),
+//                            PlatformId = usr.Id,
+//                            Language = "English"
+//                        };
+//                        db.Players.Add(p);
+//                        db.SaveChanges();
+//                        p = GetDBPlayer(u.Message.From.Id, db, null); // TODO: Fix or remove
+//                    }
+//#if RELEASE
+//                        p.HasPM = true;
+//#elif RELEASE2
+//                        p.HasPM2 = true;
+//#elif BETA
+//                        p.HasDebugPM = true;
+//#endif
+//                    db.SaveChanges();
 
-                    if (args[1] == "donatetg")
-                    {
-                        GetDonationInfo(m: u.Message);
-                        return;
-                    }
+//                    if (String.IsNullOrEmpty(args[1]))
+//                    {
+//                        var msg = $"Hi there! I'm @{StaticBot.Me.Username}, and I moderate games of Werewolf." +
+//                                  $"\nJoin the main group @werewolfgame, or to find a group to play in, you can use /grouplist." +
+//                                  $"\nFor role information, use /rolelist." +
+//                                  $"\nIf you want to set your default language, use /setlang." +
+//                                  $"\nBe sure to stop by <a href=\"https://telegram.me/greywolfsupport\">Werewolf Support</a> for any questions, and subscribe to @greywolfdev for updates from the developer." +
+//                                  $"\nMore infomation can be found <a href=\"https://www.tgwerewolf.com/?referrer=start\">here</a>!";
+//                        StaticBot.SendMessageToChannel(msg, u.Message.Chat.Id);
+//                        return;
+//                    }
 
-                    if (args[1] == "donatetgnew")
-                    {
-                        GetDonationInfoNew(m: u.Message);
-                        return;
-                    }
+//                    if (args[1] == "donatetg")
+//                    {
+//                        GetDonationInfo(m: u.Message);
+//                        return;
+//                    }
 
-                    if (args[1] == "xsolla")
-                    {
-                        GetXsollaLink(m: u.Message);
-                        return;
-                    }
+//                    if (args[1] == "donatetgnew")
+//                    {
+//                        GetDonationInfoNew(m: u.Message);
+//                        return;
+//                    }
 
-                    if (args[1].StartsWith("join") && args[1].Length == 48) // 4 "join" + 22 node id + 22 game id
-                    {
-                        //okay, they are joining a game.
-                        string nodeid = "";
-                        string gameid = "";
-                        Models.Node node = null;
-                        Models.GameInfo game = null;
-                        ChatMember chatmember = null;
-                        try
-                        {
-                            nodeid = args[1].Substring(4, 22);
-                            gameid = args[1].Substring(26, 22);
+//                    if (args[1] == "xsolla")
+//                    {
+//                        GetXsollaLink(m: u.Message);
+//                        return;
+//                    }
 
-                            // check that they aren't ingame in another group
-                            node = GetPlayerNode(u.Message.From.Id);
-                            if (node != null)
-                            {
-                                game = node.Games.ToList().FirstOrDefault(x => x.Users.Contains(u.Message.From.Id));
-                                if (game == null)
-                                    game = node.Games.ToList().FirstOrDefault(x => x.Users.Contains(u.Message.From.Id));
-                                if (game == null)
-                                    game = node.Games.ToList().FirstOrDefault(x => x.Users.Contains(u.Message.From.Id));
+//                    if (args[1].StartsWith("join") && args[1].Length == 48) // 4 "join" + 22 node id + 22 game id
+//                    {
+//                        //okay, they are joining a game.
+//                        string nodeid = "";
+//                        string gameid = "";
+//                        Models.Node node = null;
+//                        GameInfo game = null;
+//                        ChatMember chatmember = null;
+//                        try
+//                        {
+//                            nodeid = args[1].Substring(4, 22);
+//                            gameid = args[1].Substring(26, 22);
 
-                                if (game != null)
-                                {
-                                    if (node.ClientId != nodeid || game.Guid != gameid)
-                                    {
-                                        // they are in game in another group, can't join here
-                                        var pl = db.Players.FirstOrDefault(x => x.TelegramId == u.Message.From.Id);
-                                        Send(GetLocaleString("AlreadyInGame", pl?.Language ?? "English", game.ChatGroup.ToBold()), u.Message.Chat.Id);
-                                        return;
-                                    }
-                                    else
-                                    {
-                                        // do nothing, they are in the game, they are just being spammy
-                                        return;
-                                    }
-                                }
-                            }
+//                            // check that they aren't ingame in another group
+//                            node = GetPlayerNode(u.Message.From.Id);
+//                            if (node != null)
+//                            {
+//                                game = node.Games.ToList().FirstOrDefault(x => x.Users.Contains(u.Message.From.Id));
+//                                if (game == null)
+//                                    game = node.Games.ToList().FirstOrDefault(x => x.Users.Contains(u.Message.From.Id));
+//                                if (game == null)
+//                                    game = node.Games.ToList().FirstOrDefault(x => x.Users.Contains(u.Message.From.Id));
 
-                            node = null;
-                            game = null;
+//                                if (game != null)
+//                                {
+//                                    if (node.ClientId != nodeid || game.Guid != gameid)
+//                                    {
+//                                        // they are in game in another group, can't join here
+//                                        var pl = db.Players.FirstOrDefault(x => x.PlatformId == u.Message.From.Id);
+//                                        Send(GetLocaleString("AlreadyInGame", pl?.Language ?? "English", game.ChatGroup.ToBold()), u.Message.Chat.Id);
+//                                        return;
+//                                    }
+//                                    else
+//                                    {
+//                                        // do nothing, they are in the game, they are just being spammy
+//                                        return;
+//                                    }
+//                                }
+//                            }
 
-                            //first get the node where to search for the game
+//                            node = null;
+//                            game = null;
 
-                            for (var i = 0; i < 3; i++)
-                            {
-                                node = Bot.Nodes.ToList().FirstOrDefault(x => x.ClientId == nodeid);
-                                if (node != null) break;
-                            }
-                            if (node == null)
-                            {
-                                //log it
-                                //Bot.Send($"{u.Message.From.Id} (@{u.Message.From.Username ?? ""}) didn't find node with guid {n.ToString()} while attempting to play in {g.ToString()}", -1001098399855);
-                                return;
-                            }
+//                            //first get the node where to search for the game
 
-                            //we have the node, get the game
+//                            for (var i = 0; i < 3; i++)
+//                            {
+//                                node = StaticBot.Nodes.ToList().FirstOrDefault(x => x.ClientId == nodeid);
+//                                if (node != null) break;
+//                            }
+//                            if (node == null)
+//                            {
+//                                //log it
+//                                //Bot.Send($"{u.Message.From.Id} (@{u.Message.From.Username ?? ""}) didn't find node with guid {n.ToString()} while attempting to play in {g.ToString()}", -1001098399855);
+//                                return;
+//                            }
 
-                            for (var i = 0; i < 5; i++)
-                            {
-                                game = node.Games.ToList().FirstOrDefault(x => x.Guid == gameid);
-                                if (game != null) break;
-                            }
-                            if (game == null)
-                            {
-                                //log it
-                                //Bot.Send($"{u.Message.From.Id} (@{u.Message.From.Username ?? ""}) found node with guid {n.ToString()} but not the game {g.ToString()}", -1001098399855);
-                                return;
-                            }
+//                            //we have the node, get the game
 
-                            //ok we got the game, now join 
-                            //make sure they are member
-                            try
-                            {
-                                chatmember = Bot.Api.GetChatMemberAsync(game.GroupId, u.Message.From.Id).Result;
-                            }
-                            catch
-                            {
-                                return;
-                            }
-                            if (chatmember == null) // if we fail to determine their chatmember status, just let them try again
-                                return;
+//                            for (var i = 0; i < 5; i++)
+//                            {
+//                                game = node.Games.ToList().FirstOrDefault(x => x.Guid == gameid);
+//                                if (game != null) break;
+//                            }
+//                            if (game == null)
+//                            {
+//                                //log it
+//                                //Bot.Send($"{u.Message.From.Id} (@{u.Message.From.Username ?? ""}) found node with guid {n.ToString()} but not the game {g.ToString()}", -1001098399855);
+//                                return;
+//                            }
 
-                            if ((chatmember is ChatMemberAdministrator cma && cma.IsAnonymous) || (chatmember is ChatMemberOwner cmo && cmo.IsAnonymous))
-                            {
-                                Bot.Send(GetLocaleString("ExitAnonymousMode", GetLanguage(u.Message.From.Id)), u.Message.Chat.Id);
-                                return;
-                            }
+//                            //ok we got the game, now join 
+//                            //make sure they are member
+//                            try
+//                            {
+//                                chatmember = StaticBot.Api.GetChatMemberAsync(game.ChannelId, u.Message.From.Id).Result;
+//                            }
+//                            catch
+//                            {
+//                                return;
+//                            }
+//                            if (chatmember == null) // if we fail to determine their chatmember status, just let them try again
+//                                return;
 
-                            var canSend = (chatmember as ChatMemberRestricted)?.CanSendMessages;
+//                            if ((chatmember is ChatMemberAdministrator cma && cma.IsAnonymous) || (chatmember is ChatMemberOwner cmo && cmo.IsAnonymous))
+//                            {
+//                                StaticBot.SendMessageToChannel(GetLocaleString("ExitAnonymousMode", GetLanguage(u.Message.From.Id)), u.Message.Chat.Id);
+//                                return;
+//                            }
 
-                            if (chatmember.Status == ChatMemberStatus.Left || chatmember.Status == ChatMemberStatus.Kicked || (chatmember.Status == ChatMemberStatus.Restricted && !(canSend ?? true)))
-                            {
-                                Bot.Send(
-                                    GetLocaleString("NotMember", GetLanguage(u.Message.From.Id), game.ChatGroup.ToBold()),
-                                    u.Message.Chat.Id);
-                                return;
-                            }
+//                            var canSend = (chatmember as ChatMemberRestricted)?.CanSendMessages;
 
-                            game.AddPlayer(u, gameid);
-                            return;
-                        }
-                        catch (AggregateException e)
-                        {
-                            var ex = e.InnerExceptions[0];
-                            while (ex.InnerException != null)
-                                ex = ex.InnerException;
+//                            if (chatmember.Status == ChatMemberStatus.Left || chatmember.Status == ChatMemberStatus.Kicked || (chatmember.Status == ChatMemberStatus.Restricted && !(canSend ?? true)))
+//                            {
+//                                StaticBot.SendMessageToChannel(
+//                                    GetLocaleString("NotMember", GetLanguage(u.Message.From.Id), game.ChatGroup.ToBold()),
+//                                    u.Message.Chat.Id);
+//                                return;
+//                            }
 
-                            Send(ex.Message, u.Message.Chat.Id);
-                            Send($"Error in START:\n" +
-                                 $"{u.Message.Text}\n" +
-                                 $"Node: {nodeid}\n" +
-                                 $"Game: {gameid}\n" +
-                                 $"Found Node: {node?.ClientId}\n" +
-                                 $"Found Game: {game?.Guid}\n" +
-                                 $"Chat Member Status: {chatmember?.Status.ToString() ?? "NULL"}\n" +
-                                 $"{ex.Message}\n{ex.StackTrace}",
-                                Settings.ErrorGroup);
+//                            game.AddPlayer(u, gameid);
+//                            return;
+//                        }
+//                        catch (AggregateException e)
+//                        {
+//                            var ex = e.InnerExceptions[0];
+//                            while (ex.InnerException != null)
+//                                ex = ex.InnerException;
 
-                        }
-                        catch (Exception ex)
-                        {
-                            while (ex.InnerException != null)
-                                ex = ex.InnerException;
+//                            Send(ex.Message, u.Message.Chat.Id);
+//                            Send($"Error in START:\n" +
+//                                 $"{u.Message.Text}\n" +
+//                                 $"Node: {nodeid}\n" +
+//                                 $"Game: {gameid}\n" +
+//                                 $"Found Node: {node?.ClientId}\n" +
+//                                 $"Found Game: {game?.Guid}\n" +
+//                                 $"Chat Member Status: {chatmember?.Status.ToString() ?? "NULL"}\n" +
+//                                 $"{ex.Message}\n{ex.StackTrace}",
+//                                Settings.ErrorGroup);
 
-                            Send(ex.Message, u.Message.Chat.Id);
-                            Send($"Error in START:\n" +
-                                 $"{u.Message.Text}\n" +
-                                 $"Node: {nodeid}\n" +
-                                 $"Game: {gameid}\n" +
-                                 $"Found Node: {node?.ClientId}\n" +
-                                 $"Found Game: {game?.Guid}\n" +
-                                 $"Chat Member Status: {chatmember?.Status.ToString() ?? "NULL"}\n" +
-                                 $"{ex.Message}\n{ex.StackTrace}",
-                                Settings.ErrorGroup);
-                        }
-                    }
-                }
-            }
-        }
+//                        }
+//                        catch (Exception ex)
+//                        {
+//                            while (ex.InnerException != null)
+//                                ex = ex.InnerException;
+
+//                            Send(ex.Message, u.Message.Chat.Id);
+//                            Send($"Error in START:\n" +
+//                                 $"{u.Message.Text}\n" +
+//                                 $"Node: {nodeid}\n" +
+//                                 $"Game: {gameid}\n" +
+//                                 $"Found Node: {node?.ClientId}\n" +
+//                                 $"Found Game: {game?.Guid}\n" +
+//                                 $"Chat Member Status: {chatmember?.Status.ToString() ?? "NULL"}\n" +
+//                                 $"{ex.Message}\n{ex.StackTrace}",
+//                                Settings.ErrorGroup);
+//                        }
+//                    }
+//                }
+//            }
+//        }
 
         [Command(Trigger = "nextgame", Blockable = true, InGroupOnly = true)]
         public static void NextGame(Update update, string[] args)
@@ -404,12 +410,13 @@ namespace Werewolf_Control
                 //check nodes to see if player is in a game
                 //node = GetPlayerNode(update.Message.From.Id);
                 var game = GetGroupNodeAndGame(update.Message.Chat.Id);
-                if (game != null && (game?.Users.Contains(update.Message.From.Id) ?? false) && game?.GroupId != update.Message.Chat.Id)
+
+                if (game != null && (game?.Users.Contains(update.Message.From.Id) ?? false) && game?.ChannelId != update.Message.Chat.Id)
                 {
                     //player is already in a game, and alive
                     Send(
                         GetLocaleString("AlreadyInGame", grp.Language ?? "English",
-                            game.ChatGroup.ToBold()), update.Message.Chat.Id);
+                            game.ChannelName.ToBold()), update.Message.Chat.Id);
                     return;
                 }
 
@@ -442,29 +449,29 @@ namespace Werewolf_Control
                 if (pattern.ToLower().EndsWith(".xml")) pattern = pattern.Remove(pattern.Length - 4);
                 if (pattern.Contains("*") || pattern.Contains("\\") || pattern.Contains("."))
                 {
-                    Bot.Send("Invalid language file name. Make sure you enter the <b>filename</b> of the file you wish to download.", update.Message.Chat.Id);
+                    StaticBot.SendMessageToChannel("Invalid language file name. Make sure you enter the <b>filename</b> of the file you wish to download.", update.Message.Chat.Id);
                     return;
                 }
 
-                var lang = Directory.GetFiles(Bot.LanguageDirectory, pattern + ".xml");
+                var lang = Directory.GetFiles(StaticBot.LanguageDirectory, pattern + ".xml");
 
                 switch (lang.Length)
                 {
                     case 0:
-                        Bot.Send("No matching language file found. Make sure you enter the <b>filename</b> of the file you wish to download.", update.Message.Chat.Id);
+                        StaticBot.SendMessageToChannel("No matching language file found. Make sure you enter the <b>filename</b> of the file you wish to download.", update.Message.Chat.Id);
                         return;
 
                     case 1:
-                        LanguageHelper.SendFileByFilepath(update.Message.Chat.Id, update.Message.MessageThreadId, lang[0]);
+                        LanguageHelper.SendFileByFilepath(lang[0], null, null, null); // TODO: update.Message.Chat.Id, update.Message.MessageThreadId, 
                         return;
 
                     default: //shouldn't happen, but you never know...
-                        Bot.Send("Multiple matching language files found. Make sure you enter the <b>filename</b> of the file you wish to download.", update.Message.Chat.Id);
+                        StaticBot.SendMessageToChannel("Multiple matching language files found. Make sure you enter the <b>filename</b> of the file you wish to download.", update.Message.Chat.Id);
                         return;
                 }
             }
             
-            var langs = Directory.GetFiles(Bot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
+            var langs = Directory.GetFiles(StaticBot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
 
             List<InlineKeyboardButton> buttons = langs.Select(x => x.Base).Distinct().OrderBy(x => x).Select(x => InlineKeyboardButton.WithCallbackData(x, $"getlang|{update.Message.From.Id}|{x}|null|base")).ToList();
             buttons.Insert(0, InlineKeyboardButton.WithCallbackData("All", $"getlang|{update.Message.From.Id}|All|null|base"));
@@ -484,7 +491,7 @@ namespace Werewolf_Control
             var menu = new InlineKeyboardMarkup(baseMenu.ToArray());
             try
             {
-                Bot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: GetLocaleString("GetLang", GetLanguage(update.Message.Chat.Id)),
+                StaticBot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: GetLocaleString("GetLang", GetLanguage(update.Message.Chat.Id)),
                     replyToMessageId: update.Message.MessageId, replyMarkup: menu, messageThreadId: update.Message.MessageThreadId);
             }
             catch (AggregateException e)
@@ -532,7 +539,7 @@ namespace Werewolf_Control
 
                 };
                 var menu = new InlineKeyboardMarkup(buttons.ToArray());
-                Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: "Stats", replyMarkup: menu, messageThreadId: u.Message.MessageThreadId);
+                StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: "Stats", replyMarkup: menu, messageThreadId: u.Message.MessageThreadId);
             }
             else
             {
@@ -560,7 +567,7 @@ namespace Werewolf_Control
 
                 });
                 var menu = new InlineKeyboardMarkup(buttons.ToArray());
-                Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: "Stats", replyMarkup: menu, messageThreadId: u.Message.MessageThreadId);
+                StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: "Stats", replyMarkup: menu, messageThreadId: u.Message.MessageThreadId);
             }
         }
         
@@ -587,7 +594,7 @@ namespace Werewolf_Control
             
             try
             {
-                var result = Bot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: reply).Result;
+                var result = StaticBot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: reply).Result;
                 if (update.Message.Chat.Type != ChatType.Private)
                     Send(GetLocaleString("SentPrivate", GetLanguage(update.Message.From.Id)), update.Message.Chat.Id);
             }

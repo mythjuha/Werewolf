@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Shared.Commands.Actions.GameActions
+{
+    public class WildChildRoleModelActionRequest : SelectionActionRequest
+    {
+        public const String ActionId = "RoleModel";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public WildChildRoleModelActionRequest()
+        {
+        }
+
+        public WildChildRoleModelActionRequest(IEnumerable<Option> options) : base(options)
+        {
+        }
+    }
+
+    public class WildChildRoleModelActionResponseCallback : NodeActionCallback<WildChildRoleModelActionRequest>
+    {
+    }
+
+    public class WildChildRoleModelActionResponse : ActionResponse<WildChildRoleModelActionRequest, WildChildRoleModelActionResponseCallback>
+    {
+    }
+}

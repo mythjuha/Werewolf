@@ -70,7 +70,7 @@ namespace Werewolf_Node
 
         public static int
 #if DEBUG
-            MinPlayers = 1,
+            MinPlayers = 3,
 
 #else
             MinPlayers = 5,

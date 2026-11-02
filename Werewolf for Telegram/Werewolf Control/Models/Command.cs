@@ -15,7 +15,7 @@ namespace Werewolf_Control.Models
         public bool GlobalAdminOnly { get; set; }
         public bool DevOnly { get; set; }
         public bool Blockable { get; set; }
-        public Bot.ChatCommandMethod Method { get; set; }
+        public StaticBot.ChatCommandMethod Method { get; set; }
         public bool InGroupOnly { get; set; }
         public bool LangAdminOnly { get; set; }
         public bool AllowAnonymousAdmins { get; set; }

@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Shared.Commands.Actions.GameActions.DayActions
+{
+    public class ChefActionRequest : SelectionActionRequest
+    {
+        public const String ActionId = "Chef";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public ChefActionRequest()
+        {
+        }
+
+        public ChefActionRequest(IEnumerable<Option> options) : base(options)
+        {
+        }
+    }
+
+    public class ChefActionResponseCallback : NodeActionCallback<ChefActionRequest>
+    {
+    }
+
+    public class ChefActionResponse : ActionResponse<ChefActionRequest, ChefActionResponseCallback>
+    {
+    }
+}

@@ -49,7 +49,7 @@ public sealed class StatsController(WWCoreContext database, IConfiguration confi
             return View();
         }
 
-        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.TelegramId == id, cancellationToken);
+        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.PlatformId == id, cancellationToken);
         if (json)
         {
             if (player is null)
@@ -60,7 +60,7 @@ public sealed class StatsController(WWCoreContext database, IConfiguration confi
             return new JsonResult(new
             {
                 id = player.Id,
-                telegramId = player.TelegramId,
+                telegramId = player.PlatformId,
                 name = player.Name,
                 username = player.UserName,
                 language = player.Language
@@ -183,7 +183,7 @@ public sealed class StatsController(WWCoreContext database, IConfiguration confi
             return DatabaseUnavailable();
         }
 
-        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.TelegramId == pid, cancellationToken);
+        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.PlatformId == pid, cancellationToken);
         if (player is null)
         {
             return new JsonResult(string.Empty);
@@ -252,7 +252,7 @@ public sealed class StatsController(WWCoreContext database, IConfiguration confi
             return DatabaseUnavailable();
         }
 
-        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.TelegramId == pid, cancellationToken);
+        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.PlatformId == pid, cancellationToken);
         if (player is null)
         {
             return new JsonResult(string.Empty);
@@ -292,7 +292,7 @@ public sealed class StatsController(WWCoreContext database, IConfiguration confi
             return DatabaseUnavailable();
         }
 
-        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.TelegramId == pid, cancellationToken);
+        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.PlatformId == pid, cancellationToken);
         if (player is null)
         {
             return new JsonResult(string.Empty);
@@ -338,7 +338,7 @@ public sealed class StatsController(WWCoreContext database, IConfiguration confi
             return DatabaseUnavailable();
         }
 
-        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.TelegramId == pid, cancellationToken);
+        var player = await database.Players.AsNoTracking().FirstOrDefaultAsync(x => x.PlatformId == pid, cancellationToken);
         if (player is null)
         {
             return new JsonResult(string.Empty);

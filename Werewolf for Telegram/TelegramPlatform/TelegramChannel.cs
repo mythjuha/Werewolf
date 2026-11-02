@@ -1,14 +1,31 @@
-﻿using Shared.Interfaces;
+﻿using Shared.Commands;
+using Shared.Interfaces;
 
 namespace TelegramPlatform
 {
-    internal class TelegramChannel: IChannel
+    public class TelegramChannel: IChannel
     {
-        public Int64 ChannelId { get; }
+        public Int64 Id { get; }
+        public String Name { get; }
+        public IGamePlatform Platform { get; }
 
-        public TelegramChannel(Int64 channelId)
+        public TelegramChannel(Platform platform, Int64 channelId, String name)
         {
-            this.ChannelId = channelId;
+            this.Platform = platform;
+            this.Id = channelId;
+            this.Name = name;
+        }
+
+        public Boolean Equals(IChannel? other)
+        {
+            if (other == null) return false;
+            return this.Id == other.Id;
+        }
+
+        public Boolean Equals(ChannelInfo? other)
+        {
+            if (other == null) return false;
+            return this.Id == other.PlatformId;
         }
     }
 }

@@ -1,36 +1,14 @@
-﻿using System;
+﻿using Shared.Enumerations;
+using Shared.Extensions;
+using Shared.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Shared
 {
     public static class GameBalancing
     {
-        static void Shuffle<T>(IList<T> list)
-        {
-            using (RandomNumberGenerator provider = RandomNumberGenerator.Create())
-            {
-                int n = list.Count;
-                while (n > 1)
-                {
-                    byte[] box = new byte[1];
-                    do provider.GetBytes(box);
-                    while (!(box[0] < n * (byte.MaxValue / n)));
-                    int k = (box[0] % n);
-                    n--;
-                    T value = list[k];
-                    list[k] = list[n];
-                    list[n] = value;
-                }
-            }
-        }
-
-        public static readonly Random R = new Random();
-        public static readonly IRole[] WolfRoles = { IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Lycan };
-
         public static List<IRole> Balance(IRole roleflags, int playerCount, bool chaos, bool burningOverkill, out List<IRole> possibleRoles, bool validationMode = false)
         {
             List<IRole> rolesToAssign;
@@ -43,33 +21,36 @@ namespace Shared
             var nonVgRoles = new[] { IRole.Cultist, IRole.SerialKiller, IRole.Tanner, IRole.Wolf, IRole.AlphaWolf, IRole.Sorcerer, IRole.WolfCub, IRole.Lycan, IRole.Thief, IRole.SnowWolf, IRole.Arsonist };
             var revealedVgRoles = new[] { IRole.Blacksmith, IRole.Mayor, IRole.Pacifist, IRole.Gunner, IRole.Sandman, IRole.Troublemaker };
             
-
             do
             {
                 attempts++;
+
                 if (attempts >= 500)
                 {
                     throw new IndexOutOfRangeException("Unable to create a balanced game.  Please try again.\nPlayer count: " + playerCount);
                 }
 
-
                 //determine which roles should be assigned
                 rolesToAssign = GetRoleList(playerCount, disabledRoles);
-                while (rolesToAssign.Count < playerCount) rolesToAssign.Add(IRole.Villager);
 
-                possibleRoles = new List<IRole>(rolesToAssign);
-                Shuffle(rolesToAssign);
+                while (rolesToAssign.Count < playerCount) 
+                    rolesToAssign.Add(IRole.Villager);
+
+                possibleRoles = [.. rolesToAssign];
+
+                //Shuffle(rolesToAssign);
+                ListExtensions.ShuffleList(rolesToAssign);
                 rolesToAssign = rolesToAssign.Take(playerCount).ToList();
 
                 //let's fix some roles that should or shouldn't be there...
 
                 //sorcerer or traitor or snowwolf, without wolves, are pointless. change one of them to wolf
                 if ((rolesToAssign.Contains(IRole.Sorcerer) || rolesToAssign.Contains(IRole.Traitor) || rolesToAssign.Contains(IRole.SnowWolf)) &&
-                    !rolesToAssign.Any(x => WolfRoles.Contains(x)))
+                    !rolesToAssign.Any(x => RoleHelper.WolfRoles.Contains(x)))
                 {
                     var towolf = rolesToAssign.FindIndex(x => x == IRole.Sorcerer || x == IRole.Traitor || x == IRole.SnowWolf); //if there are multiple, the random order of rolesToAssign will choose for us which one to substitute
-                    var possibleWolves = WolfRoles.Where(x => !disabledRoles.Contains(x)).ToList();
-                    rolesToAssign[towolf] = possibleWolves[R.Next(possibleWolves.Count)]; //choose randomly from WolfRoles
+                    var possibleWolves = RoleHelper.WolfRoles.Where(x => !disabledRoles.Contains(x)).ToList();
+                    rolesToAssign[towolf] = possibleWolves[Random.Shared.Next(possibleWolves.Count)]; //choose randomly from WolfRoles
                 }
 
                 //cult without CH -> add CH (unless the group REALLY doesn't want it...)
@@ -94,11 +75,19 @@ namespace Shared
                     rolesToAssign.Any(x => !nonVgRoles.Contains(x)) //make sure we have VGs
                     && rolesToAssign.Any(x => nonVgRoles.Contains(x) && x != IRole.Sorcerer && x != IRole.Tanner && x != IRole.Thief) //make sure we have at least one enemy
                 )
+                {
                     balanced = true;
+                }
+
                 //else, redo role assignment. better to rely on randomness, than trying to fix it
 
+#if DEBUG
+                // Make sure we have some baddies and some good guys
+                if (!rolesToAssign.Any(x => nonVgRoles.Contains(x)) || !rolesToAssign.Any(x => !nonVgRoles.Contains(x))) balanced = false;
+#else
                 //also make sure that baddie count is lower than village count
                 if (rolesToAssign.Count(x => nonVgRoles.Contains(x)) >= rolesToAssign.Count(x => !nonVgRoles.Contains(x))) balanced = false;
+#endif
 
                 if (rolesToAssign.Contains(IRole.SerialKiller) && rolesToAssign.Contains(IRole.Arsonist))
                     balanced = balanced && burningOverkill;
@@ -114,7 +103,6 @@ namespace Shared
                     //check balance
                     var varianceAllowed = (playerCount / 4) + 1;
                     balanced = balanced && (Math.Abs(villageStrength - enemyStrength) <= varianceAllowed);
-
 
                     // unbalanced if there's more than one revealed village role per 3 players
                     var revealedVgRoleCount = rolesToAssign.Count(x => revealedVgRoles.Contains(x));
@@ -154,17 +142,20 @@ namespace Shared
             var rolesToAssign = new List<IRole>();
             //need to set the max wolves so game doesn't end immediately - 25% max wolf population
             //25% was too much, max it at 5 wolves.
-            var possiblewolves = new List<IRole>()
-            { IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Lycan, IRole.SnowWolf }
-                .Where(x => !disabledRoles.Contains(x)).ToList();
+            var possiblewolves = new List<IRole>() { 
+                IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Lycan, IRole.SnowWolf 
+            }.Where(x => !disabledRoles.Contains(x)).ToList();
 
-            var wolftoadd = possiblewolves[R.Next(possiblewolves.Count())];
+            var wolftoadd = possiblewolves[Random.Shared.Next(possiblewolves.Count())];
+
             for (int i = 0; i < Math.Min(Math.Max(playerCount / 5, 1), 5); i++)
             {
                 rolesToAssign.Add(wolftoadd);
+
                 if (wolftoadd != IRole.Wolf)
                     possiblewolves.Remove(wolftoadd);
-                wolftoadd = possiblewolves[R.Next(possiblewolves.Count())];
+
+                wolftoadd = possiblewolves[Random.Shared.Next(possiblewolves.Count())];
             }
 
             if (rolesToAssign.Count == 1 && rolesToAssign[0] == IRole.SnowWolf) // avoid lone snow wolves
@@ -200,25 +191,27 @@ namespace Shared
             //add a couple more masons
             rolesToAssign.Add(IRole.Mason);
             rolesToAssign.Add(IRole.Mason);
+
             //for smaller games, all roles will be available and chosen randomly.  For large games, it will be about the
             //same as it was before....
-
 
             if (rolesToAssign.Any(x => x == IRole.CultistHunter))
             {
                 rolesToAssign.Add(IRole.Cultist);
                 rolesToAssign.Add(IRole.Cultist);
             }
+
             //now fill rest of the slots with villagers (for large games)
             for (int i = 0; i < playerCount / 4; i++)
                 rolesToAssign.Add(IRole.Villager);
+
             rolesToAssign = rolesToAssign.Where(x => !disabledRoles.Contains(x)).ToList();
+
             return rolesToAssign;
         }
 
         public static int GetStrength(this IRole role, List<IRole> allRoles)
         {
-            IRole[] WolfRoles = { IRole.Wolf, IRole.WolfCub, IRole.AlphaWolf, IRole.Lycan };
             IRole[] nonConvertibleRoles = { IRole.Seer, IRole.GuardianAngel, IRole.Detective, IRole.Cursed, IRole.Harlot, IRole.Hunter, IRole.Doppelgänger, IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.SerialKiller, IRole.Lycan, IRole.Thief, IRole.SnowWolf };
             switch (role)
             {
@@ -239,7 +232,7 @@ namespace Shared
                 case IRole.Wolf:
                     return 10;
                 case IRole.Cursed:
-                    return 1 - allRoles.Count(x => WolfRoles.Contains(x) || x == IRole.SnowWolf) / 2; //vg, or worse
+                    return 1 - allRoles.Count(x => RoleHelper.WolfRoles.Contains(x) || x == IRole.SnowWolf) / 2; //vg, or worse
                 case IRole.Gunner:
                     return 6;
                 case IRole.Tanner:

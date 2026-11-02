@@ -2,9 +2,9 @@
 
 namespace TelegramPlatform.Factories
 {
-    internal class TelegramChannelFactory : IChannelFactory<TelegramChannel>
+    public class TelegramChannelFactory : IChannelFactory<TelegramChannel>
     {
-        public IChannel GetChannel(Int64 channelId)
+        public IChannel GetChannel(Int64 channelId, string channelName)
         {
             throw new NotImplementedException();
         }

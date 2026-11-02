@@ -19,6 +19,10 @@ using Werewolf_Control.Models;
 using System.Collections;
 using Shared;
 using Telegram.Bot;
+using Shared.Enumerations;
+using Shared.Extensions;
+using Database.Helpers;
+using Shared.Helpers;
 
 #pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
 namespace Werewolf_Control.Handler
@@ -71,7 +75,7 @@ namespace Werewolf_Control.Handler
                     {
                         foreach (var id in SpamBanList)
                         {
-                            var p = db.Players.FirstOrDefault(x => x.TelegramId == id);
+                            var p = db.Players.FirstOrDefault(x => x.PlatformId == id);
                             var name = p?.Name;
                             var count = p?.TempBanCount ?? 0;
                             count++;
@@ -177,7 +181,7 @@ namespace Werewolf_Control.Handler
                                     var count = 0;
                                     using (var db = new WWCoreContext())
                                     {
-                                        count = db.Players.FirstOrDefault(x => x.TelegramId == key).TempBanCount ?? 0;
+                                        count = db.Players.FirstOrDefault(x => x.PlatformId == key).TempBanCount ?? 0;
                                     }
                                     var unban = "";
                                     switch (count)
@@ -253,7 +257,7 @@ namespace Werewolf_Control.Handler
                 {
                     try
                     {
-                        Bot.Api.LeaveChatAsync(chatId: update.Message.Chat.Id).Wait();
+                        StaticBot.Api.LeaveChatAsync(chatId: update.Message.Chat.Id).Wait();
                     }
                     catch
                     {
@@ -334,7 +338,7 @@ namespace Werewolf_Control.Handler
                                 }
 
                                 var args = GetParameters(update.Message.Text);
-                                args[0] = args[0].ToLower().Replace("@" + Bot.Me.Username.ToLower(), "");
+                                args[0] = args[0].ToLower().Replace("@" + StaticBot.Me.Username.ToLower(), "");
                                 //command is args[0]
                                 if (args[0].StartsWith("about") && !isAnonymousSender) // Anonymous admin, through @GroupAnonymousBot)
                                 {
@@ -345,7 +349,7 @@ namespace Werewolf_Control.Handler
                                         if (AddCount(update.Message.From.Id, update.Message)) return;
                                         try
                                         {
-                                            Bot.MessagesProcessed++;
+                                            StaticBot.MessagesProcessed++;
                                             var result = Send(reply, update.Message.From.Id).Result;
                                             //if (update.Message.Chat.Type != ChatType.Private)
                                             //    Send(
@@ -355,7 +359,7 @@ namespace Werewolf_Control.Handler
                                         }
                                         catch
                                         {
-                                            Bot.MessagesProcessed++;
+                                            StaticBot.MessagesProcessed++;
                                             Commands.RequestPM(update.Message.Chat.Id);
                                         }
                                     }
@@ -366,13 +370,13 @@ namespace Werewolf_Control.Handler
 
 #region More optimized code
 
-                                var command = Bot.Commands.FirstOrDefault(
+                                var command = StaticBot.Commands.FirstOrDefault(
                                     x =>
                                         String.Equals(x.Trigger, args[0],
                                             StringComparison.InvariantCultureIgnoreCase));
                                 if (command != null)
                                 {
-                                    Bot.MessagesProcessed++;
+                                    StaticBot.MessagesProcessed++;
 #if RELEASE2
                                     Send($"Bot 2 is retiring.  Please switch to @werewolfbot", update.Message.Chat.Id);
                                     if (update.Message.Chat.Type != ChatType.Private)
@@ -404,14 +408,14 @@ namespace Werewolf_Control.Handler
                                             Send("No games in Beta Reporting Group!", id);
                                         return;
                                     }
-                                    if (command.DevOnly & !UpdateHelper.Devs.Contains(update.Message.From.Id))
+                                    if (command.DevOnly & !UpdateHelper.IsDev(null)) //update.Message.From.Id))
                                     {
                                         Send(GetLocaleString("NotPara", GetLanguage(id)), id);
                                         return;
                                     }
                                     if (command.LangAdminOnly)
                                     {
-                                        if (!UpdateHelper.IsLangAdmin(update.Message.From.Id) && !UpdateHelper.IsGlobalAdmin(update.Message.From.Id))
+                                        if (!UpdateHelper.IsLangAdmin(null) && !UpdateHelper.IsGlobalAdmin(null))// update.Message.From.Id) && !UpdateHelper.IsGlobalAdmin(update.Message.From.Id))
                                         {
                                             Send(GetLocaleString("NotGlobalAdmin", GetLanguage(id)), id);
                                             return;
@@ -419,7 +423,7 @@ namespace Werewolf_Control.Handler
                                     }
                                     if (command.GlobalAdminOnly)
                                     {
-                                        if (!UpdateHelper.IsGlobalAdmin(update.Message.From.Id))
+                                        if (!UpdateHelper.IsGlobalAdmin(null)) //update.Message.From.Id))
                                         {
                                             if (command.Trigger != "user") Send(GetLocaleString("NotGlobalAdmin", GetLanguage(id)), id);
                                             return;
@@ -430,15 +434,15 @@ namespace Werewolf_Control.Handler
                                         Send(GetLocaleString("GroupCommandOnly", GetLanguage(id)), id);
                                         return;
                                     }
-                                    if (command.GroupAdminOnly & !isAnonymousAdmin & !UpdateHelper.IsGroupAdmin(update) &
-                                        !UpdateHelper.Devs.Contains(update.Message.From.Id) &
+                                    if (command.GroupAdminOnly & !isAnonymousAdmin & !UpdateHelper.IsGroupAdmin(update.Message.From.Id, update.Message.Chat.Id) &
+                                        !UpdateHelper.IsDev(update.Message.From.Id) &
                                         !UpdateHelper.IsGlobalAdmin(update.Message.From.Id))
                                     {
                                         Send(GetLocaleString("GroupAdminOnly", GetLanguage(update.Message.Chat.Id)),
                                             id);
                                         return;
                                     }
-                                    Bot.CommandsReceived++;
+                                    StaticBot.CommandsReceived++;
                                     command.Method.Invoke(update, args);
                                 }
 
@@ -453,20 +457,20 @@ namespace Werewolf_Control.Handler
                             //    CLI.AuthCode = update.Message.Text;
                             //}
                             else if (update.Message.Chat.Type == ChatType.Private &&
-                                     (update.Message?.ReplyToMessage?.From?.Id ?? 0) == Bot.Me.Id &&
+                                     (update.Message?.ReplyToMessage?.From?.Id ?? 0) == StaticBot.Me.Id &&
                                      (update.Message?.ReplyToMessage?.Text?.Contains(
                                           "Please enter a whole number, in US Dollars (USD)") ?? false))
                             {
-                                Bot.MessagesProcessed++;
+                                StaticBot.MessagesProcessed++;
                                 Commands.ValidateDonationAmount(update.Message);
                             }
 
                             else if (update.Message.Chat.Type == ChatType.Private &&
-                                     (update.Message?.ReplyToMessage?.From?.Id ?? 0) == Bot.Me.Id &&
+                                     (update.Message?.ReplyToMessage?.From?.Id ?? 0) == StaticBot.Me.Id &&
                                      (update.Message?.ReplyToMessage?.Text?.Contains(
                                           "Please enter a whole number, in Telegram Stars") ?? false))
                             {
-                                Bot.MessagesProcessed++;
+                                StaticBot.MessagesProcessed++;
                                 Commands.ValidateDonationAmountNew(update.Message);
                             }
                             break;
@@ -477,19 +481,19 @@ namespace Werewolf_Control.Handler
                         case MessageType.Animation:
                             if (update.Message.Animation != null)
                             {
-                                if (UpdateHelper.Devs.Contains(update.Message.From.Id) && SendGifIds)
+                                if (UpdateHelper.IsDev(update.Message.From.Id) && SendGifIds)
                                 {
-                                    Bot.MessagesProcessed++;
+                                    StaticBot.MessagesProcessed++;
                                     var doc = update.Message.Animation;
                                     Send(doc.FileId, update.Message.Chat.Id);
                                 }
                                 else if (update.Message.Chat.Type == ChatType.Private &&
-                                         (update.Message?.ReplyToMessage?.From?.Id ?? 0) == Bot.Me.Id &&
+                                         (update.Message?.ReplyToMessage?.From?.Id ?? 0) == StaticBot.Me.Id &&
                                          (update.Message?.ReplyToMessage?.Text?.Contains(
                                               "send me the GIF you want to use for this situation, as a reply") ??
                                           false))
                                 {
-                                    Bot.MessagesProcessed++;
+                                    StaticBot.MessagesProcessed++;
                                     Commands.AddGif(update.Message);
                                 }
                             }
@@ -497,18 +501,18 @@ namespace Werewolf_Control.Handler
 
                             else if (update.Message.Document?.MimeType?.ToLower().Equals("image/gif") ?? false)
                             {
-                                if (UpdateHelper.Devs.Contains(update.Message.From.Id) && SendGifIds)
+                                if (UpdateHelper.IsDev(update.Message.From.Id) && SendGifIds)
                                 {
-                                    Bot.MessagesProcessed++;
+                                    StaticBot.MessagesProcessed++;
                                     Send("This is an old GIF, that is still in .gif format and not in .mp4 format. Please try reuploading it.", update.Message.Chat.Id);
                                 }
                                 else if (update.Message.Chat.Type == ChatType.Private &&
-                                         (update.Message?.ReplyToMessage?.From?.Id ?? 0) == Bot.Me.Id &&
+                                         (update.Message?.ReplyToMessage?.From?.Id ?? 0) == StaticBot.Me.Id &&
                                          (update.Message?.ReplyToMessage?.Text?.Contains(
                                               "send me the GIF you want to use for this situation, as a reply") ??
                                           false))
                                 {
-                                    Bot.MessagesProcessed++;
+                                    StaticBot.MessagesProcessed++;
                                     Commands.AddGif(update.Message);
                                 }
                             }
@@ -518,7 +522,7 @@ namespace Werewolf_Control.Handler
                         case MessageType.MigrateToChatId:
                             using (var DB = new WWCoreContext())
                             {
-                                Bot.MessagesProcessed++;
+                                StaticBot.MessagesProcessed++;
                                 id = update.Message.Chat.Id;
                                 var m = update.Message;
                                 if (m.MigrateFromChatId != 0)
@@ -531,7 +535,7 @@ namespace Werewolf_Control.Handler
                                 }
                                 if (m.LeftChatMember != null)
                                 {
-                                    if (m.LeftChatMember.Id == Bot.Me.Id)
+                                    if (m.LeftChatMember.Id == StaticBot.Me.Id)
                                     {
                                         //removed from group
                                         var grps = DB.Groups.Where(x => x.GroupId == id);
@@ -550,10 +554,10 @@ namespace Werewolf_Control.Handler
                                     else
                                     {
                                         //player left, attempt smite
-                                        Bot.GetGroupNodeAndGame(id)?.SmitePlayer(m.LeftChatMember.Id);
+                                        StaticBot.SmitePlayer(GetGroupNodeAndGame(id), m.LeftChatMember.Id);
                                     }
                                 }
-                                if (m.NewChatMembers?[0]?.Id == Bot.Me.Id)
+                                if (m.NewChatMembers?[0]?.Id == StaticBot.Me.Id)
                                 {
                                     //added to a group
                                     grp = DB.Groups.FirstOrDefault(x => x.GroupId == id);
@@ -627,7 +631,7 @@ namespace Werewolf_Control.Handler
                             }
                             break;
                         case MessageType.SuccessfulPayment:
-                            Bot.MessagesProcessed++;
+                            StaticBot.MessagesProcessed++;
                             HandleSuccessfulPayment(update.Message);
                             break;
                         default:
@@ -664,7 +668,7 @@ namespace Werewolf_Control.Handler
             {
                 var q2 = message.SuccessfulPayment;
                 var amt2 = q2.TotalAmount;
-                Bot.Send($"Successfully received {amt2} Telegram Stars from you! YAY!", message.From.Id);
+                StaticBot.SendMessageToChannel($"Successfully received {amt2} Telegram Stars from you! YAY!", message.From.Id);
                 return;
             }
             var q = message.SuccessfulPayment;
@@ -674,11 +678,11 @@ namespace Werewolf_Control.Handler
             using (var db = new WWCoreContext())
             {
                 //get the player
-                var p = db.Players.FirstOrDefault(x => x.TelegramId == message.From.Id);
+                var p = db.Players.FirstOrDefault(x => x.PlatformId == message.From.Id);
                 if (p == null)
                 {
                     //wtf??
-                    Bot.Send($"Successfully received ${amt} from you! YAY!\n\nHowever, we do not see any record of you in our database, so we can't record it.  Please message @ParaCode with this information, and a screenshot", message.From.Id);
+                    StaticBot.SendMessageToChannel($"Successfully received ${amt} from you! YAY!\n\nHowever, we do not see any record of you in our database, so we can't record it.  Please message @ParaCode with this information, and a screenshot", message.From.Id);
                     return;
                 }
                 if (p.DonationLevel == null)
@@ -695,12 +699,13 @@ namespace Werewolf_Control.Handler
                 if (p.Founder ?? false)
                     badge += "ðŸ’Ž";
 
-                Bot.Send($"Successfully received ${amt} from you! YAY!\nTotal Donated: ${level}\nCurrent Badge (ingame): {badge}", message.From.Id);
+                StaticBot.SendMessageToChannel($"Successfully received ${amt} from you! YAY!\nTotal Donated: ${level}\nCurrent Badge (ingame): {badge}", message.From.Id);
                 //check to see how many people have purchased gif packs
 
                 if (level > 10)
                 {
                     var packs = db.Players.Count(x => x.GifPurchased == true);
+
                     if (packs >= 100)
                     {
                         //do nothing, they didn't unlock it.
@@ -716,7 +721,7 @@ namespace Werewolf_Control.Handler
                             data = JsonSerializer.Deserialize<CustomGifData>(json);
                         if (!data.HasPurchased)
                         {
-                            Bot.Send(
+                            StaticBot.SendMessageToChannel(
                                 "Congratulations! You have unlocked Custom Gif Packs :)\nUse /customgif to build your pack, /submitgif to submit for approval",
                                 message.From.Id);
                         }
@@ -737,7 +742,7 @@ namespace Werewolf_Control.Handler
 
         private static void HandlePayment(PreCheckoutQuery q)
         {
-            Bot.Api.AnswerPreCheckoutQueryAsync(q.Id).Wait();
+            StaticBot.Api.AnswerPreCheckoutQueryAsync(q.Id).Wait();
         }
 
 
@@ -753,12 +758,7 @@ namespace Werewolf_Control.Handler
 
         private static GameInfo GetGroupNodeAndGame(long id)
         {
-            var node = Bot.Nodes.ToList().FirstOrDefault(n => n.Games.Any(g => g.GroupId == id))?.Games.FirstOrDefault(x => x.GroupId == id);
-            if (node == null)
-                node = Bot.Nodes.ToList().FirstOrDefault(n => n.Games.Any(g => g.GroupId == id))?.Games.FirstOrDefault(x => x.GroupId == id);
-            if (node == null)
-                node = Bot.Nodes.ToList().FirstOrDefault(n => n.Games.Any(g => g.GroupId == id))?.Games.FirstOrDefault(x => x.GroupId == id);
-            return node;
+            return StaticBot.Nodes.ToList().SelectMany(n => n.Games).FirstOrDefault(x => x.ChannelId == id);
         }
 
         private static string[] nonCommandsList = new[] { "vote", "getlang", "validate", "setlang", "groups", "status", "done", "stopwaiting" };
@@ -770,7 +770,7 @@ namespace Werewolf_Control.Handler
 
         internal static void HandleCallback(CallbackQuery query)
         {
-            Bot.MessagesProcessed++;
+            StaticBot.MessagesProcessed++;
             //Bot.CommandsReceived++;
             using (var DB = new WWCoreContext())
             {
@@ -779,7 +779,7 @@ namespace Werewolf_Control.Handler
                     if (String.IsNullOrEmpty(query.Data))
                     {
                         //empty request, from Telegram bot monitoring most likely
-                        Bot.ReplyToCallback(query, "Invalid Callback");
+                        StaticBot.ReplyToCallback(query, "Invalid Callback");
                         return;
                     }
                     string[] args = query.Data.Split('|');
@@ -804,7 +804,7 @@ namespace Werewolf_Control.Handler
 
                     if (args[0] == "cancel")
                     {
-                        Bot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
+                        StaticBot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
                         return;
                     }
 
@@ -815,12 +815,12 @@ namespace Werewolf_Control.Handler
                     }
 
                     //first off, if it's a game, send it to the node.
-                    if (args[0] == "vote")
-                    {
-                        var node = Bot.Nodes.FirstOrDefault(x => x.ClientId.ToString() == args[1]);
-                        node?.SendReply(query, args[2]);
-                        return;
-                    }
+                    //if (args[0] == "vote")
+                    //{
+                    //    var node = StaticBot.Nodes.FirstOrDefault(x => x.ClientId.ToString() == args[1]);
+                    //    node?.SendReply(query, args[2]);
+                    //    return;
+                    //}
                     if (new[] { "reviewgifs", "approvesfw", "approvensfw", "dismiss" }.Contains(args[0]))
                     {
                         if (UpdateHelper.IsGlobalAdmin(query.From.Id))
@@ -830,7 +830,7 @@ namespace Werewolf_Control.Handler
                             string json;
                             //get player target
                             var pid = long.Parse(args[1]);
-                            var tplayer = DB.Players.FirstOrDefault(x => x.TelegramId == pid);
+                            var tplayer = DB.Players.FirstOrDefault(x => x.PlatformId == pid);
                             switch (args[0])
                             {
                                 case "reviewgifs":
@@ -847,26 +847,26 @@ namespace Werewolf_Control.Handler
                                     var id = query.From.Id;
                                     Send($"Sending gifs for {pid}", id);
                                     Thread.Sleep(1000);
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.CultWins), caption: "Cult Wins");
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.LoversWin), caption: "Lovers Win");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.CultWins), caption: "Cult Wins");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.LoversWin), caption: "Lovers Win");
                                     Thread.Sleep(250);
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.NoWinner), caption: "No Winner");
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SerialKillerWins), caption: "SK Wins");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.NoWinner), caption: "No Winner");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SerialKillerWins), caption: "SK Wins");
                                     Thread.Sleep(250);
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartChaosGame), caption: "Chaos Start");
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartGame), caption: "Normal Start");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartChaosGame), caption: "Chaos Start");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartGame), caption: "Normal Start");
                                     Thread.Sleep(250);
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.TannerWin), caption: "Tanner Wins");
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagerDieImage), caption: "Villager Eaten");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.TannerWin), caption: "Tanner Wins");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagerDieImage), caption: "Villager Eaten");
                                     Thread.Sleep(250);
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagersWin), caption: "Village Wins");
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolfWin), caption: "Single Wolf Wins");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagersWin), caption: "Village Wins");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolfWin), caption: "Single Wolf Wins");
                                     Thread.Sleep(250);
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolvesWin), caption: "Wolf Pack Wins");
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SKKilled), caption: "SK Killed");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolvesWin), caption: "Wolf Pack Wins");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SKKilled), caption: "SK Killed");
                                     Thread.Sleep(250);
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.ArsonistWins), caption: "Arsonist Wins");
-                                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.BurnToDeath), caption: "Arsonist Burnt");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.ArsonistWins), caption: "Arsonist Wins");
+                                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.BurnToDeath), caption: "Arsonist Burnt");
                                     Thread.Sleep(500);
                                     var msg = $"Approval Status: ";
                                     switch (pack.Approved)
@@ -875,15 +875,15 @@ namespace Werewolf_Control.Handler
                                             msg += "Pending";
                                             break;
                                         case true:
-                                            by = DB.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                                            by = DB.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                                             msg += "Approved By " + by.Name;
                                             break;
                                         case false:
-                                            var dby = DB.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                                            var dby = DB.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                                             msg += "Disapproved By " + dby.Name + " for: " + pack.DenyReason;
                                             break;
                                     }
-                                    Bot.Send(msg, id);
+                                    StaticBot.SendMessageToChannel(msg, id);
                                     break;
                                 case "approvesfw":
                                     var nsfw = false;
@@ -908,13 +908,13 @@ namespace Werewolf_Control.Handler
                                     pack.NSFW = nsfw;
                                     pack.Submitted = false;
                                     msg = $"Approval Status: ";
-                                    by = DB.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                                    by = DB.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                                     msg += "Approved By " + by.Name + "\nNSFW: " + pack.NSFW;
                                     tplayer.CustomGifSet = JsonSerializer.Serialize(pack);
                                     DB.SaveChanges();
-                                    Bot.Send(msg, query.Message.Chat.Id);
-                                    Bot.Send(msg, pid);
-                                    Bot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
+                                    StaticBot.SendMessageToChannel(msg, query.Message.Chat.Id);
+                                    StaticBot.SendMessageToChannel(msg, pid);
+                                    StaticBot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
                                     break;
                                 case "approvensfw":
                                     nsfw = true;
@@ -939,13 +939,13 @@ namespace Werewolf_Control.Handler
                                     pack.NSFW = nsfw;
                                     pack.Submitted = false;
                                     msg = $"Approval Status: ";
-                                    by = DB.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                                    by = DB.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                                     msg += "Approved By " + by.Name + "\nNSFW: " + pack.NSFW;
                                     tplayer.CustomGifSet = JsonSerializer.Serialize(pack);
                                     DB.SaveChanges();
-                                    Bot.Send(msg, query.Message.Chat.Id);
-                                    Bot.Send(msg, pid);
-                                    Bot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
+                                    StaticBot.SendMessageToChannel(msg, query.Message.Chat.Id);
+                                    StaticBot.SendMessageToChannel(msg, pid);
+                                    StaticBot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
                                     break;
 
                                 case "dismiss":
@@ -956,7 +956,7 @@ namespace Werewolf_Control.Handler
                                         pack.Submitted = false;
                                         DB.SaveChanges();
                                     }
-                                    Bot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
+                                    StaticBot.Api.DeleteMessageAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId);
                                     break;
                             }
                         }
@@ -972,10 +972,10 @@ namespace Werewolf_Control.Handler
                     long groupid = 0;
                     if (args.Length > 1 && long.TryParse(args[1], out groupid))
                         grp = DB.Groups.FirstOrDefault(x => x.GroupId == groupid);
-                    Player p = DB.Players.FirstOrDefault(x => x.TelegramId == query.From.Id);
+                    Player p = DB.Players.FirstOrDefault(x => x.PlatformId == query.From.Id);
 
                     //some variable helpers
-                    var language = GetLanguage(p?.TelegramId ?? groupid);
+                    var language = GetLanguage(p?.PlatformId ?? groupid);
                     var command = args[0];
                     var choice = "";
                     if (args.Length > 2)
@@ -986,34 +986,34 @@ namespace Werewolf_Control.Handler
                     if (new[] { "update", "build", "ohai", "restore", "movelang" }.Contains(command))
                     {
                         //dev only commands
-                        if (!UpdateHelper.Devs.Contains(query.From.Id))
+                        if (!UpdateHelper.IsDev(query.From.Id))
                         {
-                            Bot.ReplyToCallback(query, "You aren't Para! Go Away!!", false, true);
+                            StaticBot.ReplyToCallback(query, "You aren't Para! Go Away!!", false, true);
                             return;
                         }
-                        Bot.ReplyToCallback(query, "Processing...", false);
+                        StaticBot.ReplyToCallback(query, "Processing...", false);
                         //args[1] is yes or no
                         if (args[1] == "no")
                         {
-                            Bot.Edit(query, query.Message.Text + "\n\nOkay, I won't do anything D: *sadface*");
+                            StaticBot.Edit(query, query.Message.Text + "\n\nOkay, I won't do anything D: *sadface*");
                             return;
                         }
                     }
                     else if (command == "status")
                     {
                         //global admin only commands
-                        if (!UpdateHelper.Devs.Contains(query.From.Id) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                        if (!UpdateHelper.IsDev(query.From.Id) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                         {
-                            Bot.ReplyToCallback(query, GetLocaleString("GlobalAdminOnly", language), false, true);
+                            StaticBot.ReplyToCallback(query, GetLocaleString("GlobalAdminOnly", language), false, true);
                             return;
                         }
                     }
                     else if (new[] { "validate", "upload" }.Contains(command))
                     {
                         //lang admin only commands
-                        if (!UpdateHelper.Devs.Contains(query.From.Id) && !UpdateHelper.IsGlobalAdmin(query.From.Id) && !UpdateHelper.IsLangAdmin(query.From.Id))
+                        if (!UpdateHelper.IsDev(query.From.Id) && !UpdateHelper.IsGlobalAdmin(query.From.Id) && !UpdateHelper.IsLangAdmin(query.From.Id))
                         {
-                            Bot.ReplyToCallback(query, GetLocaleString("GlobalAdminOnly", language), false, true);
+                            StaticBot.ReplyToCallback(query, GetLocaleString("GlobalAdminOnly", language), false, true);
                             return;
                         }
                     }
@@ -1029,9 +1029,9 @@ namespace Werewolf_Control.Handler
                         if (grp == null)
                             return;
                         //among the remaining commands, only stopwaiting can be used by anyone. the other commands are config commands.
-                        if (command != "stopwaiting" && !UpdateHelper.Devs.Contains(query.From.Id) && !UpdateHelper.IsGlobalAdmin(query.From.Id) && !UpdateHelper.IsGroupAdmin(query.From.Id, groupid))
+                        if (command != "stopwaiting" && !UpdateHelper.IsDev(query.From.Id) && !UpdateHelper.IsGlobalAdmin(query.From.Id) && !UpdateHelper.IsGroupAdmin(query.From.Id, groupid))
                         {
-                            Bot.ReplyToCallback(query, GetLocaleString("GroupAdminOnly", language), false, true);
+                            StaticBot.ReplyToCallback(query, GetLocaleString("GroupAdminOnly", language), false, true);
                             return;
                         }
                     }
@@ -1039,18 +1039,18 @@ namespace Werewolf_Control.Handler
                     //config helpers
                     if (choice == "back")
                     {
-                        Bot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: GetConfigMenu(groupid, language));
+                        StaticBot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: GetConfigMenu(groupid, language));
                         return;
                     }
                     if (choice == "cancel")
                     {
-                        Bot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroupAttribute.GetConfigGroup(command.Substring(3))));
+                        StaticBot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroupAttribute.GetConfigGroup(command.Substring(3))));
                         return;
                     }
                     if (Enum.TryParse(command, out ConfigGroup confGroup))
                     {
                         var text = confGroup == ConfigGroup.RoleConfig ? "RoleConfigInfo" : "WhatToDo";
-                        Bot.ReplyToCallback(query, GetLocaleString(text, language), replyMarkup: GetConfigSubmenu(groupid, language, confGroup));
+                        StaticBot.ReplyToCallback(query, GetLocaleString(text, language), replyMarkup: GetConfigSubmenu(groupid, language, confGroup));
                         return;
                     }
                     grp?.UpdateFlags();
@@ -1096,7 +1096,7 @@ namespace Werewolf_Control.Handler
 
                                     //update the message
                                     var ohaimsg = $"Found {ohaiplayers.Count()} new players that have earned OHAIDER.";
-                                    Bot.Edit(query, ohaimsg);
+                                    StaticBot.Edit(query, ohaimsg);
                                     var count = 0;
                                     foreach (var player in ohaiplayers)
                                     {
@@ -1108,7 +1108,7 @@ namespace Werewolf_Control.Handler
                                     //Console.WriteLine("Saving");
                                     db.SaveChanges();
                                     ohaimsg += $"\nAchievement added to {count} players\nFinished";
-                                    Bot.Edit(query, ohaimsg);
+                                    StaticBot.Edit(query, ohaimsg);
                                 }
                             }
                             catch (AggregateException e)
@@ -1128,8 +1128,8 @@ namespace Werewolf_Control.Handler
                             var result = DB.RestoreAccount(oldid, newid);
                             using (var db = new WWCoreContext())
                             {
-                                var oldPlayer = db.Players.FirstOrDefault(x => x.TelegramId == oldid);
-                                var newPlayer = db.Players.FirstOrDefault(x => x.TelegramId == newid);
+                                var oldPlayer = db.Players.FirstOrDefault(x => x.PlatformId == oldid);
+                                var newPlayer = db.Players.FirstOrDefault(x => x.PlatformId == newid);
 
                                 if (oldPlayer.NewAchievements != null)
                                 {
@@ -1146,9 +1146,9 @@ namespace Werewolf_Control.Handler
                                     db.SaveChanges();
                                 }
                             }
-                            var oldname = DB.Players.FirstOrDefault(x => x.TelegramId == oldid)?.Name;
-                            var newname = DB.Players.FirstOrDefault(x => x.TelegramId == newid)?.Name;
-                            Bot.Edit(query, $"Restored stats from {oldname} to {newname}");
+                            var oldname = DB.Players.FirstOrDefault(x => x.PlatformId == oldid)?.Name;
+                            var newname = DB.Players.FirstOrDefault(x => x.PlatformId == newid)?.Name;
+                            StaticBot.Edit(query, $"Restored stats from {oldname} to {newname}");
                             return;
                         case "movelang":
                             var oldfilename = args[2];
@@ -1158,11 +1158,11 @@ namespace Werewolf_Control.Handler
                             var groupsmoved = (from g in DB.Groups where g.Language == oldfilename select g).ToList();
                             var players = (from pl in DB.Players where pl.Language == oldfilename select pl).ToList();
                             var grouprankings = (from gr in DB.GroupRanking where gr.Language == oldfilename select gr).ToList();
-                            var dblang = DB.Language.FirstOrDefault(x => x.FileName == oldfilename);
+                            var dblang = DB.Languages.FirstOrDefault(x => x.FileName == oldfilename);
 
                             if (dblang != null)
                             {
-                                DB.Language.Remove(dblang);
+                                DB.Languages.Remove(dblang);
                             }
                             foreach (var g in groupsmoved)
                             {
@@ -1183,7 +1183,7 @@ namespace Werewolf_Control.Handler
                             var msg = $"Groups changed: {grpcount}\nPlayers changed: {plcount}\nTotal rows changed: {grpcount + plcount}";
                             try
                             {
-                                System.IO.File.Delete(Path.Combine(Bot.LanguageDirectory, oldfilename + ".xml"));
+                                System.IO.File.Delete(Path.Combine(StaticBot.LanguageDirectory, oldfilename + ".xml"));
                                 msg += $"\n\nSuccessfully deleted {oldfilename}.xml";
                             }
                             catch (Exception e)
@@ -1191,7 +1191,7 @@ namespace Werewolf_Control.Handler
                                 msg += $"\n\n*Error: *";
                                 msg += e.Message;
                             }
-                            Bot.Edit(query, query.Message.Text + "\n\n" + msg);
+                            StaticBot.Edit(query, query.Message.Text + "\n\n" + msg);
                             return;
 #endregion
 #region Global Admin Commands
@@ -1200,7 +1200,7 @@ namespace Werewolf_Control.Handler
                             {
                                 //get status
                                 menu = new InlineKeyboardMarkup(new[] { "Normal", "Overloaded", "Recovering", "API Bug", "Offline", "Maintenance" }.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x, $"status|{groupid}|{choice}|{x}") }).ToArray());
-                                Bot.ReplyToCallback(query, "Set status to?", replyMarkup: menu);
+                                StaticBot.ReplyToCallback(query, "Set status to?", replyMarkup: menu);
                             }
                             else
                             {
@@ -1211,7 +1211,7 @@ namespace Werewolf_Control.Handler
                                     bot.BotStatus = args[3];
                                     DB.SaveChanges();
                                 }
-                                Bot.ReplyToCallback(query, "Status updated");
+                                StaticBot.ReplyToCallback(query, "Status updated");
                             }
                             break;
                         case "pf": // "preferred"
@@ -1224,7 +1224,7 @@ namespace Werewolf_Control.Handler
                                     //toggle preferred
                                     grp.Preferred = !(grp.Preferred ?? true);
                                 //say if they're preferred
-                                Bot.ReplyToCallback(query, "Global: " + (grp.Preferred == false ? "disabled" : "enabled"), false);
+                                StaticBot.ReplyToCallback(query, "Global: " + (grp.Preferred == false ? "disabled" : "enabled"), false);
                                 if (args[3] == "i") // "info"
                                     return;
                             }
@@ -1236,7 +1236,7 @@ namespace Werewolf_Control.Handler
                                     //toggle show
                                     ranking.Show = !(ranking.Show ?? true);
                                 //say if they're shown
-                                Bot.ReplyToCallback(query, lang + ": " + (ranking.Show == false ? "disabled" : "enabled"), false);
+                                StaticBot.ReplyToCallback(query, lang + ": " + (ranking.Show == false ? "disabled" : "enabled"), false);
                                 if (args[3] == "i") // "info"
                                     return;
                             }
@@ -1253,7 +1253,7 @@ namespace Werewolf_Control.Handler
                             });
                             rows.Add(new[] { InlineKeyboardButton.WithCallbackData("Done", "done") });
                             //send everything
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 $"{grp.GroupId} | " + (grp.GroupLink == null ? grp.Name : $" <a href=\"{grp.GroupLink}\">{grp.Name}</a>") +
                                 "\n\nSelect the languages under which the group is allowed to appear in grouplist.\nNote that the first option, if disabled, overrides all the others.",
                                 replyMarkup: new InlineKeyboardMarkup(rows.ToArray()),
@@ -1280,23 +1280,23 @@ namespace Werewolf_Control.Handler
                             if (vlang == null)
                             {
                                 buttons.Clear();
-                                Bot.ReplyToCallback(query, GetLocaleString("WhatVariant", language, choice),
+                                StaticBot.ReplyToCallback(query, GetLocaleString("WhatVariant", language, choice),
                                        replyMarkup: menu);
                                 return;
                             }
 
                             //var menu = new ReplyKeyboardHide { HideKeyboard = true, Selective = true };
                             //Bot.SendTextMessageAsync(id, "", replyToMessageId: update.Message.MessageId, replyMarkup: menu);
-                            LanguageHelper.ValidateLanguageFile(query.Message.Chat.Id, vlang.FilePath, query.Message.MessageId);
+                            LanguageHelper.ValidateLanguageFile(vlang.FilePath, null, null, null);
                             return;
                         case "upload":
                             //Console.WriteLine(choice);
                             if (choice == "current")
                             {
-                                Bot.ReplyToCallback(query, "No action taken.");
+                                StaticBot.ReplyToCallback(query, "No action taken.");
                                 return;
                             }
-                            Helpers.LanguageHelper.UseNewLanguageFile(choice, query.Message.Chat.Id, query.Message.MessageId);
+                            LanguageHelper.UseNewLanguageFile(choice, null);
                             return;
 #endregion
 #region Other Commands
@@ -1321,7 +1321,7 @@ namespace Werewolf_Control.Handler
                                     buttons = new List<InlineKeyboardButton>() { InlineKeyboardButton.WithCallbackData(GetLocaleString("All", language), $"groups|{query.From.Id}|{choice}|all") };
                                     buttons.AddRange(variants.OrderBy(x => x).Select(x => InlineKeyboardButton.WithCallbackData(x, $"groups|{query.From.Id}|{choice}|{x}")));
                                     buttons.Add(InlineKeyboardButton.WithCallbackData(GetLocaleString("Back", language), $"groups|{query.From.Id}|null"));
-                                    var playersGames = DB.Players.FirstOrDefault(x => x.TelegramId == query.From.Id);
+                                    var playersGames = DB.Players.FirstOrDefault(x => x.PlatformId == query.From.Id);
                                     var gamecount = playersGames?.GamePlayers.Count ?? 0;
                                     var message = "";
                                     if (gamecount >= 500 && choice.Equals("English"))
@@ -1344,7 +1344,7 @@ namespace Werewolf_Control.Handler
                                         i++;
                                     }
 
-                                    Bot.ReplyToCallback(query, message, replyMarkup: new InlineKeyboardMarkup(variantMenu.ToArray()), parsemode: ParseMode.Html);
+                                    StaticBot.ReplyToCallback(query, message, replyMarkup: new InlineKeyboardMarkup(variantMenu.ToArray()), parsemode: ParseMode.Html);
                                     break;
                                 }
                             }
@@ -1368,20 +1368,20 @@ namespace Werewolf_Control.Handler
                                     current +
                                     $"<a href=\"{g.GroupLink}\">{g.Name.FormatHTML()}</a>\n\n");
 
-                            Bot.ReplyToCallback(query, reply, replyMarkup: markup, parsemode: ParseMode.Html, disableWebPagePreview: true);
+                            StaticBot.ReplyToCallback(query, reply, replyMarkup: markup, parsemode: ParseMode.Html, disableWebPagePreview: true);
                             break;
                         case "getlang":
                             if (choice == "All")
                             {
-                                Bot.ReplyToCallback(query, "One moment...");
-                                LanguageHelper.SendAllFiles(query.Message.Chat.Id, query.Message.MessageThreadId);
+                                StaticBot.ReplyToCallback(query, "One moment...");
+                                LanguageHelper.SendAllFiles(null, null, null);
                                 return;
                             }
 
                             if (args[4] != "base" && args[3] == "All")
                             {
-                                Bot.ReplyToCallback(query, "One moment...");
-                                LanguageHelper.SendBase(choice, query.Message.Chat.Id, query.Message.MessageThreadId);
+                                StaticBot.ReplyToCallback(query, "One moment...");
+                                LanguageHelper.SendBase(choice, null, null, null);
                                 return;
                             }
 
@@ -1391,29 +1391,29 @@ namespace Werewolf_Control.Handler
                             if (glang == null)
                             {
                                 buttons.Clear();
-                                Bot.ReplyToCallback(query, GetLocaleString("WhatVariant", language, choice),
+                                StaticBot.ReplyToCallback(query, GetLocaleString("WhatVariant", language, choice),
                                        replyMarkup: menu);
                                 return;
                             }
-                            Bot.ReplyToCallback(query, "One moment...");
-                            LanguageHelper.SendFile(query.Message.Chat.Id, query.Message.MessageThreadId, glang.Name);
+                            StaticBot.ReplyToCallback(query, "One moment...");
+                            LanguageHelper.SendFile(glang.Name, null, null, null);
                             break;
                         case "stopwaiting":
                             using (var db = new WWCoreContext())
                                 db.ExecuteSql($"DELETE FROM NotifyGame WHERE GroupId = {groupid} AND UserId = {query.From.Id}");
-                            Bot.ReplyToCallback(query, GetLocaleString("DeletedFromWaitList", grp.Language, grp.Name));
+                            StaticBot.ReplyToCallback(query, GetLocaleString("DeletedFromWaitList", grp.Language, grp.Name));
                             break;
 #endregion
 #region Config Commands
                         case "lang":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
                             //load up each file and get the names
-                            var langs = Directory.GetFiles(Bot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
+                            var langs = Directory.GetFiles(StaticBot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
 
                             buttons.Clear();
                             buttons.AddRange(langs.Select(x => x.Base).Distinct().OrderBy(x => x).Select(x => InlineKeyboardButton.WithCallbackData(x, $"setlang|{groupid}|{x}|null|base")));
@@ -1434,12 +1434,12 @@ namespace Werewolf_Control.Handler
 
 
                             var curLang = langs.First(x => x.FileName == (grp?.Language ?? p.Language));
-                            Bot.ReplyToCallback(query, GetLocaleString("WhatLang", language, curLang.Base), replyMarkup: menu);
+                            StaticBot.ReplyToCallback(query, GetLocaleString("WhatLang", language, curLang.Base), replyMarkup: menu);
                             break;
                         case "setlang":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1449,13 +1449,13 @@ namespace Werewolf_Control.Handler
                                 menu = GetConfigSubmenu(grp.GroupId, language, ConfigGroup.GroupSettings);
 
                                 var langbase = args[2];
-                                var basefiles = Directory.GetFiles(Bot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).Where(x => x.Base == langbase);
+                                var basefiles = Directory.GetFiles(StaticBot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).Where(x => x.Base == langbase);
                                 var defaultfile = basefiles.FirstOrDefault(x => x.IsDefault || new[] { "normal", "standard", "default" }.Contains(x.Variant.ToLower())) ?? basefiles.First();
                                 grp.AddFlag(GroupConfig.RandomLangVariant);
                                 grp.Language = defaultfile.FileName;
                                 DB.SaveChanges();
-                                Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("LangSet", language, langbase + ": Random"));
-                                Bot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: menu);
+                                StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("LangSet", language, langbase + ": Random"));
+                                StaticBot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: menu);
                                 return;
                             }
 
@@ -1465,15 +1465,15 @@ namespace Werewolf_Control.Handler
                             if (slang == null)
                             {
                                 buttons.Clear();
-                                var curLangfilePath = Directory.GetFiles(Bot.LanguageDirectory).First(x => Path.GetFileNameWithoutExtension(x) == (grp?.Language ?? p.Language));
+                                var curLangfilePath = Directory.GetFiles(StaticBot.LanguageDirectory).First(x => Path.GetFileNameWithoutExtension(x) == (grp?.Language ?? p.Language));
                                 var curVariant = grp != null && grp.HasFlag(GroupConfig.RandomLangVariant) ? "Random" : new LangFile(curLangfilePath).Variant;
-                                Bot.ReplyToCallback(query, GetLocaleString("WhatVariant", language, curVariant),
+                                StaticBot.ReplyToCallback(query, GetLocaleString("WhatVariant", language, curVariant),
                                     replyMarkup: menu);
                                 return;
                             }
 
                             if (
-                                Directory.GetFiles(Bot.LanguageDirectory)
+                                Directory.GetFiles(StaticBot.LanguageDirectory)
                                     .Any(
                                         x =>
                                             String.Equals(Path.GetFileNameWithoutExtension(x), slang.FileName,
@@ -1489,13 +1489,13 @@ namespace Werewolf_Control.Handler
 
                                     ig?.LoadLanguage(slang.FileName);
                                     menu = GetConfigMenu(groupid, language);
-                                    Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("LangSet", language, slang.Base + (String.IsNullOrWhiteSpace(slang.Variant) ? "" : ": " + slang.Variant)));
-                                    Bot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: menu);
+                                    StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("LangSet", language, slang.Base + (String.IsNullOrWhiteSpace(slang.Variant) ? "" : ": " + slang.Variant)));
+                                    StaticBot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: menu);
                                 }
                                 else if (p != null)
                                 {
                                     p.Language = slang.FileName;
-                                    Bot.ReplyToCallback(query, GetLocaleString("LangSet", language, slang.Base + (String.IsNullOrWhiteSpace(slang.Variant) ? "" : ": " + slang.Variant)));
+                                    StaticBot.ReplyToCallback(query, GetLocaleString("LangSet", language, slang.Base + (String.IsNullOrWhiteSpace(slang.Variant) ? "" : ": " + slang.Variant)));
                                 }
                             }
                             DB.SaveChanges();
@@ -1540,7 +1540,7 @@ namespace Werewolf_Control.Handler
                         case "maxplayer":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1553,14 +1553,14 @@ namespace Werewolf_Control.Handler
                             buttons.Add(InlineKeyboardButton.WithCallbackData("35", $"setmaxplayer|{groupid}|35"));
                             buttons.Add(InlineKeyboardButton.WithCallbackData(Cancel, $"setmaxplayer|{groupid}|cancel"));
                             menu = new InlineKeyboardMarkup(buttons.Select(x => new[] { x }).ToArray());
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("MaxPlayersQ", language, grp.MaxPlayers ?? Settings.MaxPlayers),
                                 replyMarkup: menu);
                             break;
                         case "setmaxplayer":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1568,8 +1568,8 @@ namespace Werewolf_Control.Handler
                             grp.MaxPlayers = int.Parse(choice);
                             if (grp.MaxPlayers > oldMaxPlayers && grp.RoleFlags.HasValue)
                                 grp.RoleFlags = (long)((IRole)grp.RoleFlags & ~IRole.VALID);
-                            Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("MaxPlayersA", language, choice));
-                            Bot.ReplyToCallback(query,
+                            StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("MaxPlayersA", language, choice));
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroup.GroupSettings));
                             DB.SaveChanges();
                             break;
@@ -1594,7 +1594,7 @@ namespace Werewolf_Control.Handler
                         case "mode":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1603,26 +1603,26 @@ namespace Werewolf_Control.Handler
                             buttons.Add(InlineKeyboardButton.WithCallbackData(GetLocaleString("PlayerChoice", language), $"setmode|{groupid}|Player"));
                             buttons.Add(InlineKeyboardButton.WithCallbackData(Cancel, $"setmode|{groupid}|cancel"));
                             menu = new InlineKeyboardMarkup(buttons.Select(x => new[] { x }).ToArray());
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("GameModeQ", language, grp.Mode), replyMarkup: menu);
                             break;
                         case "setmode":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
                             grp.Mode = choice;
-                            Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("GameModeA", language, choice));
-                            Bot.ReplyToCallback(query,
+                            StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("GameModeA", language, choice));
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroup.GroupSettings));
                             DB.SaveChanges();
                             break;
                         case "endroles":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(query.Message.Chat.Id, query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(query.Message.Chat.Id, query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1631,27 +1631,27 @@ namespace Werewolf_Control.Handler
                             buttons.Add(InlineKeyboardButton.WithCallbackData(GetLocaleString("ShowAll", language), $"setendroles|{groupid}|All"));
                             buttons.Add(InlineKeyboardButton.WithCallbackData(Cancel, $"setendroles|{groupid}|cancel"));
                             menu = new InlineKeyboardMarkup(buttons.Select(x => new[] { x }).ToArray());
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("ShowRolesEndQ", language, grp.ShowRolesEnd),
                                 replyMarkup: menu);
                             break;
                         case "setendroles":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
                             grp.ShowRolesEnd = choice;
-                            Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("ShowRolesEndA", language, choice));
-                            Bot.ReplyToCallback(query,
+                            StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("ShowRolesEndA", language, choice));
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroup.Mechanics));
                             DB.SaveChanges();
                             break;
                         case "daytimer":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1661,27 +1661,27 @@ namespace Werewolf_Control.Handler
                             buttons.Add(InlineKeyboardButton.WithCallbackData("180", $"setday|{groupid}|120"));
                             buttons.Add(InlineKeyboardButton.WithCallbackData(Cancel, $"setday|{groupid}|cancel"));
                             menu = new InlineKeyboardMarkup(buttons.Select(x => new[] { x }).ToArray());
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("SetDayTimeQ", language, Settings.TimeDay + 60, (grp.DayTime ?? Settings.TimeDay) + 60),
                                 replyMarkup: menu);
                             break;
                         case "setday":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
                             grp.DayTime = int.Parse(choice);
-                            Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("SetDayTimeA", language, int.Parse(choice) + 60));
-                            Bot.ReplyToCallback(query,
+                            StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("SetDayTimeA", language, int.Parse(choice) + 60));
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroup.Timers));
                             DB.SaveChanges();
                             break;
                         case "nighttimer":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1691,27 +1691,27 @@ namespace Werewolf_Control.Handler
                             buttons.Add(InlineKeyboardButton.WithCallbackData("120", $"setnight|{groupid}|120"));
                             buttons.Add(InlineKeyboardButton.WithCallbackData(Cancel, $"setnight|{groupid}|cancel"));
                             menu = new InlineKeyboardMarkup(buttons.Select(x => new[] { x }).ToArray());
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("SetNightTimeQ", language, Settings.TimeNight, grp.NightTime ?? Settings.TimeNight),
                                 replyMarkup: menu);
                             break;
                         case "setnight":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
                             grp.NightTime = int.Parse(choice);
-                            Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("SetNightTimeA", language, choice));
-                            Bot.ReplyToCallback(query,
+                            StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("SetNightTimeA", language, choice));
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroup.Timers));
                             DB.SaveChanges();
                             break;
                         case "lynchtimer":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1721,20 +1721,20 @@ namespace Werewolf_Control.Handler
                             buttons.Add(InlineKeyboardButton.WithCallbackData("120", $"setlynch|{groupid}|120"));
                             buttons.Add(InlineKeyboardButton.WithCallbackData(Cancel, $"setlynch|{groupid}|cancel"));
                             menu = new InlineKeyboardMarkup(buttons.Select(x => new[] { x }).ToArray());
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("SetLynchTimeQ", language, Settings.TimeLynch, grp.LynchTime ?? Settings.TimeLynch),
                                 replyMarkup: menu);
                             break;
                         case "setlynch":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
                             grp.LynchTime = int.Parse(choice);
-                            Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("SetLynchTimeA", language, choice));
-                            Bot.ReplyToCallback(query,
+                            StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("SetLynchTimeA", language, choice));
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroup.Timers));
                             DB.SaveChanges();
                             break;
@@ -1817,7 +1817,7 @@ namespace Werewolf_Control.Handler
                         case "maxextend":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1828,87 +1828,87 @@ namespace Werewolf_Control.Handler
                             buttons.Add(InlineKeyboardButton.WithCallbackData("300", $"setmaxextend|{groupid}|300"));
                             buttons.Add(InlineKeyboardButton.WithCallbackData(Cancel, $"setmaxextend|{groupid}|cancel"));
                             menu = new InlineKeyboardMarkup(buttons.Select(x => new[] { x }).ToArray());
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("MaxExtendQ", language, Settings.MaxExtend, grp.MaxExtend ?? Settings.MaxExtend), replyMarkup: menu);
                             break;
                         case "setmaxextend":
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
                             grp.MaxExtend = int.Parse(choice);
-                            Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("MaxExtendA", language, choice));
-                            Bot.ReplyToCallback(query,
+                            StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString("MaxExtendA", language, choice));
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroup.Timers));
                             DB.SaveChanges();
                             break;
                         case "done":
-                            Bot.ReplyToCallback(query,
+                            StaticBot.ReplyToCallback(query,
                                 GetLocaleString("ThankYou", language));
                             break;
-                        case "togglerole":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
-                            {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
-                                return;
-                            }
+                            //case "togglerole":
+                            //    if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            //    {
+                            //        StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                            //        return;
+                            //    }
 
-                            var disabledRoles = (IRole)(grp.RoleFlags ?? 0);
-                            switch (choice)
-                            {
-                                case "enableall":
-                                    disabledRoles = IRole.VALID; // Enable all roles and turn the "VALID" flag on
-                                    break;
+                            //    var disabledRoles = (IRole)(grp.RoleFlags ?? 0);
+                            //    switch (choice)
+                            //    {
+                            //        case "enableall":
+                            //            disabledRoles = IRole.VALID; // Enable all roles and turn the "VALID" flag on
+                            //            break;
 
-                                case "disableall":
-                                    disabledRoles = IRole.None;
-                                    foreach (var disRole in RoleConfigHelper.GetRoles().Where(x => x.GetRoleAttribute().CanBeDisabled))
-                                    {
-                                        disabledRoles |= disRole; // Disable all roles that can be disabled
-                                    }
-                                    break;
+                            //        case "disableall":
+                            //            disabledRoles = IRole.None;
+                            //            foreach (var disRole in RoleConfigHelper.GetRoles().Where(x => x.GetRoleAttribute().CanBeDisabled))
+                            //            {
+                            //                disabledRoles |= disRole; // Disable all roles that can be disabled
+                            //            }
+                            //            break;
 
-                                default:
-                                    var role = (IRole)long.Parse(choice);
-                                    disabledRoles ^= role; // Toggle the role
-                                    disabledRoles &= ~IRole.VALID; // Remove the "VALID" flag
-                                    break;
-                            }
-                            disabledRoles &= ~IRole.Wolf;
-                            disabledRoles &= ~IRole.Villager;
-                            disabledRoles &= ~IRole.Spumpkin; // Make SURE ww, vg and special are not disabled
-                            grp.RoleFlags = (long)disabledRoles;
-                            DB.SaveChanges();
-                            Bot.Edit(query, GetLocaleString("RoleConfigInfo", language), GetRoleConfigMenu(groupid, language));
-                            break;
-                        case "validateroles":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
-                            {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
-                                return;
-                            }
+                            //        default:
+                            //            var role = (IRole)long.Parse(choice);
+                            //            disabledRoles ^= role; // Toggle the role
+                            //            disabledRoles &= ~IRole.VALID; // Remove the "VALID" flag
+                            //            break;
+                            //    }
+                            //    disabledRoles &= ~IRole.Wolf;
+                            //    disabledRoles &= ~IRole.Villager;
+                            //    disabledRoles &= ~IRole.Spumpkin; // Make SURE ww, vg and special are not disabled
+                            //    grp.RoleFlags = (long)disabledRoles;
+                            //    DB.SaveChanges();
+                            //    StaticBot.Edit(query, GetLocaleString("RoleConfigInfo", language), GetRoleConfigMenu(groupid, language));
+                            //    break;
+                            //case "validateroles":
+                            //    if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            //    {
+                            //        StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                            //        return;
+                            //    }
 
-                            disabledRoles = (IRole)(grp.RoleFlags ?? 0);
-                            disabledRoles &= ~IRole.Wolf;
-                            disabledRoles &= ~IRole.Villager;
-                            disabledRoles &= ~IRole.Spumpkin; // Make SURE ww, vg and special are not disabled
-                            bool valid = GameBalancing.TryBalance(disabledRoles, grp.MaxPlayers ?? 35);
-                            if (valid)
-                            {
-                                disabledRoles |= IRole.VALID; // Add the "VALID" flag
-                                Bot.ReplyToCallback(query, GetLocaleString("RoleConfigValid", language), false, true);
-                            }
-                            else
-                            {
-                                disabledRoles &= ~IRole.VALID; // Remove the "VALID" flag
-                                Bot.ReplyToCallback(query, GetLocaleString("RoleConfigInvalid", language), false, true);
-                            }
-                            grp.RoleFlags = (long)disabledRoles;
-                            DB.SaveChanges();
-                            Bot.Edit(query, GetLocaleString("RoleConfigInfo", language), GetRoleConfigMenu(groupid, language));
-                            break;
+                            //    disabledRoles = (IRole)(grp.RoleFlags ?? 0);
+                            //    disabledRoles &= ~IRole.Wolf;
+                            //    disabledRoles &= ~IRole.Villager;
+                            //    disabledRoles &= ~IRole.Spumpkin; // Make SURE ww, vg and special are not disabled
+                            //    bool valid = GameBalancing.TryBalance(disabledRoles, grp.MaxPlayers ?? 35);
+                            //    if (valid)
+                            //    {
+                            //        disabledRoles |= IRole.VALID; // Add the "VALID" flag
+                            //        StaticBot.ReplyToCallback(query, GetLocaleString("RoleConfigValid", language), false, true);
+                            //    }
+                            //    else
+                            //    {
+                            //        disabledRoles &= ~IRole.VALID; // Remove the "VALID" flag
+                            //        StaticBot.ReplyToCallback(query, GetLocaleString("RoleConfigInvalid", language), false, true);
+                            //    }
+                            //    grp.RoleFlags = (long)disabledRoles;
+                            //    DB.SaveChanges();
+                            //StaticBot.Edit(query, GetLocaleString("RoleConfigInfo", language), GetRoleConfigMenu(groupid, language));
+                        //    break;
                         default:
                             //check the statement against various flags to see if it a boolean group setting.  If so, build out the response.
                             var settings = Enum.GetValues(typeof(GroupConfig)).Cast<GroupConfig>()
@@ -1921,7 +1921,7 @@ namespace Werewolf_Control.Handler
 
                             if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
-                                Bot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
+                                StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
                             }
 
@@ -1956,8 +1956,8 @@ namespace Werewolf_Control.Handler
 
                                 grp.Flags = (long)flags;
                                 command = command.Substring(3);
-                                Bot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString($"{chosen.ToString()}A", language, current ? GetLocaleString(pos, language) : GetLocaleString(neg, language)));
-                                Bot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroupAttribute.GetConfigGroup(command)));
+                                StaticBot.Api.AnswerCallbackQueryAsync(callbackQueryId: query.Id, text: GetLocaleString($"{chosen.ToString()}A", language, current ? GetLocaleString(pos, language) : GetLocaleString(neg, language)));
+                                StaticBot.ReplyToCallback(query, GetLocaleString("WhatToDo", language), replyMarkup: GetConfigSubmenu(groupid, language, ConfigGroupAttribute.GetConfigGroup(command)));
                                 DB.SaveChanges();
                             }
                             else
@@ -1973,7 +1973,7 @@ namespace Werewolf_Control.Handler
                                 {
                                     current = ((GroupConfig)grp.Flags).HasFlag(chosen);
                                 }
-                                Bot.ReplyToCallback(query,
+                                StaticBot.ReplyToCallback(query,
                                     GetLocaleString(chosen + "Q", language, current
                                             ? GetLocaleString(pos, language)
                                             : GetLocaleString(neg, language)), replyMarkup: menu);
@@ -1985,7 +1985,7 @@ namespace Werewolf_Control.Handler
                 }
                 catch (Exception ex)
                 {
-                    Bot.ReplyToCallback(query, ex.Message, false, true);
+                    StaticBot.ReplyToCallback(query, ex.Message, false, true);
                 }
             }
         }
@@ -2002,7 +2002,7 @@ namespace Werewolf_Control.Handler
                 p.NewAchievements = ach.ToByteArray();
                 db.SaveChanges();
 
-                Send($"Achievement Unlocked!\n{a.GetName().ToBold()}\n{a.GetDescription()}", p.TelegramId);
+                Send($"Achievement Unlocked!\n{a.GetName().ToBold()}\n{a.GetDescription()}", p.PlatformId);
                 return true;
             }
             return false;
@@ -2049,7 +2049,7 @@ namespace Werewolf_Control.Handler
                 var path = Path.Combine(Settings.GifStoragePath, $"{fileid}.mp4");
                 if (!System.IO.File.Exists(path))
                     using (var x = System.IO.File.OpenWrite(path))
-                        await Bot.Api.DownloadFileAsync(filePath: (await Bot.Api.GetFileAsync(fileId: fileid)).FilePath, x);
+                        await StaticBot.Api.DownloadFileAsync(filePath: (await StaticBot.Api.GetFileAsync(fileId: fileid)).FilePath, x);
             }
             catch (Exception e)
             {
@@ -2064,13 +2064,13 @@ namespace Werewolf_Control.Handler
 
         internal static Task<Message> Send(string message, long id, bool clearKeyboard = false, InlineKeyboardMarkup customMenu = null, ParseMode parseMode = ParseMode.Html)
         {
-            return Bot.Send(message, id, clearKeyboard, customMenu, parseMode);
+            return StaticBot.SendMessageToChannel(message, id, clearKeyboard, customMenu, parseMode);
         }
 
 
         internal static LangFile SelectLanguage(string command, string[] args, ref List<InlineKeyboardButton[]> menu, bool addAllbutton = true, bool addRandomButton = false)
         {
-            var langs = Directory.GetFiles(Bot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
+            var langs = Directory.GetFiles(StaticBot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
             var isBase = args[4] == "base";
             if (isBase)
             {
@@ -2109,7 +2109,7 @@ namespace Werewolf_Control.Handler
 
         internal static string GetLocaleString(string key, string language, params object[] args)
         {
-            var files = Directory.GetFiles(Bot.LanguageDirectory);
+            var files = Directory.GetFiles(StaticBot.LanguageDirectory);
             XDocument doc;
             var file = files.First(x => Path.GetFileNameWithoutExtension(x) == language);
             {
@@ -2119,18 +2119,18 @@ namespace Werewolf_Control.Handler
             if (strings == null)
             {
                 //fallback to English
-                strings = Bot.English.Descendants("string").FirstOrDefault(x => x.Attribute("key").Value == key);
+                strings = StaticBot.English.Descendants("string").FirstOrDefault(x => x.Attribute("key").Value == key);
             }
             try
             {
                 var values = strings.Descendants("value");
-                var choice = Bot.R.Next(values.Count());
+                var choice = StaticBot.R.Next(values.Count());
                 var selected = values.ElementAt(choice);
                 if (String.IsNullOrWhiteSpace(selected.Value))
                 {
-                    strings = Bot.English.Descendants("string").FirstOrDefault(x => x.Attribute("key").Value == key);
+                    strings = StaticBot.English.Descendants("string").FirstOrDefault(x => x.Attribute("key").Value == key);
                     values = strings.Descendants("value");
-                    choice = Bot.R.Next(values.Count());
+                    choice = StaticBot.R.Next(values.Count());
                     selected = values.ElementAt(choice);
                 }
                 return String.Format(selected.Value.FormatHTML(), args).Replace("\\n", Environment.NewLine);
@@ -2313,7 +2313,7 @@ namespace Werewolf_Control.Handler
 
         internal static void HandleInlineQuery(InlineQuery q)
         {
-            Bot.MessagesProcessed++;
+            StaticBot.MessagesProcessed++;
             var commands = new InlineCommand[]
             {
                 new StatsInlineCommand(q.From),
@@ -2334,7 +2334,7 @@ namespace Werewolf_Control.Handler
                 var com = q.Query;
                 choices = commands.Where(command => command.Command.StartsWith(com) || Commands.ComputeLevenshtein(com, command.Command) < 3).ToList();
             }
-            Bot.Api.AnswerInlineQueryAsync(inlineQueryId: q.Id, results: choices.Select(c => 
+            StaticBot.Api.AnswerInlineQueryAsync(inlineQueryId: q.Id, results: choices.Select(c => 
                 new InlineQueryResultArticle(c.Command, c.Command,
                     new InputTextMessageContent(c.Content)
                     {

@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Shared.Commands.Actions.GameActions
+{
+    public class HunterLastShotRequest : SelectionActionRequest
+    {
+        public const String ActionId = "LastShot";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public HunterLastShotRequest()
+        {
+        }
+
+        public HunterLastShotRequest(IEnumerable<Option> options) : base(options)
+        {
+        }
+    }
+
+    public class HunterLastShotResponseCallback : NodeActionCallback<HunterLastShotRequest>
+    {
+    }
+
+    public class HunterLastShotResponse : ActionResponse<HunterLastShotRequest, HunterLastShotResponseCallback>
+    {
+    }
+}

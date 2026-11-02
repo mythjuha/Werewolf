@@ -25,19 +25,24 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Include="Resources\Images\noimage.png" />
+    <None Update="appsettings.user.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Database\Database.csproj" />
+    <ProjectReference Include="..\DevPlayerPlatform\DevPlayerPlatform.csproj" />
+    <ProjectReference Include="..\DiscordPlatform\DiscordPlatform.csproj" />
     <ProjectReference Include="..\Shared\Shared.csproj" />
+    <ProjectReference Include="..\TcpData\TcpData.csproj" />
     <ProjectReference Include="..\TcpFramework\TcpFramework.csproj" />
     <ProjectReference Include="..\TelegramPlatform\TelegramPlatform.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
-    <PackageReference Include="Telegram.Bot" Version="22.10.3.3" />
   </ItemGroup>
   <PropertyGroup>
     <PostBuildEvent>xcopy "$(MSBuildProjectDirectory)\..\Languages\*.xml" "$(TargetDir)Languages\" /i /y</PostBuildEvent>

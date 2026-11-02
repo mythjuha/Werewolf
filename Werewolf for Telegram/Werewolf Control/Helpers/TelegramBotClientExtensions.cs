@@ -10,13 +10,14 @@ using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.InlineQueryResults;
 using Telegram.Bot.Types.Payments;
 using Telegram.Bot.Types.ReplyMarkups;
+using System;
 
 namespace Werewolf_Control.Helpers;
 
 internal static class TelegramBotClientExtensions
 {
     public static Task<Message> SendTextMessageAsync(this TelegramBotClient bot, ChatId chatId, string text,
-        ReplyMarkup? replyMarkup = null, ParseMode? parseMode = null, bool disableWebPagePreview = false,
+        ReplyMarkup replyMarkup = null, ParseMode? parseMode = null, bool disableWebPagePreview = false,
         bool disableNotification = false, int? replyToMessageId = null, int? messageThreadId = null,
         CancellationToken cancellationToken = default)
     {
@@ -36,11 +37,11 @@ internal static class TelegramBotClientExtensions
         bot.SendRequest(new GetMeRequest(), cancellationToken);
 
     public static Task<bool> AnswerCallbackQueryAsync(this TelegramBotClient bot, string callbackQueryId,
-        string? text = null, bool showAlert = false, CancellationToken cancellationToken = default) =>
+        String text = null, bool showAlert = false, CancellationToken cancellationToken = default) =>
         bot.SendRequest(new AnswerCallbackQueryRequest { CallbackQueryId = callbackQueryId, Text = text, ShowAlert = showAlert }, cancellationToken);
 
     public static Task<Message> EditMessageReplyMarkupAsync(this TelegramBotClient bot, ChatId chatId, int messageId,
-        InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default) =>
+        InlineKeyboardMarkup replyMarkup = null, CancellationToken cancellationToken = default) =>
         bot.SendRequest(new EditMessageReplyMarkupRequest { ChatId = chatId, MessageId = messageId, ReplyMarkup = replyMarkup }, cancellationToken);
 
     public static Task<bool> AnswerPreCheckoutQueryAsync(this TelegramBotClient bot, string preCheckoutQueryId,
@@ -48,7 +49,7 @@ internal static class TelegramBotClientExtensions
         bot.SendRequest(new AnswerPreCheckoutQueryRequest { PreCheckoutQueryId = preCheckoutQueryId, Ok = true }, cancellationToken);
 
     public static Task<Message> EditMessageTextAsync(this TelegramBotClient bot, ChatId chatId, int messageId, string text,
-        ParseMode? parseMode = null, bool disableWebPagePreview = false, InlineKeyboardMarkup? replyMarkup = null,
+        ParseMode? parseMode = null, bool disableWebPagePreview = false, InlineKeyboardMarkup replyMarkup = null,
         CancellationToken cancellationToken = default)
     {
         var request = new EditMessageTextRequest
@@ -79,7 +80,7 @@ internal static class TelegramBotClientExtensions
         bot.SendRequest(new GetChatAdministratorsRequest { ChatId = chatId }, cancellationToken);
 
     public static Task<Message> SendDocumentAsync(this TelegramBotClient bot, ChatId chatId, InputFile document,
-        string? caption = null, int? messageThreadId = null, CancellationToken cancellationToken = default) =>
+        string caption = null, int? messageThreadId = null, CancellationToken cancellationToken = default) =>
         bot.SendRequest(new SendDocumentRequest { ChatId = chatId, Document = document, Caption = caption, MessageThreadId = messageThreadId }, cancellationToken);
 
     public static Task<Message> SendPhotoAsync(this TelegramBotClient bot, ChatId chatId, InputFile photo,
@@ -95,7 +96,7 @@ internal static class TelegramBotClientExtensions
         bot.SendRequest(new AnswerInlineQueryRequest { InlineQueryId = inlineQueryId, Results = results.ToArray(), CacheTime = cacheTime, IsPersonal = isPersonal }, cancellationToken);
 
     public static Task<Message> SendInvoiceAsync(this TelegramBotClient bot, ChatId chatId, string title, string description,
-        string payload, string providerToken, string currency, IEnumerable<LabeledPrice> prices, string? startParameter = null,
+        string payload, string providerToken, string currency, IEnumerable<LabeledPrice> prices, string startParameter = null,
         CancellationToken cancellationToken = default) =>
         bot.SendRequest(new SendInvoiceRequest
         {

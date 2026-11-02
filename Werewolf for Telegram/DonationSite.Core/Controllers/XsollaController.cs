@@ -24,13 +24,13 @@ public sealed class XsollaController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        var user = await _db.Players.FirstOrDefaultAsync(player => player.TelegramId == userId);
+        var user = await _db.Players.FirstOrDefaultAsync(player => player.PlatformId == userId);
         if (user is null)
         {
             return RedirectToAction("Index", "Home");
         }
 
-        var model = new XsollaDonationViewModel(user.Name, user.TelegramId, token);
+        var model = new XsollaDonationViewModel(user.Name, user.PlatformId, token);
         return View(model);
     }
 }

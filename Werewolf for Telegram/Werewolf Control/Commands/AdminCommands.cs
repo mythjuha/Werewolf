@@ -16,6 +16,8 @@ using Telegram.Bot.Types.ReplyMarkups;
 using Werewolf_Control.Handler;
 using Werewolf_Control.Helpers;
 using Werewolf_Control.Models;
+using Shared.Extensions;
+using Shared.Helpers;
 
 #pragma warning disable IDE0060 // Remove unused parameter
 
@@ -23,45 +25,45 @@ namespace Werewolf_Control
 {
     public static partial class Commands
     {
-        [Attributes.Command(Trigger = "smite", GroupAdminOnly = true, Blockable = true, InGroupOnly = true, AllowAnonymousAdmins = true)]
-        public static void Smite(Update u, string[] args)
-        {
-            //if (u.Message.ReplyToMessage == null)
-            //{
-            //    Bot.Send(GetLocaleString("MustReplySmite",GetLanguage(u.Message.Chat.Id)).ToBold(), u.Message.Chat.Id);
-            //    return;
-            //}
+        //[Attributes.Command(Trigger = "smite", GroupAdminOnly = true, Blockable = true, InGroupOnly = true, AllowAnonymousAdmins = true)]
+        //public static void Smite(Update u, string[] args)
+        //{
+        //    //if (u.Message.ReplyToMessage == null)
+        //    //{
+        //    //    Bot.Send(GetLocaleString("MustReplySmite",GetLanguage(u.Message.Chat.Id)).ToBold(), u.Message.Chat.Id);
+        //    //    return;
+        //    //}
 
-            //check for reply
-            if (u.Message.ReplyToMessage != null)
-                //smite sender
-                Bot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(u.Message.ReplyToMessage.From.Id);
+        //    //check for reply
+        //    if (u.Message.ReplyToMessage != null)
+        //        //smite sender
+        //        StaticBot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(u.Message.ReplyToMessage.From.Id);
 
-            //get the names to smite
-            foreach (var e in u.Message.Entities)
-            {
-                switch (e.Type)
-                {
-                    case MessageEntityType.Mention:
-                        //get user
-                        var username = u.Message.Text.Substring(e.Offset + 1, e.Length - 1);
-                        using (var db = new WWCoreContext())
-                        {
-                            var id = db.Players.FirstOrDefault(x => x.UserName == username)?.TelegramId ?? 0;
-                            if (id != 0)
-                                Bot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(id);
-                        }
-                        break;
-                    case MessageEntityType.TextMention:
-                        Bot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(e.User.Id);
-                        break;
-                }
-            }
+        //    //get the names to smite
+        //    foreach (var e in u.Message.Entities)
+        //    {
+        //        switch (e.Type)
+        //        {
+        //            case MessageEntityType.Mention:
+        //                //get user
+        //                var username = u.Message.Text.Substring(e.Offset + 1, e.Length - 1);
+        //                using (var db = new WWCoreContext())
+        //                {
+        //                    var id = db.Players.FirstOrDefault(x => x.UserName == username)?.PlatformId ?? 0;
+        //                    if (id != 0)
+        //                        StaticBot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(id);
+        //                }
+        //                break;
+        //            case MessageEntityType.TextMention:
+        //                StaticBot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(e.User.Id);
+        //                break;
+        //        }
+        //    }
 
-            if (long.TryParse(args[1], out long did))
-                Bot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(did);
+        //    if (long.TryParse(args[1], out long did))
+        //        StaticBot.GetGroupNodeAndGame(u.Message.Chat.Id)?.SmitePlayer(did);
 
-        }
+        //}
 
         [Attributes.Command(Trigger = "config", GroupAdminOnly = true, InGroupOnly = true)]
         public static void Config(Update update, string[] args)
@@ -90,7 +92,7 @@ namespace Werewolf_Control
             try
             {
                 var menu = UpdateHandler.GetConfigMenu(update.Message.Chat.Id, language);
-                Bot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: GetLocaleString("WhatToDo", language),
+                StaticBot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: GetLocaleString("WhatToDo", language),
                     replyMarkup: menu);
             }
             catch
@@ -118,13 +120,14 @@ namespace Werewolf_Control
                 }
                 var fileid = update.Message.ReplyToMessage.Document?.FileId;
                 if (fileid != null)
-                    LanguageHelper.UploadFile(fileid, id,
-                        update.Message.ReplyToMessage.Document.FileName,
-                        update.Message.MessageId, update.Message.MessageThreadId);
+                    LanguageHelper.UploadFile(update.Message.ReplyToMessage.Document.FileName, null); // TODO
+                //fileid, id,
+                //        ,
+                //        update.Message.MessageId, update.Message.MessageThreadId);
             }
             catch (Exception e)
             {
-                Bot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: e.Message, parseMode: ParseMode.Html, messageThreadId: update.Message.MessageThreadId);
+                StaticBot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: e.Message, parseMode: ParseMode.Html, messageThreadId: update.Message.MessageThreadId);
             }
         }
 
@@ -134,7 +137,7 @@ namespace Werewolf_Control
             using (var db = new WWCoreContext())
             {
                 var p = u.GetTarget(db);
-                var ban = db.GlobalBans.FirstOrDefault(x => x.TelegramId == p.TelegramId);
+                var ban = db.GlobalBans.FirstOrDefault(x => x.TelegramId == p.PlatformId);
                 var status = "";
                 if (ban != null)
                 {
@@ -153,7 +156,7 @@ namespace Werewolf_Control
                     status = "Not banned (in Werewolf)";
                 var firstSeen = p.GamePlayers?.OrderBy(x => x.GameId).FirstOrDefault()?.Game?.TimeStarted;
 
-                Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: $"Player: {p.Name.FormatHTML()}\nCurrent Status: {status}\nPlayer first seen: {(firstSeen?.ToString("ddMMMyyyy H:mm:ss zzz").ToUpper() ?? "Hasn't played ever!")}", disableWebPagePreview: true, replyToMessageId: u.Message.MessageId, parseMode: ParseMode.Html, messageThreadId: u.Message.MessageThreadId);
+                StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: $"Player: {p.Name.FormatHTML()}\nCurrent Status: {status}\nPlayer first seen: {(firstSeen?.ToString("ddMMMyyyy H:mm:ss zzz").ToUpper() ?? "Hasn't played ever!")}", disableWebPagePreview: true, replyToMessageId: u.Message.MessageId, parseMode: ParseMode.Html, messageThreadId: u.Message.MessageThreadId);
             }
 
         }
@@ -161,29 +164,13 @@ namespace Werewolf_Control
         [Attributes.Command(Trigger = "validatelangs", LangAdminOnly = true)]
         public static void ValidateLangs(Update update, string[] args)
         {
-            //var langs = Directory.GetFiles(Bot.LanguageDirectory)
-            //                                            .Select(x => XDocument.Load(x)
-            //                                                        .Descendants("language")
-            //                                                        .First()
-            //                                                        .Attribute("name")
-            //                                                        .Value
-            //                                            ).ToList();
-            //langs.Insert(0, "All");
-
-            //var buttons =
-            //    langs.Select(x => new[] { new InlineKeyboardButton(x, $"validate|{update.Message.Chat.Id}|{x}") }).ToArray();
-            //var menu = new InlineKeyboardMarkup(buttons.ToArray());
-            //Bot.Api.SendTextMessageAsync(update.Message.Chat.Id, "Validate which language?",
-            //    replyToMessageId: update.Message.MessageId, replyMarkup: menu);
-
-
-            var langs = Directory.GetFiles(Bot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
+            var langs = Directory.GetFiles(StaticBot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).ToList();
 
 
             List<InlineKeyboardButton> buttons = langs.Select(x => x.Base).Distinct().OrderBy(x => x).Select(x => InlineKeyboardButton.WithCallbackData(x, $"validate|{update.Message.From.Id}|{x}|null|base")).ToList();
-            //buttons.Insert(0, new InlineKeyboardButton("All", $"validate|{update.Message.From.Id}|All|null|base"));
 
             var baseMenu = new List<InlineKeyboardButton[]>();
+
             for (var i = 0; i < buttons.Count; i++)
             {
                 if (buttons.Count - 1 == i)
@@ -196,9 +183,10 @@ namespace Werewolf_Control
             }
 
             var menu = new InlineKeyboardMarkup(baseMenu.ToArray());
+
             try
             {
-                Bot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: "Validate which language?",
+                StaticBot.Api.SendTextMessageAsync(chatId: update.Message.Chat.Id, text: "Validate which language?",
                     replyToMessageId: update.Message.MessageId, replyMarkup: menu, messageThreadId: update.Message.MessageThreadId);
             }
             catch (AggregateException e)
@@ -254,7 +242,7 @@ namespace Werewolf_Control
                     ChatMember user = null;
                     try
                     {
-                        user = Bot.Api.GetChatMemberAsync(chatId: update.Message.Chat.Id, userId: id).Result;
+                        user = StaticBot.Api.GetChatMemberAsync(chatId: update.Message.Chat.Id, userId: id).Result;
                     }
                     catch
                     {
@@ -354,7 +342,7 @@ namespace Werewolf_Control
                             var username = u.Message.Text.Substring(e.Offset + 1, e.Length - 1);
                             using (var db = new WWCoreContext())
                             {
-                                id = db.Players.FirstOrDefault(x => x.UserName == username)?.TelegramId ?? 0;
+                                id = db.Players.FirstOrDefault(x => x.UserName == username)?.PlatformId ?? 0;
                             }
                             break;
                         case MessageEntityType.TextMention:
@@ -384,7 +372,7 @@ namespace Werewolf_Control
                     //get the player from database
                     using (var db = new WWCoreContext())
                     {
-                        var p = db.Players.FirstOrDefault(x => x.TelegramId == id);
+                        var p = db.Players.FirstOrDefault(x => x.PlatformId == id);
                         if (p != null)
                         {
                             var ach = new BitArray(200);
@@ -398,7 +386,7 @@ namespace Werewolf_Control
                             ach = ach.Set(a);
                             p.NewAchievements = ach.ToByteArray();
                             db.SaveChanges();
-                            Send($"Achievement Unlocked!\n{a.GetName().ToBold()}\n{a.GetDescription()}", p.TelegramId);
+                            Send($"Achievement Unlocked!\n{a.GetName().ToBold()}\n{a.GetDescription()}", p.PlatformId);
                             Send($"Achievement {a} unlocked for {p.Name.ToBold()}", u.Message.Chat.Id);
                         }
                     }
@@ -440,7 +428,7 @@ namespace Werewolf_Control
                             var username = u.Message.Text.Substring(e.Offset + 1, e.Length - 1);
                             using (var db = new WWCoreContext())
                             {
-                                id = db.Players.FirstOrDefault(x => x.UserName == username)?.TelegramId ?? 0;
+                                id = db.Players.FirstOrDefault(x => x.UserName == username)?.PlatformId ?? 0;
                             }
                             break;
                         case MessageEntityType.TextMention:
@@ -470,7 +458,7 @@ namespace Werewolf_Control
                     //get the player from database
                     using (var db = new WWCoreContext())
                     {
-                        var p = db.Players.FirstOrDefault(x => x.TelegramId == id);
+                        var p = db.Players.FirstOrDefault(x => x.PlatformId == id);
                         if (p != null)
                         {
                             var ach = new BitArray(200);
@@ -510,8 +498,8 @@ namespace Werewolf_Control
 
             using (var db = new WWCoreContext())
             {
-                var oldP = db.Players.FirstOrDefault(x => x.TelegramId == oldid);
-                var newP = db.Players.FirstOrDefault(x => x.TelegramId == newid);
+                var oldP = db.Players.FirstOrDefault(x => x.PlatformId == oldid);
+                var newP = db.Players.FirstOrDefault(x => x.PlatformId == newid);
 
                 if (oldP == null || newP == null)
                 {
@@ -575,7 +563,7 @@ namespace Werewolf_Control
                 }
 
                 //TODO Send a result with the score, and buttons to approve or deny the account restore
-                Send($"{result}Accuracy score: {score}%\n\nDo you want to restore the account?", u.Message.Chat.Id, customMenu: new InlineKeyboardMarkup(new[] { InlineKeyboardButton.WithCallbackData("Yes", $"restore|{oldP.TelegramId}|{newP.TelegramId}"), InlineKeyboardButton.WithCallbackData("No", "restore|no") }));
+                Send($"{result}Accuracy score: {score}%\n\nDo you want to restore the account?", u.Message.Chat.Id, customMenu: new InlineKeyboardMarkup(new[] { InlineKeyboardButton.WithCallbackData("Yes", $"restore|{oldP.PlatformId}|{newP.PlatformId}"), InlineKeyboardButton.WithCallbackData("No", "restore|no") }));
             }
 #endif
         }
@@ -596,7 +584,7 @@ namespace Werewolf_Control
                         var pack = JsonSerializer.Deserialize<CustomGifData>(p.CustomGifSet);
                         if (pack.Approved != null || !pack.Submitted) continue;
                         count++;
-                        list += "<code>" + p.TelegramId + "</code>" + Environment.NewLine;
+                        list += "<code>" + p.PlatformId + "</code>" + Environment.NewLine;
                         if (count == 10)
                             break;
                     }
@@ -607,7 +595,7 @@ namespace Werewolf_Control
                 else
                 {
                     var pid = long.Parse(args[1]);
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == pid);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == pid);
                     if (p == null)
                     {
                         Send("Id not found.", u.Message.Chat.Id);
@@ -626,26 +614,26 @@ namespace Werewolf_Control
                     var id = u.Message.From.Id;
                     Send($"Sending gifs for {pid}", id);
                     Thread.Sleep(1000);
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.CultWins), caption: "Cult Wins");
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.LoversWin), caption: "Lovers Win");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.CultWins), caption: "Cult Wins");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.LoversWin), caption: "Lovers Win");
                     Thread.Sleep(250);
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.NoWinner), caption: "No Winner");
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SerialKillerWins), caption: "SK Wins");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.NoWinner), caption: "No Winner");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SerialKillerWins), caption: "SK Wins");
                     Thread.Sleep(250);
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartChaosGame), caption: "Chaos Start");
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartGame), caption: "Normal Start");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartChaosGame), caption: "Chaos Start");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.StartGame), caption: "Normal Start");
                     Thread.Sleep(250);
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.TannerWin), caption: "Tanner Win");
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagerDieImage), caption: "Villager Eaten");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.TannerWin), caption: "Tanner Win");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagerDieImage), caption: "Villager Eaten");
                     Thread.Sleep(250);
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagersWin), caption: "Village Wins");
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolfWin), caption: "Single Wolf Wins");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.VillagersWin), caption: "Village Wins");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolfWin), caption: "Single Wolf Wins");
                     Thread.Sleep(250);
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolvesWin), caption: "Wolf Pack Wins");
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SKKilled), caption: "SK Killed");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.WolvesWin), caption: "Wolf Pack Wins");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.SKKilled), caption: "SK Killed");
                     Thread.Sleep(250);
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.ArsonistWins), caption: "Arsonist Wins");
-                    Bot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.BurnToDeath), caption: "Arsonist Burnt");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.ArsonistWins), caption: "Arsonist Wins");
+                    StaticBot.Api.SendDocumentAsync(chatId: id, document: new InputFileId(pack.BurnToDeath), caption: "Arsonist Burnt");
                     Thread.Sleep(500);
                     var msg = $"Approval Status: ";
                     switch (pack.Approved)
@@ -654,15 +642,15 @@ namespace Werewolf_Control
                             msg += "Pending";
                             break;
                         case true:
-                            var by = db.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                            var by = db.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                             msg += "Approved By " + by.Name;
                             break;
                         case false:
-                            var dby = db.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                            var dby = db.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                             msg += "Disapproved By " + dby.Name + " for: " + pack.DenyReason;
                             break;
                     }
-                    Bot.Send(msg, id);
+                    StaticBot.SendMessageToUser(msg, id);
                 }
             }
 #endif
@@ -674,12 +662,12 @@ namespace Werewolf_Control
             //this is a combo ping and runinfo, with even more information
             var ts = DateTime.UtcNow - u.Message.Date;
             var send = DateTime.UtcNow;
-            var msg = "*Run information*\n" + Program.GetFullInfo();
+            var msg = "FullInfo command temporarely disabled"; // = "*Run information*\n" + Control.GetFullInfo();
             msg += $"\n*Time to receive*: {ts:mm\\:ss\\.ff}";
-            var r = Bot.Send(msg, u.Message.Chat.Id, parseMode: ParseMode.Markdown).Result;
+            var r = StaticBot.SendMessageToChannel(msg, u.Message.Chat.Id, parseMode: ParseMode.Markdown).Result;
             ts = DateTime.UtcNow - send;
             msg += $"\n*Time to reply*: {ts:mm\\:ss\\.ff}";
-            Bot.Api.EditMessageTextAsync(chatId: u.Message.Chat.Id, messageId: r.MessageId, text: msg, parseMode: ParseMode.Markdown);
+            StaticBot.Api.EditMessageTextAsync(chatId: u.Message.Chat.Id, messageId: r.MessageId, text: msg, parseMode: ParseMode.Markdown);
         }
 
         private static Task[] DownloadGifFromJson(CustomGifData pack, Update u)
@@ -722,7 +710,7 @@ namespace Werewolf_Control
                 var path = Path.Combine(Settings.GifStoragePath, $"{fileid}.mp4");
                 if (!System.IO.File.Exists(path))
                     using (var x = System.IO.File.OpenWrite(path))
-                        await Bot.Api.DownloadFileAsync(filePath: (await Bot.Api.GetFileAsync(fileId: fileid)).FilePath, x);
+                        await StaticBot.Api.DownloadFileAsync(filePath: (await StaticBot.Api.GetFileAsync(fileId: fileid)).FilePath, x);
 
                 return true;
             }
@@ -755,7 +743,7 @@ namespace Werewolf_Control
                     }
                     var pid = long.Parse(parms[0]);
                     var nsfw = parms[1] == "1";
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == pid);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == pid);
                     if (p == null)
                     {
                         Send("Id not found.", u.Message.Chat.Id);
@@ -778,12 +766,12 @@ namespace Werewolf_Control
                     pack.NSFW = nsfw;
                     pack.Submitted = false;
                     var msg = $"Approval Status: ";
-                    var by = db.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                    var by = db.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                     msg += "Approved By " + by.Name + "\nNSFW: " + pack.NSFW;
                     p.CustomGifSet = JsonSerializer.Serialize(pack);
                     db.SaveChanges();
-                    Bot.Send(msg, pid);
-                    Bot.Send(msg, u.Message.Chat.Id);
+                    StaticBot.SendMessageToChannel(msg, pid);
+                    StaticBot.SendMessageToUser(msg, u.Message.Chat.Id);
                 }
             }
 #endif
@@ -811,7 +799,7 @@ namespace Werewolf_Control
                     }
                     var pid = long.Parse(parms[0]);
                     var reason = args[1].Replace(parms[0] + " ", "");
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == pid);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == pid);
                     if (p == null)
                     {
                         Send("Id not found.", u.Message.Chat.Id);
@@ -831,12 +819,12 @@ namespace Werewolf_Control
                     pack.Submitted = false;
                     pack.DenyReason = reason;
                     var msg = $"Approval Status: ";
-                    var by = db.Players.FirstOrDefault(x => x.TelegramId == pack.ApprovedBy);
+                    var by = db.Players.FirstOrDefault(x => x.PlatformId == pack.ApprovedBy);
                     msg += "Dispproved By " + by.Name + " for: " + pack.DenyReason;
                     p.CustomGifSet = JsonSerializer.Serialize(pack);
                     db.SaveChanges();
-                    Bot.Send(msg, pid);
-                    Bot.Send(msg, u.Message.Chat.Id);
+                    StaticBot.SendMessageToChannel(msg, pid);
+                    StaticBot.SendMessageToUser(msg, u.Message.Chat.Id);
                 }
             }
 #endif
@@ -892,7 +880,7 @@ namespace Werewolf_Control
                 {
                     foreach (long userid in UserIds)
                     {
-                        var p = db.Players.FirstOrDefault(x => x.TelegramId == userid);
+                        var p = db.Players.FirstOrDefault(x => x.PlatformId == userid);
                         if (p != null && p.CustomGifSet != null)
                         {
                             var json = p.CustomGifSet;
@@ -942,7 +930,7 @@ namespace Werewolf_Control
                     else messageText += $"<a href=\"{Prefix}{FileIds[i]}.mp4\">({i}) Failed!</a>\n";
                 }
 
-                await Bot.Send(messageText, u.Message.Chat.Id);
+                await StaticBot.SendMessageToUser(messageText, u.Message.Chat.Id);
             }).Start();
 #endif
         }

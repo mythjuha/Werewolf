@@ -1,0 +1,29 @@
+﻿using System;
+
+namespace Shared.Commands.Actions.GameActions.DayActions
+{
+    public class TroubleMakerActionRequest : CommandActionRequest
+    {
+        public const String ActionId = "TroubleMaker";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public TroubleMakerActionRequest()
+        {
+        }
+
+        public TroubleMakerActionRequest(String commandText) : base(commandText)
+        {
+        }
+    }
+
+    public class TroubleMakerActionResponseCallback : NodeActionCallback<TroubleMakerActionRequest>
+    {
+
+    }
+
+    public class TroubleMakerActionResponse : ActionResponse<TroubleMakerActionRequest, TroubleMakerActionResponseCallback>
+    {
+
+    }
+}

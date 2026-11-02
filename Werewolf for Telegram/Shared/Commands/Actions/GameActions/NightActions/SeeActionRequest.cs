@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Shared.Commands.Actions.GameActions.NightActions
+{
+    public class SeeActionRequest : SelectionActionRequest
+    {
+        public const String ActionId = "See";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public SeeActionRequest()
+        {
+        }
+
+        public SeeActionRequest(IEnumerable<Option> options) : base(options)
+        {
+        }
+    }
+
+    public class SeeActionResponseCallback : NodeActionCallback<SeeActionRequest>
+    {
+    }
+
+    public class SeeActionResponse : ActionResponse<SeeActionRequest, SeeActionResponseCallback>
+    {
+    }
+}

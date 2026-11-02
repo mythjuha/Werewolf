@@ -67,7 +67,8 @@ public partial class Group
 
     public bool? EnableSecretLynch { get; set; }
 
-    public bool? RandomModes { get; set; }
+    [Column("RandomModes")]
+    public bool? RandomMode { get; set; }
 
     public long? Flags { get; set; }
 

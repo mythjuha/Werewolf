@@ -287,7 +287,7 @@ namespace ClearUpdates
                     {
                         var id = spam.Key;
                         var permanent = spam.Value;
-                        var player = db.Players.FirstOrDefault(x => x.TelegramId == id);
+                        var player = db.Players.FirstOrDefault(x => x.PlatformId == id);
 
                         if (player != null)
                         {

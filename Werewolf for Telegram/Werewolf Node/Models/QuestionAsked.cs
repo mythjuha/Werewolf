@@ -1,10 +1,27 @@
-﻿namespace Werewolf_Node.Models
+﻿using Shared.Commands;
+using Shared.Interfaces;
+using System.Linq;
+
+namespace Werewolf_Node.Models
 {
     public class QuestionAsked
     {
-        public QuestionType QType { get; set; }
-        public string[] ValidAnswers { get; set; }
-        public int MessageId { get; set; }
+        public QuestionAsked() { }
+
+        public QuestionAsked(IMessage message)
+        {
+            this.Message = message;
+            this.Action = message.Actions?.FirstOrDefault();
+        }
+
+        public QuestionAsked(IMessage message, SelectionActionRequest action)
+        {
+            this.Message = message;
+            this.Action = action;
+        }
+
+        public IMessage Message { get; set; }
+        public ActionRequest Action { get; }
     }
 
     public enum QuestionType

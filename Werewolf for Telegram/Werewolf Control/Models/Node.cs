@@ -1,18 +1,26 @@
+using Shared;
+using Shared.Commands;
+using Shared.Commands.DevCommands;
+using Shared.Commands.GameCommands;
+using Shared.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Sockets;
 using System.Text;
-using System.Threading.Tasks;
 using System.Text.Json;
-using Shared;
+using System.Threading.Tasks;
+using TcpData;
 using Telegram.Bot.Types;
+using Werewolf_Control.Extensions;
 using Werewolf_Control.Helpers;
 
 namespace Werewolf_Control.Models
 {
     public class Node
     {
+        internal TCP Tcp { get; }
+
         public TcpClient TcpClient { get; set; }
         public bool ShuttingDown { get; set; }
         public string ClientId { get; set; }
@@ -23,65 +31,103 @@ namespace Werewolf_Control.Models
         public int ThreadCount { get; set; }
         public int DuplicateGamesRemoved { get; set; }
         public TimeSpan Uptime { get; set; }
-        public HashSet<GameInfo> Games { get; set; } = new HashSet<GameInfo>();
+        public HashSet<GameInfo> Games { get; set; } = new();
         public string Version { get; set; }
         public int MessagesSent { get; set; }
 
-        public void StartGame(Update update, GameMode gameMode = GameMode.Normal)
+        internal Node(TCP tcp)
         {
-            var info = new GameStartInfo
+            this.Tcp = tcp;
+        }
+
+        public void StartGame(StartGameCommand command, IGamePlatform platform)
+        {
+            var id = Guid.NewGuid();
+
+            this.Games.Add(new GameInfo(id, platform, command.Channel, this.ClientId)
             {
-                Chat = update.Message.Chat,
-                GameMode = gameMode,
-                User = update.Message.From
-            };
-            this.Broadcast(JsonSerializer.Serialize(info));
-            this.Games.Add(new GameInfo
-            {
-                ChatGroup = info.Chat.Title,
+                ChannelName = command.Channel.Name,
                 Language = "English",
-                GroupId = info.Chat.Id,
-                NodeId = ClientId,
-                Users = new HashSet<long> {update.Message.From.Id},
+                Users = new HashSet<Int64> { command.User.PlatformId },
                 State = GameState.Joining
             });
-        }
 
-        public void EndGame(GameEndInfo gei)
-        {
-            CurrentGames--;
-            CurrentPlayers -= gei.PlayerCount;
-            Games.RemoveWhere(x => x.GroupId == gei.GroupId);
-        }
+            var callback = command.GetCallback();
+            callback.GameId = id;
 
-        public void SendReply(Update update)
-        {
-            var info = JsonSerializer.Serialize(new ReplyInfo {Update = update});
+            var info = JsonSerializer.Serialize(callback, callback.GetType());
             this.Broadcast(info);
         }
 
-        public void ShutDown(bool kill = false)
+        //public void EndGame(GameEndInfo gei)
+        //{
+        //    CurrentGames--;
+        //    CurrentPlayers -= gei.PlayerCount;
+        //    Games.RemoveWhere(x => x.Channel.Id == gei.GroupId);
+        //}
+
+        //public void SendReply(Update update)
+        //{
+        //    var info = JsonSerializer.Serialize(new ReplyInfo {Update = update});
+        //    this.Broadcast(info);
+        //}
+
+        public void ShutDown(Boolean kill = false)
         {
-            ShuttingDown = true;
-            this.Broadcast(JsonSerializer.Serialize(new UpdateNodeInfo() {Kill = kill}));
+            this.ShuttingDown = true;
+            
+            this.Broadcast(JsonSerializer.Serialize(new StopNodeCommandCallback()
+            {
+                Kill = kill
+            }));
         }
 
-        public void SendReply(CallbackQuery query, string gameid)
-        {
-            var info = JsonSerializer.Serialize(new CallbackInfo {Query = query, GameId = gameid});
-            this.Broadcast(info);
-        }
+        //public void SendReply(CallbackQuery query, string gameid)
+        //{
+        //    var info = JsonSerializer.Serialize(new CallbackInfo {GameId = gameid, Data = query.Data, UserId = query.From.Id});
+        //    this.Broadcast(info);
+        //}
 
-        public GameInfo GetGameInfo(GetGameInfo ggi)
+        //public GameInfo GetGameInfo(GetGameInfo ggi)
+        //{
+        //    try
+        //    {
+        //        return JsonSerializer.Deserialize<GameInfo>(this.WriteLineAndGetReply(JsonSerializer.Serialize(ggi)).MessageString);
+        //    }
+        //    catch
+        //    {
+        //        return null;
+        //    }
+        //}
+
+        public void Broadcast(string message, bool catchError = true)
         {
             try
             {
-                return JsonSerializer.Deserialize<GameInfo>(this.WriteLineAndGetReply(JsonSerializer.Serialize(ggi)).MessageString);
+                this.Tcp.Server.BroadcastLine(message, this.TcpClient);
             }
-            catch
+            catch (Exception e)
             {
-                return null;
+                if (catchError)
+                    Control.Log.Error($"------------\nError sending broadcast!\n{e.Message}\n{message}\n------------", e);
+                else throw;
             }
+        }
+
+        public TcpFramework.Message WriteLineAndGetReply(string message, bool catchError = true)
+        {
+            try
+            {
+                return this.Tcp.Server.WriteLineAndGetReply(message, TimeSpan.FromSeconds(30), this.TcpClient);
+            }
+            catch (Exception e)
+            {
+                if (catchError)
+                    Control.Log.Error($"------------\nError sending broadcast!\n{e.Message}\n{message}\n------------", e);
+                else throw;
+            }
+
+            return null;
         }
     }
 }

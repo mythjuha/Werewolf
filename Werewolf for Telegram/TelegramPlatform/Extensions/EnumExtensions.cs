@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using Shared.Enumerations;
 using Telegram.Bot.Types.Enums;
 
 namespace TelegramPlatform.Extensions

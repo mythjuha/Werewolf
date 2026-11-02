@@ -7,74 +7,171 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-using Telegram.Bot.Requests;
-using Telegram.Bot.Types;
-using Telegram.Bot.Types.Enums;
-using Telegram.Bot.Types.ReplyMarkups;
-
-using Werewolf_Node.Helpers;
-using Werewolf_Node.Models;
-
 using Database;
 using Shared;
+using Shared.Commands;
+using Shared.Commands.Actions.GameActions;
+using Shared.Commands.Actions.GameActions.DayActions;
+using Shared.Enumerations;
+using Shared.Extensions;
+using Shared.Helpers;
 using Shared.Interfaces;
-using TelegramPlatform;
-using Telegram.Bot;
+using static Shared.Commands.SelectionActionRequest;
+
+using DevPlayerPlatform;
+
+using Werewolf_Node.Enumerations;
+using Werewolf_Node.Extensions;
+using Werewolf_Node.Helpers;
+using Werewolf_Node.Models;
+using Azure.Identity;
+using Werewolf_Node.Models.Roles;
 
 // ReSharper disable PossibleMultipleEnumeration warning
 #pragma warning disable 4014
 
 namespace Werewolf_Node
 {
-    public class Werewolf : IDisposable
+    internal partial class Werewolf : IDisposable
     {
+        #region Base game information
+        public IServiceProvider ServiceProvider { get; }
+
+        /// <summary>
+        /// Platform on which the game is played (Telegram, Discord, ...)
+        /// </summary>
         public IGamePlatform Platform { get; }
+
+        /// <summary>
+        /// Platform channel the game is played in
+        /// </summary>
         public IChannel Channel { get; }
+
+        /// <summary>
+        /// User who started the game
+        /// </summary>
         public IUser User { get; }
 
-        public Int32 GameDay;
-        public Int32 GameId;
-        public String Guid;
-        public GameMode GameMode;
+        public Guid Id { get; }
+        public Int32 DatabaseId { get; set; } // Do we need a seperate ID and DatabaseID ?
+        public Group DbGroup;
+
+        #endregion
+
+        #region Configuration
+        public const String DefaultLanguage = "English SFW";
+
+        public LangFile Language { get; set; }
+        public LangFile FallbackLanguage { get; set; }
+
+        public Boolean RandomMode { get; set; } = false;
+        public Boolean ShowRolesOnDeath { get; set; }
+        public Boolean SecretLynch { get; set; }
+        public Boolean ShowIDs { get; set; }
+        public Boolean AllowNSFW { get; set; }
+        public Boolean ThiefFull { get; set; }
+        public Boolean AllowArsonist { get; set; }
+        public Boolean BurningOverkill { get; set; }
+        public Boolean SecretLynchShowVoters { get; set; }
+        public Boolean SecretLynchShowVotes { get; set; }
+        public Boolean ShufflePlayerList { get; set; }
+        public String ShowRolesEnd { get; set; }
+        #endregion
+
+        #region GameState
+        public GameMode GameMode { get; set; }
+        public GameState State { get; set; }
+        public List<IPlayer> Players { get; } = new List<IPlayer>();
+
+        internal List<IRole> PossibleRoles { get; set; }
+
+        /// <summary>
+        /// Day (round) counter of the game
+        /// </summary>
+        public Int32 GameDay { get; set; }
+
+        /// <summary>
+        /// Current round phase/time
+        /// </summary>
+        public GameTime Time { get; set; }
+        #endregion
+
+        #region Technical / Inner workings
+        /// <summary>
+        /// Special object used to lock certain critical parts of the game initialization sequence
+        /// </summary>
+        public AsyncLock StateLock { get; } = new();
+
+        public Boolean MessageQueueing { get; set; } = true;
+        #endregion
+
+        #region Temporary properties (mainly used by game logic)
+        private Boolean _playerListChanged = true;
+
+        /// <summary>
+        /// List of players that joined since the last announcement
+        /// </summary>
+        private List<IPlayer> RecentlyJoinedPlayers { get; } = new List<IPlayer>();
 
         private Int32 _secondsToAdd = 0;
-        public List<IPlayer> Players = new List<IPlayer>();
-        public Boolean IsRunning,
-            IsJoining = true,
-            KillTimer,
-            IsInitializing,
-            MessageQueueing = true,
-            WolfCubKilled,
-            NoOneCastLynch;
-        private readonly InlineKeyboardMarkup _requestPMButton;
+
+        /// <summary>
+        /// List of players who have extended the game joining time, to prevent endless extending or game blocking behaviour
+        /// </summary>
+        private List<Int64> HaveExtended = new List<Int64>(); // TODO: Hold IPlayer instead of ID?
+
+        /// <summary>
+        /// If true, dnds the join timer and starts the game. Can be triggered because the game is full or through game commands
+        /// </summary>
+        private Boolean ForceStartGame { get; set; }
+
+        /// <summary>
+        ///  Set to true if the game has run for a long period of time (1h). Used to reward achievements.
+        /// </summary>
+        private Boolean LongHaulReached { get; set; }
+
+
+        #region Game related properties
+        internal Boolean WolfCubKilled { get; set; }
+        private Boolean NoOneCastLynch { get; set; }
+        internal Boolean SilverSpread { get; set; }
+        internal Boolean SandmanSleep { get; set; }
+        private Boolean PacifistUsed { get; set; }
+        private Boolean DoubleLynch { get; set; }
+        internal DateTime LastGrave { get; set; } = DateTime.MinValue;
+        internal DateTime SecondLastGrave { get; set; } = DateTime.MinValue;
+        #endregion
+        #endregion
+
+        private ActionRequest JoinButton { get; set; }
+
+        /// <summary>
+        /// The message that shows the current player list. Needed to update the message as players join/leave.
+        /// </summary>
+        private IMessage PlayerListMessage { get; set; } = null;
+
+        /// <summary>
+        /// The message that gets send when a new game is created. This message also holds a join button but should not get removed on game start/end
+        /// </summary>
+        private IMessage GameStartMessage { get; set; }
+
+        /// <summary>
+        /// Messages that have a 'join' button. Needed to remove the buttons once the game starts.
+        /// </summary>
+        private List<IMessage> JoinMessages { get; } = new List<IMessage>();
+
         public DateTime LastPlayersOutput = DateTime.Now;
-        public GameTime Time;
-        public String Language = "English SFW";
-        public Locale Locale;
-        public Locale Fallback;
-        public Group DbGroup;
-        private Boolean _playerListChanged = true, _silverSpread, _sandmanSleep, _pacifistUsed, _doubleLynch;
+
+
         private DateTime _timeStarted;
         private TimeSpan? _timePlayed = null;
-        public readonly IRole[] WolfRoles = { IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Lycan };
-        public List<long> HaveExtended = new List<long>();
-        private readonly List<IPlayer> _joined = new List<IPlayer>();
-        private readonly IMessage _joinMessage;
-        private readonly string FirstMessage = "";
-        private DateTime LastJoinButtonShowed = DateTime.MinValue;
-        private readonly InlineKeyboardMarkup _joinButton;
-        private readonly List<int> _joinButtons = new List<int>();
-        private int _playerListId = 0;
-        public bool RandomMode = false;
-        public bool ShowRolesOnDeath, SecretLynch, ShowIDs, AllowNSFW, ThiefFull, AllowArsonist, BurningOverkill;
-        public bool SecretLynchShowVoters, SecretLynchShowVotes;
-        public bool ShufflePlayerList;
-        public string ShowRolesEnd;
-        private DateTime lastGrave = DateTime.MinValue, secondLastGrave = DateTime.MinValue;
-        private List<IRole> PossibleRoles;
-        private const string GifPrefix = "https://tgwerewolf.com/gifs/";
 
-        public List<string> VillagerDieImages,
+        private String FirstMessage { get; set; } = String.Empty;
+        private DateTime LastJoinButtonShowed = DateTime.MinValue;
+
+        private const String GifPrefix = "https://tgwerewolf.com/gifs/";
+
+        public List<String> VillagerDieImages,
             WolfWin,
             WolvesWin,
             VillagersWin,
@@ -105,56 +202,55 @@ namespace Werewolf_Node
         /// <summary>
         /// Starts a new instance of a werewolf game
         /// </summary>
-        /// <param name="chatid">Id of the group starting the game</param>
-        /// <param name="u">User that started the game</param>
-        /// <param name="chatGroup">Name of the group starting the game</param>
-        /// <param name="chaos">Chaos mode yes or no</param>
-        public Werewolf(IGamePlatform gamePlatform, IChannel channel, IUser user, GameMode gameMode)
+        public Werewolf(IServiceProvider serviceProvider, IGamePlatform gamePlatform, IChannel channel, IUser user, Guid gameId, GameMode gameMode)
         {
+            this.ServiceProvider = serviceProvider;
             this.Platform = gamePlatform;
             this.Channel = channel;
             this.User = user;
 
+            this.Id = gameId;
+            this.GameMode = gameMode;
+
+            this.FallbackLanguage = LanguageHelper.GetLanguage(DefaultLanguage);
+
+            VillagerDieImages = Settings.VillagerDieImages.ToList();
+            WolfWin = Settings.WolfWin.ToList();
+            WolvesWin = Settings.WolvesWin.ToList();
+            VillagersWin = Settings.VillagersWin.ToList();
+            NoWinner = Settings.NoWinner.ToList();
+            StartGame = Settings.StartGame.ToList();
+            StartChaosGame = Settings.StartChaosGame.ToList();
+            TannerWin = Settings.TannerWin.ToList();
+            CultWins = Settings.CultWins.ToList();
+            SerialKillerWins = Settings.SerialKillerWins.ToList();
+            LoversWin = Settings.LoversWin.ToList();
+            SKKilled = Settings.SKKilled.ToList();
+            ArsonistWins = Settings.ArsonistWins.ToList();
+            BurnToDeath = Settings.BurnToDeath.ToList();
+        }
+
+        public async Task Start()
+        {
             try
             {
-                do
-                {
-                    Guid = Convert.ToBase64String(System.Guid.NewGuid().ToByteArray()).Substring(0, 22); // Since a GUID is always 128 bits, we can omit the "==" that we know will always be present at the end
-                }
-                while (!Guid.All(x => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".Contains(x)));
-
-                VillagerDieImages = Settings.VillagerDieImages.ToList();
-                WolfWin = Settings.WolfWin.ToList();
-                WolvesWin = Settings.WolvesWin.ToList();
-                VillagersWin = Settings.VillagersWin.ToList();
-                NoWinner = Settings.NoWinner.ToList();
-                StartGame = Settings.StartGame.ToList();
-                StartChaosGame = Settings.StartChaosGame.ToList();
-                TannerWin = Settings.TannerWin.ToList();
-                CultWins = Settings.CultWins.ToList();
-                SerialKillerWins = Settings.SerialKillerWins.ToList();
-                LoversWin = Settings.LoversWin.ToList();
-                SKKilled = Settings.SKKilled.ToList();
-                ArsonistWins = Settings.ArsonistWins.ToList();
-                BurnToDeath = Settings.BurnToDeath.ToList();
-
-                new Thread(GroupQueue).Start();
+                Task.Run(GroupQueue);
 
                 using (var db = new WWCoreContext())
                 {
-                    DbGroup = db.Groups.FirstOrDefault(x => x.GroupId == this.Channel.Id);
+                    this.DbGroup = db.Groups.FirstOrDefault(x => x.GroupId == this.Channel.Id);
 
-                    if (DbGroup == null)
+                    if (this.DbGroup == null)
                     {
-                        MessageQueueing = false;
+                        this.MessageQueueing = false;
                         Node.RemoveGame(this);
                         return;
                     }
 
                     try
                     {
-                        var memberCount = gamePlatform.GetChannelMemberCount(this.Channel); // Program.Bot.SendRequest(new GetChatMemberCountRequest { ChatId = chatid }).Result;
-                        DbGroup.MemberCount = memberCount;
+                        var memberCount = await this.Platform.GetChannelMemberCount(this.Channel); // Program.Bot.SendRequest(new GetChatMemberCountRequest { ChatId = chatid }).Result;
+                        this.DbGroup.MemberCount = memberCount;
                         db.SaveChanges();
                     }
                     catch
@@ -162,9 +258,11 @@ namespace Werewolf_Node
                         // ignored
                     }
 
-                    AllowNSFW = DbGroup.HasFlag(GroupConfig.AllowNSFW);
 
-                    var player = db.Players.FirstOrDefault(x => x.TelegramId == this.User.Id);
+                    this.Language = LanguageHelper.GetLanguage(this.DbGroup.Language, this.DbGroup.HasFlag(GroupConfig.RandomLangVariant));
+                    this.AllowNSFW = this.DbGroup.HasFlag(GroupConfig.AllowNSFW);
+
+                    var player = db.Players.FirstOrDefault(x => x.PlatformId == this.User.PlatformId);
 
                     if (player?.CustomGifSet != null)
                     {
@@ -189,281 +287,109 @@ namespace Werewolf_Node
                         }
                     }
 
-                    DbGroup.UpdateFlags();
-                    ShowIDs = DbGroup.HasFlag(GroupConfig.ShowIDs);
-                    ShufflePlayerList = DbGroup.HasFlag(GroupConfig.ShufflePlayerList);
-                    RandomMode = DbGroup.HasFlag(GroupConfig.RandomMode);
+                    this.DbGroup.UpdateFlags();
+                    this.ShowIDs = DbGroup.HasFlag(GroupConfig.ShowIDs);
+                    this.ShufflePlayerList = DbGroup.HasFlag(GroupConfig.ShufflePlayerList);
+                    this.RandomMode = DbGroup.HasFlag(GroupConfig.RandomMode);
+
                     db.SaveChanges();
 
                     var modes = Enum.GetValues(typeof(GameMode)).Cast<GameMode>();
 
-                    if (RandomMode)
+                    if (this.RandomMode)
                     {
-                        GameMode = modes.ElementAt(Random.Shared.Next(modes.Count()));
+                        this.GameMode = modes.ElementAt(Random.Shared.Next(modes.Count()));
 
-                        ThiefFull = Random.Shared.Next(100) < 50;
-                        SecretLynch = Random.Shared.Next(100) < 50;
-                        ShowRolesOnDeath = Random.Shared.Next(100) < 50;
-                        SecretLynchShowVotes = Random.Shared.Next(100) < 50;
-                        SecretLynchShowVoters = Random.Shared.Next(100) < 50;
-                        AllowArsonist = Random.Shared.Next(100) < 50;
-                        BurningOverkill = Random.Shared.Next(100) < 1;
+                        this.ThiefFull = Random.Shared.Next(100) < 50;
+                        this.SecretLynch = Random.Shared.Next(100) < 50;
+                        this.ShowRolesOnDeath = Random.Shared.Next(100) < 50;
+                        this.SecretLynchShowVotes = Random.Shared.Next(100) < 50;
+                        this.SecretLynchShowVoters = Random.Shared.Next(100) < 50;
+                        this.AllowArsonist = Random.Shared.Next(100) < 50;
+                        this.BurningOverkill = Random.Shared.Next(100) < 1;
 
                         var r = Random.Shared.Next(100);
 
                         if (r < 33)
-                            ShowRolesEnd = "None";
+                            this.ShowRolesEnd = "None";
                         else if (r < 67)
-                            ShowRolesEnd = "Living";
+                            this.ShowRolesEnd = "Living";
                         else
-                            ShowRolesEnd = "All";
+                            this.ShowRolesEnd = "All";
 
                     }
                     else
                     {
                         //decide if chaos or not
-                        GameMode = DbGroup.Mode == "Player" ? gameMode : modes.FirstOrDefault(x => x.ToString() == DbGroup.Mode);
-                        ShowRolesEnd = DbGroup.ShowRolesEnd;
-                        ThiefFull = DbGroup.HasFlag(GroupConfig.ThiefFull);
-                        SecretLynch = DbGroup.HasFlag(GroupConfig.EnableSecretLynch);
-                        ShowRolesOnDeath = DbGroup.HasFlag(GroupConfig.ShowRolesDeath);
-                        SecretLynchShowVotes = DbGroup.HasFlag(GroupConfig.SecretLynchShowVotes);
-                        SecretLynchShowVoters = DbGroup.HasFlag(GroupConfig.SecretLynchShowVoters);
-                        AllowArsonist = DbGroup.HasFlag(GroupConfig.AllowArsonist);
-                        BurningOverkill = DbGroup.HasFlag(GroupConfig.BurningOverkill);
+                        this.GameMode = DbGroup.Mode == "Player" ? this.GameMode : modes.FirstOrDefault(x => x.ToString() == DbGroup.Mode);
+                        this.ShowRolesEnd = DbGroup.ShowRolesEnd;
+                        this.ThiefFull = DbGroup.HasFlag(GroupConfig.ThiefFull);
+                        this.SecretLynch = DbGroup.HasFlag(GroupConfig.EnableSecretLynch);
+                        this.ShowRolesOnDeath = DbGroup.HasFlag(GroupConfig.ShowRolesDeath);
+                        this.SecretLynchShowVotes = DbGroup.HasFlag(GroupConfig.SecretLynchShowVotes);
+                        this.SecretLynchShowVoters = DbGroup.HasFlag(GroupConfig.SecretLynchShowVoters);
+                        this.AllowArsonist = DbGroup.HasFlag(GroupConfig.AllowArsonist);
+                        this.BurningOverkill = DbGroup.HasFlag(GroupConfig.BurningOverkill);
                     }
-
-                    LoadLanguage(DbGroup.Language, DbGroup.HasFlag(GroupConfig.RandomLangVariant));
-
-                    _requestPMButton = new InlineKeyboardMarkup(new[] { InlineKeyboardButton.WithUrl("Start Me", "http://t.me/" + Node.Me.Username) });
-                    //AddPlayer(u);
                 }
 
-                var deeplink = $"{Program.ClientId}{Guid}";
+                await this.AddPlayer(this.User);
 
-                //create our button
-                _joinButton = new InlineKeyboardMarkup(new[]
-                {
-                    InlineKeyboardButton.WithUrl(GetLocaleString("JoinButton"),$"https://t.me/{Node.Me.Username}?start=join" + deeplink)
-                });
+                //var deeplink = $"{Program.ClientId}{Guid}";
+                //JoinButton = new InlineKeyboardMarkup(new[] { InlineKeyboardButton.WithUrl(this.GetLocaleString("JoinButton"), $"https://t.me/{Node.Me.Username}?start=join" + deeplink) });
+
+                this.JoinButton = new JoinGameAction(this.GetLocaleString("JoinButton"));
+
+                //RequestPMButton = new InlineKeyboardMarkup(new[] { InlineKeyboardButton.WithUrl("Start Me", "http://t.me/" + Node.Me.Name) });
 
                 switch (GameMode)
                 {
                     case GameMode.Chaos:
-                        FirstMessage = GetLocaleString("PlayerStartedChaosGame", this.User.Username); //.FirstName);
+                        this.FirstMessage = this.GetLocaleString("PlayerStartedChaosGame", this.Platform.GetUserHandle(this.User));
 
-#if RELEASE
-                        // TODO: Send Document instead of Send Message?
-
-                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
-                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
+                        //< a href = '{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4' >\u200C</ a >
+                        this.GameStartMessage = await this.Platform.SendMessageToChannel(this.Channel,
+                            new GameMessage($"{this.FirstMessage}")
                             {
-                                ReplyMarkup = _joinButton,
-                                Caption= FirstMessage,
-                                Document= new InputFileId(GetRandomImage(StartChaosGame))
+                                Actions = [this.JoinButton],
+                                ImageUrl = $"{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4"
                             });
 
-                        //_joinMsgId = Program.Bot.SendDocumentAsync(chatId: ChatId, document: new InputFileId(GetRandomImage(StartChaosGame)), caption: FirstMessage, replyMarkup: _joinButton).Result.MessageId;
-#else
-                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
-                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
-                            { ReplyMarkup = _joinButton });
-
-                        //_joinMessage = Program.Bot.SendTextMessageAsync(chatId: chatid, text: $"<a href='{GifPrefix}{GetRandomImage(StartChaosGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", replyMarkup: _joinButton, parseMode: ParseMode.Html).Result.MessageId;
-#endif
                         break;
-
-
                     default:
-                        FirstMessage = GetLocaleString("PlayerStartedGame", this.User.Username); //.FirstName);
-#if RELEASE
-                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
-                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
+                        this.FirstMessage = this.GetLocaleString("PlayerStartedGame", this.Platform.GetUserHandle(this.User));
+
+                        this.GameStartMessage = await this.Platform.SendMessageToChannel(this.Channel,
+                            new GameMessage($"{this.FirstMessage}")
                             {
-                                ReplyMarkup = _joinButton,
-                                Caption = FirstMessage,
-                                Document = new InputFileId(GetRandomImage(StartGame))
+                                Actions = [this.JoinButton],
+                                ImageUrl = $"{GifPrefix}{GetRandomImage(StartGame)}.mp4"
                             });
 
-                        //_joinMsgId = Program.Bot.SendDocumentAsync(chatId: ChatId, document: new InputFileId(GetRandomImage(StartGame)), caption: FirstMessage, replyMarkup: _joinButton).Result.MessageId;
-#else
-                        _joinMessage = this.Platform.SendMessageToChannel(this.Channel,
-                            new TelegramMessage($"<a href='{GifPrefix}{GetRandomImage(StartGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", TextMode.Html)
-                            { ReplyMarkup = _joinButton });
-                        //_joinMessage = Program.Bot.SendTextMessageAsync(chatId: chatid, text: $"<a href='{GifPrefix}{GetRandomImage(StartGame)}.mp4'>\u200C</a>{FirstMessage.FormatHTML()}", replyMarkup: _joinButton, parseMode: ParseMode.Html).Result.MessageId;
-#endif
                         break;
                 }
 
                 // This can stay turned off now I think. Can enable it again if players don't get it at all
                 // SendWithQueue(GetLocaleString("NoAutoJoin", u.Username != null ? ("@" + u.Username) : u.FirstName.ToBold()));
-                SendPlayerList(true);
+                await SendPlayerList();
 
-                new Thread(GameTimer).Start();
+                Task.Run(GameTimer);
+                //new Thread(GameTimer).Start();
             }
             catch (Exception ex)
             {
                 while (ex.InnerException != null)
                     ex = ex.InnerException;
 
-                this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Hmm.. something went wrong, please try starting the game again...\n" + ex.Message));
+                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Hmm.. something went wrong, please try starting the game again...\n" + ex.Message));
 
 #if DEBUG
-                this.Platform.SendMessageToChannel(this.Channel, new GameMessage(ex.StackTrace));
+                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(ex.StackTrace));
 #else
-                this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, 
+                await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, 
                     new GameMessage(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}"));
 #endif
                 Node.RemoveGame(this);
-            }
-        }
-
-
-        #endregion
-
-        #region Language Helpers
-        /// <summary>
-        /// Caches the language file in the instance
-        /// </summary>
-        /// <param name="language">The language filename to load</param>
-        public void LoadLanguage(string language, bool randomVariant = false)
-        {
-            try
-            {
-                if (randomVariant)
-                {
-                    var langfiles = Node.Languages.Select(x => x.Value);
-                    var langbase = langfiles.First(x => x.FileName == language).Base;
-                    var baseFiles = langfiles.Where(x => x.Base == langbase);
-                    if (baseFiles.Any(x => x.FileName.IndexOf("nsfw", StringComparison.InvariantCultureIgnoreCase) < 0))
-                        baseFiles = baseFiles.Where(x => x.FileName.IndexOf("nsfw", StringComparison.InvariantCultureIgnoreCase) < 0);
-                    var chosen = baseFiles.ElementAt(Random.Shared.Next(baseFiles.Count()));
-
-                    Locale = new Locale
-                    {
-                        Language = chosen.FileName,
-                        Base = chosen.Base,
-                        File = chosen.Doc
-                    };
-
-#if DEBUG
-                    SendWithQueue("Picked Language: " + chosen.FileName + ".xml");
-#endif
-                }
-                else
-                {
-                    var file = Node.Languages[language];
-                    Locale = new Locale
-                    {
-                        Language = language,
-                        Base = file.Base,
-                        File = file.Doc
-                    };
-                }
-                Language = Locale.Language;
-
-                // also load fallback file
-                using (var db = new WWCoreContext())
-                {
-                    // if fallback doesn't exist, it will just be ignored
-                    Language fallback = db.Language.FirstOrDefault(x => x.Base == Locale.Base && x.FileName != language && x.IsDefault);
-                    if (fallback != null)
-                    {
-                        if (Node.Languages.ContainsKey(fallback.FileName))
-                        {
-                            var file = Node.Languages[fallback.FileName];
-                            Fallback = new Locale
-                            {
-                                Language = fallback.FileName,
-                                Base = file.Base,
-                                File = file.Doc
-                            };
-                        }
-                    }
-                }
-            }
-            catch
-            {
-                if (language != "English" || randomVariant)
-                    LoadLanguage("English", false);
-            }
-        }
-
-        private string GetSpecialString(string key)
-        {
-            if (SpecialStrings.Strings.TryGetValue(key, out string res))
-                return res;
-            else
-                return null;
-        }
-
-        /// <summary>
-        /// Gets the matching language string and formats it with parameters
-        /// </summary>
-        /// <param name="key">The XML Key of the string needed</param>
-        /// <param name="args">Any arguments to fill the strings {0} {n}</param>
-        /// <returns></returns>
-        private string GetLocaleString(string key, params object[] args)
-        {
-            try
-            {
-                var special = GetSpecialString(key);
-                if (special != null)
-                    return String.Format(special.FormatHTML(), args).Replace("\\n", Environment.NewLine);
-
-                var strings = Locale.File.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key) ??
-                              Fallback?.File.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key) ??
-                              Node.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
-
-                if (strings != null)
-                {
-                    var values = strings.Descendants("value");
-                    var choice = Random.Shared.Next(values.Count());
-                    var selected = values.ElementAt(choice).Value;
-
-                    //disable bluetexting /join!
-                    if (selected.ToLower().Contains("/join"))
-                        throw new Exception("/join found in the string, using the English file.");
-
-                    if (String.IsNullOrWhiteSpace(selected))
-                    {
-                        strings = Node.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
-                        values = strings.Descendants("value");
-                        choice = Random.Shared.Next(values.Count());
-                        selected = values.ElementAt(choice).Value;
-                    }
-
-                    return String.Format(selected.FormatHTML(), args).Replace("\\n", Environment.NewLine);
-                }
-                else
-                {
-                    throw new Exception($"Error getting string {key} with parameters {(args != null && args.Length > 0 ? args.Aggregate((a, b) => a + "," + b.ToString()) : "none")}");
-                }
-            }
-            catch (Exception e)
-            {
-                try
-                {
-                    //try the english string to be sure
-                    var strings = Node.English.Descendants("string").FirstOrDefault(x => x.Attribute("key")?.Value == key);
-                    var values = strings?.Descendants("value");
-
-                    if (values != null)
-                    {
-                        var choice = Random.Shared.Next(values.Count());
-                        var selected = values.ElementAt(choice).Value;
-                        // ReSharper disable once AssignNullToNotNullAttribute
-                        return String.Format(selected.FormatHTML(), args).Replace("\\n", Environment.NewLine);
-                    }
-                    else
-                    {
-                        throw new Exception("Cannot load english string for fallback");
-                    }
-                }
-                catch
-                {
-                    throw new Exception($"Error getting string {key} with parameters {(args != null && args.Length > 0 ? args.Aggregate((a, b) => a + "," + b.ToString()) : "none")}", e);
-                }
             }
         }
         #endregion
@@ -472,7 +398,7 @@ namespace Werewolf_Node
         /// <summary>
         /// The main timer for the game
         /// </summary>
-        private void GameTimer()
+        private async Task GameTimer()
         {
             try
             {
@@ -486,9 +412,9 @@ namespace Werewolf_Node
                     if (Players == null) //killed extra game
                         return;
 
-                    if (KillTimer) //forcestart
+                    if (this.ForceStartGame)
                     {
-                        KillTimer = false;
+                        this.ForceStartGame = false;
                         break;
                     }
 
@@ -500,10 +426,10 @@ namespace Werewolf_Node
                         count = Players.Count;
                     }
 
-                    if (secondsElapsed++ % 30 == 0 && _joined.Any()) //every 30 seconds, say in group who have joined
+                    if (secondsElapsed++ % 30 == 0 && RecentlyJoinedPlayers.Any()) //every 30 seconds, say in group who have joined
                     {
-                        SendWithQueue(GetLocaleString("HaveJoined", _joined.Aggregate("", (cur, p) => cur + p.GetName() + (ShowIDs ? $" (ID: <code>{p.User.Id}</code>)\n" : ", ")).TrimEnd(',', ' ') + (ShowIDs ? "" : " ")));
-                        _joined.Clear();
+                        SendWithQueue(this.GetLocaleString("HaveJoined", RecentlyJoinedPlayers.Aggregate("", (cur, p) => cur + p.GetName() + (ShowIDs ? $" (ID: <code>{p.User.PlatformId}</code>)\n" : ", ")).TrimEnd(',', ' ') + (ShowIDs ? "" : " ")));
+                        RecentlyJoinedPlayers.Clear();
                     }
 
                     try
@@ -516,9 +442,8 @@ namespace Werewolf_Node
                         {
                             if (i == Settings.GameJoinTime - s)
                             {
-                                var str = s == 60 ? GetLocaleString("MinuteLeftToJoin") : GetLocaleString("SecondsLeftToJoin", s.ToString().ToBold());
-                                r = this.Platform.SendMessageToChannel(this.Channel, new TelegramMessage(str, TextMode.Html) { ReplyMarkup = _joinButton });
-                                //r = Program.Bot.SendTextMessageAsync(chatId: this.Channel, text: str, parseMode: ParseMode.Html, replyMarkup: _joinButton).Result;
+                                var str = s == 60 ? this.GetLocaleString("MinuteLeftToJoin") : this.GetLocaleString("SecondsLeftToJoin", s.ToString().ToBold(TextMode.Markdown));
+                                r = await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(str, TextMode.Markdown) { Actions = [JoinButton] });
                                 break;
                             }
                         }
@@ -529,27 +454,19 @@ namespace Werewolf_Node
 
                             if (Settings.GameJoinTime > i)
                             {
-                                r = this.Platform.SendMessageToChannel(this.Channel, new TelegramMessage(GetLocaleString(
-                                        _secondsToAdd > 0 ? "SecondsAdded" : "SecondsRemoved",
-                                        Math.Abs(_secondsToAdd).ToString().ToBold(),
-                                        TimeSpan.FromSeconds(Settings.GameJoinTime - i).ToString(@"mm\:ss").ToBold()
-                                    ), TextMode.Html) { ReplyMarkup = _joinButton });
-
-                                //r = Program.Bot.SendTextMessageAsync(
-                                //    chatId: this.Channel,
-                                //    text: GetLocaleString(
-                                //        _secondsToAdd > 0 ? "SecondsAdded" : "SecondsRemoved",
-                                //        Math.Abs(_secondsToAdd).ToString().ToBold(),
-                                //        TimeSpan.FromSeconds(Settings.GameJoinTime - i).ToString(@"mm\:ss").ToBold()
-                                //    ), parseMode: ParseMode.Html, replyMarkup: _joinButton
-                                //).Result;
+                                r = await this.Platform.SendMessageToChannel(this.Channel,
+                                    new GameMessage(this.GetLocaleString(_secondsToAdd > 0 ? "SecondsAdded" : "SecondsRemoved",
+                                                                    Math.Abs(_secondsToAdd).ToString().ToBold(TextMode.Markdown),
+                                                                    TimeSpan.FromSeconds(Settings.GameJoinTime - i).ToString(@"mm\:ss").ToBold(TextMode.Markdown)
+                                    ), TextMode.Markdown)
+                                    { Actions = [JoinButton] });
                             }
 
                             _secondsToAdd = 0;
                         }
 
-                        if (r?.Id != null)
-                            _joinButtons.Add(r.Id.Value);
+                        if (r != null)
+                            JoinMessages.Add(r);
                     }
                     catch
                     {
@@ -559,32 +476,34 @@ namespace Werewolf_Node
                     Thread.Sleep(1000);
                 }
 
-                if (_joinMessage is TelegramMessage telegramMessage)
-                    telegramMessage.ReplyMarkup = null;
-
-                this.Platform.ModifyMessage(this.Channel, _joinMessage);
+                this.GameStartMessage.Actions = [];
+                await this.Platform.ModifyMessage(this.Channel, GameStartMessage);
 
                 //Program.Bot.SendRequest(new EditMessageReplyMarkupRequest { ChatId = this.Channel, MessageId = _joinMessage });
 
-                IsJoining = false;
-                IsInitializing = true;
+                using (await this.StateLock.LockAsync()) // Multithreaded lock mechanism. Make sure no players are in the middle of joining before switching the game state (see AddPlayer())
+                {
+                    this.State = GameState.Initializing;
+                }
+
+                //IsJoining = false;
+                //IsInitializing = true;
 
                 Thread.Sleep(2000); //wait for last second joins
 
-                CleanupButtons();
+                await RemoveJoinMessages();
 
                 //check we have enough players...
                 if (Players.Count < Settings.MinPlayers)
                 {
-                    SendWithQueue(GetLocaleString("NotEnoughPlayers"));
+                    SendWithQueue(this.GetLocaleString("NotEnoughPlayers"));
 
                     Node.RemoveGame(this);
                     return;
                 }
 
-                SendWithQueue(GetLocaleString("StartingGameWait"));
+                SendWithQueue(this.GetLocaleString("StartingGameWait"));
                 _playerListChanged = true;
-
 
                 if (Players.Count(x => (x.GifPack?.Approved ?? false) && x.DonationLevel >= 10) > 0)
                 {
@@ -616,24 +535,27 @@ namespace Werewolf_Node
                         ArsonistWins = customs.Where(x => x.GifPack.ArsonistWins != null).Select(x => x.GifPack.ArsonistWins).ToList();
                     if (customs.Any(x => x.GifPack.BurnToDeath != null))
                         BurnToDeath = customs.Where(x => x.GifPack.BurnToDeath != null).Select(x => x.GifPack.BurnToDeath).ToList();
-                    
+
                     foreach (var p in customs)
                     {
                         cMsg += p.GetName() + Environment.NewLine;
                     }
 
-                    this.Platform.SendMessageToChannel(this.Channel, new GameMessage(cMsg));
+                    await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(cMsg));
 
                     //Send(cMsg);
                 }
 
-                IsRunning = true;
-                AssignRoles();
+                //IsRunning = true;
+
+                if (!await AssignRoles())
+                    return; // Game failed to assign roles.
 
                 //create new game for database
                 using (var db = new WWCoreContext())
                 {
                     _timeStarted = DateTime.Now;
+
                     var game = new Database.Game
                     {
                         GroupName = this.Channel.Name,
@@ -650,65 +572,84 @@ namespace Werewolf_Node
                     db.Games.Add(game);
                     db.SaveChanges();
 
-                    foreach (var p in Players)
+                    foreach (var p in this.Players)
                     {
                         //make sure they have DB entries
-                        var dbp = db.Players.FirstOrDefault(x => x.TelegramId == p.Id);
+                        var dbp = db.Players.FirstOrDefault(x => x.PlatformId == p.PlatformId);
+
                         if (dbp == null)
                         {
-                            dbp = new Player { TelegramId = p.Id, Language = Language };
+                            dbp = new Player { PlatformId = p.PlatformId, Language = this.Language.Name };
                             db.Players.Add(dbp);
                         }
+
                         dbp.Name = p.Name;
-                        dbp.UserName = p.User.Username;
+                        dbp.UserName = p.User.Name;
 
                         p.Language = dbp.Language;
 
                         db.SaveChanges();
+
                         var gamePlayer = new GamePlayer
                         {
                             GameId = game.Id,
                             Survived = true,
                             Role = p.PlayerRole.ToString()
                         };
+
                         dbp.GamePlayers.Add(gamePlayer);
                         db.SaveChanges();
 
                         //new Task(() => { ImageHelper.GetUserImage(p.TeleUser.Id); }).Start();
                     }
 
-                    GameId = db.Games.Where(x => x.GroupId == this.Channel.Id).OrderByDescending(x => x.Id).FirstOrDefault()?.Id ?? 0;
+                    DatabaseId = db.Games.Where(x => x.GroupId == this.Channel.Id).OrderByDescending(x => x.Id).FirstOrDefault()?.Id ?? 0;
 
                     db.ExecuteSql($"DELETE FROM NotifyGame WHERE GroupId = {this.Channel.Id}");
                 }
-                IsInitializing = false;
+
+
+
+                //IsInitializing = false;
 
                 //disable Inconspicuous achievement if less than 20 players
                 if (Players.Count < 20)
                 {
-                    foreach (var p in Players.Where(x => x != null))
+                    foreach (var p in this.Players.Where(x => x != null))
+                    {
                         p.HasBeenVoted = true;
+                    }
                 }
 
-                NotifyRoles();
+                await NotifyRoles();
 
-                Time = GameTime.Night;
+                this.Time = GameTime.Night;
+                this.State = GameState.Active;
 
-                while (IsRunning)
+                while (this.State == GameState.Active)
                 {
-                    GameDay++;
-                    if (!IsRunning) break;
-                    CheckRoleChanges();
-                    CheckLongHaul();
-                    NightCycle();
-                    if (!IsRunning) break;
-                    CheckRoleChanges();
-                    CheckLongHaul();
-                    DayCycle();
-                    if (!IsRunning) break;
-                    CheckRoleChanges();
-                    CheckLongHaul();
-                    LynchCycle();
+                    this.GameDay++;
+
+                    if (this.State != GameState.Active) 
+                        break;
+
+                    await CheckRoleChanges();
+                    await CheckLongHaul();
+                    await NightCycle();
+
+                    if (this.State != GameState.Active) 
+                        break;
+
+                    await CheckRoleChanges();
+                    await CheckLongHaul();
+                    await DayCycle();
+
+                    if (this.State != GameState.Active) 
+                        break;
+
+                    await CheckRoleChanges();
+                    await CheckLongHaul();
+                    await LynchCycle();
                 }
             }
             catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
@@ -717,10 +658,14 @@ namespace Werewolf_Node
                 if (ex.InnerException != null)
                     msg += ex.InnerException.Message;
 
-                this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Something just went terribly wrong, I had to cancel the game...."));
-                this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage(
-                    Program.Version.FileVersion +
-                    $"\nGroup: {this.Channel.Id} ({this.Channel.Name})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{msg}\n{ex.StackTrace}"));
+                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Something just went terribly wrong, I had to cancel the game...."));
+
+                if (this.Platform.ErrorChannel != null)
+                {
+                    await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage(
+                        Program.Version.FileVersion +
+                        $"\nGroup: {this.Channel.Id} ({this.Channel.Name})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{msg}\n{ex.StackTrace}"));
+                }
 
                 //Send("Something just went terribly wrong, I had to cancel the game....");
                 //Send(
@@ -730,21 +675,20 @@ namespace Werewolf_Node
             }
             catch (Exception ex)
             {
-                LogAllExceptions(ex);
-                this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Something just went terribly wrong, I had to cancel the game....\n" + ex.Message));
+                await LogAllExceptions(ex);
+                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Something just went terribly wrong, I had to cancel the game....\n" + ex.Message));
 #if DEBUG
-                this.Platform.SendMessageToChannel(this.Platform.DebugChannel, new GameMessage(ex.StackTrace));
+                if (this.Platform.ErrorChannel != null)
+                    await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage(ex.StackTrace));
 #else
                 //this would be a duplicate
                 //Send(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}", Program.ErrorGroup);
 #endif
-
             }
             finally
             {
                 Node.RemoveGame(this);
             }
-
         }
 
         /// <summary>
@@ -752,73 +696,90 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="u">Telegram user who is joining</param>
         /// <param name="notify">Should we announce the join?</param>
-        public void AddPlayer(IUser u)
+        public async Task AddPlayer(IUser u, ICallbackSource source = null)
         {
             try
             {
-                if (!IsJoining || IsInitializing)
+                IPlayer p;
+
+                using (var asyncLock = await this.StateLock.LockAsync()) // Lock the game state. Used to prevent multiple people joining at the same time (and messing up max player limits), or to prevent the game from starting while a player is joining
                 {
-                    //SendWithQueue(GetLocaleString("NoJoinGameRunning"));
-                    return;
+                    if (this.State != GameState.Joining) // !IsJoining || IsInitializing)
+                    {
+                        //SendWithQueue(GetLocaleString("NoJoinGameRunning"));
+                        return;
+                    }
+
+                    //first check the player hasn't already joined
+                    if (this.Players.Any(x => x.PlatformName == u.PlatformName && x.PlatformId == u.PlatformId))
+                    {
+                        //SendWithQueue(GetLocaleString("AlreadyJoined"));
+                        return;
+                    }
+
+                    p = new IPlayer
+                    {
+                        User = u,
+                        HasPM = false,
+                    };
+
+                    //if ()
+                    //{
+                    //    var dbuser = GetDBPlayer(p);
+                    //    if (dbuser != null)
+                    //    {
+                    //        dbuser.Banned = true;
+                    //        DB.SaveChanges();
+                    //        Send(GetLocaleString("BannedForExploit", p.Name));
+                    //    }
+                    //}
+
+                    if (p.Name.StartsWith("/") || String.IsNullOrEmpty(p.Name) || p.Name.Trim().ToLower() == "skip" || p.Name.Trim().ToLower() == this.GetLocaleString("Skip").ToLower())
+                    {
+                        asyncLock.Release(); // Release the lock early, no need to wait for the message to be sent
+
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("ChangeNameToJoin", u.Name))
+                        {
+                            ReplySource = source
+                        });
+                        //Send(GetLocaleString("ChangeNameToJoin",
+                        //    String.IsNullOrWhiteSpace(u.Username) ? u.FirstName + " " + u.LastName : "@" + u.Username), p.Id);
+                        return;
+                    }
+
+                    if (this.Players.Any(x => x.Name == p.Name))
+                    {
+                        asyncLock.Release(); // Release the lock early, no need to wait for the message to be sent
+
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("NameExists", p.GetName(), p.User.Name))
+                        {
+                            ReplySource = source
+                        });
+
+                        return;
+                    }
+
+                    if (this.Players.Count >= Settings.MaxPlayers)
+                    {
+                        asyncLock.Release(); // Release the lock early, no need to wait for the message to be sent
+
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("PlayerLimitReached"))
+                        {
+                            ReplySource = source
+                        });
+
+                        return;
+                    }
+
+                    //add player
+                    this.Players.Add(p);
+
+                    if (p.User != this.User) // Do not add the game starter to the recently joined list
+                        this.RecentlyJoinedPlayers.Add(p);
                 }
-
-                //first check the player hasn't already joined
-                if (Players.Any(x => x.Id == u.Id))
-                {
-                    //SendWithQueue(GetLocaleString("AlreadyJoined"));
-                    return;
-                }
-
-                var p = new IPlayer
-                {
-                    User = u,
-                    HasPM = false,
-                    Name = u.Username // $"{u.FirstName} {u.LastName}"
-                };
-                p.Name = p.Name.Replace("\n", "").Trim();
-                p.Id = p.User.Id;
-                //if ()
-                //{
-                //    var dbuser = GetDBPlayer(p);
-                //    if (dbuser != null)
-                //    {
-                //        dbuser.Banned = true;
-                //        DB.SaveChanges();
-                //        Send(GetLocaleString("BannedForExploit", p.Name));
-                //    }
-                //}
-
-                if (p.Name.StartsWith("/") || String.IsNullOrEmpty(p.Name) || p.Name.Trim().ToLower() == "skip" || p.Name.Trim().ToLower() == GetLocaleString("Skip").ToLower())
-                {
-                    this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("ChangeNameToJoin", u.Username)));
-                    //Send(GetLocaleString("ChangeNameToJoin",
-                    //    String.IsNullOrWhiteSpace(u.Username) ? u.FirstName + " " + u.LastName : "@" + u.Username), p.Id);
-                    return;
-                }
-
-                if (Players.Any(x => x.Name == p.Name))
-                {
-                    this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("NameExists", p.GetName(), p.User.Username)));
-                    return;
-                }
-
-                if (Players.Count >= Settings.MaxPlayers)
-                {
-                    this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("PlayerLimitReached")));
-                    return;
-                }
-
-                //check one more time
-                if (IsInitializing || !IsJoining) 
-                    return;
-
-                //add player
-                Players.Add(p);
-                _joined.Add(p);
 
                 var groupname = String.IsNullOrWhiteSpace(DbGroup.GroupLink) ? this.Channel.Name : $"<a href=\"{DbGroup.GroupLink}\">{this.Channel.Name.FormatHTML()}</a>";
 
-                this.Platform.SendMessageToUser(p.User, new GameMessage(GetLocaleString("YouJoined", groupname)));
                 //Send(GetLocaleString("YouJoined", groupname), p.Id);
 
                 //var msg = GetLocaleString("PlayerJoined", p.GetName(), Players.Count.ToBold(), Settings.MinPlayers.ToBold(),
@@ -828,13 +789,13 @@ namespace Werewolf_Node
 
                 using (var db = new WWCoreContext())
                 {
-                    var user = db.Players.FirstOrDefault(x => x.TelegramId == u.Id);
+                    var user = db.Players.FirstOrDefault(x => x.PlatformName == u.PlatformName && x.PlatformId == u.PlatformId);
 
                     if (user == null)
                     {
                         user = new Player
                         {
-                            TelegramId = u.Id,
+                            PlatformId = u.PlatformId,
                             Language = "English",
                             HasPM = false,
                             HasPM2 = false,
@@ -846,8 +807,8 @@ namespace Werewolf_Node
 
                     p.DonationLevel = user.DonationLevel ?? 0;
                     p.Founder = user.Founder ?? false;
-                    user.UserName = u.Username;
-                    user.Name = u.Username; // $"{u.FirstName} {u.LastName}".Trim();
+                    user.UserName = u.Name;
+                    user.Name = u.Name; // $"{u.FirstName} {u.LastName}".Trim();
 
                     if (!String.IsNullOrEmpty(user.CustomGifSet))
                         p.GifPack = JsonSerializer.Deserialize<CustomGifData>(user.CustomGifSet);
@@ -856,14 +817,17 @@ namespace Werewolf_Node
                         user.NewAchievements = new BitArray(200).ToByteArray();
 
                     db.SaveChanges();
-
-                    var botname = "@" + Node.Me.Username;
                 }
 
                 _playerListChanged = true;
 
-                if (Players.Count == (DbGroup.MaxPlayers ?? Settings.MaxPlayers))
-                    KillTimer = true;
+                if (this.Players.Count == (DbGroup.MaxPlayers ?? Settings.MaxPlayers))
+                    this.ForceStartGame = true;
+
+                await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("YouJoined", groupname))
+                {
+                    ReplySource = source
+                });
             }
             catch (Exception e)
             {
@@ -875,52 +839,55 @@ namespace Werewolf_Node
         /// Removes (flees) player from the game
         /// </summary>
         /// <param name="u">The telegram user to remove</param>
-        public void RemovePlayer(IUser u)
+        public async Task RemovePlayer(IUser u)
         {
             try
             {
-                if (IsInitializing) 
-                    throw new Exception("Cannot flee while game is initializing.  Try again once game is done starting.");
-                
-                if (!DbGroup.HasFlag(GroupConfig.AllowFlee) && !IsJoining && IsRunning)
+                using (var asyncLock = await this.StateLock.LockAsync())
                 {
-                    SendWithQueue(GetLocaleString("FleeDisabled"));
-                    return;
-                }
+                    if (this.State == GameState.Initializing)
+                        throw new Exception("Cannot flee while game is initializing.  Try again once game is done starting.");
 
-                var p = Players.FirstOrDefault(x => x.Id == u.Id);
+                    if (!DbGroup.HasFlag(GroupConfig.AllowFlee) && this.State == GameState.Active)
+                    {
+                        SendWithQueue(this.GetLocaleString("FleeDisabled"));
+                        return;
+                    }
 
-                if (p == null) 
-                    return;
+                    var p = Players.FirstOrDefault(x => x.PlatformId == u.PlatformId);
 
-                if (p.IsDead)
-                {
-                    SendWithQueue(GetLocaleString("DeadFlee"));
-                    return;
-                }
+                    if (p == null)
+                        return;
 
-                SendWithQueue(GetLocaleString("Flee", p.GetName()));
+                    if (p.IsDead)
+                    {
+                        SendWithQueue(this.GetLocaleString("DeadFlee"));
+                        return;
+                    }
 
-                if (IsRunning)
-                {
-                    //kill the player
-                    p.IsDead = true;
-                    p.TimeDied = DateTime.Now;
-                    p.Fled = true;
+                    SendWithQueue(this.GetLocaleString("Flee", p.GetName()));
 
-                    if (DbGroup.HasFlag(GroupConfig.ShowRolesDeath))
-                        SendWithQueue(GetLocaleString("PlayerRoleWas", p.GetName(), GetDescription(p.PlayerRole)));
+                    if (this.State == GameState.Active)
+                    {
+                        //kill the player
+                        p.IsDead = true;
+                        p.TimeDied = DateTime.Now;
+                        p.Fled = true;
 
-                    CheckRoleChanges();
-                    //add the 'kill'
-                    DBKill(p, p, KillMthd.Flee);
-                    CheckForGameEnd();
-                }
-                else if (IsJoining && !IsInitializing)// really, should never be both joining and initializing but....
-                {
-                    Players.Remove(p);
-                    _playerListChanged = true;
-                    SendWithQueue(GetLocaleString("CountPlayersRemain", Players.Count.ToBold()));
+                        if (DbGroup.HasFlag(GroupConfig.ShowRolesDeath))
+                            SendWithQueue(this.GetLocaleString("PlayerRoleWas", p.GetName(), GetDescription(p.PlayerRole)));
+
+                        await CheckRoleChanges();
+                        //add the 'kill'
+                        await this.DBKill(p, p, Enumerations.KillMethod.Flee);
+                        await CheckForGameEnd();
+                    }
+                    else if (this.State == GameState.Joining)// really, should never be both joining and initializing but....
+                    {
+                        Players.Remove(p);
+                        _playerListChanged = true;
+                        SendWithQueue(this.GetLocaleString("CountPlayersRemain", Players.Count.ToBold(TextMode.Markdown)));
+                    }
                 }
             }
             catch (Exception e)
@@ -931,334 +898,9 @@ namespace Werewolf_Node
         #endregion
 
         #region Communications
-        public void HandleReply(CallbackQuery query)
+        internal void SendWithQueue(string text, string gif = null)
         {
-            try
-            {
-                if (!IsRunning) return; // ignore button presses after the game ended
-
-                //first off, what was I asking them?
-                var args = query.Data.Split('|');
-                //0 - vote
-                //1 - clientid
-                //2 - gameid
-                //3 - QuestionTypeId
-                //4 - choiceid
-                var player = Players.FirstOrDefault(x => x.Id == query.From.Id && !x.IsDead);
-
-                QuestionType qtype = (QuestionType)int.Parse(args[3]);
-                string choice = args[4];
-
-                if (player == null) return;
-
-                #region Reveal at any time roles
-                if (qtype == QuestionType.Mayor && player.PlayerRole == IRole.Mayor && choice == "reveal" && !player.HasUsedAbility)
-                {
-                    player.HasUsedAbility = true;
-                    SendWithQueue(GetLocaleString("MayorReveal", player.GetName()));
-
-                    //Program.MessagesSent++;
-                    ReplyToCallback(query,
-                        GetLocaleString("ChoiceAccepted"));
-
-                    return;
-                }
-                else if (qtype == QuestionType.Mayor && player.PlayerRole == IRole.Mayor && choice == "reveal" && player.HasUsedAbility)
-                    return;
-
-                if (qtype == QuestionType.Pacifist && player.PlayerRole == IRole.Pacifist && choice == "peace" && !player.HasUsedAbility)
-                {
-                    player.HasUsedAbility = true;
-                    _pacifistUsed = true;
-                    _doubleLynch = false; // peace overrides trouble
-                    SendWithQueue(GetLocaleString("PacifistNoLynch", player.GetName()));
-
-                    //Program.MessagesSent++;
-                    ReplyToCallback(query,
-                        GetLocaleString("ChoiceAccepted"));
-                    return;
-                }
-                else if (qtype == QuestionType.Pacifist && player.PlayerRole == IRole.Pacifist && choice == "peace" && player.HasUsedAbility)
-                    return;
-                #endregion
-
-
-                if (player.CurrentQuestion == null || player.CurrentQuestion.QType != qtype || !player.CurrentQuestion.ValidAnswers.Contains(query.Data))
-                {
-                    return;
-                }
-
-                if (qtype == QuestionType.SpreadSilver && player.PlayerRole == IRole.Blacksmith && player.CurrentQuestion.QType == QuestionType.SpreadSilver)
-                {
-                    if (choice == "yes")
-                    {
-                        player.HasUsedAbility = true;
-                        _silverSpread = true;
-                        SendWithQueue(GetLocaleString("BlacksmithSpreadSilver", player.GetName()));
-                    }
-
-                    ReplyToCallback(query,
-                        GetLocaleString("ChoiceAccepted"));
-                    player.CurrentQuestion = null;
-                    return;
-                }
-
-                if (qtype == QuestionType.Sandman && player.PlayerRole == IRole.Sandman && player.CurrentQuestion.QType == QuestionType.Sandman)
-                {
-                    if (choice == "yes")
-                    {
-                        player.HasUsedAbility = true;
-                        _sandmanSleep = true;
-                        SendWithQueue(GetLocaleString("SandmanSleepAll", player.GetName()));
-                    }
-
-                    ReplyToCallback(query,
-                        GetLocaleString("ChoiceAccepted"));
-                    player.CurrentQuestion = null;
-                    return;
-                }
-
-                if (qtype == QuestionType.Trouble && player.PlayerRole == IRole.Troublemaker && player.CurrentQuestion.QType == QuestionType.Trouble && !player.HasUsedAbility)
-                {
-                    if (choice == "yes")
-                    {
-                        player.HasUsedAbility = true;
-                        _doubleLynch = true;
-                        _pacifistUsed = false; // trouble overrides peace
-                        SendWithQueue(GetLocaleString("TroublemakerDoubleLynch", player.GetName()));
-                    }
-
-                    ReplyToCallback(query, GetLocaleString("ChoiceAccepted"));
-                    player.CurrentQuestion = null;
-                    return;
-                }
-
-                if (choice == "-1")
-                {
-                    if (qtype == QuestionType.Kill2 && player.CurrentQuestion.QType == QuestionType.Kill2)
-                        player.Choice2 = -1;
-                    else if (qtype == player.CurrentQuestion.QType)
-                        player.Choice = -1;
-                    //Program.MessagesSent++;
-                    ReplyToCallback(query,
-                        GetLocaleString("ChoiceAccepted") + $" - {GetLocaleString("Skip")}");
-                    player.CurrentQuestion = null;
-                    return;
-                }
-
-
-                if (qtype == QuestionType.Kill2 && player.CurrentQuestion.QType == QuestionType.Kill2)
-                    player.Choice2 = long.Parse(choice);
-                else if (qtype == player.CurrentQuestion.QType)
-                    player.Choice = long.Parse(choice);
-
-                if (qtype == QuestionType.Lynch && player.PlayerRole == IRole.ClumsyGuy && player.CurrentQuestion.QType == QuestionType.Lynch)
-                {
-                    if (Random.Shared.Next(100) < 50)
-                    {
-                        //pick a random target
-                        var clumsy = ChooseRandomPlayerId(player, false);
-                        if (clumsy == player.Choice) player.ClumsyCorrectLynchCount++;
-                        player.Choice = clumsy;
-                    }
-                    else
-                    {
-                        player.ClumsyCorrectLynchCount++;
-                    }
-                }
-
-                if (choice == "-2" && qtype == QuestionType.Douse && player.PlayerRole == IRole.Arsonist && player.CurrentQuestion.QType == QuestionType.Douse)
-                {
-                    player.Choice = -2;
-                    //Program.MessagesSent++;
-                    ReplyToCallback(query, GetLocaleString("ChoiceAccepted") + $" - {GetLocaleString("Spark")}");
-                    player.CurrentQuestion = null;
-                    return;
-                }
-
-                var target = Players.FirstOrDefault(x => player.CurrentQuestion.QType == QuestionType.Kill2 ? x.Id == player.Choice2 : x.Id == player.Choice);
-
-                if (target == null)
-                {
-                    this.Platform.SendMessageToUser(query.From.Id, new GameMessage(GetLocaleString("NoPlayerName")));
-                    //Send(GetLocaleString("NoPlayerName"), query.From.Id);
-                    return;
-                }
-
-                if (qtype == QuestionType.Kill2 && WolfRoles.Contains(player.PlayerRole) && player.CurrentQuestion.QType == QuestionType.Kill2)
-                {
-                    var others = Players.GetPlayersForRoles(WolfRoles, exceptPlayer: player);
-
-                    foreach (var w in others)
-                    {
-                        this.Platform.SendMessageToUser(w.User, new GameMessage(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName())));
-                        //Send(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName()), w.Id);
-                    }
-                }
-
-                var clearCurrent = true;
-
-                if (qtype == QuestionType.Kill && WolfRoles.Contains(player.PlayerRole) && player.CurrentQuestion.QType == QuestionType.Kill)
-                {
-                    var others = Players.GetPlayersForRoles(WolfRoles, exceptPlayer: player);
-
-                    foreach (var w in others)
-                    {
-                        this.Platform.SendMessageToUser(w.User, new GameMessage(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName())));
-                        //Send(GetLocaleString("WolfVotedKill", player.GetName(), target.GetName()), w.Id);
-                    }
-
-                    if (WolfCubKilled)
-                    {
-                        //need to let them have another menu for second kill
-                        var targets = Players.Where(x => !WolfRoles.Contains(x.PlayerRole) & x.PlayerRole != IRole.SnowWolf & !x.IsDead && x.Id != player.Choice).ToList();
-                        var msg = GetLocaleString("AskEat");
-                        var newqtype = QuestionType.Kill2;
-                        var buttons = targets.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)newqtype}|{x.Id}") }).ToList();
-                        buttons.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Skip"), $"vote|{Program.ClientId}|{Guid}|{(int)newqtype}|-1") });
-                        SendMenu(buttons, player, msg, newqtype);
-                        clearCurrent = false;
-                    }
-                }
-
-                if (qtype == QuestionType.RoleModel && player.PlayerRole == IRole.WildChild && player.CurrentQuestion.QType == QuestionType.RoleModel)
-                {
-                    player.RoleModel = target.Id;
-                    player.Choice = -1;
-                }
-
-                if (qtype == QuestionType.Lover1 && player.PlayerRole == IRole.Cupid && player.CurrentQuestion.QType == QuestionType.Lover1)
-                {
-                    var lover1 = Players.FirstOrDefault(x => x.Id == player.Choice);
-
-                    if (lover1 != null)
-                    {
-                        if (lover1.Id == player.Id)
-                            AddAchievement(player, AchievementsReworked.SelfLoving);
-
-                        lover1.InLove = true;
-                        //send menu for second choice....
-                        var secondChoices = Players.Where(x => !x.IsDead && x.Id != lover1.Id).ToList();
-                        var buttons =
-                            secondChoices.Select(
-                                x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Lover2}|{x.Id}") }).ToList();
-                        player.Choice = 0;
-                        //Program.MessagesSent++;
-                        ReplyToCallback(query,
-                            GetLocaleString("ChoiceAccepted") + " - " + target.Name);
-
-                        SendMenu(buttons, player, GetLocaleString("AskCupid2"), QuestionType.Lover2);
-                    }
-                    return;
-                }
-
-                if (qtype == QuestionType.Lover2 && player.PlayerRole == IRole.Cupid && player.CurrentQuestion.QType == QuestionType.Lover2)
-                {
-                    var lover11 = Players.FirstOrDefault(x => x.InLove);
-                    if (lover11 == null)
-                        return;
-                    lover11.LoverId = player.Choice;
-                    lover11.InLove = true;
-
-                    var id = lover11.Id;
-                    var lover2 = Players.FirstOrDefault(x => x.Id == player.Choice);
-                    if (lover2 == null)
-                        return;
-                    if (lover2.Id == player.Id)
-                        AddAchievement(player, AchievementsReworked.SelfLoving);
-                    lover2.InLove = true;
-                    lover2.LoverId = id;
-                    player.Choice = -1;
-                }
-
-                if (player.PlayerRole == IRole.Doppelgänger && player.CurrentQuestion.QType == QuestionType.RoleModel)
-                {
-                    player.RoleModel = target.Id;
-                    player.Choice = -1;
-                }
-
-                if (qtype == QuestionType.Convert && player.PlayerRole == IRole.Cultist && player.CurrentQuestion.QType == QuestionType.Convert)
-                {
-                    var others =
-                        Players.Where(
-                            x => !x.IsDead && x.PlayerRole == IRole.Cultist && x.Id != player.Id);
-                    foreach (var w in others)
-                    {
-                        this.Platform.SendMessageToUser(w.User, new GameMessage(GetLocaleString("CultistVotedConvert", player.GetName(), target.GetName())));
-                        //Send(GetLocaleString("CultistVotedConvert", player.GetName(), target.GetName()), w.Id);
-                    }
-                }
-
-                if (qtype == QuestionType.Lynch && player.CurrentQuestion.QType == QuestionType.Lynch)
-                {
-                    if (!DbGroup.HasFlag(GroupConfig.EnableSecretLynch))
-                    {
-                        var msg = GetLocaleString("PlayerVotedLynch", player.GetName(), target.GetName());
-                        SendWithQueue(msg);
-                    }
-                    else
-                    {
-                        var msg = GetLocaleString("PlayerVoteCounts", Players.Count(x => !x.IsDead && x.Choice != 0), Players.Count(x => !x.IsDead));
-                        SendWithQueue(msg);
-                    }
-
-                    if (NoOneCastLynch)
-                    {
-                        player.FirstStone++;
-                        NoOneCastLynch = false;
-                    }
-                    //First Stone counter does not reset its value to 0
-                    //else
-                    //    player.FirstStone = 0;
-
-                    if (player.FirstStone == 5)
-                    {
-                        AddAchievement(player, AchievementsReworked.FirstStone);
-                    }
-                }
-
-                //Program.MessagesSent++;
-                ReplyToCallback(query,
-                        GetLocaleString("ChoiceAccepted") + " - " + target.GetName(true));
-
-                if (clearCurrent)
-                    player.CurrentQuestion = null;
-            }
-            catch (Exception e)
-            {
-                //Send(e.Message, query.From.Id);
-                Console.WriteLine($"Error in HandleReply: {e.Message} \n{query.From.FirstName} {query.From.LastName} (@{query.From.Username})\n{query.Data}");
-            }
-        }
-
-        //private Task<Telegram.Bot.Types.Message> Send(string message, long id = 0, bool clearKeyboard = false, InlineKeyboardMarkup menu = null, bool notify = false, bool preview = false)
-        //{
-        //    if (id == 0)
-        //        id = this.Channel.Id;
-
-        //    return Program.Send(message, id, clearKeyboard, menu, game: this, notify: notify, preview: preview);
-        //}
-
-        private void SendGif(string text, string image, long id = 0)
-        {
-            //Program.MessagesSent++;
-            if (id == 0)
-                id = ChatId;
-            //Log.WriteLine($"{id} -> {image} {text}");
-
-            if (!String.IsNullOrWhiteSpace(image))
-#if RELEASE
-                Program.Bot.SendDocumentAsync(chatId: id, document: new InputFileId(image), caption: text);
-#else
-                Send($"<a href='{GifPrefix}{image}.mp4'>\u200C</a>{text}", id, preview: true);
-#endif
-            else
-                Send(text, id, preview: false);
-        }
-
-        private void SendWithQueue(string text, string gif = null, bool requestPM = false)
-        {
-            _messageQueue.Enqueue(new Message(text, gif, requestPM));
+            _messageQueue.Enqueue(new Message(text, gif));
         }
 
         private void SendWithQueue(Message m)
@@ -1266,60 +908,64 @@ namespace Werewolf_Node
             _messageQueue.Enqueue(m);
         }
 
-
-        //TODO move the message queue elsewhere
+        //TODO move the message queue elsewhere and make use of existing IMessage objects?
         class Message
         {
             public string Msg { get; }
             public string GifId { get; }
 
-            public bool RequestPM { get; }
             public bool PlayerList { get; set; }
             public bool Joining { get; set; } = false;
             public bool Notify { get; set; }
 
-            public Message(string msg, string gifid = null, bool requestPM = false, bool notify = false)
+            public Message(string msg, string gifid = null, bool notify = false)
             {
                 Msg = msg;
                 GifId = gifid;
-                RequestPM = requestPM;
                 Notify = notify;
             }
         }
 
         private readonly Queue<Message> _messageQueue = new Queue<Message>();
-        private bool _requestPlayerListUpdate = false;
-        private void GroupQueue()
+        private Boolean _requestPlayerListUpdate = false;
+
+        private async Task GroupQueue()
         {
             try
             {
-                string final;
+                String final;
+
                 while (MessageQueueing)
                 {
                     if (_requestPlayerListUpdate)
                     {
-                        SendPlayerList(true);
+                        await SendPlayerList();
                         _requestPlayerListUpdate = false;
                     }
+
                     final = "";
-                    bool requestPM = false;
                     bool byteMax = false;
                     bool pList = false;
                     var i = 0;
+
                     while (_messageQueue.Count > 0 && !byteMax)
                     {
                         i++;
                         var m = _messageQueue.Peek();
-                        if (m == null) continue;
+
+                        if (m == null)
+                            continue;
 
                         if (m.Joining)
                         {
                             _messageQueue.Dequeue();
-                            if (_playerListId == 0)
+
+                            if (this.PlayerListMessage == null)
                             {
                                 try
                                 {
-                                    _playerListId = Send(m.Msg).Result.MessageId;
+                                    // _playerListId = Send(m.Msg).Result.MessageId;
+                                    this.PlayerListMessage = await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(m.Msg));
                                 }
                                 catch
                                 {
@@ -1327,24 +973,35 @@ namespace Werewolf_Node
                                 }
                             }
                             else
-                                Program.Bot.EditMessageTextAsync(chatId: ChatId, messageId: _playerListId, text: m.Msg, parseMode: ParseMode.Html, disableWebPagePreview: true);
+                            {
+                                this.PlayerListMessage.Text = m.Msg;
+
+                                await this.Platform.ModifyMessage(this.Channel, this.PlayerListMessage);
+
+                                //Program.Bot.EditMessageTextAsync(chatId: ChatId, messageId: _playerListId, text: m.Msg, parseMode: ParseMode.Html, disableWebPagePreview: true);
+                            }
+
                             continue;
                         }
 
                         if (!String.IsNullOrEmpty(m.GifId))
                         {
                             if (!String.IsNullOrEmpty(final))
-                                Send(final);
-                            Thread.Sleep(1000);
+                                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(final));
+
+                            await Task.Delay(1000);
 
                             _messageQueue.Dequeue();
-                            SendGif(m.Msg, m.GifId);
-                            Thread.Sleep(1000);
+
+                            await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(m.Msg) { ImageUrl = m.GifId, ShowPreview = false });
+
+                            await Task.Delay(1000);
                             final = "";
                         }
                         else
                         {
                             var temp = final + m.Msg + Environment.NewLine + Environment.NewLine;
+
                             if ((Encoding.UTF8.GetByteCount(temp) > 512 && i > 1))
                             {
                                 byteMax = true; //break and send
@@ -1352,86 +1009,115 @@ namespace Werewolf_Node
                             else
                             {
                                 _messageQueue.Dequeue(); //remove the message, we are sending it.
+
                                 final += m.Msg + Environment.NewLine + Environment.NewLine;
-                                if (m.RequestPM)
-                                    requestPM = true;
+
                                 if (m.PlayerList)
                                     pList = true;
                             }
 
                         }
                     }
+
                     if (!String.IsNullOrEmpty(final))
                     {
-                        if (requestPM)
+
+                        if (pList)
                         {
-                            Send(final, 0, false, _requestPMButton);
+                            try
+                            {
+                                // var result = Send(final).Result;
+                                this.PlayerListMessage = await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(final));
+                            }
+                            catch
+                            {
+                                PlayerListMessage = null;
+                            }
+                        }
+                        else if (this.State == GameState.Joining)
+                        {
+                            this.JoinMessages.Add(await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(final)
+                            {
+                                Actions = [JoinButton]
+                            }));
+                            //Send(final, notify: true, preview: true);
                         }
                         else
                         {
-                            if (pList)
-                            {
-                                try
-                                {
-                                    var result = Send(final).Result;
-                                    _playerListId = result.MessageId;
-                                }
-                                catch
-                                {
-                                    _playerListId = 0;
-                                }
-                            }
-                            else
-                                Send(final, notify: true, preview: true);
+                            this.JoinMessages.Add(await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(final)));
                         }
-
                     }
-                    Thread.Sleep(4000);
 
+                    await Task.Delay(4000);
                 }
+
                 //do one last send
                 final = "";
+
                 while (_messageQueue.Count > 0)
                 {
                     var m = _messageQueue.Dequeue();
-                    if (m == null) continue;
+
+                    if (m == null)
+                        continue;
+
                     if (m.GifId != null)
                     {
                         if (!String.IsNullOrEmpty(final))
-                            Send(final);
-                        Thread.Sleep(500);
-                        SendGif(m.Msg, m.GifId);
-                        Thread.Sleep(500);
+                        {
+                            // Send(final);
+                            await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(final));
+                        }
+
+                        await Task.Delay(500);
+
+                        await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(m.Msg) { ImageUrl = m.GifId, ShowPreview = false });
+                        //SendGif(m.Msg, m.GifId);
+
+                        await Task.Delay(500);
                         final = "";
                     }
                     else
                     {
                         final += m.Msg + Environment.NewLine;
                     }
-
                 }
+
                 if (!String.IsNullOrEmpty(final))
-                    Send(final, preview: true);
+                {
+                    await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(final));
+                    //{
+                    //    DisableWebPagePreview = false
+                    //});
+                    //Send(final, preview: true);
+                }
+
             }
             catch (Exception e)
             {
-                LogAllExceptions(e);
+                await LogAllExceptions(e);
             }
         }
 
-        private void SendPlayerList(bool joining = false)
+        private async Task SendPlayerList()
         {
-            if (!_playerListChanged && (!ShufflePlayerList || joining)) return;
-            if (Players == null) return;
+            if (!_playerListChanged && (!ShufflePlayerList || this.State == GameState.Joining))
+                return;
+
+            if (Players == null)
+                return;
+
             try
             {
-                new Thread(() =>
+                Task.Run(async () =>
                 {
                     try
                     {
                         var players = new List<IPlayer>(Players);
+
                         var msg = "";
-                        if (joining)
+
+                        if (this.State == GameState.Joining)
                         {
                             msg = $"#players: {players.Count}\n" +
                             players.Aggregate("", (current, p) => current + ($"{p.GetName()}\n"));
@@ -1439,23 +1125,23 @@ namespace Werewolf_Node
                         else
                         {
                             LastPlayersOutput = DateTime.Now;
-                            msg =
-                                $"{GetLocaleString("PlayersAlive")}: {players.Count(x => !x.IsDead)}/{players.Count}\n";
-                            var loveEmojiList = new List<string> { "❤️", "🧡", "💛", "💚", "💙", "💜", "🤎" };
-                            var loveEmoji = GameBalancing.IsDateAnywhere(14, 2, 2021) ? loveEmojiList[Program.R.Next(0, loveEmojiList.Count)] : "❤️";
+                            msg = $"{this.GetLocaleString("PlayersAlive")}: {players.Count(x => !x.IsDead)}/{players.Count}\n";
+                            var loveEmojiList = new List<String> { "❤️", "🧡", "💛", "💚", "💙", "💜", "🤎" };
+                            var loveEmoji = GameBalancing.IsDateAnywhere(14, 2, 2021) ? loveEmojiList[Random.Shared.Next(0, loveEmojiList.Count)] : "❤️";
+
                             if (ShufflePlayerList)
                             {
                                 msg += players.Where(x => x.IsDead).OrderBy(x => x.TimeDied)
                                     .Aggregate("",
                                         (current, p) =>
                                             current +
-                                            p.GetName(dead: true) + ": " + (p.Fled ? GetLocaleString("RanAway") : GetLocaleString("Dead")) + (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? " - " + GetDescription(p.PlayerRole) + (p.InLove ? loveEmoji : "") : "") + "\n");
+                                            p.GetName(dead: true) + ": " + (p.Fled ? this.GetLocaleString("RanAway") : this.GetLocaleString("Dead")) + (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? " - " + GetDescription(p.PlayerRole) + (p.InLove ? loveEmoji : "") : "") + "\n");
 
-                                msg += players.Where(x => !x.IsDead).OrderBy(x => Program.R.Next())
+                                msg += players.Where(x => !x.IsDead).OrderBy(x => Random.Shared.Next())
                                     .Aggregate("",
                                         (current, p) =>
                                             current +
-                                            p.GetName() + ": " + GetLocaleString("Alive") + "\n");
+                                            p.GetName() + ": " + this.GetLocaleString("Alive") + "\n");
                             }
                             else
                             {
@@ -1465,46 +1151,44 @@ namespace Werewolf_Node
                                        .Aggregate("",
                                            (current, p) =>
                                                current +
-                                               ($"{p.GetName(dead: p.IsDead)}: {(p.IsDead ? ((p.Fled ? GetLocaleString("RanAway") : GetLocaleString("Dead")) + (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? " - " + GetDescription(p.PlayerRole) + (p.InLove ? "❤️" : "") : "")) : GetLocaleString("Alive"))}\n"));
+                                               ($"{p.GetName(dead: p.IsDead)}: {(p.IsDead ? ((p.Fled ? this.GetLocaleString("RanAway") : this.GetLocaleString("Dead")) + (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? " - " + GetDescription(p.PlayerRole) + (p.InLove ? "❤️" : "") : "")) : this.GetLocaleString("Alive"))}\n"));
                                 //{(p.HasUsedAbility & !p.IsDead && new[] { IRole.Prince, IRole.Mayor, IRole.Gunner, IRole.Blacksmith }.Contains(p.PlayerRole) ? " - " + GetDescription(p.PlayerRole) : "")}  //OLD CODE SHOWING KNOWN ROLES
                             }
                         }
                         _playerListChanged = false;
-                        SendWithQueue(new Message(msg) { PlayerList = true, Joining = joining });
+                        SendWithQueue(new Message(msg) { PlayerList = true, Joining = this.State == GameState.Joining });
                     }
                     catch (Exception exc)
                     {
-                        LogException(exc);
+                        await LogException(exc);
                     }
-
-                }).Start();
+                });
             }
             catch (Exception ex)
             {
-                LogAllExceptions(ex);
+                await LogAllExceptions(ex);
             }
         }
 
-        public void OutputPlayers()
+        public async Task ShowJoinButton(ICallbackSource source)
         {
-            if (!((DateTime.Now - LastPlayersOutput).TotalSeconds > (10))) return;
-            LastPlayersOutput = DateTime.Now;
-            try
-            {
-                Program.Bot.SendTextMessageAsync(chatId: ChatId, text: GetLocaleString(_playerListId != 0 ? "LatestList" : "UnableToGetList"), parseMode: ParseMode.Html, replyToMessageId: _playerListId);
-            }
-            catch { }
-        }
+            if (this.State != GameState.Joining)
+                return;
 
-        public async void ShowJoinButton()
-        {
-            if (!IsJoining) return;
-            if (!((DateTime.Now - LastJoinButtonShowed).TotalSeconds > (15))) return;
-            LastJoinButtonShowed = DateTime.Now;
+            if (!((DateTime.Now - this.LastJoinButtonShowed).TotalSeconds > (15)))
+                return;
+
+            this.LastJoinButtonShowed = DateTime.Now;
+
             try
             {
-                var r = await Program.Bot.SendTextMessageAsync(chatId: ChatId, text: GetLocaleString("JoinByButton"), parseMode: ParseMode.Html, replyMarkup: _joinButton);
-                _joinButtons.Add(r.MessageId);
+                var message = await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(this.GetLocaleString("JoinByButton"), TextMode.Html)
+                {
+                    Actions = [JoinButton],
+                    ReplySource = source
+                });
+
+                this.JoinMessages.Add(message);
             }
             catch
             {
@@ -1515,34 +1199,37 @@ namespace Werewolf_Node
         #endregion
 
         #region Roles
-        string GetDescription(IRole en)
+        public string GetDescription(IRole en)
         {
-            return GetLocaleString(en.ToString()).ToBold();
+            return this.GetLocaleString(en.ToString()).ToBold(TextMode.Markdown);
         }
 
-        private void AssignRoles()
+        private async Task<Boolean> AssignRoles()
         {
             try
             {
                 var roleflags = (IRole)(DbGroup.RoleFlags ?? 0);
-                var rolesToAssign = GameBalancing.Balance(roleflags, Players.Count, GameMode == Shared.GameMode.Chaos, BurningOverkill, out PossibleRoles);
+
+                var rolesToAssign = GameBalancing.Balance(roleflags, Players.Count, GameMode == Shared.GameMode.Chaos, BurningOverkill, out var possibleRoles);
+                this.PossibleRoles = possibleRoles;
 
                 //shuffle things
-                Players.Shuffle();
-                Players.Shuffle();
-                Players.Shuffle();
-                Players.Shuffle();
-                Players.Shuffle();
-                rolesToAssign.Shuffle();
-                rolesToAssign.Shuffle();
-
+                Players.ShuffleList();
+                Players.ShuffleList();
+                Players.ShuffleList();
+                Players.ShuffleList();
+                Players.ShuffleList();
+                rolesToAssign.ShuffleList();
+                rolesToAssign.ShuffleList();
 
                 // special roles for events
                 // valentines this time
-                if (GameBalancing.IsDateAnywhere(14, 02, 2021) && !rolesToAssign.Any(x => x == IRole.Cupid))
+                if (GameBalancing.IsDateAnywhere(14, 02) && !rolesToAssign.Any(x => x == IRole.Cupid))
                 {
                     var toReplace = rolesToAssign.FindIndex(x => x == IRole.Villager || x == IRole.Mason);
-                    if (toReplace != -1) rolesToAssign[toReplace] = IRole.Cupid;
+
+                    if (toReplace != -1)
+                        rolesToAssign[toReplace] = IRole.Cupid;
                 }
 
 
@@ -1550,22 +1237,31 @@ namespace Werewolf_Node
                 //force roles for testing
                 IRole[] requiredRoles = new IRole[]
                 {
-                    IRole.Chef,
-                    IRole.Wolf,
-                    IRole.Harlot
+                    //IRole.Wolf,
+                    //IRole.Oracle
+                    //IRole.Chef,
+                    //IRole.Harlot
+                    //IRole.Villager,
                 };
-                int requiredCount = requiredRoles.Length;
 
-                for (int i = 0; i < rolesToAssign.Count; i++)
+                if (requiredRoles.Length != 0)
                 {
-                    if (i < requiredCount)
-                        rolesToAssign[i] = requiredRoles[i];
-                    else
-                        rolesToAssign[i] = IRole.Villager;
-                }
+                    if (Players.Any(o => o.User is BotUser)) // Move the players to the front to give them the testing roles
+                        Players.Sort((a, b) => (a.User is BotUser).CompareTo(b.User is BotUser));
 
-                SendWithQueue("<b>DEBUG MODE!</b>\nAssigned roles:\n" + 
-                    string.Join("\n", Enumerable.Range(0, Players.Count).Select(i => $"{Players[i].GetName()}: {rolesToAssign[i]}")));
+                    int requiredCount = requiredRoles.Length;
+
+                    for (int i = 0; i < rolesToAssign.Count; i++)
+                    {
+                        if (i < requiredCount)
+                            rolesToAssign[i] = requiredRoles[i];
+                        else
+                            rolesToAssign[i] = IRole.Villager;
+                    }
+
+                    //SendWithQueue("<b>DEBUG MODE!</b>\nAssigned roles:\n" +
+                    //    string.Join("\n", Enumerable.Range(0, Players.Count).Select(i => $"{Players[i].GetName()}: {rolesToAssign[i]}")));
+                }
 #endif
 
                 //assign the roles 
@@ -1574,14 +1270,14 @@ namespace Werewolf_Node
                     Players[i].PlayerRole = rolesToAssign[i];
                 }
 
-                SetRoleAttributes();
+                //SetRoleAttributes();
 
                 //shuffle again
                 for (var i = 0; i < 10; i++)
                 {
                     try
                     {
-                        Players.Shuffle();
+                        Players.ShuffleList();
                     }
                     catch
                     {
@@ -1594,97 +1290,102 @@ namespace Werewolf_Node
                     p.CultLeader = p.PlayerRole == IRole.Cultist;
                 }
 
+                return true;
             }
             catch (Exception ex)
             {
-                Send($"Error while assigning roles: {ex.Message}\nPlease start a new game");
-                LogException(ex);
-                Thread.Sleep(1000);
+                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage($"Error while assigning roles: {ex.Message}\nPlease start a new game"));
+                //Send($"Error while assigning roles: {ex.Message}\nPlease start a new game");
+                await LogException(ex);
+                await Task.Delay(1000);
                 Node.RemoveGame(this);
+
+                return false;
             }
         }
 
-        private void SetRoleAttributes()
-        {
-            foreach (var p in Players)
-            {
-                SetTeam(p);
-            }
-        }
+        //private void SetRoleAttributes()
+        //{
+        //    foreach (var p in Players)
+        //    {
+        //        SetTeam(p);
+        //    }
+        //}
 
-        private static void SetTeam(IPlayer p)
-        {
-            switch (p.PlayerRole)
-            {
-                case IRole.Villager:
-                case IRole.Cursed:
-                case IRole.Drunk:
-                case IRole.Beholder:
-                case IRole.ApprenticeSeer:
-                case IRole.Traitor:
-                case IRole.Mason:
-                case IRole.Hunter:
-                case IRole.Mayor:
-                case IRole.ClumsyGuy:
-                case IRole.Prince:
-                case IRole.WolfMan:
-                case IRole.Pacifist:
-                case IRole.WiseElder:
-                case IRole.Blacksmith:
-                case IRole.Troublemaker:
-                case IRole.Fool:
-                case IRole.Harlot:
-                case IRole.CultistHunter:
-                case IRole.Seer:
-                case IRole.GuardianAngel:
-                case IRole.WildChild:
-                case IRole.Cupid:
-                case IRole.Sandman:
-                case IRole.Oracle:
-                case IRole.Chemist:
-                case IRole.Detective:
-                case IRole.Gunner:
-                case IRole.Spumpkin:
-                case IRole.Augur:
-                case IRole.GraveDigger:
-                case IRole.Chef:
-                case IRole.Barkeep:
-                    p.Team = ITeam.Village;
-                    break;
-                case IRole.Doppelgänger:
-                case IRole.Thief:
-                    p.Team = ITeam.Thief;
-                    break;
-                case IRole.Sorcerer:
-                case IRole.AlphaWolf:
-                case IRole.WolfCub:
-                case IRole.Wolf:
-                case IRole.Lycan:
-                case IRole.SnowWolf:
-                    p.Team = ITeam.Wolf;
-                    break;
-                case IRole.Tanner:
-                    p.Team = ITeam.Tanner;
-                    break;
-                case IRole.Cultist:
-                    p.Team = ITeam.Cult;
-                    break;
-                case IRole.SerialKiller:
-                    p.Team = ITeam.SerialKiller;
-                    break;
-                case IRole.Arsonist:
-                    p.Team = ITeam.Arsonist;
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
-        }
+        //private static void SetTeam(IPlayer p)
+        //{
+        //    switch (p.PlayerRole)
+        //    {
+        //        case IRole.Villager:
+        //        case IRole.Cursed:
+        //        case IRole.Drunk:
+        //        case IRole.Beholder:
+        //        case IRole.ApprenticeSeer:
+        //        case IRole.Traitor:
+        //        case IRole.Mason:
+        //        case IRole.Hunter:
+        //        case IRole.Mayor:
+        //        case IRole.ClumsyGuy:
+        //        case IRole.Prince:
+        //        case IRole.WolfMan:
+        //        case IRole.Pacifist:
+        //        case IRole.WiseElder:
+        //        case IRole.Blacksmith:
+        //        case IRole.Troublemaker:
+        //        case IRole.Fool:
+        //        case IRole.Harlot:
+        //        case IRole.CultistHunter:
+        //        case IRole.Seer:
+        //        case IRole.GuardianAngel:
+        //        case IRole.WildChild:
+        //        case IRole.Cupid:
+        //        case IRole.Sandman:
+        //        case IRole.Oracle:
+        //        case IRole.Chemist:
+        //        case IRole.Detective:
+        //        case IRole.Gunner:
+        //        case IRole.Spumpkin:
+        //        case IRole.Augur:
+        //        case IRole.GraveDigger:
+        //        case IRole.Chef:
+        //        case IRole.Barkeep:
+        //            p.Team = Team.Village;
+        //            break;
+        //        case IRole.Doppelgänger:
+        //        case IRole.Thief:
+        //            p.Team = Team.Thief;
+        //            break;
+        //        case IRole.Sorcerer:
+        //        case IRole.AlphaWolf:
+        //        case IRole.WolfCub:
+        //        case IRole.Wolf:
+        //        case IRole.Lycan:
+        //        case IRole.SnowWolf:
+        //            p.Team = Team.Wolf;
+        //            break;
+        //        case IRole.Tanner:
+        //            p.Team = Team.Tanner;
+        //            break;
+        //        case IRole.Cultist:
+        //            p.Team = Team.Cult;
+        //            break;
+        //        case IRole.SerialKiller:
+        //            p.Team = Team.SerialKiller;
+        //            break;
+        //        case IRole.Arsonist:
+        //            p.Team = Team.Arsonist;
+        //            break;
+        //        default:
+        //            throw new ArgumentOutOfRangeException();
+        //    }
+        //}
 
-        private void NotifyRoles()
+        private async Task NotifyRoles()
         {
-            if (Players == null) return; //how the hell?
+            if (this.Players == null)
+                return; //how the hell?
 
-            if (ChatId == -1001341772435) //publish roles in alpha testing group
+            if (this.Channel.Id == -1001341772435) //publish roles in alpha testing group
             {
                 SendWithQueue(string.Join("\n", Players.Select(x => x.Name + ": " + x.PlayerRole.ToString())));
             }
@@ -1692,29 +1393,40 @@ namespace Werewolf_Node
             //notify each player
             foreach (var p in Players.ToList())
             {
-                if (p?.PlayerRole == null) continue;
-                var msg = GetRoleInfo(p.PlayerRole);
+                if (p?.PlayerRole == null)
+                    continue;
+
+                var msg = await GetRoleInfo(p.PlayerRole);
+
                 try
                 {
-                    // ReSharper disable once UnusedVariable
-                    var result = Program.Send(msg, p.Id, true).Result;
+                    // TODO: Remove the custom telegram keyboard. Where is it set however?
+                    //this.Platform.SendMessageToUser(p.User, new TelegramMessage(msg)
+                    //{
+                    //    ReplyMarkup = new ReplyKeyboardRemove()
+                    //});
+
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(msg));
+
+                    //var result = Program.Send(msg, p.Id, true).Result;
 
                     if (p.PlayerRole == IRole.Spumpkin)
-                        AddAchievement(p, AchievementsReworked.TodaysSpecial);
+                        await AddAchievement(p, AchievementsReworked.TodaysSpecial);
                 }
                 catch (AggregateException ae)
                 {
-                    LogException(ae);
+                    await LogException(ae);
                 }
                 catch (Exception e)
                 {
-                    LogAllExceptions(e);
+                    await LogAllExceptions(e);
                 }
+
                 Thread.Sleep(50);
             }
         }
 
-        private string GetRoleInfo(IRole role)
+        private async Task<String> GetRoleInfo(IRole role)
         {
             try
             {
@@ -1722,133 +1434,150 @@ namespace Werewolf_Node
                 switch (role)
                 {
                     case IRole.Fool:
-                        return GetLocaleString("RoleInfoSeer");
+                        return this.GetLocaleString("RoleInfoSeer");
                     case IRole.Beholder:
-                        msg = GetLocaleString("RoleInfoBeholder");
+                        msg = this.GetLocaleString("RoleInfoBeholder");
                         var seer = Players?.FirstOrDefault(x => x.PlayerRole == IRole.Seer && !x.IsDead);
                         if (seer != null)
-                            msg += GetLocaleString("BeholderSeer", $"{seer.GetName()}");
+                            msg += this.GetLocaleString("BeholderSeer", $"{seer.GetName()}");
                         else
-                            msg += "  " + GetLocaleString("NoSeer");
+                            msg += "  " + this.GetLocaleString("NoSeer");
                         return msg;
                     case IRole.Mason:
-                        msg = GetLocaleString("RoleInfoMason");
+                        msg = this.GetLocaleString("RoleInfoMason");
                         if (Players?.Count(x => x?.PlayerRole == IRole.Mason && !x.IsDead) > 1)
                         {
-                            msg += " " + GetLocaleString("MasonTeam", Players.Where(x => x.PlayerRole == IRole.Mason && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next)).Trim();
+                            msg += " " + this.GetLocaleString("MasonTeam", Players.Where(x => x.PlayerRole == IRole.Mason && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next)).Trim();
                         }
                         return msg;
                     case IRole.Doppelgänger:
-                        return GetLocaleString("RoleInfoDoppelganger");
+                        return this.GetLocaleString("RoleInfoDoppelganger");
                     case IRole.Thief:
                         if (ThiefFull)
-                            return GetLocaleString("RoleInfoThiefFull");
+                            return this.GetLocaleString("RoleInfoThiefFull");
                         else
-                            return GetLocaleString("RoleInfoThief");
+                            return this.GetLocaleString("RoleInfoThief");
                     case IRole.Wolf:
                     case IRole.WolfCub:
                     case IRole.AlphaWolf:
                     case IRole.Lycan:
                     case IRole.SnowWolf:
-                        msg = GetLocaleString($"RoleInfo{role}");
-                        var wolves = Players?.Where(x => !x.IsDead && (WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf));
+                        msg = this.GetLocaleString($"RoleInfo{role}");
+                        var wolves = Players?.Where(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf));
                         if (wolves?.Count() > 1)
                         {
                             if (wolves.Any(x => x.PlayerRole == IRole.SnowWolf))
                             {
-                                msg += " " + GetLocaleString("WolfPackSnowList",
-                                    wolves.Where(x => WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
+                                msg += " " + this.GetLocaleString("WolfPackSnowList",
+                                    wolves.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
                                     wolves.First(x => x.PlayerRole == IRole.SnowWolf).GetName());
                             }
                             else
                             {
-                                msg += " " + GetLocaleString("WolfPackList",
+                                msg += " " + this.GetLocaleString("WolfPackList",
                                     wolves.Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
                             }
                         }
                         return msg;
                     case IRole.Cultist:
-                        msg = GetLocaleString("RoleInfoCultist");
+                        msg = this.GetLocaleString("RoleInfoCultist");
                         if (Players?.Count(x => x.PlayerRole == IRole.Cultist && !x.IsDead) > 1)
                         {
-                            msg += " " + GetLocaleString("CultistsList",
+                            msg += " " + this.GetLocaleString("CultistsList",
                                 Players?.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
                         }
                         return msg;
                     default:
-                        return GetLocaleString($"RoleInfo{role}");
+                        return this.GetLocaleString($"RoleInfo{role}");
                 }
             }
             catch (Exception e)
             {
-                Send("Error in get role info: \n" + e.Message + "\n" + e.StackTrace, Program.ErrorGroup);
+                await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage("Error in get role info: \n" + e.Message + "\n" + e.StackTrace));
+                //Send("Error in get role info: \n" + e.Message + "\n" + e.StackTrace, Program.ErrorGroup);
             }
+
             return "";
         }
 
-        public void CheckRoleChanges(bool checkbitten = false)
+        public async Task CheckRoleChanges(bool checkbitten = false)
         {
-            if (Players == null) return;
+            if (this.Players == null)
+                return;
+
             //check Apprentice Seer
-            var aps = Players?.FirstOrDefault(x => x.PlayerRole == IRole.ApprenticeSeer & !x.IsDead);
+            var aps = this.Players?.FirstOrDefault(x => x.PlayerRole == IRole.ApprenticeSeer & !x.IsDead);
+
             if (aps != null && (!checkbitten || !aps.Bitten))
             {
                 //check if seer is alive
-                if (!Players.Any(x => x.PlayerRole == IRole.Seer & !x.IsDead))
+                if (!this.Players.Any(x => x.PlayerRole == IRole.Seer & !x.IsDead))
                 {
                     //get the dead seer
-                    var ds = Players.FirstOrDefault(x => x.PlayerRole == IRole.Seer && x.IsDead);
+                    var ds = this.Players.FirstOrDefault(x => x.PlayerRole == IRole.Seer && x.IsDead);
 
                     //seer is dead, promote app seer
-                    Transform(aps, IRole.Seer, TransformationMethod.ApprenticeSeer, roleModel: ds);
+                    await this.Transform(aps, IRole.Seer, TransformationMethod.ApprenticeSeer, roleModel: ds);
                 }
             }
 
-            CheckWildChild(checkbitten);
-            CheckDoppelganger(checkbitten);
+            await CheckWildChild(checkbitten);
+            await CheckDoppelganger(checkbitten);
 
-            var wolves = Players.GetPlayersForRoles(WolfRoles.Concat(new[] { IRole.SnowWolf }).ToArray());
+            var wolves = Players.GetPlayersForRoles(RoleHelper.WolfRoles.Concat(new[] { IRole.SnowWolf }).ToArray());
+
             if (wolves.Count() >= 7)
             {
                 foreach (var w in wolves)
                 {
-                    AddAchievement(w, AchievementsReworked.PackHunter);
+                    await AddAchievement(w, AchievementsReworked.PackHunter);
                 }
             }
 
             var seers = Players.GetPlayersForRoles(new[] { IRole.Seer });
+
             if (seers.Count() > 1)
             {
                 foreach (var s in seers)
-                    AddAchievement(s, AchievementsReworked.DoubleVision);
+                    await AddAchievement(s, AchievementsReworked.DoubleVision);
             }
         }
 
-        private void ValidateSpecialRoleChoices()
+        private async Task ValidateSpecialRoleChoices()
         {
             if (GameDay != 1) return;
+
             //Wild Child
             var wc = Players.GetPlayerForRole(IRole.WildChild);
+
             if (wc != null && wc.RoleModel == 0)
             {
-                var choiceid = ChooseRandomPlayerId(wc);
-                var choice = Players.FirstOrDefault(x => x.Id == choiceid);
+                var choiceid = await ChooseRandomPlayerId(wc);
+                var choice = Players.FirstOrDefault(x => x.PlatformId == choiceid);
+
                 if (choice != null)
                 {
-                    wc.RoleModel = choice.Id;
-                    Send(GetLocaleString("RoleModelChosen", choice.GetName()), wc.Id);
+                    wc.RoleModel = choice.PlatformId;
+
+                    await wc.Platform.SendMessageToUser(wc.User, new GameMessage(this.GetLocaleString("RoleModelChosen", choice.GetName())));
+
+                    //Send(GetLocaleString("RoleModelChosen", choice.GetName()), wc.Id);
                 }
             }
 
             var dg = Players.FirstOrDefault(x => x.PlayerRole == IRole.Doppelgänger);
+
             if (dg != null && dg.RoleModel == 0)
             {
-                var choiceid = ChooseRandomPlayerId(dg);
-                var choice = Players.FirstOrDefault(x => x.Id == choiceid);
+                var choiceid = await ChooseRandomPlayerId(dg);
+                var choice = Players.FirstOrDefault(x => x.PlatformId == choiceid);
+
                 if (choice != null)
                 {
-                    dg.RoleModel = choice.Id;
-                    Send(GetLocaleString("RoleModelChosen", choice.GetName()), dg.Id);
+                    dg.RoleModel = choice.PlatformId;
+
+                    await dg.Platform.SendMessageToUser(dg.User, new GameMessage(this.GetLocaleString("RoleModelChosen", choice.GetName())));
+                    //Send(GetLocaleString("RoleModelChosen", choice.GetName()), dg.Id);
                 }
             }
 
@@ -1856,11 +1585,11 @@ namespace Werewolf_Node
             if (Players.Any(x => x.PlayerRole == IRole.Cupid))
             {
                 //CreateLovers();, will already be called in NotifyLovers
-                NotifyLovers();
+                await NotifyLovers();
             }
         }
 
-        private void CreateLovers()
+        private async Task CreateLovers()
         {
             //REDO
             //how many lovers do we have?
@@ -1868,38 +1597,38 @@ namespace Werewolf_Node
             Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine($"{count} Lovers found");
             Console.ForegroundColor = ConsoleColor.Gray;
+
             if (count == 2)
-            {
                 return;
-            }
+
             if (count > 2) //how?!?
             {
                 var lovers = Players.Where(x => x.InLove).ToList(); //to list, we have broken off
-                var l1 = Players.FirstOrDefault(x => x.Id == lovers[0].Id);
-                var l2 = Players.FirstOrDefault(x => x.Id == lovers[1].Id);
+                var l1 = Players.FirstOrDefault(x => x.PlatformId == lovers[0].PlatformId);
+                var l2 = Players.FirstOrDefault(x => x.PlatformId == lovers[1].PlatformId);
                 if (l1 == null || l2 == null)
                 {
                     //WTF IS GOING ON HERE?!
                     if (l1 != null)
-                        AddLover(l1);
+                        await AddLover(l1);
                     if (l2 != null)
-                        AddLover(l2);
+                        await AddLover(l2);
                     //if both are null..
                     if (l1 == null && l2 == null)
                     {
                         //so lost....
-                        l1 = AddLover();
-                        l2 = AddLover(l1);
+                        l1 = await AddLover();
+                        l2 = await AddLover(l1);
                     }
                 }
                 if (l1 != null && l2 != null)
                 {
-                    l1.LoverId = l2.Id;
-                    l2.LoverId = l1.Id;
+                    l1.LoverId = l2.PlatformId;
+                    l2.LoverId = l1.PlatformId;
                 }
                 foreach (var p in lovers.Skip(2))
                 {
-                    var foreverAlone = Players.FirstOrDefault(x => x.Id == p.Id);
+                    var foreverAlone = Players.FirstOrDefault(x => x.PlatformId == p.PlatformId);
                     if (foreverAlone != null)
                     {
                         foreverAlone.InLove = false;
@@ -1910,11 +1639,13 @@ namespace Werewolf_Node
                 Console.WriteLine($"Step 1: {Players.Count(x => x.InLove)} Lovers found");
                 Console.ForegroundColor = ConsoleColor.Gray;
             }
+
             if (count < 2)
             {
                 //ok, missing lovers.
-                var exist = Players.FirstOrDefault(x => x.InLove) ?? AddLover();
-                AddLover(exist);
+                var exist = Players.FirstOrDefault(x => x.InLove) ?? await AddLover();
+                await AddLover(exist);
+
                 Console.ForegroundColor = ConsoleColor.Magenta;
                 Console.WriteLine($"Step 2: {Players.Count(x => x.InLove)} Lovers found");
                 Console.ForegroundColor = ConsoleColor.Gray;
@@ -1939,33 +1670,36 @@ namespace Werewolf_Node
             //}
         }
 
-        private void NotifyLovers()
+        private async Task NotifyLovers()
         {
             var loversNotify = Players.Where(x => x.InLove).ToList();
+
             if (loversNotify.Count != 2)
             {
-                CreateLovers();
+                await CreateLovers();
                 loversNotify = Players.Where(x => x.InLove).ToList();
             }
 
             foreach (var lover in loversNotify)
             {
                 if (lover.SpeedDating)
-                    AddAchievement(lover, AchievementsReworked.OnlineDating);
+                    await AddAchievement(lover, AchievementsReworked.OnlineDating);
                 if (lover.PlayerRole == IRole.Doppelgänger && lover.RoleModel == lover.LoverId)
-                    AddAchievement(lover, AchievementsReworked.DeepLove);
+                    await AddAchievement(lover, AchievementsReworked.DeepLove);
                 if (loversNotify.Any(x => x.PlayerRole == IRole.Seer) && loversNotify.Any(x => x.PlayerRole == IRole.Sorcerer))
-                    AddAchievement(lover, AchievementsReworked.SeeingBetweenTeams);
+                    await AddAchievement(lover, AchievementsReworked.SeeingBetweenTeams);
             }
 
-            Send(GetLocaleString("CupidChosen", loversNotify[0].GetName()), loversNotify[1].Id);
-            Send(GetLocaleString("CupidChosen", loversNotify[1].GetName()), loversNotify[0].Id);
+            await loversNotify[0].Platform.SendMessageToUser(loversNotify[0].User, new GameMessage(this.GetLocaleString("CupidChosen", loversNotify[1].GetName())));
+            await loversNotify[1].Platform.SendMessageToUser(loversNotify[1].User, new GameMessage(this.GetLocaleString("CupidChosen", loversNotify[0].GetName())));
+            //Send(GetLocaleString("CupidChosen", loversNotify[0].GetName()), loversNotify[1].Id);
+            //Send(GetLocaleString("CupidChosen", loversNotify[1].GetName()), loversNotify[0].Id);
         }
 
-        private IPlayer AddLover(IPlayer existing = null)
+        private async Task<IPlayer> AddLover(IPlayer existing = null)
         {
-            var loverId = ChooseRandomPlayerId(existing);
-            var lover = Players.FirstOrDefault(x => x.Id == loverId);
+            var loverId = await ChooseRandomPlayerId(existing);
+            var lover = Players.FirstOrDefault(x => x.PlatformId == loverId);
             Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine($"AddLover: {lover?.Name} picked");
             Console.ForegroundColor = ConsoleColor.Gray;
@@ -1973,30 +1707,31 @@ namespace Werewolf_Node
             lover.InLove = true;
             lover.SpeedDating = true;
             if (existing == null) return lover;
-            existing.LoverId = lover.Id;
-            lover.LoverId = existing.Id;
+            existing.LoverId = lover.PlatformId;
+            lover.LoverId = existing.PlatformId;
             return lover;
         }
 
-        private void CheckWildChild(bool checkbitten = false)
+        private async Task CheckWildChild(bool checkbitten = false)
         {
             var wc = Players?.FirstOrDefault(x => x.PlayerRole == IRole.WildChild & !x.IsDead);
 
             // Check Wild Child
             if (wc != null && (!checkbitten || !wc.Bitten))
             {
-                var rm = Players.FirstOrDefault(x => x.Id == wc.RoleModel);
+                var rm = Players.FirstOrDefault(x => x.PlatformId == wc.RoleModel);
+
                 if (rm != null)
                 {
                     if (rm.IsDead)
                     {
-                        Transform(wc, IRole.Wolf, TransformationMethod.WildChild, roleModel: rm);
+                        await this.Transform(wc, IRole.Wolf, TransformationMethod.WildChild, roleModel: rm);
                     }
                 }
             }
         }
 
-        private void CheckDoppelganger(bool checkbitten = false)
+        private async Task CheckDoppelganger(bool checkbitten = false)
         {
             var p = Players?.FirstOrDefault(x => x.PlayerRole == IRole.Doppelgänger & !x.IsDead);
             //var aps = Players.FirstOrDefault(x => x.PlayerRole == IRole.ApprenticeSeer & !x.IsDead);
@@ -2005,22 +1740,23 @@ namespace Werewolf_Node
             // Check DG
             if (p != null && (!checkbitten || !p.Bitten))
             {
-                var rm = Players.FirstOrDefault(x => x.Id == p.RoleModel);
+                var rm = Players.FirstOrDefault(x => x.PlatformId == p.RoleModel);
                 if (rm != null && rm.IsDead)
                 {
-                    Transform(p, rm.PlayerRole, TransformationMethod.Doppelgänger,
+                    await this.Transform(p, rm.PlayerRole, TransformationMethod.Doppelgänger,
                         newRoleModel: rm.RoleModel, bullet: new[] { IRole.Spumpkin, IRole.Gunner }.Contains(rm.PlayerRole) ? (int?)2 : null, hasUsedAbility: false, roleModel: rm);
                 }
             }
         }
 
-        private void BitePlayer(IPlayer target, string alpha)
+        internal async Task BitePlayer(IPlayer target, string alpha)
         {
             target.Bitten = true;
-            foreach (var wolf in Players.GetPlayersForRoles(WolfRoles.Concat(new[] { IRole.SnowWolf }).ToArray()))
-                Send(
-                    GetLocaleString("PlayerBittenWolves", target.GetName(),
-                        alpha), wolf.Id);
+
+            foreach (var wolf in Players.GetPlayersForRoles(RoleHelper.WolfRoles.Concat(new[] { IRole.SnowWolf }).ToArray()))
+            {
+                await wolf.User.Platform.SendMessageToUser(wolf.User, new GameMessage(this.GetLocaleString("PlayerBittenWolves", target.GetName(), alpha)));
+            }
         }
 
         /// <summary>
@@ -2034,8 +1770,8 @@ namespace Werewolf_Node
         /// <param name="bullet">new bullet count of player, or null if it shouldn't change</param>
         /// <param name="hasUsedAbility">new HasUsedAbility value of player, or null if it shouldn't change</param>
         /// <param name="roleModel">The role model of the player to transform if they were DG or WC, or the old seer if they were apprentice, or the victim if they were thief</param>
-        private void Transform(IPlayer p, IRole toRole, TransformationMethod method, long newRoleModel = 0, IEnumerable<IPlayer> newTeamMembers = null, int? bullet = null, bool? hasUsedAbility = null, IPlayer roleModel = null, IEnumerable<IPlayer> oldTeamMates = null)
-        {
+        internal async Task Transform(IPlayer p, IRole toRole, TransformationMethod method, long newRoleModel = 0, IEnumerable<IPlayer> newTeamMembers = null, int? bullet = null, bool? hasUsedAbility = null, IPlayer roleModel = null, IEnumerable<IPlayer> oldTeamMates = null)
+        {            
             if (p.IsDead)
             {
                 // most transformations don't work for dead people
@@ -2048,17 +1784,22 @@ namespace Werewolf_Node
                         return;
                 }
             }
-            if (toRole == IRole.Thief && !ThiefFull) toRole = IRole.Villager;
+
+            if (toRole == IRole.Thief && !ThiefFull)
+                toRole = IRole.Villager;
+
             // increase change roles count
             p.ChangedRolesCount++;
 
             // check for possible achievements before transformation
             if (p.PlayerRole == IRole.WiseElder)
-                AddAchievement(p, AchievementsReworked.ILostMyWisdom);
+                await AddAchievement(p, AchievementsReworked.ILostMyWisdom);
+
             if (p.PlayerRole == IRole.WolfMan && method == TransformationMethod.AlphaBitten)
-                AddAchievement(p, AchievementsReworked.JustABeardyGuy);
-            if (p.Id == newRoleModel)
-                AddAchievement(p, AchievementsReworked.Indestructible);
+                await AddAchievement(p, AchievementsReworked.JustABeardyGuy);
+
+            if (p.PlatformId == newRoleModel)
+                await AddAchievement(p, AchievementsReworked.Indestructible);
 
             // transformation specific additions
             if (method == TransformationMethod.ConvertToCult)
@@ -2066,25 +1807,39 @@ namespace Werewolf_Node
                 p.ConvertedToCult = true;
                 p.DayCult = GameDay;
             }
+
             if (method == TransformationMethod.AutoConvertToCult)
                 p.ConvertedToCult = true;
 
             // notify masons if given
             if (p.PlayerRole == IRole.Mason && toRole != IRole.Mason && oldTeamMates != null)
+            {
                 foreach (var m in oldTeamMates)
-                    Send(GetLocaleString("MasonConverted", p.GetName()), m.Id);
+                {
+                    await m.Platform.SendMessageToUser(m.User, new GameMessage(this.GetLocaleString("MasonConverted", p.GetName())));
+                }
+            }
 
             // notify cultists if given
             if (p.PlayerRole == IRole.Cultist && toRole != IRole.Cultist && oldTeamMates != null)
+            {
                 foreach (var c in oldTeamMates)
-                    Send(GetLocaleString("CultistBitten", p.GetName()), c.Id);
+                {
+                    await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultistBitten", p.GetName())));
+                }
+            }
 
             // actually transform the player
-            if (bullet.HasValue) p.Bullet = bullet.Value;
-            if (hasUsedAbility.HasValue) p.HasUsedAbility = hasUsedAbility.Value;
+            if (bullet.HasValue)
+                p.Bullet = bullet.Value;
+
+            if (hasUsedAbility.HasValue)
+                p.HasUsedAbility = hasUsedAbility.Value;
+
             p.RoleModel = newRoleModel;
             p.PlayerRole = toRole;
-            SetTeam(p);
+
+            //SetTeam(p);
 
             // role specific after-actions
             #region Method-specific
@@ -2092,128 +1847,153 @@ namespace Werewolf_Node
             {
                 #region Cursed
                 case TransformationMethod.BiteCursed:
-                    var msg = GetLocaleString("CursedBitten");
+                    var msg = this.GetLocaleString("CursedBitten");
                     var snowwolf = Players.GetPlayerForRole(IRole.SnowWolf);
+
                     if (snowwolf != null)
                     {
-                        Send(GetLocaleString("CursedBittenToWolves", p.GetName()), snowwolf.Id);
-                        msg += " " + GetLocaleString("WolfPackSnowList",
+                        await snowwolf.Platform.SendMessageToUser(snowwolf.User, new GameMessage(this.GetLocaleString("CursedBittenToWolves", p.GetName())));
+
+                        msg += " " + this.GetLocaleString("WolfPackSnowList",
                             newTeamMembers.Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
                             snowwolf.GetName());
                     }
                     else
                     {
-                        msg += " " + GetLocaleString("WolfPackList",
+                        msg += " " + this.GetLocaleString("WolfPackList",
                             newTeamMembers.Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
                     }
+
                     try
                     {
-                        Send(msg, p.Id);
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(msg));
                     }
                     catch
                     {
                         //ignored
                     }
+
                     foreach (var w in newTeamMembers)
-                        Send(GetLocaleString("CursedBittenToWolves", p.GetName()), w.Id);
+                    {
+                        await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("CursedBittenToWolves", p.GetName())));
+                    }
+
                     break;
                 #endregion
                 #region Traitor
                 case TransformationMethod.Traitor:
-                    Send(GetLocaleString("TraitorTurnWolf"), p.Id);
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("TraitorTurnWolf")));
                     break;
                 #endregion
                 #region Apprentice Seer
                 case TransformationMethod.ApprenticeSeer:
-                    Send(GetLocaleString("ApprenticeNowSeer", roleModel?.GetName() ?? GetDescription(IRole.Seer)), p.Id);
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("ApprenticeNowSeer", roleModel?.GetName() ?? GetDescription(IRole.Seer))));
+
                     var beholder = Players.FirstOrDefault(x => x.PlayerRole == IRole.Beholder & !x.IsDead);
+
                     if (beholder != null)
-                        Send(GetLocaleString("BeholderNewSeer", p.GetName(), roleModel?.GetName() ?? GetDescription(IRole.Seer)), beholder.Id);
+                        await beholder.Platform.SendMessageToUser(beholder.User, new GameMessage(this.GetLocaleString("BeholderNewSeer", p.GetName(), roleModel?.GetName() ?? GetDescription(IRole.Seer))));
+
                     break;
                 #endregion
                 #region Cult
                 case TransformationMethod.ConvertToCult:
                     var cultists = Players.GetPlayersForRoles(new[] { IRole.Cultist }, exceptPlayer: p);
-                    Send(GetLocaleString("CultConvertYou"), p.Id);
-                    Send(GetLocaleString("CultTeam", cultists.Select(x => x.GetName()).Aggregate((a, b) => a + ", " + b)), p.Id);
-                    var cultMsg = GetLocaleString("CultJoin", $"{p.GetName()}");
-                    cultMsg += "\n" + GetLocaleString("CultistsList", Players?.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("CultConvertYou")));
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("CultTeam", cultists.Select(x => x.GetName()).Aggregate((a, b) => a + ", " + b))));
+
+                    var cultMsg = this.GetLocaleString("CultJoin", $"{p.GetName()}");
+                    cultMsg += "\n" + this.GetLocaleString("CultistsList", Players?.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+
                     foreach (var c in cultists)
-                        Send(cultMsg, c.Id);
+                    {
+                        await c.Platform.SendMessageToUser(c.User, new GameMessage(cultMsg));
+                    }
                     break;
                 #endregion
                 #region Wild Child
                 case TransformationMethod.WildChild:
-                    var wolves = Players.GetPlayersForRoles(WolfRoles, exceptPlayer: p);
+                    var wolves = Players.GetPlayersForRoles(RoleHelper.WolfRoles, exceptPlayer: p);
                     var snowwolf1 = Players.GetPlayerForRole(IRole.SnowWolf);
                     var teammates = string.Join(", ", wolves.Select(x => x.GetName()));
 
                     //notify other wolves
                     foreach (var w in wolves)
                     {
-                        Send(GetLocaleString("WildChildToWolves", p.GetName()), w.Id);
+                        await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("WildChildToWolves", p.GetName())));
                     }
 
                     if (snowwolf1 != null)
                     {
-                        Send(GetLocaleString("WildChildToWolves", p.GetName()), snowwolf1.Id);
-                        Send(GetLocaleString("WildChildSnowTransform", roleModel.GetName(), teammates, snowwolf1.GetName()), p.Id);
+                        await snowwolf1.Platform.SendMessageToUser(snowwolf1.User, new GameMessage(this.GetLocaleString("WildChildToWolves", p.GetName())));
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("WildChildSnowTransform", roleModel.GetName(), teammates, snowwolf1.GetName())));
                     }
-                    else Send(GetLocaleString("WildChildTransform", roleModel.GetName(), teammates), p.Id);
+                    else
+                    {
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("WildChildTransform", roleModel.GetName(), teammates)));
+                    }
+
                     break;
                 #endregion
                 #region Doppelgänger
                 case TransformationMethod.Doppelgänger:
                     var teammates2 = "";
+
                     if (!new[] { IRole.Mason, IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Cultist, IRole.WildChild, IRole.Lycan, IRole.SnowWolf }.Contains(p.PlayerRole))
                     {
                         //tell them their new role
-                        Send(GetRoleInfo(p.PlayerRole), p.Id);
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(await GetRoleInfo(p.PlayerRole)));
                     }
+
                     switch (p.PlayerRole)
                     {
                         case IRole.Mason:
-                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Mason & !x.IsDead && x.Id != p.Id))
+                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Mason & !x.IsDead && x.PlatformId != p.PlatformId))
                             {
-                                Send(GetLocaleString("DGToMason", $"{p.GetName()}"), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("DGToMason", $"{p.GetName()}")));
                                 teammates2 += $"{w.GetName()}" + ", ";
                             }
-                            Send(GetLocaleString("DGTransformToMason", roleModel.GetName(), teammates2), p.Id);
+
+                            await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToMason", roleModel.GetName(), teammates2)));
                             break;
                         case IRole.Seer:
                             var bh = Players.FirstOrDefault(x => x.PlayerRole == IRole.Beholder & !x.IsDead);
+
                             if (bh != null)
-                                Send(GetLocaleString("BeholderNewSeer", $"{p.GetName()}", roleModel.GetName() ?? GetDescription(IRole.Seer)), bh.Id);
+                                await bh.Platform.SendMessageToUser(bh.User, new GameMessage(this.GetLocaleString("BeholderNewSeer", $"{p.GetName()}", roleModel.GetName() ?? GetDescription(IRole.Seer))));
+
                             break;
                         case IRole.AlphaWolf:
                         case IRole.WolfCub:
                         case IRole.Wolf:
                         case IRole.Lycan:
-                            var wolves2 = Players.GetPlayersForRoles(WolfRoles, exceptPlayer: p);
+                            var wolves2 = Players.GetPlayersForRoles(RoleHelper.WolfRoles, exceptPlayer: p);
                             var snowwolf2 = Players.GetPlayerForRole(IRole.SnowWolf);
-                            teammates2 = string.Join(", ", wolves2.Select(x => x.GetName()));
+                            teammates2 = String.Join(", ", wolves2.Select(x => x.GetName()));
 
                             foreach (var w in wolves2)
                             {
-                                Send(GetLocaleString($"DGToWolf", p.GetName()), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString($"DGToWolf", p.GetName())));
                             }
 
                             if (snowwolf2 != null)
                             {
-                                Send(GetLocaleString($"DGToWolf", p.GetName()), snowwolf2.Id);
+                                await snowwolf2.Platform.SendMessageToUser(snowwolf2.User, new GameMessage(this.GetLocaleString($"DGToWolf", p.GetName())));
+
                                 switch (p.PlayerRole)
                                 {
                                     case IRole.AlphaWolf:
-                                        Send(GetLocaleString("DGTransformToAlphaWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName()), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToAlphaWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName())));
                                         break;
                                     case IRole.WolfCub:
-                                        Send(GetLocaleString("DGTransformToWolfCubWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName()), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToWolfCubWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName())));
                                         break;
                                     case IRole.Wolf:
-                                        Send(GetLocaleString("DGTransformToWolfWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName()), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToWolfWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName())));
                                         break;
                                     case IRole.Lycan:
-                                        Send(GetLocaleString("DGTransformToLycanWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName()), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToLycanWithSnow", roleModel.GetName(), teammates2, snowwolf2.GetName())));
                                         break;
                                 }
                             }
@@ -2222,36 +2002,39 @@ namespace Werewolf_Node
                                 switch (p.PlayerRole)
                                 {
                                     case IRole.AlphaWolf:
-                                        Send(GetLocaleString("DGTransformToAlpha", roleModel.GetName(), teammates2), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToAlpha", roleModel.GetName(), teammates2)));
                                         break;
                                     case IRole.WolfCub:
-                                        Send(GetLocaleString("DGTransformToWolfCub", roleModel.GetName(), teammates2), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToWolfCub", roleModel.GetName(), teammates2)));
                                         break;
                                     case IRole.Wolf:
-                                        Send(GetLocaleString("DGTransformToWolf", roleModel.GetName(), teammates2), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToWolf", roleModel.GetName(), teammates2)));
                                         break;
                                     case IRole.Lycan:
-                                        Send(GetLocaleString("DGTransformToLycan", roleModel.GetName(), teammates2), p.Id);
+                                        await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToLycan", roleModel.GetName(), teammates2)));
                                         break;
                                 }
                             }
                             break;
                         case IRole.SnowWolf:
-                            wolves = Players.GetPlayersForRoles(WolfRoles);
+                            wolves = Players.GetPlayersForRoles(RoleHelper.WolfRoles);
                             teammates2 = string.Join(", ", wolves.Select(x => x.GetName()));
+
                             foreach (var w in wolves)
                             {
-                                Send(GetLocaleString($"DGToSnowWolf", p.GetName()), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString($"DGToSnowWolf", p.GetName())));
                             }
-                            Send(GetLocaleString("DGTransformToSnowWolf", roleModel.GetName(), teammates2), p.Id);
+
+                            await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToSnowWolf", roleModel.GetName(), teammates2)));
                             break;
                         case IRole.Cultist:
-                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead && x.Id != p.Id))
+                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead && x.PlatformId != p.PlatformId))
                             {
-                                Send(GetLocaleString("DGToCult", p.GetName()), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("DGToCult", p.GetName())));
                                 teammates2 += $"{w.GetName()}" + ", ";
                             }
-                            Send(GetLocaleString("DGTransformToCult", roleModel.GetName(), teammates2), p.Id);
+
+                            await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("DGTransformToCult", roleModel.GetName(), teammates2)));
                             break;
                         default:
                             break;
@@ -2261,78 +2044,87 @@ namespace Werewolf_Node
                 #region Alpha
                 case TransformationMethod.AlphaBitten:
                     if (p.PlayerRole == IRole.Cultist)
-                        foreach (var m in Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead && x.Id != p.Id))
-                            Send(GetLocaleString("CultistBitten", p.GetName()), m.Id);
-                    var msg1 = GetLocaleString("BittenTurned");
+                    {
+                        foreach (var m in Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead && x.PlatformId != p.PlatformId))
+                        {
+                            await m.Platform.SendMessageToUser(m.User, new GameMessage(this.GetLocaleString("CultistBitten", p.GetName())));
+                        }
+                    }
+
+                    var msg1 = this.GetLocaleString("BittenTurned");
+
                     if (newTeamMembers?.Count() > 1)
                     {
                         if (newTeamMembers.Any(x => x.PlayerRole == IRole.SnowWolf))
                         {
-                            msg1 += " " + GetLocaleString("WolfPackSnowList",
-                                newTeamMembers.Where(x => WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
+                            msg1 += " " + this.GetLocaleString("WolfPackSnowList",
+                                newTeamMembers.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
                                 newTeamMembers.First(x => x.PlayerRole == IRole.SnowWolf).GetName());
                         }
                         else
                         {
-                            msg1 += " " + GetLocaleString("WolfPackList",
-                                newTeamMembers.Where(x => WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+                            msg1 += " " + this.GetLocaleString("WolfPackList",
+                                newTeamMembers.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
                         }
                     }
-                    Players.GetPlayerForRole(IRole.AlphaWolf, false).AlphaConvertCount++;
 
-                    Send(msg1, p.Id);
+                    Players.GetPlayerForRole(IRole.AlphaWolf, false).AlphaConvertCount++;
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(msg1));
+
                     break;
                 #endregion
                 #region Thief
                 case TransformationMethod.ThiefSteal:
-                    Send(GetLocaleString("ThiefStoleRole", roleModel.GetName()), p.Id);
-                    Send(GetRoleInfo(p.PlayerRole), p.Id);
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("ThiefStoleRole", roleModel.GetName())));
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(await GetRoleInfo(p.PlayerRole)));
+
                     switch (p.PlayerRole)
                     {
                         case IRole.Mason:
-                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Mason & !x.IsDead && x.Id != p.Id))
+                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Mason & !x.IsDead && x.PlatformId != p.PlatformId))
                             {
-                                Send(GetLocaleString("ThiefToMason", roleModel.GetName(), p.GetName()), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("ThiefToMason", roleModel.GetName(), p.GetName())));
                             }
                             break;
                         case IRole.Seer:
                             var bh = Players.FirstOrDefault(x => x.PlayerRole == IRole.Beholder & !x.IsDead);
+
                             if (bh != null)
-                                Send(GetLocaleString("BeholderSeerStolen", p.GetName(), roleModel.GetName()), bh.Id);
+                                await bh.Platform.SendMessageToUser(bh.User, new GameMessage(this.GetLocaleString("BeholderSeerStolen", p.GetName(), roleModel.GetName())));
                             break;
                         case IRole.AlphaWolf:
                         case IRole.WolfCub:
                         case IRole.Wolf:
                         case IRole.Lycan:
-                            foreach (var w in Players.Where(x => !x.IsDead && x.Id != p.Id && (WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf)))
+                            foreach (var w in Players.Where(x => !x.IsDead && x.PlatformId != p.PlatformId && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf)))
                             {
-                                Send(GetLocaleString("ThiefToWolf", roleModel.GetName(), p.GetName()), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("ThiefToWolf", roleModel.GetName(), p.GetName())));
                             }
                             break;
                         case IRole.SnowWolf:
-                            foreach (var w in Players.GetPlayersForRoles(WolfRoles))
+                            foreach (var w in Players.GetPlayersForRoles(RoleHelper.WolfRoles))
                             {
-                                Send(GetLocaleString("ThiefToSnowWolf", roleModel.GetName(), p.GetName()), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("ThiefToSnowWolf", roleModel.GetName(), p.GetName())));
                             }
                             break;
                         case IRole.Cultist:
-                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead && x.Id != p.Id))
+                            foreach (var w in Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead && x.PlatformId != p.PlatformId))
                             {
-                                Send(GetLocaleString("ThiefToCult", roleModel.GetName(), p.GetName()), w.Id);
+                                await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("ThiefToCult", roleModel.GetName(), p.GetName())));
                             }
                             break;
                         case IRole.Doppelgänger:
-                            Send(GetLocaleString("NewDGRoleModel", Players.First(x => x.Id == p.RoleModel).GetName()), p.Id);
+                            await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("NewDGRoleModel", Players.First(x => x.PlatformId == p.RoleModel).GetName())));
                             break;
                         case IRole.WildChild:
-                            Send(GetLocaleString("NewWCRoleModel", Players.First(x => x.Id == p.RoleModel).GetName()), p.Id);
+                            await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("NewWCRoleModel", Players.First(x => x.PlatformId == p.RoleModel).GetName())));
                             break;
                         default:
                             break;
                     }
                     break;
                 case TransformationMethod.ThiefStolen:
-                    Send(GetLocaleString((ThiefFull == true ? "ThiefStoleYourRoleThief" : "ThiefStoleYourRoleVillager")), p.Id);
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString((ThiefFull == true ? "ThiefStoleYourRoleThief" : "ThiefStoleYourRoleVillager"))));
                     break;
                     #endregion
             }
@@ -2342,52 +2134,27 @@ namespace Werewolf_Node
             switch (p.PlayerRole)
             {
                 case IRole.ApprenticeSeer:
-                    if (Players.Count(x => !x.IsDead && x.PlayerRole == IRole.Seer) == 0)
-                    {
-                        Transform(p, IRole.Seer, TransformationMethod.ApprenticeSeer, roleModel: roleModel);
-                    }
+                    if (!this.Players.Any(x => !x.IsDead && x.PlayerRole == IRole.Seer))
+                        await this.Transform(p, IRole.Seer, TransformationMethod.ApprenticeSeer, roleModel: roleModel);
+
                     break;
                 case IRole.Traitor:
-                    if (Players.Count(x => !x.IsDead && WolfRoles.Contains(x.PlayerRole)) == 0)
-                    {
-                        Transform(p, IRole.Wolf, TransformationMethod.Traitor);
-                    }
+                    if (!this.Players.Any(x => !x.IsDead && RoleHelper.WolfRoles.Contains(x.PlayerRole)))
+                        await this.Transform(p, IRole.Wolf, TransformationMethod.Traitor);
+
                     break;
                 case IRole.WildChild:
-                    Send(GetLocaleString("NewWCRoleModel", Players.FirstOrDefault(x => x.Id == p.RoleModel)?.GetName() ?? "None was chosen!"), p.Id);
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("NewWCRoleModel", Players.FirstOrDefault(x => x.PlatformId == p.RoleModel)?.GetName() ?? "None was chosen!")));
+                    
                     break;
                 case IRole.Mayor:
-                    if (!p.HasUsedAbility && (GameDay != 1 || Time != GameTime.Night))
-                    {
-                        var choices = new[] { new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Reveal"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Mayor}|reveal") } }.ToList();
-                        SendMenu(choices, p, GetLocaleString("AskMayor"), QuestionType.Mayor);
-                    }
-                    break;
                 case IRole.Pacifist:
                     if (!p.HasUsedAbility && (GameDay != 1 || Time != GameTime.Night))
-                    {
-                        var choices = new[] { new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Peace"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Pacifist}|peace") } }.ToList();
-                        SendMenu(choices, p, GetLocaleString("AskPacifist"), QuestionType.Pacifist);
-                    }
+                        await p.Role.SendFirstDayAction(this, p, Players);
+
                     break;
             }
             #endregion
-        }
-
-        private enum TransformationMethod
-        {
-            BiteCursed,
-            Traitor,
-            ApprenticeSeer,
-            AutoConvertToCult,
-            ConvertToCult,
-            WildChild,
-            Doppelgänger,
-            AlphaBitten,
-            ThiefSteal,
-            ThiefStolen,
-            KillElder,
-            VisitBarTooOften,
         }
 
         /// <summary>
@@ -2396,44 +2163,60 @@ namespace Werewolf_Node
         /// <param name="visitor">The visiting player</param>
         /// <param name="visited">The visited player</param>
         /// <returns>true if the player surived the visit</returns>
-        private VisitResult VisitPlayer(IPlayer visitor, IPlayer visited)
+        internal async Task<VisitResult> VisitPlayer(IPlayer visitor, IPlayer visited)
         {
-            if (visited == null) return VisitResult.TargetNull;
+            if (visited == null) 
+                return VisitResult.TargetNull;
+
             // increment visit counts
             visitor.VisitingSameNightCount++;
             visited.BeingVisitedSameNightCount++;
+
             // If someone's dead, they're dead.
-            if (visited.IsDead && !visited.Burning && (ThiefFull || visitor.PlayerRole != IRole.Thief)) return VisitResult.AlreadyDead;
+            if (visited.IsDead && !visited.Burning && (ThiefFull || visitor.PlayerRole != IRole.Thief))
+                return VisitResult.AlreadyDead;
+
             // A serial killer never misses their target. They might stumble into a grave, though.
-            if (visitor.PlayerRole == IRole.SerialKiller && visited.PlayerRole != IRole.GraveDigger) return visited.IsDead ? VisitResult.AlreadyDead : VisitResult.Success;
+            if (visitor.PlayerRole == IRole.SerialKiller && visited.PlayerRole != IRole.GraveDigger) 
+                return visited.IsDead ? VisitResult.AlreadyDead : VisitResult.Success;
+
             // if the visited person is burning, everyone but the SK burns with them
             if (visited.Burning)
             {
-                if (visitor.PlayerRole == IRole.SerialKiller) return VisitResult.AlreadyDead;
-                KillPlayer(visitor, KillMthd.VisitBurning, killer: Players.GetPlayerForRole(IRole.Arsonist, false), diedByVisitingVictim: true);
+                if (visitor.PlayerRole == IRole.SerialKiller) 
+                    return VisitResult.AlreadyDead;
+
+                await this.KillPlayer(visitor, Enumerations.KillMethod.VisitBurning, killer: this.Players.GetPlayerForRole(IRole.Arsonist, false), diedByVisitingVictim: true);
+
                 return VisitResult.VisitorDied;
             }
+
             // if the visited person is a serial killer, say goodbye to your lives, unless you are a wolf and very lucky
             if (visited.PlayerRole == IRole.SerialKiller)
             {
-                if ((!WolfRoles.Contains(visitor.PlayerRole) && visitor.PlayerRole != IRole.SnowWolf) || visited.Choice == 0 || visited.Choice == -1 || visited.Frozen || Program.R.Next(100) < 80)
+                if ((!RoleHelper.WolfRoles.Contains(visitor.PlayerRole) && visitor.PlayerRole != IRole.SnowWolf) || visited.Choice == 0 || visited.Choice == -1 || visited.Frozen || Random.Shared.Next(100) < 80)
                 {
-                    KillPlayer(visitor, KillMthd.VisitKiller, killer: visited, diedByVisitingKiller: true);
+                    await this.KillPlayer(visitor, Enumerations.KillMethod.VisitKiller, killer: visited, diedByVisitingKiller: true);
                     return VisitResult.VisitorDied;
                 }
                 else return VisitResult.Success;
             }
-            if (visitor.PlayerRole == IRole.Thief && !ThiefFull) return VisitResult.Success;
+
+            if (visitor.PlayerRole == IRole.Thief && !ThiefFull) 
+                return VisitResult.Success;
+
             // A snow wolf can only maybe not freeze a serial killer
-            if (visitor.PlayerRole == IRole.SnowWolf) return VisitResult.Success;
+            if (visitor.PlayerRole == IRole.SnowWolf) 
+                return VisitResult.Success;
+
             // If the visited player is a wolf, only certain roles might die
-            if ((WolfRoles.Contains(visited.PlayerRole) || visited.PlayerRole == IRole.SnowWolf)
+            if ((RoleHelper.WolfRoles.Contains(visited.PlayerRole) || visited.PlayerRole == IRole.SnowWolf)
                 && (new IRole[] { IRole.Harlot, IRole.GuardianAngel }.Contains(visitor.PlayerRole) || (ThiefFull && visitor.PlayerRole == IRole.Thief)))
             {
                 switch (visitor.PlayerRole)
                 {
                     case IRole.Harlot:
-                        KillPlayer(visitor, KillMthd.VisitWolf, killer: visited, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
+                        await this.KillPlayer(visitor, Enumerations.KillMethod.VisitWolf, killer: visited, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
                         return VisitResult.VisitorDied;
                     case IRole.GuardianAngel:
                         if (visited.WasSavedLastNight) // if the wolf is actually attacked, the GA will never die!
@@ -2441,9 +2224,9 @@ namespace Werewolf_Node
                             visitor.InMiddleOfTrouble = true;
                             return VisitResult.Success;
                         }
-                        else if (Program.R.Next(100) < 50)
+                        else if (Random.Shared.Next(100) < 50)
                         {
-                            KillPlayer(visitor, KillMthd.GuardWolf, killer: visited, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
+                            await this.KillPlayer(visitor, Enumerations.KillMethod.GuardWolf, killer: visited, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
                             return VisitResult.VisitorDied;
                         }
                         else return VisitResult.Success;
@@ -2454,39 +2237,53 @@ namespace Werewolf_Node
             // If the visited player is a grave digger, prepare for parkour!
             if (visited.PlayerRole == IRole.GraveDigger)
             {
-                if (visited.DugGravesLastNight < 1) return VisitResult.Success;
+                if (visited.DugGravesLastNight < 1)
+                    return VisitResult.Success;
+
                 if (visitor.PlayerRole == IRole.SerialKiller)
                 {
                     visitor.StumbledGrave = GameDay;
-                    Send(GetLocaleString("KillerStumbled", visited.GetName()), visitor.Id);
+                    // Send(GetLocaleString("KillerStumbled", visited.GetName()), visitor.Id);
+                    await visitor.Platform.SendMessageToUser(visitor.User, new GameMessage(this.GetLocaleString("KillerStumbled", visited.GetName())));
                     return VisitResult.Success;
                 }
+
                 // GA won't fall if they protected grave digger
-                if (visitor.PlayerRole == IRole.GuardianAngel && visited.WasSavedLastNight) return VisitResult.Success;
+                if (visitor.PlayerRole == IRole.GuardianAngel && visited.WasSavedLastNight)
+                    return VisitResult.Success;
+
                 var fallChance = 20 + (30 - (30 * Math.Pow(0.5, visited.DugGravesLastNight - 1)));
-                if (visitor.Team == ITeam.Village) fallChance /= 2;
-                if (Program.R.Next(100) < fallChance)
+
+                if (visitor.Team == Team.Village)
+                    fallChance /= 2;
+
+                if (Random.Shared.Next(100) < fallChance)
                 {
-                    KillPlayer(visitor, KillMthd.FallGrave, killer: visited, diedByVisitingKiller: true, hunterFinalShot: false);
+                    await this.KillPlayer(visitor, Enumerations.KillMethod.FallGrave, killer: visited, diedByVisitingKiller: true, hunterFinalShot: false);
                     switch (visitor.PlayerRole)
                     {
                         case IRole.AlphaWolf:
                         case IRole.Lycan:
                         case IRole.Wolf:
                         case IRole.WolfCub:
-                            Send(GetLocaleString("WolfFell", visitor.GetName()), visited.Id);
+                            // Send(GetLocaleString("WolfFell", visitor.GetName()), visited.Id);
+                            await visited.Platform.SendMessageToUser(visited.User, new GameMessage(this.GetLocaleString("WolfFell", visitor.GetName())));
                             break;
                         case IRole.CultistHunter:
-                            Send(GetLocaleString("HunterFellDigger", visitor.GetName()), visited.Id);
+                            // Send(GetLocaleString("HunterFellDigger", visitor.GetName()), visited.Id);
+                            await visited.Platform.SendMessageToUser(visited.User, new GameMessage(this.GetLocaleString("HunterFellDigger", visitor.GetName())));
                             break;
                         case IRole.Cultist:
-                            Send(GetLocaleString("CultFell", visitor.GetName()), visited.Id);
+                            // Send(GetLocaleString("CultFell", visitor.GetName()), visited.Id);
+                            await visited.Platform.SendMessageToUser(visited.User, new GameMessage(this.GetLocaleString("CultFell", visitor.GetName())));
                             break;
                         case IRole.GuardianAngel:
-                            Send(GetLocaleString("GAFellDigger", visitor.GetName()), visited.Id);
+                            // Send(GetLocaleString("GAFellDigger", visitor.GetName()), visited.Id);
+                            await visited.Platform.SendMessageToUser(visited.User, new GameMessage(this.GetLocaleString("GAFellDigger", visitor.GetName())));
                             break;
                         default:
-                            Send(GetLocaleString($"{visitor.PlayerRole}FellDigger", visitor.GetName()), visited.Id);
+                            // Send(GetLocaleString($"{visitor.PlayerRole}FellDigger", visitor.GetName()), visited.Id);
+                            await visited.Platform.SendMessageToUser(visited.User, new GameMessage(this.GetLocaleString($"{visitor.PlayerRole}FellDigger", visitor.GetName())));
                             break;
                     }
                     return VisitResult.VisitorDied;
@@ -2495,10 +2292,13 @@ namespace Werewolf_Node
                 else if (visitor.PlayerRole != IRole.Arsonist)
                     return VisitResult.Fail;
             }
+
             // An arsonist also usually doesn't care whether harlot or GA or GD are home
-            if (visitor.PlayerRole == IRole.Arsonist) return VisitResult.Success;
+            if (visitor.PlayerRole == IRole.Arsonist) 
+                return VisitResult.Success;
+
             // Checks for harlot or GA not home visited
-            if ((visited.PlayerRole == IRole.Harlot || (visited.PlayerRole == IRole.GuardianAngel && !WolfRoles.Contains(visitor.PlayerRole))) && visited.Choice != 0 && visited.Choice != -1 && !visited.Frozen)
+            if ((visited.PlayerRole == IRole.Harlot || (visited.PlayerRole == IRole.GuardianAngel && !RoleHelper.WolfRoles.Contains(visitor.PlayerRole))) && visited.Choice != 0 && visited.Choice != -1 && !visited.Frozen)
             {
                 if (visitor.PlayerRole == IRole.Thief && !ThiefFull) return VisitResult.Success;
                 else return VisitResult.Fail;
@@ -2506,185 +2306,121 @@ namespace Werewolf_Node
             return VisitResult.Success;
         }
 
-        private enum VisitResult
-        {
-            Success,
-            VisitorDied,
-            Fail,
-            AlreadyDead,
-            TargetNull
-        }
-
-        private void StealRole(IPlayer thief, IPlayer target)
-        {
-            if (target.IsDead) // ThiefFull must be false at this point, because of the VisitPlayer method
-            {
-                Send(GetLocaleString("ThiefStealDead", target.GetName()), thief.Id);
-
-                try
-                {
-                    int tries = 0;
-                    do
-                    {
-                        tries++;
-                        try
-                        {
-                            var choiceid = ChooseRandomPlayerId(thief, false);
-                            target = Players.FirstOrDefault(x => x.Id == choiceid);
-                        }
-                        catch (Exception e)
-                        {
-                            LogAllExceptions(e);
-                        }
-                    } while (target == null && tries < 10);
-                    thief.Choice = target.Id;
-                    Send(GetLocaleString("ThiefStealChosen", target.GetName()), thief.Id);
-                }
-                catch (Exception e)
-                {
-                    LogAllExceptions(e);
-                    // just to make sure a target is chosen?
-                    target = Players.FirstOrDefault(x => !x.IsDead && x != thief);
-                }
-            }
-
-            if (VisitPlayer(thief, target) != VisitResult.Success) return;
-
-            //swap roles
-            var targetRole = target.PlayerRole;
-            var targetRoleModel = target.RoleModel;
-            var targetBullet = target.Bullet;
-            var targetHasUsedAbility = target.HasUsedAbility;
-
-            // the target first
-            Transform(target, ThiefFull ? IRole.Thief : IRole.Villager, TransformationMethod.ThiefStolen);
-
-            // then the thief
-            Transform(thief, targetRole, TransformationMethod.ThiefSteal, newRoleModel: targetRoleModel, bullet: targetBullet, hasUsedAbility: targetHasUsedAbility, roleModel: target);
-        }
-
-        private void ConvertToCult(IPlayer target, IEnumerable<IPlayer> voteCult, int chance = 100)
-        {
-            var cultists = Players.GetPlayersForRoles(new[] { IRole.Cultist });
-
-            if (Program.R.Next(100) < chance)
-            {
-                if (target.PlayerRole == IRole.Harlot)
-                    foreach (var c in voteCult)
-                        AddAchievement(c, AchievementsReworked.DontStayHome);
-
-                Transform(target, IRole.Cultist, TransformationMethod.ConvertToCult, newTeamMembers: cultists, oldTeamMates: Players.Where(x => x.PlayerRole == IRole.Mason && x.Id != target.Id && !x.IsDead));
-            }
-            else
-            {
-                foreach (var c in cultists)
-                {
-                    Send(GetLocaleString("CultUnableToConvert", voteCult.OrderByDescending(x => x.DayCult).First().GetName(), target.GetName()), c.Id);
-                }
-                Send(GetLocaleString("CultAttempt"), target.Id);
-            }
-        }
-
-
 
         #endregion
 
         #region Cycles
 
-        public void ForceStart()
+        public async Task ForceStart(IUser user, ICallbackSource source)
         {
-            KillTimer = true;
-        }
-        public void ExtendTime(long id, bool admin, int seconds)
-        {
-            if (!IsJoining) return;
-            var p = Players.FirstOrDefault(x => x.User.Id == id);
-            if (p != null)
+            this.ForceStartGame = true;
+
+            if (user != null && source != null)
             {
-                if (HaveExtended.Contains(p.User.Id) && !admin)
+                await user.Platform.SendMessageToUser(user, new GameMessage("Forcing the game to start")
                 {
-                    SendWithQueue(GetLocaleString("CantExtend"));
-                    return;
-                }
-                _secondsToAdd = seconds;
-                HaveExtended.Add(p.User.Id);
+                    ReplySource = source
+                });
             }
-            return;
         }
-        private void LynchCycle()
+
+        private async Task LynchCycle()
         {
-            if (!IsRunning) return;
+            if (this.State != GameState.Active)
+                return;
+
             Time = GameTime.Lynch;
-            if (Players == null) return;
+
+            if (this.Players == null)
+                return;
 
             int lynchAttempt = 0;
-            bool doubleLynch = _doubleLynch;
-            _doubleLynch = false;
+            bool doubleLynch = DoubleLynch;
+            DoubleLynch = false;
 
             do
             {
                 lynchAttempt++;
 
-                foreach (var p in Players)
+                foreach (var p in this.Players)
                 {
                     p.CurrentQuestion = null;
                     p.VotedBy.Clear();
                     p.Votes = 0;
                 }
 
-                if (CheckForGameEnd()) return;
-                if (_pacifistUsed)
+                if (await CheckForGameEnd())
+                    return;
+
+                if (PacifistUsed)
                 {
-                    SendWithQueue(GetLocaleString("PacifistNoLynchNow"));
-                    _pacifistUsed = false;
+                    SendWithQueue(this.GetLocaleString("PacifistNoLynchNow"));
+                    PacifistUsed = false;
                     return;
                 }
 
-                if (lynchAttempt == 2) SendWithQueue(GetLocaleString("TroubleDoubleLynchNow"));
-                SendWithQueue(GetLocaleString("LynchTime", DbGroup.LynchTime.ToBold() ?? Settings.TimeLynch.ToBold()));
-                SendPlayerList();
-                SendLynchMenu();
+                if (lynchAttempt == 2)
+                    SendWithQueue(this.GetLocaleString("TroubleDoubleLynchNow"));
+
+                SendWithQueue(this.GetLocaleString("LynchTime", DbGroup.LynchTime.ToBold(TextMode.Markdown) ?? Settings.TimeLynch.ToBold(TextMode.Markdown)));
+
+                await SendPlayerList();
+                await SendLynchMenu();
 
                 for (var i = 0; i < (DbGroup.LynchTime ?? Settings.TimeLynch); i++)
                 {
-                    Thread.Sleep(1000);
-                    if (CheckForGameEnd()) return;
-                    if (_pacifistUsed)
+                    await Task.Delay(1000);
+
+                    if (await CheckForGameEnd())
+                        return;
+
+                    if (PacifistUsed)
                     {
-                        SendWithQueue(GetLocaleString("PacifistNoLynchNow"));
-                        _pacifistUsed = false;
+                        SendWithQueue(this.GetLocaleString("PacifistNoLynchNow"));
+                        PacifistUsed = false;
+
                         foreach (var p in Players.Where(x => x.CurrentQuestion != null))
                         {
                             try
                             {
-                                if (p.CurrentQuestion.MessageId != 0)
+                                if (p.CurrentQuestion.Message != null)
                                 {
-                                    //Program.MessagesSent++;
-                                    Program.Bot.EditMessageTextAsync(chatId: p.Id, messageId: p.CurrentQuestion.MessageId, text: GetLocaleString("LynchPeaceTimeout"));
+                                    p.CurrentQuestion.Message.Text = this.GetLocaleString("LynchPeaceTimeout");
+                                    p.CurrentQuestion.Message.Actions = [];
+
+                                    await this.Platform.ModifyPlayerMessage(p.User, p.CurrentQuestion.Message);
+                                    //Program.Bot.EditMessageTextAsync(chatId: p.Id, messageId: p.CurrentQuestion.MessageId, text: GetLocaleString("LynchPeaceTimeout"));
                                 }
                             }
                             catch { } // ignored
+
                             p.CurrentQuestion = null;
                         }
+
                         var pacifist = Players.FirstOrDefault(x => x.PlayerRole == IRole.Pacifist & !x.IsDead);
+
                         if (pacifist != null)
                         {
-                            if (Players.Count(x => x.Choice == pacifist.Id) > (double)Players.Count(x => !x.IsDead) / 2)
+                            if (Players.Count(x => x.Choice == pacifist.PlatformId) > (double)Players.Count(x => !x.IsDead) / 2)
                             {
-                                AddAchievement(pacifist, AchievementsReworked.EveryManForHimself);
+                                await AddAchievement(pacifist, AchievementsReworked.EveryManForHimself);
                             }
                             else if (pacifist.LoverId != 0 && Players.Count(x => x.Choice == pacifist.LoverId) > (double)Players.Count(x => !x.IsDead) / 2)
                             {
-                                AddAchievement(Players.First(x => x.Id == pacifist.LoverId), AchievementsReworked.MySweetieSoStrong);
+                                await AddAchievement(Players.First(x => x.PlatformId == pacifist.LoverId), AchievementsReworked.MySweetieSoStrong);
                             }
                         }
+
                         return;
                     }
+
                     //check if all votes are cast
                     var livePlayers = Players.Where(x => !x.IsDead);
+
                     if (livePlayers.All(x => x.Choice != 0))
                         break;
                 }
+
                 //remove menus
                 try
                 {
@@ -2692,16 +2428,22 @@ namespace Werewolf_Node
                     {
                         try
                         {
-                            if (p.CurrentQuestion.MessageId != 0)
+                            if (p.CurrentQuestion.Message != null)
                             {
                                 //Program.MessagesSent++;
-                                Program.Bot.EditMessageTextAsync(chatId: p.Id, messageId: p.CurrentQuestion.MessageId, text: GetLocaleString("TimesUp"));
+                                p.CurrentQuestion.Message.Text = this.GetLocaleString("TimesUp");
+                                p.CurrentQuestion.Message.Actions = [];
+
+                                await p.Platform.ModifyPlayerMessage(p.User, p.CurrentQuestion.Message);
+
+                                //Program.Bot.EditMessageTextAsync(chatId: p.Id, messageId: p.CurrentQuestion.MessageId, text: GetLocaleString("TimesUp"));
                             }
                         }
                         catch
                         {
                             // ignored
                         }
+
                         p.CurrentQuestion = null;
                     }
                 }
@@ -2711,12 +2453,15 @@ namespace Werewolf_Node
                 }
 
                 //Log.WriteLine("Lynch time ended, adding up votes");
-                if (CheckForGameEnd()) return;
-                foreach (var p in Players.Where(x => !x.IsDead))
+                if (await CheckForGameEnd())
+                    return;
+
+                foreach (var p in this.Players.Where(x => !x.IsDead))
                 {
                     if (p.Choice != 0 && p.Choice != -1)
                     {
-                        var target = Players.FirstOrDefault(x => x.Id == p.Choice);
+                        var target = this.Players.FirstOrDefault(x => x.PlatformId == p.Choice);
+
                         if (target != null)
                         {
                             target.HasBeenVoted = true;
@@ -2729,38 +2474,45 @@ namespace Werewolf_Node
                             {
                                 p.MayorLynchAfterRevealCount++;
                                 target.Votes++;
+
                                 if (SecretLynch && SecretLynchShowVotes && SecretLynchShowVoters)
                                     target.VotedBy[p]++;
                             }
                         }
+
                         p.NonVote = 0;
                     }
                     else if (!p.IsDead && lynchAttempt < 2)
                     {
                         p.NonVote++;
-                        if (p.NonVote < 2) continue;
+
+                        if (p.NonVote < 2)
+                            continue;
+
                         var idles24 = 0;
                         var groupIdles24 = 0;
+
                         try
                         {
-                            using (var db = new WWCoreContext())
-                            {
-                                idles24 = db.GetIdleKills24Hours(p.Id).FirstOrDefault() ?? 0;
-                                groupIdles24 = db.GetGroupIdleKills24Hours(p.Id, ChatId).FirstOrDefault() ?? 0;
-                            }
+                            // TODO
+                            //using (var db = new WWCoreContext())
+                            //{
+                            //    idles24 = db.GetIdleKills24Hours(p.Id).FirstOrDefault() ?? 0;
+                            //    groupIdles24 = db.GetGroupIdleKills24Hours(p.Id, this.Channel.Id).FirstOrDefault() ?? 0;
+                            //}
                         }
                         catch
                         {
                             // ignored
                         }
-                        SendWithQueue(GetLocaleString("IdleKill", p.GetName(), (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}\n" : "") + GetLocaleString("IdleCount", p.GetName() + $"(id: <code>{p.User.Id}</code>)", idles24 + 1) + " " + GetLocaleString("GroupIdleCount", groupIdles24 + 1)));
+
+                        SendWithQueue(this.GetLocaleString("IdleKill", p.GetName(), (DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}\n" : "") + this.GetLocaleString("IdleCount", p.GetName() + $"(id: <code>{p.User.PlatformId}</code>)", idles24 + 1) + " " + this.GetLocaleString("GroupIdleCount", groupIdles24 + 1)));
 
                         //if hunter has died from AFK, too bad....
-                        KillPlayer(p, KillMthd.Idle, killer: p, isNight: false, hunterFinalShot: false);
-                        CheckRoleChanges();
+                        await this.KillPlayer(p, Enumerations.KillMethod.Idle, killer: p, isNight: false, hunterFinalShot: false);
+                        await CheckRoleChanges();
                     }
                 }
-
 
                 try
                 {
@@ -2778,14 +2530,14 @@ namespace Werewolf_Node
                         if (Settings.RandomLynch)
                         {
                             //select one at random now
-                            choices.Shuffle();
-                            choices.Shuffle();
-                            lynched = Players.First(x => x.Id == choices.First().Id);
+                            choices.ShuffleList();
+                            choices.ShuffleList();
+                            lynched = Players.First(x => x.PlatformId == choices.First().PlatformId);
                         }
                     }
                     else
                     {
-                        lynched = Players.First(x => x.Id == choices.First().Id);
+                        lynched = Players.First(x => x.PlatformId == choices.First().PlatformId);
                     }
 
                     //Log.WriteLine("lynched Votes = " + lynched.Votes);
@@ -2796,6 +2548,7 @@ namespace Werewolf_Node
                         string sendMsg = "";
                         // secret lynch vote results..
                         var playerGotVoted = Players.Where(x => x.Votes > 0).OrderByDescending(x => x.Votes);
+
                         foreach (IPlayer p in playerGotVoted)
                         {
                             if (SecretLynchShowVoters == true)
@@ -2807,21 +2560,21 @@ namespace Werewolf_Node
                                     voterList.Add(pp.Value > 1 ? $"{pp.Key.GetName()} ({pp.Value})" : pp.Key.GetName());
                                 }
                                 voterNames = voterList.Aggregate((x, y) => x + ", " + y);
-                                sendMsg += GetLocaleString("SecretLynchResultEach", p.Votes, p.GetName(), voterNames) + "\n";
+                                sendMsg += this.GetLocaleString("SecretLynchResultEach", p.Votes, p.GetName(), voterNames) + "\n";
                             }
                             else
                             {
-                                sendMsg += GetLocaleString("SecretLynchResultNumber", p.Votes, p.GetName()) + "\n";
+                                sendMsg += this.GetLocaleString("SecretLynchResultNumber", p.Votes, p.GetName()) + "\n";
                             }
                         }
-                        SendWithQueue(GetLocaleString("SecretLynchResultFull", sendMsg));
+                        SendWithQueue(this.GetLocaleString("SecretLynchResultFull", sendMsg));
                     }
 
                     if (lynched.Votes > 0)
                     {
                         if (lynched.PlayerRole == IRole.Prince & !lynched.HasUsedAbility) //can only do this once
                         {
-                            SendWithQueue(GetLocaleString("PrinceLynched", lynched.GetName()));
+                            SendWithQueue(this.GetLocaleString("PrinceLynched", lynched.GetName()));
                             lynched.HasUsedAbility = true;
                         }
                         else
@@ -2829,57 +2582,62 @@ namespace Werewolf_Node
                             if (lynched.PlayerRole == IRole.Tanner)
                             {
                                 if (Players.Count(x => !x.IsDead) == 3)
-                                    AddAchievement(lynched, AchievementsReworked.ThatCameUnexpected);
+                                    await AddAchievement(lynched, AchievementsReworked.ThatCameUnexpected);
 
                                 if (lynched.InLove)
-                                    AddAchievement(Players.First(x => x.Id == lynched.LoverId), AchievementsReworked.RomeoAndJuliet);
+                                    await AddAchievement(Players.First(x => x.PlatformId == lynched.LoverId), AchievementsReworked.RomeoAndJuliet);
                             }
 
                             if (lynched.PlayerRole == IRole.Seer && GameDay == 1)
-                                AddAchievement(lynched, AchievementsReworked.LackOfTrust);
+                                await AddAchievement(lynched, AchievementsReworked.LackOfTrust);
                             if (lynched.PlayerRole == IRole.Prince && lynched.HasUsedAbility)
-                                AddAchievement(lynched, AchievementsReworked.SpoiledRichBrat);
-                            SendWithQueue(GetLocaleString("LynchKill", lynched.GetName(), DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? $"{lynched.GetName()} {GetLocaleString("Was")} {GetDescription(lynched.PlayerRole)}" : ""));
-                            KillPlayer(lynched, KillMthd.Lynch, killers: Players.Where(x => x.Choice == lynched.Id), isNight: false);
+                                await AddAchievement(lynched, AchievementsReworked.SpoiledRichBrat);
+
+                            SendWithQueue(this.GetLocaleString("LynchKill", lynched.GetName(), DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? $"{lynched.GetName()} {this.GetLocaleString("Was")} {GetDescription(lynched.PlayerRole)}" : ""));
+
+                            await this.KillPlayer(lynched, Enumerations.KillMethod.Lynch, killers: this.Players.Where(x => x.Choice == lynched.PlatformId), isNight: false);
                             //effects on game depending on the lynched's role
                             switch (lynched.PlayerRole)
                             {
                                 case IRole.Tanner:
                                     //check for overkill
-                                    if (Players.Where(x => !x.IsDead).All(x => x.Choice == lynched.Id))
-                                        AddAchievement(lynched, AchievementsReworked.TannerOverkill);
+                                    if (Players.Where(x => !x.IsDead).All(x => x.Choice == lynched.PlatformId))
+                                        await AddAchievement(lynched, AchievementsReworked.TannerOverkill);
                                     //end game
                                     lynched.DiedLastNight = true; //store the tanner who should win (DG is too complicated to handle)
-                                    DoGameEnd(ITeam.Tanner);
+                                    await DoGameEnd(Team.Tanner);
                                     return;
                             }
 
-                            CheckRoleChanges(true);
+                            await CheckRoleChanges(true);
                         }
                     }
                     else if (lynched.Votes == -1) // Lynch tie
                     {
-                        SendWithQueue(GetLocaleString("LynchTie"));
+                        SendWithQueue(this.GetLocaleString("LynchTie"));
+
                         var t = choices.FirstOrDefault(x => x.PlayerRole == IRole.Tanner);
+
                         if (t != null && t.Votes > 0)
-                            AddAchievement(t, AchievementsReworked.SoClose);
+                            await AddAchievement(t, AchievementsReworked.SoClose);
                     }
                     else // if (lynched.Votes == -2) // No lynch votes at all
                     {
-                        SendWithQueue(GetLocaleString("NoLynchVotes"));
+                        SendWithQueue(this.GetLocaleString("NoLynchVotes"));
                     }
 
-                    if (CheckForGameEnd(true)) return;
+                    if (await CheckForGameEnd(true)) return;
                 }
                 catch (Exception e)
                 {
                     while (e.InnerException != null)
                         e = e.InnerException;
 
-
-                    Send("Oh no, something went wrong :( Error report is being sent to the developers\n" + e.Message);
+                    await this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Oh no, something went wrong :( Error report is being sent to the developers\n" + e.Message));
+                    //Send("Oh no, something went wrong :( Error report is being sent to the developers\n" + e.Message);
 #if DEBUG
-                    Send(e.StackTrace);
+                    // Send(e.StackTrace);
+                    await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(e.StackTrace));
 #else
                     LogException(e);
 #endif
@@ -2889,45 +2647,58 @@ namespace Werewolf_Node
             while (lynchAttempt < (doubleLynch ? 2 : 1));
         }
 
-        private void DayCycle()
+        private async Task DayCycle()
         {
-            if (!IsRunning) return;
+            if (this.State != GameState.Active)
+                return;
+
             Time = GameTime.Day;
 
             //see who died over night
-            if (Players == null) return;
-            foreach (var p in Players)
+            if (Players == null)
+                return;
+
+            foreach (var p in this.Players)
                 p.CurrentQuestion = null;
+
             var timeToAdd = Math.Max(((Players.Count(x => !x.IsDead) / 5) - 1) * 30, 60);
 #if DEBUG
             Settings.TimeDay = 20;
             timeToAdd = 0;
 #endif
-            SendWithQueue(GetLocaleString("DayTime", ((DbGroup.DayTime ?? Settings.TimeDay) + timeToAdd).ToBold()));
-            SendWithQueue(GetLocaleString("Day", GameDay.ToBold()));
-            SendPlayerList();
+            SendWithQueue(this.GetLocaleString("DayTime", ((DbGroup.DayTime ?? Settings.TimeDay) + timeToAdd).ToBold(TextMode.Markdown)));
+            SendWithQueue(this.GetLocaleString("Day", GameDay.ToBold(TextMode.Markdown)));
 
-            SendDayActions();
+            await SendPlayerList();
+
+            await SendDayActions();
+
             //incremental sleep time for large players....
-            Thread.Sleep(TimeSpan.FromSeconds((DbGroup.DayTime ?? Settings.TimeDay) + timeToAdd));
+            await Task.Delay(TimeSpan.FromSeconds((DbGroup.DayTime ?? Settings.TimeDay) + timeToAdd));
 
-            if (!IsRunning) return;
+            if (this.State != GameState.Active)
+                return;
+
             try
             {
-                foreach (var p in Players.Where(x => x.CurrentQuestion != null))
+                // Inform players who haven't responded to their actions yet, that the time is up
+                foreach (var p in this.Players.Where(x => x.CurrentQuestion != null).ToList())
                 {
                     try
                     {
-                        if (p.CurrentQuestion.MessageId != 0 && !new[] { QuestionType.Mayor, QuestionType.Pacifist }.Contains(p.CurrentQuestion.QType))
+                        if (p.CurrentQuestion.Message != null)
                         {
-                            //Program.MessagesSent++;
-                            Program.Bot.EditMessageTextAsync(chatId: p.Id, messageId: p.CurrentQuestion.MessageId, text: GetLocaleString("TimesUp"));
+                            p.CurrentQuestion.Message.Text = this.GetLocaleString("TimesUp");
+                            p.CurrentQuestion.Message.Actions = [];
+
+                            await p.User.Platform.ModifyPlayerMessage(p.User, p.CurrentQuestion.Message);
                         }
                     }
                     catch
                     {
                         // ignored
                     }
+
                     p.CurrentQuestion = null;
                 }
             }
@@ -2936,214 +2707,153 @@ namespace Werewolf_Node
                 // ignored
             }
 
-            if (Players == null) return;
+            if (this.Players == null)
+                return;
 
-            if (_sandmanSleep && _silverSpread)
+            foreach (var p in this.Players.Where(o => o.Role.DayActionOrder != null).OrderBy(o => o.Role.DayActionOrder).ToList())
             {
-                var bs = Players.First(x => x.PlayerRole == IRole.Blacksmith & !x.IsDead);
-                AddAchievement(bs, AchievementsReworked.WastedSilver);
+                if (p.ActionCompleted)
+                    continue;
+
+                if (p.IsDead)
+                    continue; // Dead players can't do actions
+
+                await p.Role.PerformDayAction(this, p, this.Players);
+
+                p.ActionCompleted = true;
             }
 
-            // check chef
-            var chef = Players.FirstOrDefault(x => x.PlayerRole == IRole.Chef && !x.IsDead && x.Choice != -1);
-            if (chef != null)
-            {
-                var target = Players.FirstOrDefault(x => x.Id == chef.Choice && !x.IsDead);
-                if (target != null)
-                    target.IsActionTracked = true;
-            }
-
-            //check gunner
-            var gunner = Players.FirstOrDefault(x => x.PlayerRole == IRole.Gunner & !x.IsDead && x.Choice != 0 && x.Choice != -1);
-            if (gunner != null)
-            {
-                var check = Players.FirstOrDefault(x => x.Id == gunner.Choice);
-                if (check != null)
-                {
-                    //kill them
-                    gunner.Bullet--;
-                    gunner.HasUsedAbility = true;
-                    if (new[] { IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Cultist, IRole.SerialKiller, IRole.Lycan, IRole.SnowWolf, IRole.Arsonist }.Contains(check.PlayerRole))
-                        gunner.BulletHitBaddies++;
-                    //update database
-                    switch (check.PlayerRole)
-                    {
-                        case IRole.Harlot:
-                            SendWithQueue(DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? GetLocaleString("HarlotShot", gunner.GetName(), check.GetName()) : GetLocaleString("DefaultShot", gunner.GetName(), check.GetName(), ""));
-                            break;
-                        case IRole.WiseElder:
-                            SendWithQueue(GetLocaleString("DefaultShot", gunner.GetName(), check.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{check.GetName()} {GetLocaleString("Was")} {GetDescription(check.PlayerRole)}"));
-                            SendWithQueue(GetLocaleString("GunnerShotWiseElder", gunner.GetName(), check.GetName()));
-                            Transform(gunner, IRole.Villager, TransformationMethod.KillElder, bullet: 0);
-                            break;
-                        default:
-                            SendWithQueue(GetLocaleString("DefaultShot", gunner.GetName(), check.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{check.GetName()} {GetLocaleString("Was")} {GetDescription(check.PlayerRole)}"));
-                            break;
-                    }
-                    KillPlayer(check, KillMthd.Shoot, killer: gunner, isNight: false);
-                }
-            }
-
-            //check spumpkin
-            var spumpkin = Players.FirstOrDefault(x => x.PlayerRole == IRole.Spumpkin & !x.IsDead && x.Choice != 0 && x.Choice != -1);
-            if (spumpkin != null)
-            {
-                var check = Players.FirstOrDefault(x => x.Id == spumpkin.Choice);
-                if (check != null)
-                {
-                    if (Program.R.Next(100) < 40)
-                    {
-                        //update database
-                        switch (check.PlayerRole)
-                        {
-                            case IRole.WiseElder:
-                                SendWithQueue(GetLocaleString("Detonation", spumpkin.GetName(), check.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{check.GetName()} {GetLocaleString("Was")} {GetDescription(check.PlayerRole)}"));
-                                SendWithQueue(GetLocaleString("DetonatedWiseElder", spumpkin.GetName(), check.GetName()));
-                                Transform(spumpkin, IRole.Villager, TransformationMethod.KillElder);
-                                break;
-                            default:
-                                SendWithQueue(GetLocaleString("Detonation", spumpkin.GetName(), check.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{check.GetName()} {GetLocaleString("Was")} {GetDescription(check.PlayerRole)}"));
-                                break;
-                        }
-                        KillPlayer(spumpkin, killMethod: null, killer: null, isNight: false);
-                        KillPlayer(check, KillMthd.Shoot, killer: spumpkin, isNight: false);
-                    }
-                    else
-                    {
-                        Send(GetLocaleString("SpumpkinFailDetonate", check.GetName()), spumpkin.Id);
-                    }
-                }
-            }
-
-            //check detective
-            var detect = Players.FirstOrDefault(x => x.PlayerRole == IRole.Detective & !x.IsDead && x.Choice != 0 && x.Choice != -1);
-            if (detect != null)
-            {
-                //first off, chance to tell wolves
-                if (Program.R.Next(100) < Settings.ChanceDetectiveCaught)
-                {
-                    IRole[] wolves = new[] { IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Lycan, IRole.SnowWolf };
-                    foreach (var w in Players.GetPlayersForRoles(wolves))
-                    {
-                        Send(GetLocaleString("DetectiveCaught", detect.GetName()), w.Id);
-                    }
-                }
-
-                var check = Players.FirstOrDefault(x => x.Id == detect.Choice);
-                if (check != null)
-                {
-                    Send(GetLocaleString("DetectiveSnoop", check.GetName(), GetDescription(check.PlayerRole)), detect.Id);
-
-                    //if snooped non-bad-roles:
-                    if (!new[] { IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Lycan, IRole.Cultist, IRole.SerialKiller, IRole.SnowWolf, IRole.Arsonist }.Contains(check.PlayerRole))
-                        detect.CorrectSnooped.Clear();     //clear correct snoop list
-                    else
-                    {
-                        if (detect.CorrectSnooped.Contains(check.Id))     //check if it is a re-snoop of correct roles
-                            detect.CorrectSnooped.Clear();             //clear the correct snoop list
-                        detect.CorrectSnooped.Add(check.Id);              //add the current snoop to list
-
-                        //if snooped 4 times correct continously
-                        if (detect.CorrectSnooped.Count() >= 4)
-                        {
-                            AddAchievement(detect, AchievementsReworked.Streetwise);
-                            detect.CorrectSnooped.Clear();
-                        }
-                    }
-                }
-            }
-            CheckRoleChanges(); // this stays after detective snooping so he still gets the "old" roles. Since he is using the game day for his snooping when the roles haven't changed yet
+            await CheckRoleChanges(); // this stays after detective snooping so he still gets the "old" roles. Since he is using the game day for his snooping when the roles haven't changed yet
         }
 
-        private void NightCycle()
+        private async Task NightCycle()
         {
-            if (!IsRunning) return;
+            if (this.State != GameState.Active)
+                return;
+
             //FUN!
-            Time = GameTime.Night;
+            this.Time = GameTime.Night;
             var nightStart = DateTime.Now;
-            if (CheckForGameEnd(true)) return;
+
+            if (await this.CheckForGameEnd(true))
+                return;
+
+            // Reset votes/choices/...
             foreach (var p in Players)
             {
-                p.Choice = 0;
-                p.Choice2 = 0;
-                p.CurrentQuestion = null;
-                p.Votes = 0;
-                p.DiedLastNight = false;
-                p.KilledLastNight = 0;
-                p.VisitingSameNightCount = 0;
-                p.BeingVisitedSameNightCount = 0;
+                p.Reset();
+
                 if (p.Bitten)
-                { // p.Bitten may also still be true if the bitten player was wc or dg and turned ww by rm death the same day - in that case, do nothing
+                {
+                    // p.Bitten may also still be true if the bitten player was wc or dg and turned ww by rm death the same day - in that case, do nothing
                     p.Bitten = false;
-                    if (!p.IsDead && !WolfRoles.Contains(p.PlayerRole) && p.PlayerRole != IRole.SnowWolf)
+
+                    if (!p.IsDead && !RoleHelper.WolfRoles.Contains(p.PlayerRole) && p.PlayerRole != IRole.SnowWolf)
                     {
                         List<IPlayer> oldTeamMembers = p.PlayerRole == IRole.Cultist
-                            ? Players.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead && x.Id != p.Id).ToList()
-                            : Players.Where(x => x.PlayerRole == IRole.Mason && !x.IsDead && x.Id != p.Id).ToList();
-                        Transform(p, IRole.Wolf, TransformationMethod.AlphaBitten, oldTeamMates: oldTeamMembers,
-                            newTeamMembers: Players.Where(x => !x.IsDead && (WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf)));
+                            ? Players.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead && x.PlatformId != p.PlatformId).ToList()
+                            : Players.Where(x => x.PlayerRole == IRole.Mason && !x.IsDead && x.PlatformId != p.PlatformId).ToList();
+
+                        await this.Transform(p, IRole.Wolf, TransformationMethod.AlphaBitten, oldTeamMates: oldTeamMembers,
+                            newTeamMembers: Players.Where(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf)));
                     }
                 }
             }
-            CheckRoleChanges();     //so maybe if seer got converted to wolf, appseer will promote here
-            if (CheckForGameEnd()) return;
-            var nightTime = (DbGroup.NightTime ?? Settings.TimeNight);
-            if (GameDay == 1)
+
+            await CheckRoleChanges();     //so maybe if seer got converted to wolf, appseer will promote here
+
+            if (await CheckForGameEnd())
+                return;
+
+            var nightTime = (this.DbGroup.NightTime ?? Settings.TimeNight);
+
+            if (this.GameDay == 1)
             {
-                if (Players.Any(x => new[] { IRole.Cupid, IRole.Doppelgänger, IRole.WildChild }.Contains(x.PlayerRole)))
+                // Why modify the time for these roles? This already gives a clue to the the players about which possible roles are in the game ...
+
+                if (this.Players.Any(x => new[] { IRole.Cupid, IRole.Doppelgänger, IRole.WildChild }.Contains(x.PlayerRole)))
                     nightTime = Math.Max(nightTime, 120);
-                if (!ThiefFull && Players.Any(x => x.PlayerRole == IRole.Thief))
+
+                if (!this.ThiefFull && this.Players.Any(x => x.PlayerRole == IRole.Thief))
                     nightTime = Math.Max(nightTime, 120);
             }
-            if (_sandmanSleep)
+
+            if (this.SandmanSleep)
             {
-                _sandmanSleep = false;
-                _silverSpread = false; //reset blacksmith
-                WolfCubKilled = false; //reset double kill
-                foreach (var p in Players) p.Drunk = false; //reset drunk
-                SendWithQueue(GetLocaleString("SandmanNight"));
+                // The sandman has put everyone to sleep. There will be no night time actions
+
+                this.SandmanSleep = false;
+                this.SilverSpread = false; //reset blacksmith
+                this.WolfCubKilled = false; //reset double kill
+
+                foreach (var p in Players)
+                {
+                    p.Drunk = false; //reset drunk
+                }
+
+                this.SendWithQueue(this.GetLocaleString("SandmanNight"));
+
                 return;
             }
 
-            var aliveWolves = Players.GetPlayersForRoles(WolfRoles, true);
+            var aliveWolves = this.Players.GetPlayersForRoles(RoleHelper.WolfRoles, true);
+
             if (aliveWolves.Any(x => x.Drunk))
             {
+                // Grants 'ThanksJunior' achievements to all drunk wolves
+
                 foreach (var w in aliveWolves.Where(x => !x.Drunk))
-                    AddAchievement(w, AchievementsReworked.ThanksJunior);
+                {
+                    await AddAchievement(w, AchievementsReworked.ThanksJunior);
+                }
             }
 
-            SendWithQueue(GetLocaleString("NightTime", nightTime.ToBold()));
-            SendPlayerList();
-            SendNightActions();
+            // Inform the players of nigh time
+            this.SendWithQueue(this.GetLocaleString("NightTime", nightTime.ToBold(TextMode.Markdown)));
 
-            var nightPlayers = Players.Where(x => !x.IsDead & !x.Drunk);
+            // Update the player list with the alive players
+            await SendPlayerList();
+
+            // Send all night roles their actions
+            await SendNightActions();
+
+            var nightPlayers = Players.Where(x => !x.IsDead && !x.Drunk && x.CurrentQuestion != null).ToList();
+
             // ReSharper disable once LoopVariableIsNeverChangedInsideLoop
             for (var i = 0; i < nightTime; i++)
             {
-                Thread.Sleep(1000);
-                if (CheckForGameEnd()) return;
-                //check if all votes are cast
+                await Task.Delay(1000);
 
+                if (await CheckForGameEnd())
+                    return;
+
+                //check if all votes are cast
                 if (nightPlayers.All(x => x.CurrentQuestion == null))
                     break;
             }
 
             try
             {
-                foreach (var p in Players.Where(x => x.CurrentQuestion != null))
+                // Inform players who haven't responded to their actions yet, that the time is up
+                foreach (var p in nightPlayers.Where(x => x.CurrentQuestion != null).ToList())
                 {
                     try
                     {
-                        if (p.CurrentQuestion.MessageId != 0)
+                        if (p.CurrentQuestion.Message != null)
                         {
-                            //Program.MessagesSent++;
-                            Program.Bot.EditMessageTextAsync(chatId: p.Id, messageId: p.CurrentQuestion.MessageId, text: GetLocaleString("TimesUp"));
+                            p.CurrentQuestion.Message.Text = this.GetLocaleString("TimesUp");
+                            p.CurrentQuestion.Message.Actions = [];
+
+                            await p.User.Platform.ModifyPlayerMessage(p.User, p.CurrentQuestion.Message);
+
+                            //Program.Bot.EditMessageTextAsync(chatId: p.Id, messageId: p.CurrentQuestion.MessageId, text: GetLocaleString("TimesUp"));
                         }
                     }
                     catch
                     {
                         // ignored
                     }
+
                     p.CurrentQuestion = null;
                 }
             }
@@ -3153,1274 +2863,1544 @@ namespace Werewolf_Node
             }
 
             //if first night, make sure cupid / wc / dg have picked
-            ValidateSpecialRoleChoices();
+            await ValidateSpecialRoleChoices();
 
+            var nightData = new NightData();
 
-            /* Role priority:
-             * Snow Wolf
-             * Grave Digger
-             * Arsonist
-             * Wolves
-             * Serial Killer
-             * Cultist Hunter
-             * Cult
-             * Chemist
-             * Barkeep
-             * Harlot
-             * Seer
-             * Sorcerer
-             * Fool
-             * Oracle
-             * Augur
-             * Guardian Angel
-             * Chef
-             * Thief
-             */
+            // Store the original list of players and their roles. This was mainly implemented to suport the Chef role.
+            // TODO: Study the impact of this method. How often and when exactly can a role change during these loops, and what is the impact of running the loop based on their original roles?
+            // Should we compare their current role with their original before executing role actions?
+            var originalPlayerRoles = this.Players
+                .Where(o => o.Role.NightActionOrder != null)
+                .OrderBy(o => o.Role.NightActionOrder)
+                .Select(o => new KeyValuePair<IPlayer, PlayerRole>(o, o.Role)).ToList();
 
-            var ga = Players.FirstOrDefault(x => x.PlayerRole == IRole.GuardianAngel & !x.IsDead && x.Choice != 0 && x.Choice != -1);
-            #region Snow Wolf Night
-            var snowwolf = Players.FirstOrDefault(x => x.PlayerRole == IRole.SnowWolf & !x.IsDead);
-
-            if (snowwolf != null && snowwolf.Choice != -1 && snowwolf.Choice != 0)
+            foreach (var playerRole in originalPlayerRoles)
             {
-                var target = Players.FirstOrDefault(x => x.Id == snowwolf.Choice);
-                switch (VisitPlayer(snowwolf, target))
-                {
-                    case VisitResult.Success:
-                        if (target.PlayerRole == IRole.SerialKiller)
-                        {
-                            target.Frozen = true;
-                            Send(GetLocaleString("SKFrozen"), target.Id);
-                            Send(GetLocaleString("SuccessfulFreeze", target.GetName()), snowwolf.Id);
-                        }
-                        else if (ga != null && ga.Choice == target.Id) // GA protects from being frozen
-                        {
-                            target.WasSavedLastNight = true;
-                            Send(GetLocaleString("GuardBlockedSnowWolf", target.GetName()), snowwolf.Id);
-                        }
-                        else if (target.PlayerRole == IRole.Hunter)
-                        {
-                            if (Program.R.Next(100) < 50)
-                            {
-                                target.Frozen = true;
-                                Send(GetLocaleString("DefaultFrozen"), target.Id);
-                                Send(GetLocaleString("SuccessfulFreeze", target.GetName()), snowwolf.Id);
-                            }
-                            else
-                            {
-                                KillPlayer(snowwolf, KillMthd.HunterShot, killer: target, diedByVisitingKiller: true);
-                            }
-                        }
-                        else // go and freeze that player!
-                        {
-                            target.Frozen = true;
-                            switch (target.PlayerRole)
-                            {
-                                case IRole.Harlot:
-                                    snowwolf.FrozeHarlot = true;
-                                    Send(GetLocaleString("HarlotFrozen"), target.Id);
-                                    break;
-                                case IRole.Chemist:
-                                    Send(GetLocaleString("ChemistFrozen"), target.Id);
-                                    break;
-                                case IRole.Cultist:
-                                    Send(GetLocaleString("CultistFrozen"), target.Id);
-                                    break;
-                                case IRole.CultistHunter:
-                                    Send(GetLocaleString("CHFrozen"), target.Id);
-                                    break;
-                                case IRole.Fool:
-                                case IRole.Seer:
-                                case IRole.Sorcerer:
-                                case IRole.Oracle:
-                                case IRole.Augur:
-                                    Send(GetLocaleString("SeeingFrozen"), target.Id);
-                                    break;
-                                case IRole.GuardianAngel:
-                                    Send(GetLocaleString("GAFrozen"), target.Id);
-                                    ga = null;
-                                    break;
-                                case IRole.Thief:
-                                    if (ThiefFull)
-                                        Send(GetLocaleString("ThiefFrozen"), target.Id);
-                                    else
-                                        Send(GetLocaleString("DefaultFrozen"), target.Id);
-                                    break;
-                                case IRole.GraveDigger:
-                                    if (target.DugGravesLastNight < 1)
-                                        Send(GetLocaleString("DefaultFrozen"), target.Id);
-                                    else
-                                    {
-                                        lastGrave = secondLastGrave; // tonight's graves have never been dug
-                                        Send(GetLocaleString("GraveDiggerFrozen"), target.Id);
-                                        target.DugGravesLastNight = 0;
-                                    }
-                                    break;
-                                case IRole.Chef:
-                                    Send(GetLocaleString("ChefFrozen"), target.Id);
-                                    break;
-                                case IRole.Barkeep:
-                                    Send(GetLocaleString("BarkeepFrozen"), target.Id);
-                                    break;
-                                case IRole.Arsonist:
-                                    // Arsonist can act despite being frozen.
-                                    // target.Frozen is still true, so the snow wolf cannot freeze them a second time in a row.
-                                    Send(GetLocaleString("ArsonistNotFrozen"), target.Id);
-                                    break;
-                                default:
-                                    Send(GetLocaleString("DefaultFrozen"), target.Id);
-                                    break;
-                            }
-                            Send(GetLocaleString("SuccessfulFreeze", target.GetName()), snowwolf.Id);
-                        }
-                        break;
-                }
-            }
-            #endregion
-
-            #region Arsonist Night
-            var arsonist = Players.FirstOrDefault(x => !x.IsDead && x.PlayerRole == IRole.Arsonist);
-            if (arsonist != null) // Arsonist can *not* be frozen! Fire beats ice!
-            {
-                if (arsonist.Choice == -2) //Spark
-                {
-                    var burning = Players.Where(x => !x.IsDead && x.Doused && x.PlayerRole != IRole.Arsonist).ToList();
-                    foreach (var burn in burning)
-                    {
-                        if (ga?.Choice == burn.Id)
-                            burn.WasSavedLastNight = true;
-                        else
-                        {
-                            KillPlayer(burn, KillMthd.Burn, killer: arsonist, hunterFinalShot: false,
-                                dyingSimultaneously: burning.Where(x => (ga?.Choice ?? 0) != x.Id).ToList());
-                            burn.Doused = false;
-                            burn.Burning = true;
-                            SendGif(GetLocaleString("Burn"), GetRandomImage(BurnToDeath), burn.Id);
-                        }
-                    }
-
-                    if (Players.Count(x => x.Burning) >= 5)
-                    {
-                        AddAchievement(arsonist, AchievementsReworked.PlayingWithTheFire);
-                        if (Players.Count(x => x.Burning) >= 10)
-                        {
-                            AddAchievement(arsonist, AchievementsReworked.Firework);
-                        }
-                    }
-                }
-                else
-                {
-                    var doused = Players.FirstOrDefault(x => x.Id == arsonist.Choice);
-                    if (doused != null)
-                    {
-                        if (VisitPlayer(arsonist, doused) == VisitResult.Success)
-                        {
-                            doused.Doused = true;
-                            Send(GetLocaleString("Doused", doused.GetName()), arsonist.Id);
-                        }
-                    }
-                }
-            }
-            #endregion
-
-            #region Wolf Night - Non-snow wolves
-            var wolves = nightPlayers.GetPlayersForRoles(WolfRoles).ToList();
-            var voteWolves = wolves.Where(x => !x.Drunk).ToList();
-            var voteWolvesCount = voteWolves.Count;
-            WolfCubKilled = false;
-            List<long> wolfChoices = new List<long>();
-
-            if (voteWolves.Any())
-            {
-                var votechoice = voteWolves.Where(x => (x.Choice != 0 && x.Choice != -1) || (x.Choice2 != 0 && x.Choice2 != -1));
-
-                //choice1
-                foreach (var w in votechoice)
-                {
-                    var p = Players.Where(x => x.Id == w.Choice);
-                    foreach (var pl in p)
-                        pl.Votes++;
-                }
-                wolfChoices.Add(Players.Where(x => x.Votes > 0).OrderByDescending(x => x.Votes).FirstOrDefault()?.Id ?? 0);
-
-
-                //choice2 (will be 0 if wolfcub wasn't killed)
-                foreach (var p in Players)
-                    p.Votes = 0;
-                foreach (var w in votechoice)
-                {
-                    var p = Players.Where(x => x.Id == w.Choice2 && x.Id != wolfChoices[0]);
-                    foreach (var pl in p)
-                        pl.Votes++;
-                }
-                wolfChoices.Add(Players.Where(x => x.Votes > 0).OrderByDescending(x => x.Votes).FirstOrDefault()?.Id ?? 0);
-                int eatCount = 0;
-                foreach (var choice in wolfChoices.Where(x => x != 0 && x != -1))
-                {
-                    voteWolves = wolves.Where(x => !x.Drunk && !x.IsDead).ToList();
-                    if (!voteWolves.Any()) break; //if wolf dies from first choice, and was alone...
-                    var target = Players.FirstOrDefault(x => x.Id == choice);
-                    IPlayer visitorWuff;
-                    try
-                    {
-                        visitorWuff = voteWolves.ElementAt(Program.R.Next(voteWolves.Count()));
-                    }
-                    catch
-                    {
-                        visitorWuff = voteWolves.FirstOrDefault();
-                    }
-                    switch (VisitPlayer(visitorWuff, target))
-                    {
-                        case VisitResult.Success:
-                            if (ga?.Choice == target.Id)
-                            {
-                                foreach (var wolf in voteWolves)
-                                    Send(GetLocaleString("GuardBlockedWolf", target.GetName()), wolf.Id);
-                                target.WasSavedLastNight = true;
-                            }
-                            else
-                            {
-                                var bitten = voteWolves.Any(x => x.PlayerRole == IRole.AlphaWolf) && Program.R.Next(100) < Settings.AlphaWolfConversionChance;
-                                var alpha = "";
-                                if (bitten)
-                                    alpha = voteWolves.FirstOrDefault(x => x.PlayerRole == IRole.AlphaWolf).GetName();
-                                //check if they are the harlot, and were home
-                                switch (target.PlayerRole)
-                                {
-                                    case IRole.Harlot:
-                                        foreach (var w in voteWolves)
-                                            AddAchievement(w, AchievementsReworked.DontStayHome);
-                                        goto default;
-                                    case IRole.Cursed:
-                                        Transform(target, IRole.Wolf, TransformationMethod.BiteCursed, newTeamMembers: wolves.Where(x => !x.IsDead));
-                                        break;
-                                    case IRole.Drunk:
-                                        if (bitten)
-                                        {
-                                            AddAchievement(voteWolves.First(x => x.PlayerRole == IRole.AlphaWolf), AchievementsReworked.LuckyDay);
-                                            BitePlayer(target, alpha);
-                                        }
-                                        else
-                                        {
-                                            KillPlayer(target, KillMthd.Eat, killers: voteWolves, killedByRole: IRole.Wolf);
-                                            SendGif(GetLocaleString("WolvesEatYou"),
-                                                GetRandomImage(VillagerDieImages), target.Id);
-                                            foreach (var w in voteWolves)
-                                            {
-                                                var secondvictim = Players.FirstOrDefault(x => x.Id == wolfChoices[1]);
-                                                Send(
-                                                    target != (secondvictim ?? target) ? //if the drunk is the first victim out of two, they block the second one. let's tell wolves
-                                                    GetLocaleString("WolvesEatDrunkBlockSecondKill", target.GetName(), secondvictim.GetName()) :
-                                                    GetLocaleString("WolvesEatDrunk", target.GetName()), w.Id);
-                                                w.Drunk = true;
-                                            }
-                                        }
-                                        break;
-                                    case IRole.Hunter:
-                                        //hunter has a chance to kill....
-                                        voteWolvesCount = voteWolves.Count();
-                                        //figure out what chance they have...
-                                        var chance = Settings.HunterKillWolfChanceBase + ((voteWolves.Count() - 1) * 20);
-                                        if (Program.R.Next(100) < chance)
-                                        {
-                                            //wolf dies!
-                                            IPlayer shotWuff;
-                                            try
-                                            {
-                                                shotWuff = voteWolves.ElementAt(Program.R.Next(voteWolves.Count()));
-                                            }
-                                            catch
-                                            {
-                                                shotWuff = voteWolves.FirstOrDefault();
-                                            }
-                                            if (shotWuff != null)
-                                            {
-                                                target.HasShotHunterAttacker++;
-                                                if (target.HasShotHunterAttacker == 2)
-                                                {
-                                                    AddAchievement(target, AchievementsReworked.HelpfulParanoia);
-                                                }
-
-                                                if (target.HasShotHunterAttackerThisNight)
-                                                {
-                                                    AddAchievement(target, AchievementsReworked.STierHunter);
-                                                }
-                                                target.HasShotHunterAttackerThisNight = true;
-
-                                                if (voteWolves.Count() > 1)
-                                                {
-                                                    //commented out: we don't want the hunter to be bitten if he shot.
-                                                    //if (bitten)
-                                                    //{
-                                                    //    BitePlayer(target, voteWolves, alpha);
-                                                    //}
-                                                    //else
-                                                    {
-                                                        SendGif(GetLocaleString("WolvesEatYou"),
-                                                            GetRandomImage(VillagerDieImages), target.Id);
-                                                        KillPlayer(target, KillMthd.Eat, killers: voteWolves, killedByRole: IRole.Wolf, hunterFinalShot: false);
-                                                    }
-                                                }
-                                                KillPlayer(shotWuff, KillMthd.HunterShot, killer: target, diedByVisitingKiller: true);
-                                            }
-                                        }
-                                        else
-                                        {
-                                            goto default;
-                                        }
-                                        break;
-                                    case IRole.SerialKiller:
-                                        if (bitten)
-                                        {
-                                            BitePlayer(target, alpha);
-                                            voteWolves.First(x => x.PlayerRole == IRole.AlphaWolf).StrongestAlpha = true;
-                                        }
-                                        else
-                                        {
-                                            goto default;
-                                        }
-                                        break;
-                                    case IRole.WiseElder:
-                                        if (bitten)
-                                            BitePlayer(target, alpha);
-                                        else
-                                        {
-                                            // If WiseElder was eaten once already
-                                            if (target.HasUsedAbility)
-                                            {
-                                                goto default;
-                                            }
-                                            else
-                                            {
-                                                target.HasUsedAbility = true;
-                                                foreach (var wolf in voteWolves)
-                                                    Send(GetLocaleString("WolvesTriedToEatWiseElder", target.GetName()), wolf.Id);
-                                                Send(GetLocaleString("WolvesAteWiseElderPM"), target.Id);
-                                            }
-                                        }
-                                        break;
-                                    case IRole.Traitor:
-                                        if (bitten)
-                                        {
-                                            BitePlayer(target, alpha);
-                                        }
-                                        else
-                                        {
-                                            if (Players.Count(x => !x.IsDead && (WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf)) == 1) // just looking for voteWolves is not enough because of drunk wolves
-                                                AddAchievement(voteWolves.First(), AchievementsReworked.ConditionRed);
-
-                                            goto default;
-                                        }
-                                        break;
-                                    default:
-                                        if (bitten)
-                                        {
-                                            BitePlayer(target, alpha);
-                                        }
-                                        else
-                                        {
-                                            KillPlayer(target, KillMthd.Eat, killers: voteWolves, killedByRole: IRole.Wolf, hunterFinalShot: false);
-                                            if (target.PlayerRole == IRole.Sorcerer)
-                                            {
-                                                foreach (var w in voteWolves)
-                                                    AddAchievement(w, AchievementsReworked.NoSorcery);
-                                            }
-                                            SendGif(GetLocaleString("WolvesEatYou"),
-                                                GetRandomImage(VillagerDieImages), target.Id);
-                                        }
-                                        break;
-                                }
-                            }
-                            eatCount++;
-                            break;
-                        case VisitResult.Fail:
-                            //no success, why?
-                            switch (target.PlayerRole)
-                            {
-                                case IRole.Harlot:
-                                    foreach (var wolf in voteWolves)
-                                        Send(GetLocaleString("HarlotNotHome", target.GetName()), wolf.Id);
-                                    break;
-                                case IRole.GraveDigger:
-                                    foreach (var wolf in voteWolves)
-                                        Send(GetLocaleString("GraveDiggerNotHome", target.GetName()), wolf.Id);
-                                    break;
-                            }
-                            break;
-                        case VisitResult.VisitorDied:
-                            // The poor visiting wolf died...
-                            if (target.Burning) foreach (var wolf in voteWolves) Send(GetLocaleString("WolvesVisitBurn", target.GetName(), visitorWuff.GetName()), wolf.Id);
-                            else
-                                switch (target.PlayerRole)
-                                {
-                                    case IRole.SerialKiller:
-                                        // no need to notify
-                                        break;
-                                    case IRole.GraveDigger:
-                                        foreach (var wolf in voteWolves) Send(GetLocaleString("WolfFellWolves", target.GetName(), visitorWuff.GetName()), wolf.Id);
-                                        break;
-                                }
-                            break;
-                    }
-                    var gd = Players.FirstOrDefault(x => x.PlayerRole == IRole.GraveDigger && !x.IsDead && x.DugGravesLastNight > 0);
-                    if (gd != null)
-                    {
-                        //give wolves a chance to spot and kill grave digger
-                        var spotChance = (20 + (30 - (30 * Math.Pow(0.5, gd.DugGravesLastNight - 1)))) / 2;
-                        if (Program.R.Next(100) < spotChance)
-                        {
-                            KillPlayer(gd, KillMthd.Spotted, killers: voteWolves, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
-                            foreach (var w in voteWolves)
-                                Send(GetLocaleString("WolvesSpotted", gd.GetName()), w.Id);
-                            SendGif(GetLocaleString("WolvesSpottedYou"), GetRandomImage(VillagerDieImages), gd.Id);
-                        }
-                    }
-                }
-                if (eatCount == 2)
-                {
-                    var cub = Players.GetPlayersForRoles(new[] { IRole.WolfCub }, false).OrderByDescending(x => x.TimeDied).FirstOrDefault(x => x.IsDead);
-                    if (cub != null)
-                        AddAchievement(cub, AchievementsReworked.IHelped);
-                    if (Players.Count(x => wolfChoices.Contains(x.Id) && x.Bitten) == 2)
-                        AddAchievement(voteWolves.FirstOrDefault(x => x.PlayerRole == IRole.AlphaWolf), AchievementsReworked.IncreaseThePack);
-                }
-
-                eatCount = 0;
-            }
-            #endregion
-
-            #region Serial Killer Night
-
-            //give serial killer a chance!
-            var sk = Players.FirstOrDefault(x => x.PlayerRole == IRole.SerialKiller & !x.IsDead);
-            if (sk != null && !sk.Frozen)
-            {
-                var skilled = Players.FirstOrDefault(x => x.Id == sk.Choice);
-                switch (VisitPlayer(sk, skilled))
-                {
-                    // otherwise player is already dead
-                    case VisitResult.Success:
-                        IPlayer oldSkilled = null;
-                        if (sk.StumbledGrave > 0 && sk.StumbledGrave + 1 == GameDay && Program.R.Next(100) < 50)
-                        {
-                            oldSkilled = skilled;
-                            skilled = Players.Where(x => x.PlayerRole != IRole.SerialKiller && !x.IsDead).ElementAt(Program.R.Next(Players.Count(x => x.PlayerRole != IRole.SerialKiller && !x.IsDead)));
-                            VisitPlayer(sk, skilled);
-                            Send(GetLocaleString("KillerRandomKill", oldSkilled.GetName(), skilled.GetName()), sk.Id);
-                        }
-                        if (ga?.Choice == skilled.Id && skilled.PlayerRole != IRole.Harlot) //GA doesn't find Harlot at home, therefore can't protect them
-                        {
-                            if (oldSkilled == null)
-                                Send(GetLocaleString("GuardBlockedKiller", skilled.GetName()), sk.Id);
-                            else
-                            {
-                                Send(GetLocaleString("GuardBlockedRandomKiller", skilled.GetName()), sk.Id);
-                                AddAchievement(sk, AchievementsReworked.ReallyBadLuck);
-                            }
-                            skilled.WasSavedLastNight = true;
-                        }
-                        else
-                        {
-                            KillPlayer(skilled, KillMthd.SerialKilled, killer: sk);
-                            if (WolfRoles.Contains(skilled.PlayerRole) || skilled.PlayerRole == IRole.SnowWolf)
-                                sk.SerialKilledWolvesCount++;
-                            SendGif(GetLocaleString("SerialKillerKilledYou"), GetRandomImage(SKKilled), skilled.Id);
-                        }
-                        break;
-                }
-                var gd = Players.FirstOrDefault(x => x.PlayerRole == IRole.GraveDigger && !x.IsDead && x.DugGravesLastNight > 0);
-                if (gd != null)
-                {
-                    //give sk a chance to spot and kill grave digger
-                    var spotChance = (20 + (30 - (30 * Math.Pow(0.5, gd.DugGravesLastNight - 1)))) / 2;
-                    if (Program.R.Next(100) < spotChance)
-                    {
-                        KillPlayer(gd, KillMthd.Spotted, killer: sk, diedByVisitingKiller: true);
-                        Send(GetLocaleString("SerialKillerSpotted", gd.GetName()), sk.Id);
-                        SendGif(GetLocaleString("SerialKillerSpottedYou"), GetRandomImage(SKKilled), gd.Id);
-                    }
-                }
+                // Perform night time initialization actions, like keeping in memory who the Guardian Angel is/was
+                await playerRole.Value.NightInitialization(this, playerRole.Key, this.Players, nightData);
             }
 
-            #endregion
-
-            if (Players == null)
-                return;
-
-            #region Cult Hunter Night
-
-            //cult hunter
-            var hunter = Players.GetPlayerForRole(IRole.CultistHunter);
-            if (hunter != null && !hunter.Frozen)
+            foreach (var playerRole in originalPlayerRoles)
             {
-                var hunted = Players.FirstOrDefault(x => x.Id == hunter.Choice);
-                // if ch died, everything will already be handled
-                switch (VisitPlayer(hunter, hunted))
-                {
-                    case VisitResult.Success:
-                        if (hunted.PlayerRole == IRole.Cultist)
-                        {
-                            Send(GetLocaleString("HunterFindCultist", hunted.GetName()), hunter.Id);
-                            Send(GetLocaleString("CHHuntedYou"), hunted.Id);
-                            KillPlayer(hunted, KillMthd.Hunt, killer: hunter);
-                            hunter.CHHuntedCultCount++;
-                        }
-                        else
-                        {
-                            goto fail;
-                        }
-                        break;
-                    case VisitResult.Fail:
-                    fail:
-                        Send(GetLocaleString("HunterFailedToFind", hunted.GetName()), hunter.Id);
-                        break;
-                    case VisitResult.AlreadyDead:
-                        Send(GetLocaleString("HunterVisitDead", hunted.GetName()), hunter.Id);
-                        break;
-                }
+                if (playerRole.Key.ActionCompleted)
+                    continue;
+
+                if (playerRole.Key.IsDead && (playerRole.Value.RoleValue != IRole.Barkeep || !playerRole.Key.Burning))
+                    continue; // Dead players can't do actions, except the barkeep if he's burning
+
+                await playerRole.Value.PerformNightAction(this, playerRole.Key, this.Players, nightData);
+
+                playerRole.Key.ActionCompleted = true;
             }
 
-            #endregion
-
-            #region Cult Night
-
-            //CULT
-            var voteCult = Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead & !x.Frozen);
-
-            if (voteCult.Any())
+            foreach (var playerRole in originalPlayerRoles)
             {
-                var votechoice = voteCult.Where(x => x.Choice != 0 && x.Choice != -1);
-                long choice = 0;
-                if (votechoice.Any())
-                {
-                    choice = votechoice.GroupBy(x => x.Choice).OrderByDescending(x => x.Count()).First().Key;
-                }
-
-                if (choice != 0 && choice != -1)
-                {
-                    var target = Players.FirstOrDefault(x => x.Id == choice);
-                    var newbie = voteCult.OrderByDescending(x => x.DayCult).First();
-                    switch (VisitPlayer(newbie, target))
-                    {
-                        case VisitResult.Success:
-                            //check if they are the hunter
-                            switch (target.PlayerRole)
-                            {
-                                case IRole.Hunter:
-                                    //first, check if they got converted....
-                                    if (Program.R.Next(100) < Settings.HunterConversionChance)
-                                    {
-                                        ConvertToCult(target, voteCult);
-                                    }
-                                    else
-                                    {
-                                        if (Program.R.Next(100) < Settings.HunterKillCultChance)
-                                        {
-                                            target.HasShotHunterAttacker++;
-                                            if (target.HasShotHunterAttacker == 2)
-                                            {
-                                                AddAchievement(target, AchievementsReworked.HelpfulParanoia);
-                                            }
-
-                                            if (target.HasShotHunterAttackerThisNight)
-                                            {
-                                                AddAchievement(target, AchievementsReworked.STierHunter);
-                                            }
-                                            target.HasShotHunterAttackerThisNight = true;
-
-                                            KillPlayer(newbie, KillMthd.HunterCult, killer: target, diedByVisitingKiller: true);
-                                            //notify everyone
-                                            foreach (var c in voteCult)
-                                            {
-                                                Send(GetLocaleString("CultConvertHunter", newbie.GetName(), target.GetName()), c.Id);
-                                            }
-                                        }
-                                        else
-                                        {
-                                            foreach (var c in voteCult)
-                                            {
-                                                Send(GetLocaleString("CultUnableToConvert", newbie.GetName(), target.GetName()), c.Id);
-                                            }
-                                            Send(GetLocaleString("CultAttempt"), target.Id);
-                                        }
-                                    }
-                                    break;
-                                case IRole.CultistHunter:
-                                    //kill the newest cult member
-                                    KillPlayer(newbie, KillMthd.Hunt, killer: target, diedByVisitingKiller: true);
-                                    AddAchievement(newbie, AchievementsReworked.CultFodder);
-                                    //notify everyone
-                                    foreach (var c in voteCult)
-                                    {
-                                        Send(GetLocaleString("CultConvertCultHunter", newbie.GetName(), target.GetName()), c.Id);
-                                    }
-                                    Send(GetLocaleString("CultHunterKilledCultVisit", newbie.GetName(), CountCultistsAlive()), target.Id);
-                                    break;
-                                case IRole.Wolf:
-                                case IRole.AlphaWolf:
-                                case IRole.WolfCub:
-                                case IRole.Lycan:
-                                    if (voteWolves.Any(x => (x.Choice != 0 && x.Choice != -1) || (x.Choice2 != 0 && x.Choice2 != -1))) //did wolves go eating?
-                                    {
-                                        foreach (var c in voteCult)
-                                        {
-                                            Send(GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
-                                        }
-                                    }
-                                    else //stayed home!
-                                    {
-                                        //kill the newest cult member
-                                        KillPlayer(newbie, KillMthd.VisitWolf, killer: target, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
-
-                                        foreach (var c in voteCult)
-                                        {
-                                            Send(GetLocaleString("CultConvertWolf", newbie.GetName(), target.GetName()), c.Id);
-                                        }
-                                        Send(GetLocaleString("CultAttempt"), target.Id); //only notify if they were home
-                                    }
-                                    break;
-                                case IRole.SnowWolf:
-                                    if (target.Choice != -1 && target.Choice != 0) // did snow wolf go freezing?
-                                    {
-                                        foreach (var c in voteCult)
-                                        {
-                                            Send(GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
-                                        }
-                                    }
-                                    else // stayed home!
-                                    {
-                                        KillPlayer(newbie, KillMthd.VisitWolf, killer: target, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
-
-                                        foreach (var c in voteCult)
-                                        {
-                                            Send(GetLocaleString("CultConvertWolf", newbie.GetName(), target.GetName()), c.Id);
-                                        }
-                                        Send(GetLocaleString("CultAttempt"), target.Id); //only notify if they were home
-                                    }
-                                    break;
-                                case IRole.GuardianAngel:
-                                    ConvertToCult(target, voteCult, Settings.GuardianAngelConversionChance);
-                                    break;
-                                case IRole.Harlot:
-                                    ConvertToCult(target, voteCult, Settings.HarlotConversionChance);
-                                    break;
-                                case IRole.Arsonist:
-                                    if (target.Choice == -1 || target.Frozen)
-                                        ConvertToCult(target, voteCult, 0);
-                                    else
-                                    {
-                                        foreach (var c in voteCult)
-                                            Send(GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
-                                    }
-                                    break;
-                                case IRole.Seer:
-                                    ConvertToCult(target, voteCult, Settings.SeerConversionChance);
-                                    break;
-                                case IRole.Sorcerer:
-                                    ConvertToCult(target, voteCult, Settings.SorcererConversionChance);
-                                    break;
-                                case IRole.Blacksmith:
-                                    ConvertToCult(target, voteCult, Settings.BlacksmithConversionChance);
-                                    break;
-                                case IRole.Detective:
-                                    ConvertToCult(target, voteCult, Settings.DetectiveConversionChance);
-                                    break;
-                                case IRole.Cursed:
-                                    ConvertToCult(target, voteCult, Settings.CursedConversionChance);
-                                    break;
-                                case IRole.Doppelgänger:
-                                case IRole.Thief:
-                                case IRole.Spumpkin:
-                                    ConvertToCult(target, voteCult, 0);
-                                    break;
-                                case IRole.Oracle:
-                                    ConvertToCult(target, voteCult, Settings.OracleConversionChance);
-                                    break;
-                                case IRole.Sandman:
-                                    ConvertToCult(target, voteCult, Settings.SandmanConversionChance);
-                                    break;
-                                case IRole.WiseElder:
-                                    ConvertToCult(target, voteCult, Settings.WiseElderConversionChance);
-                                    break;
-                                case IRole.Pacifist:
-                                    ConvertToCult(target, voteCult, Settings.PacifistConversionChance);
-                                    break;
-                                case IRole.GraveDigger:
-                                    ConvertToCult(target, voteCult, Settings.GraveDiggerConversionChance);
-                                    break;
-                                case IRole.Augur:
-                                    ConvertToCult(target, voteCult, Settings.AugurConversionChance);
-                                    break;
-                                default:
-                                    ConvertToCult(target, voteCult);
-                                    break;
-                            }
-                            break;
-                        case VisitResult.AlreadyDead:
-                            if (!target.Burning)
-                            {
-                                foreach (var c in voteCult)
-                                    Send(GetLocaleString("CultTargetDead", target.GetName()), c.Id);
-                            }
-                            break;
-                        case VisitResult.VisitorDied:
-                            switch (target.PlayerRole)
-                            {
-                                case IRole.SerialKiller:
-                                    foreach (var c in voteCult) Send(GetLocaleString("CultConvertSerialKiller", newbie.GetName(), target.GetName()), c.Id);
-                                    break;
-                                case IRole.GraveDigger:
-                                    foreach (var c in voteCult) Send(GetLocaleString("CultConvertGraveDigger", newbie.GetName(), target.GetName()), c.Id);
-                                    break;
-                            }
-                            break;
-                        case VisitResult.Fail:
-                            foreach (var c in voteCult)
-                                Send(GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
-                            break;
-                    }
-                }
-            }
-            #endregion
-
-            #region Chemist Night
-            var chemist = Players.FirstOrDefault(x => x.PlayerRole == IRole.Chemist & !x.IsDead);
-            if (chemist != null && !chemist.Frozen)
-            {
-                var target = Players.FirstOrDefault(x => x.Id == chemist.Choice);
-                switch (VisitPlayer(chemist, target))
-                {
-                    case VisitResult.Success:
-                        if (Program.R.Next(100) < Settings.ChemistSuccessChance) // chemist kills his target
-                        {
-                            chemist.HasUsedAbility = false;
-                            KillPlayer(target, KillMthd.Chemistry, killer: chemist);
-                            Send(GetLocaleString("ChemistVisitYouSuccess"), target.Id);
-                            Send(GetLocaleString("ChemistSuccess", target.GetName()), chemist.Id);
-                            if (++chemist.ChemistVisitSurviveCount == 3)
-                                AddAchievement(chemist, AchievementsReworked.GoodChoiceForYou);
-                            if (target.WasSavedLastNight && ga != null)
-                                AddAchievement(ga, AchievementsReworked.AtLeastYouTried);
-                        }
-                        else // chemist commits suicide by accident... oops!
-                        {
-                            chemist.HasUsedAbility = false;
-                            KillPlayer(chemist, KillMthd.Chemistry, killer: chemist);
-                            chemist.ChemistFailed = true;
-                            Send(GetLocaleString("ChemistVisitYouFail", chemist.GetName()), target.Id);
-                            Send(GetLocaleString("ChemistFail", target.GetName()), chemist.Id);
-                        }
-                        break;
-                    case VisitResult.AlreadyDead:
-                        Send(GetLocaleString("ChemistTargetDead", target.GetName()), chemist.Id);
-                        break;
-                    case VisitResult.Fail:
-                        Send(GetLocaleString("ChemistTargetEmpty", target.GetName()), chemist.Id);
-                        break;
-                    case VisitResult.VisitorDied:
-                        switch (target.PlayerRole)
-                        {
-                            case IRole.SerialKiller:
-                                Send(GetLocaleString("ChemistVisitYouSK", chemist.GetName()), target.Id);
-                                Send(GetLocaleString("ChemistSK", target.GetName()), chemist.Id);
-                                break;
-                            case IRole.GraveDigger:
-                                Send(GetLocaleString("ChemistFellDigger", chemist.GetName()), target.Id);
-                                Send(GetLocaleString("ChemistFell", target.GetName()), chemist.Id);
-                                break;
-                        }
-                        break;
-                }
-            }
-            #endregion
-
-            #region Barkeep Night
-            var barkeep = Players.FirstOrDefault(x => x.PlayerRole == IRole.Barkeep && (!x.IsDead || x.Burning)); // if the bar is on flames, people do visit it (and die)
-            if (barkeep != null && !barkeep.Frozen)
-            {
-                var goToBarChance = 1000.0 / (Players.Count + 5); // in percent, i.e. 50 means the chance is 1 in 2. This is true at 15 players.
-                var barGoers = Players.Where(x => !x.IsDead && x.PlayerRole == IRole.Villager && Program.R.Next(100) < goToBarChance).ToList();
-
-                if (barGoers.Count == 0)
-                {
-                    Send(GetLocaleString("BarOpenEmpty"), barkeep.Id);
-
-                    barkeep.ConsecutiveNoBarVisitors++;
-                    if (Players.Count >= 10 && barkeep.ConsecutiveNoBarVisitors >= 3)
-                        AddAchievement(barkeep, AchievementsReworked.GoingOutOfBusiness);
-                }
-                else
-                {
-                    barkeep.ConsecutiveNoBarVisitors = 0;
-
-                    if (barGoers.Count >= 3)
-                        AddAchievement(barkeep, AchievementsReworked.LiquidBusiness);
-
-                    List<string> newDrunks = new List<string>();
-
-                    foreach (var barGoer in barGoers)
-                    {
-                        switch (VisitPlayer(barGoer, barkeep))
-                        {
-                            // should always be success, unless the arsonist set the bar on fire that night, in which case the visitors die.
-                            case VisitResult.Success:
-                                barGoer.BarVisits++;
-                                if (barGoer.BarVisits >= Settings.BarVisitsTillDrunk)
-                                {
-                                    Transform(barGoer, IRole.Drunk, TransformationMethod.VisitBarTooOften);
-                                    Send(GetLocaleString("VillagerVisitBarTurns", barkeep.GetName()), barGoer.Id);
-                                    newDrunks.Add(barGoer.GetName());
-                                }
-                                else
-                                    Send(GetLocaleString("VillagerVisitBar", barGoer.BarVisits), barGoer.Id);
-                                break;
-
-                            case VisitResult.VisitorDied:
-                                if (barGoer.DiedByVisitingVictim && barGoer.KilledByRole == IRole.Arsonist)
-                                {
-                                    AddAchievement(barGoer, AchievementsReworked.GoingDownWithMyBeer);
-                                    SendGif(GetLocaleString("VillagerVisitBurningBar"), GetRandomImage(BurnToDeath), barGoer.Id);
-                                }
-                                break;
-                        }
-                    }
-
-                    string barkeepMsg = GetLocaleString("BarOpenFull", barGoers.Count);
-                    if (newDrunks.Any())
-                        barkeepMsg += "\n" + GetLocaleString("BarNewDrunks", string.Join(", ", newDrunks));
-
-                    if (!barkeep.IsDead) // if barkeep died tonight, don't bother telling them what happened in their bar.
-                        Send(barkeepMsg, barkeep.Id);
-                }
+                // Perform night end actions, like the chef
+                await playerRole.Value.NightFinalization(this, playerRole.Key, this.Players, nightData);
             }
 
-            #endregion
+            await CheckRoleChanges();
 
-            #region Harlot Night
+            #region Old night cycle code
+            //var ga = Players.FirstOrDefault(x => x.PlayerRole == IRole.GuardianAngel & !x.IsDead && x.Choice != 0 && x.Choice != -1);
 
-            //let the harlot know
-            var harlot = Players.FirstOrDefault(x => x.PlayerRole == IRole.Harlot & !x.IsDead);
-            if (harlot != null && !harlot.Frozen)
-            {
-                var target = Players.FirstOrDefault(x => x.Id == harlot.Choice);
-                if (target != null)
-                {
-                    if (harlot.LoverId == target.Id)
-                        AddAchievement(harlot, AchievementsReworked.Affectionate);
-                    if (harlot.PlayersVisited.Contains(target.User.Id))
-                        harlot.HasRepeatedVisit = true;
-                    harlot.PlayersVisited.Add(target.User.Id);
-                }
-                else harlot.HasStayedHome = true;
+            //#region Snow Wolf Night
+            //var snowwolf = Players.FirstOrDefault(x => x.PlayerRole == IRole.SnowWolf & !x.IsDead);
 
-                switch (VisitPlayer(harlot, target))
-                {
-                    case VisitResult.Success:
-                        Send(
-                            (target.PlayerRole == IRole.Cultist && Program.R.Next(100) < Settings.HarlotDiscoverCultChance) ?
-                                GetLocaleString("HarlotDiscoverCult", target.GetName()) :
-                                GetLocaleString("HarlotVisitNonWolf", target.GetName()),
-                            harlot.Id);
-                        if (!target.IsDead)
-                        {
-                            Send(GetLocaleString("HarlotVisitYou"), target.Id);
+            //if (snowwolf != null && snowwolf.Choice != -1 && snowwolf.Choice != 0)
+            //{
+            //    var target = Players.FirstOrDefault(x => x.PlatformId == snowwolf.Choice);
 
-                            if (chemist != null && chemist.Choice == target.Id && chemist.ChemistFailed)
-                                AddAchievement(target, AchievementsReworked.LuckyNight);
-                        }
-                        break;
-                    case VisitResult.VisitorDied:
-                        if (!target.Burning)
-                            switch (target.PlayerRole)
-                            {
-                                case IRole.Wolf:
-                                case IRole.AlphaWolf:
-                                case IRole.WolfCub:
-                                case IRole.Lycan:
-                                case IRole.SnowWolf:
-                                    Send(GetLocaleString("HarlotFuckWolf", target.GetName()), harlot.Id);
-                                    break;
-                                case IRole.SerialKiller:
-                                    Send(GetLocaleString("HarlotFuckKiller", target.GetName()), harlot.Id);
-                                    break;
-                                case IRole.GraveDigger:
-                                    Send(GetLocaleString("HarlotFell", target.GetName()), harlot.Id);
-                                    break;
-                            }
-                        break;
-                    case VisitResult.AlreadyDead:
-                        if (target.DiedLastNight && (WolfRoles.Contains(target.KilledByRole) || target.KilledByRole == IRole.SerialKiller) && !target.DiedByVisitingKiller && !target.DiedByVisitingVictim)
-                        {
-                            KillPlayer(harlot, KillMthd.VisitVictim, killer: target, diedByVisitingVictim: true, killedByRole: target.KilledByRole);
-                            harlot.RoleModel = target.Id; //store who they visited
-                        }
-                        else
-                        {
-                            Send(GetLocaleString("HarlotVisitNotHome", target.GetName()), harlot.Id);
-                        }
-                        break;
-                    case VisitResult.Fail:
-                        switch (target.PlayerRole)
-                        {
-                            case IRole.GraveDigger:
-                                Send(GetLocaleString("HarlotVisitDigger", target.GetName()), harlot.Id);
-                                break;
-                            default:
-                                Send(GetLocaleString("HarlotVisitNotHome", target.GetName()), harlot.Id);
-                                break;
-                        }
-                        break;
-                }
-            }
+            //    switch (await VisitPlayer(snowwolf, target))
+            //    {
+            //        case VisitResult.Success:
+            //            if (target.PlayerRole == IRole.SerialKiller)
+            //            {
+            //                target.Frozen = true;
+            //                // Send(GetLocaleString("SKFrozen"), target.Id);
+            //                await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("SKFrozen")));
+            //                // Send(GetLocaleString("SuccessfulFreeze", target.GetName()), snowwolf.Id);
+            //                await snowwolf.Platform.SendMessageToUser(snowwolf.User, new GameMessage(this.GetLocaleString("SuccessfulFreeze", target.GetName())));
+            //            }
+            //            else if (ga != null && ga.Choice == target.PlatformId) // GA protects from being frozen
+            //            {
+            //                target.WasSavedLastNight = true;
+            //                // Send(this.GetLocaleString("GuardBlockedSnowWolf", target.GetName()), snowwolf.Id);
+            //                await snowwolf.Platform.SendMessageToUser(snowwolf.User, new GameMessage(this.GetLocaleString("GuardBlockedSnowWolf", target.GetName())));
+            //            }
+            //            else if (target.PlayerRole == IRole.Hunter)
+            //            {
+            //                if (Random.Shared.Next(100) < 50)
+            //                {
+            //                    target.Frozen = true;
+            //                    // Send(this.GetLocaleString("DefaultFrozen"), target.Id);
+            //                    await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("DefaultFrozen")));
+            //                    // Send(this.GetLocaleString("SuccessfulFreeze", target.GetName()), snowwolf.Id);
+            //                    await snowwolf.Platform.SendMessageToUser(snowwolf.User, new GameMessage(this.GetLocaleString("SuccessfulFreeze", target.GetName())));
+            //                }
+            //                else
+            //                {
+            //                    await this.KillPlayer(snowwolf, Enumerations.KillMethod.HunterShot, killer: target, diedByVisitingKiller: true);
+            //                }
+            //            }
+            //            else // go and freeze that player!
+            //            {
+            //                target.Frozen = true;
 
-            #endregion
+            //                switch (target.PlayerRole)
+            //                {
+            //                    case IRole.Harlot:
+            //                        snowwolf.FrozeHarlot = true;
+            //                        // Send(this.GetLocaleString("HarlotFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("HarlotFrozen")));
+            //                        break;
+            //                    case IRole.Chemist:
+            //                        // Send(this.GetLocaleString("ChemistFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ChemistFrozen")));
+            //                        break;
+            //                    case IRole.Cultist:
+            //                        // Send(this.GetLocaleString("CultistFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("CultistFrozen")));
+            //                        break;
+            //                    case IRole.CultistHunter:
+            //                        // Send(this.GetLocaleString("CHFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("CHFrozen")));
+            //                        break;
+            //                    case IRole.Fool:
+            //                    case IRole.Seer:
+            //                    case IRole.Sorcerer:
+            //                    case IRole.Oracle:
+            //                    case IRole.Augur:
+            //                        // Send(this.GetLocaleString("SeeingFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("SeeingFrozen")));
+            //                        break;
+            //                    case IRole.GuardianAngel:
+            //                        // Send(this.GetLocaleString("GAFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("GAFrozen")));
+            //                        ga = null;
+            //                        break;
+            //                    case IRole.Thief:
+            //                        if (ThiefFull)
+            //                            // Send(this.GetLocaleString("ThiefFrozen"), target.Id);
+            //                            await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ThiefFrozen")));
+            //                        else
+            //                            // Send(this.GetLocaleString("DefaultFrozen"), target.Id);
+            //                            await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("DefaultFrozen")));
+            //                        break;
+            //                    case IRole.GraveDigger:
+            //                        if (target.DugGravesLastNight < 1)
+            //                            // Send(this.GetLocaleString("DefaultFrozen"), target.Id);
+            //                            await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("DefaultFrozen")));
+            //                        else
+            //                        {
+            //                            LastGrave = SecondLastGrave; // tonight's graves have never been dug
+            //                            // Send(this.GetLocaleString("GraveDiggerFrozen"), target.Id);
+            //                            await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("GraveDiggerFrozen")));
+            //                            target.DugGravesLastNight = 0;
+            //                        }
+            //                        break;
+            //                    case IRole.Chef:
+            //                        // Send(this.GetLocaleString("ChefFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ChefFrozen")));
+            //                        break;
+            //                    case IRole.Barkeep:
+            //                        // Send(this.GetLocaleString("BarkeepFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("BarkeepFrozen")));
+            //                        break;
+            //                    case IRole.Arsonist:
+            //                        // Arsonist can act despite being frozen.
+            //                        // target.Frozen is still true, so the snow wolf cannot freeze them a second time in a row.
+            //                        // Send(this.GetLocaleString("ArsonistNotFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ArsonistNotFrozen")));
+            //                        break;
+            //                    default:
+            //                        // Send(this.GetLocaleString("DefaultFrozen"), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("DefaultFrozen")));
+            //                        break;
+            //                }
 
-            #region Seer / Fool
+            //                // Send(this.GetLocaleString("SuccessfulFreeze", target.GetName()), snowwolf.Id);
+            //                await snowwolf.Platform.SendMessageToUser(snowwolf.User, new GameMessage(this.GetLocaleString("SuccessfulFreeze", target.GetName())));
+            //            }
+            //            break;
+            //    }
+            //}
+            //#endregion
 
-            //let the seer know
-            var seers = Players.Where(x => x.PlayerRole == IRole.Seer && !x.IsDead && !x.Frozen);
-            if (seers.Any())
-            {
-                foreach (var seer in seers)
-                {
-                    var target = Players.FirstOrDefault(x => x.Id == seer.Choice);
-                    if (target != null)
-                    {
-                        var role = target.PlayerRole;
-                        switch (role)
-                        {
-                            case IRole.Beholder:
-                                AddAchievement(seer, AchievementsReworked.ShouldHaveKnown);
-                                break;
-                            case IRole.Traitor:
-                                role = Program.R.Next(100) < 50 ? IRole.Wolf : IRole.Villager;
-                                break;
-                            case IRole.WolfCub: //seer doesn't see wolf type
-                            case IRole.AlphaWolf:
-                                role = IRole.Wolf;
-                                break;
-                            case IRole.WolfMan: //poor wolf man, is just a villager!
-                                role = IRole.Wolf;
-                                target.Trustworthy = true;
-                                break;
-                            case IRole.Lycan: //sneaky wuff
-                                role = IRole.Villager;
-                                break;
-                        }
-                        Send(GetLocaleString("SeerSees", target.GetName(), GetDescription(role)), seer.Id);
-                    }
-                }
-            }
-            var sorcerer = Players.FirstOrDefault(x => x.PlayerRole == IRole.Sorcerer && !x.IsDead);
-            if (sorcerer != null && !sorcerer.Frozen)
-            {
-                var target = Players.FirstOrDefault(x => x.Id == sorcerer.Choice);
-                if (target != null)
-                {
-                    var role = target.PlayerRole;
-                    switch (role)
-                    {
-                        case IRole.AlphaWolf:
-                        case IRole.Wolf:
-                        case IRole.WolfCub:
-                            Send(GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.Wolf)), sorcerer.Id);
-                            break;
-                        case IRole.Seer:
-                            Send(GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.Seer)), sorcerer.Id);
-                            break;
-                        case IRole.SnowWolf:
-                            Send(GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.SnowWolf)), sorcerer.Id);
-                            break;
-                        default:
-                            Send(GetLocaleString("SorcererOther", target.GetName()), sorcerer.Id);
-                            break;
-                    }
-                }
+            //#region Arsonist Night
+            //var arsonist = Players.FirstOrDefault(x => !x.IsDead && x.PlayerRole == IRole.Arsonist);
 
-            }
-            var fool = Players.FirstOrDefault(x => x.PlayerRole == IRole.Fool && !x.IsDead);
-            if (fool != null && !fool.Frozen)
-            {
-                var target = Players.FirstOrDefault(x => x.Id == fool.Choice);
-                if (target != null)
-                {
-                    var possibleRoles = Players.Where(x => !x.IsDead && x.Id != fool.Id && x.PlayerRole != IRole.Seer).Select(x => x.PlayerRole).ToList();
-                    possibleRoles.Shuffle();
-                    possibleRoles.Shuffle();
-                    if (possibleRoles.Any())
-                    {
+            //if (arsonist != null) // Arsonist can *not* be frozen! Fire beats ice!
+            //{
+            //    if (arsonist.Choice == -2) //Spark
+            //    {
+            //        var burning = Players.Where(x => !x.IsDead && x.Doused && x.PlayerRole != IRole.Arsonist).ToList();
 
-                        //don't see wolf type!
-                        if (WolfRoles.Contains(possibleRoles[0]))
-                            possibleRoles[0] = IRole.Wolf;
+            //        foreach (var burn in burning)
+            //        {
+            //            if (ga?.Choice == burn.PlatformId)
+            //                burn.WasSavedLastNight = true;
+            //            else
+            //            {
+            //                await this.KillPlayer(burn, Enumerations.KillMethod.Burn, killer: arsonist, hunterFinalShot: false,
+            //                    dyingSimultaneously: burning.Where(x => (ga?.Choice ?? 0) != x.PlatformId).ToList());
 
-                        //check if it's accurate
-                        try
-                        {
-                            if (possibleRoles[0] == target.PlayerRole || (possibleRoles[0] == IRole.Wolf && WolfRoles.Contains(target.PlayerRole)))
-                                fool.FoolCorrectSeeCount++;
-                            if (possibleRoles[0] == IRole.Beholder && target.PlayerRole == IRole.Beholder)
-                                fool.FoolCorrectlySeenBH = true;
-                            if (new[] { IRole.WolfMan, IRole.Traitor }.Contains(possibleRoles[0]))
-                                fool.HasSeenImpossible = true;
-                        }
-                        catch
-                        {
-                            // ignored
-                        }
+            //                burn.Doused = false;
+            //                burn.Burning = true;
 
-                        Send(GetLocaleString("SeerSees", target.GetName(), GetDescription(possibleRoles[0])), fool.Id);
-                    }
-                }
-            }
+            //                await burn.Platform.SendMessageToUser(burn.User, new GameMessage(this.GetLocaleString("Burn")) { ImageUrl = GetRandomImage(BurnToDeath), ShowPreview = false });
+            //                //SendGif(this.GetLocaleString("Burn"), GetRandomImage(BurnToDeath), burn.Id);
+            //            }
+            //        }
 
-            var oracle = Players.FirstOrDefault(x => x.PlayerRole == IRole.Oracle && !x.IsDead);
-            if (oracle != null && !oracle.Frozen)
-            {
-                var target = Players.FirstOrDefault(x => x.Id == oracle.Choice);
-                if (target != null)
-                {
-                    var possibleRoles = Players.Where(x => !x.IsDead && x.Id != oracle.Id && x.PlayerRole != target.PlayerRole).Select(x => x.PlayerRole).ToList();
-                    possibleRoles.Shuffle();
-                    possibleRoles.Shuffle();
-                    if (possibleRoles.Any())
-                    {
-                        Send(GetLocaleString("NegSeerSees", target.GetName(), GetDescription(possibleRoles[0])), oracle.Id);
-                    }
-                    else
-                    {
-                        AddAchievement(oracle, AchievementsReworked.NowImBlind);
-                    }
-                }
-            }
+            //        if (Players.Count(x => x.Burning) >= 5)
+            //        {
+            //            await AddAchievement(arsonist, AchievementsReworked.PlayingWithTheFire);
+
+            //            if (Players.Count(x => x.Burning) >= 10)
+            //                await AddAchievement(arsonist, AchievementsReworked.Firework);
+            //        }
+            //    }
+            //    else
+            //    {
+            //        var doused = Players.FirstOrDefault(x => x.PlatformId == arsonist.Choice);
+
+            //        if (doused != null)
+            //        {
+            //            if (await VisitPlayer(arsonist, doused) == VisitResult.Success)
+            //            {
+            //                doused.Doused = true;
+            //                // Send(this.GetLocaleString("Doused", doused.GetName()), arsonist.Id);
+            //                await arsonist.Platform.SendMessageToUser(arsonist.User, new GameMessage(this.GetLocaleString("Doused", doused.GetName())));
+            //            }
+            //        }
+            //    }
+            //}
+            //#endregion
+
+            //#region Wolf Night - Non-snow wolves
+            //var wolves = nightPlayers.GetPlayersForRoles(RoleHelper.WolfRoles).ToList();
+            //var voteWolves = wolves.Where(x => !x.Drunk).ToList();
+            //var voteWolvesCount = voteWolves.Count;
+
+            //this.WolfCubKilled = false;
+            //List<long> wolfChoices = new List<long>();
+
+            //if (voteWolves.Count != 0)
+            //{
+            //    var votechoice = voteWolves.Where(x => (x.Choice != 0 && x.Choice != -1) || (x.Choice2 != 0 && x.Choice2 != -1));
+
+            //    //choice1
+            //    foreach (var w in votechoice)
+            //    {
+            //        var p = Players.Where(x => x.PlatformId == w.Choice);
+
+            //        foreach (var pl in p)
+            //            pl.Votes++;
+            //    }
+
+            //    wolfChoices.Add(Players.Where(x => x.Votes > 0).OrderByDescending(x => x.Votes).FirstOrDefault()?.PlatformId ?? 0);
 
 
-            #endregion
+            //    //choice2 (will be 0 if wolfcub wasn't killed)
+            //    foreach (var p in Players)
+            //        p.Votes = 0;
 
-            #region Augur
-            var augur = Players.FirstOrDefault(x => !x.IsDead && x.PlayerRole == IRole.Augur);
-            if (augur != null && !augur.Frozen)
-            {
-                bool isNotInGame(IRole x) => !augur.SawRoles.Contains(x) && !Players.Any(y => (!y.IsDead || y.DiedLastNight) && y.PlayerRole == x);
-                PossibleRoles.Shuffle();
-                if (PossibleRoles.Any(isNotInGame))
-                {
-                    var roleToSee = PossibleRoles.FirstOrDefault(isNotInGame);
-                    if (roleToSee == IRole.Seer && Players.Any(x => !x.IsDead && x.PlayerRole == IRole.ApprenticeSeer) && !Players.Any(x => x.PlayerRole == IRole.Seer && !x.IsDead)) roleToSee = IRole.ApprenticeSeer;  //replace Seer by AppSeer if they are about to transform
-                    Send(GetLocaleString("AugurSees", GetDescription(roleToSee)), augur.Id);
-                    augur.SawRoles.Add(roleToSee);
-                }
-                else
-                {
-                    Send(GetLocaleString("AugurSeesNothing"), augur.Id);
-                }
-            }
-            #endregion
+            //    foreach (var w in votechoice)
+            //    {
+            //        var p = Players.Where(x => x.PlatformId == w.Choice2 && x.PlatformId != wolfChoices[0]);
+            //        foreach (var pl in p)
+            //            pl.Votes++;
+            //    }
 
-            #region GA Night. Only notifies the GA about the impact of his actions, and cleans kerosene. Everything else is handled in the attacker's regions.
+            //    wolfChoices.Add(Players.Where(x => x.Votes > 0).OrderByDescending(x => x.Votes).FirstOrDefault()?.PlatformId ?? 0);
+            //    int eatCount = 0;
 
-            if (ga != null && !ga.Frozen && (!ga.IsDead || ga.DiedLastNight)) // if the GA died in the current night, their save still happens, so tell them!
-            {
-                var save = Players.FirstOrDefault(x => x.Id == ga.Choice);
-                switch (VisitPlayer(ga, save))
-                {
-                    case VisitResult.AlreadyDead: // The person might have been saved by GA (from wolves/sk/etc.) but then still have died to chemist (or others?)
-                    case VisitResult.Success:
-                        if (WolfRoles.Contains(save.PlayerRole) && !save.WasSavedLastNight) ga.GAGuardWolfCount++;
-                        bool cleanedDoused = false;
-                        if (save.WasSavedLastNight)
-                        {
-                            if (save.Doused && arsonist?.Choice == -2) // they were saved from burning
-                            {
-                                Send(GetLocaleString("GuardSavedFromFire", save.GetName()), ga.Id);
-                                Send(GetLocaleString("GuardSavedYouFromFire"), save.Id);
-                                save.Doused = false;
-                            }
-                            else
-                            {
-                                Send(GetLocaleString("GuardSaved", save.GetName()), ga.Id);
-                                Send(GetLocaleString("GuardSavedYou"), save.Id);
-                            }
-                        }
-                        else if (save.Doused)
-                        {
-                            Send(GetLocaleString("CleanDoused", save.GetName()), ga.Id);
-                            save.Doused = false;
-                            cleanedDoused = true;
-                            ga.HasCleanedDoused++;
+            //    foreach (var choice in wolfChoices.Where(x => x != 0 && x != -1))
+            //    {
+            //        voteWolves = wolves.Where(x => !x.Drunk && !x.IsDead).ToList();
 
-                            if (ga.HasCleanedDoused == 3)
-                            {
-                                AddAchievement(ga, AchievementsReworked.Firefighter);
-                            }
-                        }
-                        if (!save.WasSavedLastNight && !save.DiedLastNight && !cleanedDoused) //only send if save wasn't attacked
-                            Send(GetLocaleString("GuardNoAttack", save.GetName()), ga.Id);
-                        break;
-                    case VisitResult.Fail:
-                        Send(GetLocaleString("GuardEmptyHouse", save.GetName()), ga.Id);
-                        break;
-                    case VisitResult.VisitorDied:
-                        switch (save.PlayerRole)
-                        {
-                            case IRole.AlphaWolf:
-                            case IRole.WolfCub:
-                            case IRole.Wolf:
-                            case IRole.Lycan:
-                            case IRole.SnowWolf:
-                                Send(GetLocaleString("GuardWolf"), ga.Id);
-                                break;
-                            case IRole.SerialKiller:
-                                Send(GetLocaleString("GuardKiller"), ga.Id);
-                                break;
-                            case IRole.GraveDigger:
-                                Send(GetLocaleString("GAFell", save.GetName()), ga.Id);
-                                break;
-                        }
-                        break;
-                }
-            }
+            //        if (!voteWolves.Any()) break; //if wolf dies from first choice, and was alone...
 
-            #endregion
+            //        var target = Players.FirstOrDefault(x => x.PlatformId == choice);
+            //        IPlayer visitorWuff;
 
-            CheckRoleChanges();
+            //        try
+            //        {
+            //            visitorWuff = voteWolves.ElementAt(Random.Shared.Next(voteWolves.Count));
+            //        }
+            //        catch
+            //        {
+            //            visitorWuff = voteWolves.FirstOrDefault();
+            //        }
 
-            // we determine the OLD chef here, so even if thief steals, the previous chef takes priority
-            // i.e. technically, by role order: Thief is last.
-            var chef = Players.FirstOrDefault(x => x.PlayerRole == IRole.Chef & !x.IsDead);
-            var chefTarget = Players.FirstOrDefault(x => x.IsActionTracked && (!x.IsDead || x.DiedLastNight));
-            // Special cases: a grave digger digging graves, an arsonist sparking, and a wolf in a pack trying to eat someone
-            // do not *visit* anyone, but still leave their house!
-            bool chefTargetLeft = chefTarget != null &&
-                                  ((chefTarget.PlayerRole == IRole.GraveDigger && chefTarget.DugGravesLastNight > 0) ||
-                                   (chefTarget.PlayerRole == IRole.Arsonist && chefTarget.Choice == -2) ||
-                                   (voteWolves.Contains(chefTarget) && wolfChoices.Any(x => x != 0 && x != 1)));
+            //        switch (await VisitPlayer(visitorWuff, target))
+            //        {
+            //            case VisitResult.Success:
+            //                if (ga?.Choice == target.PlatformId)
+            //                {
+            //                    foreach (var wolf in voteWolves)
+            //                    {
+            //                        // Send(this.GetLocaleString("GuardBlockedWolf", target.GetName()), wolf.Id);
+            //                        await wolf.Platform.SendMessageToUser(wolf.User, new GameMessage(this.GetLocaleString("GuardBlockedWolf", target.GetName())));
+            //                    }
 
-            #region Thief Night
-            var thief = Players.FirstOrDefault(x => x.PlayerRole == IRole.Thief && !x.IsDead);
-            if (thief != null)
-            {
-                if (!ThiefFull) // Not full thief, steal no matter if frozen or not
-                {
-                    if (GameDay == 1)
-                    {
-                        var target = Players.FirstOrDefault(x => x.Id == thief.Choice);
-                        int tries = 0;
-                        while (target == null && tries < 10)
-                        {
-                            tries++;
-                            try
-                            {
-                                var choiceid = ChooseRandomPlayerId(thief, false);
-                                target = Players.FirstOrDefault(x => x.Id == choiceid);
-                            }
-                            catch (Exception e)
-                            {
-                                LogAllExceptions(e);
-                            }
-                        }
-                        if (tries > 0) Send(GetLocaleString("ThiefStealChosen", target.GetName()), thief.Id);
-                        switch (VisitPlayer(thief, target))
-                        {
-                            case VisitResult.Success:
-                                StealRole(thief, target);
-                                break;
-                            case VisitResult.VisitorDied:
-                                // don't steal from SKs :P
-                                break;
-                        }
-                    }
-                }
-                else if (!thief.Frozen)
-                {
-                    var target = Players.FirstOrDefault(x => x.Id == thief.Choice);
-                    switch (VisitPlayer(thief, target))
-                    {
-                        case VisitResult.Success:
-                            if (Program.R.Next(100) < Settings.ThiefStealChance && !WolfRoles.Contains(target.PlayerRole) && target.PlayerRole != IRole.Cultist && target.PlayerRole != IRole.SnowWolf)
-                                StealRole(thief, target);
-                            else goto fail;
-                            break;
-                        case VisitResult.VisitorDied:
-                            if (!target.Burning && target.PlayerRole == IRole.GraveDigger) Send(GetLocaleString("ThiefFell", target.GetName()), thief.Id);
-                            else if (target.PlayerRole == IRole.SerialKiller) Send(GetLocaleString("StealKiller"), thief.Id);
-                            break;
-                        case VisitResult.Fail:
-                        fail:
-                            Send(GetLocaleString("ThiefStealFailed", target.GetName()), thief.Id);
-                            break;
-                        case VisitResult.AlreadyDead:
-                            Send(GetLocaleString("ThiefStealDead", target.GetName()), thief.Id);
-                            break;
-                    }
-                }
-            }
-            #endregion
+            //                    target.WasSavedLastNight = true;
+            //                }
+            //                else
+            //                {
+            //                    var bitten = voteWolves.Any(x => x.PlayerRole == IRole.AlphaWolf) && Random.Shared.Next(100) < Settings.AlphaWolfConversionChance;
+            //                    var alpha = "";
 
-            #region Chef Night (By role order: Thief is last! If stolen, old chef still takes priority!)
-            if (chef != null && !chef.Frozen)
-            {
-                if (chefTarget != null) // send action tracking result to chef regardless of whether the target is already dead by now or not.
-                {
-                    bool leftHouse = chefTargetLeft || chefTarget.VisitingSameNightCount > 0;
-                    int visitors = chefTarget.BeingVisitedSameNightCount;
+            //                    if (bitten)
+            //                        alpha = voteWolves.FirstOrDefault(x => x.PlayerRole == IRole.AlphaWolf).GetName();
 
-                    string actionTracked;
-                    if (leftHouse)
-                    {
-                        if (visitors > 1)
-                            actionTracked = GetLocaleString("ActionTrackNotHomeVisitedByMul", chefTarget.GetName(), visitors);
-                        else if (visitors == 1)
-                            actionTracked = GetLocaleString("ActionTrackNotHomeVisitedByOne", chefTarget.GetName());
-                        else
-                            actionTracked = GetLocaleString("ActionTrackNotHomeNotVisited", chefTarget.GetName());
-                    }
-                    else
-                    {
-                        if (visitors > 1)
-                            actionTracked = GetLocaleString("ActionTrackHomeVisitedByMul", chefTarget.GetName(), visitors);
-                        else if (visitors == 1)
-                            actionTracked = GetLocaleString("ActionTrackHomeVisitedByOne", chefTarget.GetName());
-                        else
-                        {
-                            actionTracked = GetLocaleString("ActionTrackHomeNotVisited", chefTarget.GetName());
+            //                    //check if they are the harlot, and were home
+            //                    switch (target.PlayerRole)
+            //                    {
+            //                        case IRole.Harlot:
+            //                            foreach (var w in voteWolves)
+            //                            {
+            //                                await AddAchievement(w, AchievementsReworked.DontStayHome);
+            //                            }
 
-                            chef.FoodWastedOnPlayers.Add(chefTarget.Id);
-                            if (chef.FoodWastedOnPlayers.Count >= 3)
-                                AddAchievement(chef, AchievementsReworked.FoodWaste);
-                        }
-                    }
-                    Send(actionTracked, chef.Id);
+            //                            goto default;
+            //                        case IRole.Cursed:
+            //                            await this.Transform(target, IRole.Wolf, TransformationMethod.BiteCursed, newTeamMembers: wolves.Where(x => !x.IsDead));
+            //                            break;
+            //                        case IRole.Drunk:
+            //                            if (bitten)
+            //                            {
+            //                                await AddAchievement(voteWolves.First(x => x.PlayerRole == IRole.AlphaWolf), AchievementsReworked.LuckyDay);
+            //                                await BitePlayer(target, alpha);
+            //                            }
+            //                            else
+            //                            {
+            //                                await this.KillPlayer(target, Enumerations.KillMethod.Eat, killers: voteWolves, killedByRole: IRole.Wolf);
 
-                    if (visitors >= 3)
-                        AddAchievement(chef, AchievementsReworked.TrafficControl);
+            //                                await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("WolvesEatYou")) { ImageUrl = GetRandomImage(VillagerDieImages), ShowPreview = false });
+            //                                //SendGif(this.GetLocaleString("WolvesEatYou"), GetRandomImage(VillagerDieImages), target.Id);
 
-                    if (chefTarget.DiedLastNight)
-                        AddAchievement(chef, AchievementsReworked.DefinitelyDead);
-                }
+            //                                foreach (var w in voteWolves)
+            //                                {
+            //                                    var secondvictim = Players.FirstOrDefault(x => x.PlatformId == wolfChoices[1]);
+            //                                    var message = target != (secondvictim ?? target) ? //if the drunk is the first victim out of two, they block the second one. let's tell wolves
+            //                                        this.GetLocaleString("WolvesEatDrunkBlockSecondKill", target.GetName(), secondvictim.GetName()) :
+            //                                        this.GetLocaleString("WolvesEatDrunk", target.GetName());
 
-            }
+            //                                    await w.Platform.SendMessageToUser(w.User, new GameMessage(message));
+
+            //                                    //Send(
+            //                                    //    target != (secondvictim ?? target) ? //if the drunk is the first victim out of two, they block the second one. let's tell wolves
+            //                                    //    this.GetLocaleString("WolvesEatDrunkBlockSecondKill", target.GetName(), secondvictim.GetName()) :
+            //                                    //    this.GetLocaleString("WolvesEatDrunk", target.GetName()), w.Id);
+
+            //                                    w.Drunk = true;
+            //                                }
+            //                            }
+            //                            break;
+            //                        case IRole.Hunter:
+            //                            //hunter has a chance to kill....
+            //                            voteWolvesCount = voteWolves.Count;
+            //                            //figure out what chance they have...
+            //                            var chance = Settings.HunterKillWolfChanceBase + ((voteWolves.Count() - 1) * 20);
+
+            //                            if (Random.Shared.Next(100) < chance)
+            //                            {
+            //                                //wolf dies!
+            //                                IPlayer shotWuff;
+            //                                try
+            //                                {
+            //                                    shotWuff = voteWolves.ElementAt(Random.Shared.Next(voteWolves.Count()));
+            //                                }
+            //                                catch
+            //                                {
+            //                                    shotWuff = voteWolves.FirstOrDefault();
+            //                                }
+
+            //                                if (shotWuff != null)
+            //                                {
+            //                                    target.HasShotHunterAttacker++;
+
+            //                                    if (target.HasShotHunterAttacker == 2)
+            //                                        await AddAchievement(target, AchievementsReworked.HelpfulParanoia);
+
+            //                                    if (target.HasShotHunterAttackerThisNight)
+            //                                        await AddAchievement(target, AchievementsReworked.STierHunter);
+
+            //                                    target.HasShotHunterAttackerThisNight = true;
+
+            //                                    if (voteWolves.Count() > 1)
+            //                                    {
+            //                                        await target.User.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("WolvesEatYou")) { ImageUrl = GetRandomImage(VillagerDieImages), ShowPreview = false });
+            //                                        //SendGif(this.GetLocaleString("WolvesEatYou"), GetRandomImage(VillagerDieImages), target.Id);
+
+            //                                        await this.KillPlayer(target, Enumerations.KillMethod.Eat, killers: voteWolves, killedByRole: IRole.Wolf, hunterFinalShot: false);
+            //                                    }
+
+            //                                    await this.KillPlayer(shotWuff, Enumerations.KillMethod.HunterShot, killer: target, diedByVisitingKiller: true);
+            //                                }
+            //                            }
+            //                            else
+            //                            {
+            //                                goto default;
+            //                            }
+            //                            break;
+            //                        case IRole.SerialKiller:
+            //                            if (bitten)
+            //                            {
+            //                                await BitePlayer(target, alpha);
+            //                                voteWolves.First(x => x.PlayerRole == IRole.AlphaWolf).StrongestAlpha = true;
+            //                            }
+            //                            else
+            //                            {
+            //                                goto default;
+            //                            }
+            //                            break;
+            //                        case IRole.WiseElder:
+            //                            if (bitten)
+            //                                await BitePlayer(target, alpha);
+            //                            else
+            //                            {
+            //                                // If WiseElder was eaten once already
+            //                                if (target.HasUsedAbility)
+            //                                {
+            //                                    goto default;
+            //                                }
+            //                                else
+            //                                {
+            //                                    target.HasUsedAbility = true;
+
+            //                                    foreach (var wolf in voteWolves)
+            //                                    {
+            //                                        // Send(this.GetLocaleString("WolvesTriedToEatWiseElder", target.GetName()), wolf.Id);
+            //                                        await wolf.Platform.SendMessageToUser(wolf.User, new GameMessage(this.GetLocaleString("WolvesTriedToEatWiseElder", target.GetName())));
+            //                                    }
+
+            //                                    // Send(this.GetLocaleString("WolvesAteWiseElderPM"), target.Id);
+            //                                    await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("WolvesAteWiseElderPM")));
+            //                                }
+            //                            }
+            //                            break;
+            //                        case IRole.Traitor:
+            //                            if (bitten)
+            //                            {
+            //                                await BitePlayer(target, alpha);
+            //                            }
+            //                            else
+            //                            {
+            //                                if (Players.Count(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf)) == 1) // just looking for voteWolves is not enough because of drunk wolves
+            //                                    await AddAchievement(voteWolves.First(), AchievementsReworked.ConditionRed);
+
+            //                                goto default;
+            //                            }
+            //                            break;
+            //                        default:
+            //                            if (bitten)
+            //                            {
+            //                                await BitePlayer(target, alpha);
+            //                            }
+            //                            else
+            //                            {
+            //                                await this.KillPlayer(target, Enumerations.KillMethod.Eat, killers: voteWolves, killedByRole: IRole.Wolf, hunterFinalShot: false);
+
+            //                                if (target.PlayerRole == IRole.Sorcerer)
+            //                                {
+            //                                    foreach (var w in voteWolves)
+            //                                        await AddAchievement(w, AchievementsReworked.NoSorcery);
+            //                                }
+
+            //                                await target.User.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("WolvesEatYou")) { ImageUrl = GetRandomImage(VillagerDieImages), ShowPreview = false });
+            //                                //SendGif(this.GetLocaleString("WolvesEatYou"),
+            //                                //    GetRandomImage(VillagerDieImages), target.Id);
+            //                            }
+
+            //                            break;
+            //                    }
+            //                }
+
+            //                eatCount++;
+            //                break;
+            //            case VisitResult.Fail:
+            //                //no success, why?
+            //                switch (target.PlayerRole)
+            //                {
+            //                    case IRole.Harlot:
+            //                        foreach (var wolf in voteWolves)
+            //                        {
+            //                            // Send(this.GetLocaleString("HarlotNotHome", target.GetName()), wolf.Id);
+            //                            await wolf.Platform.SendMessageToUser(wolf.User, new GameMessage(this.GetLocaleString("HarlotNotHome", target.GetName())));
+            //                        }
+            //                        break;
+            //                    case IRole.GraveDigger:
+            //                        foreach (var wolf in voteWolves)
+            //                        {
+            //                            // Send(this.GetLocaleString("GraveDiggerNotHome", target.GetName()), wolf.Id);
+            //                            await wolf.Platform.SendMessageToUser(wolf.User, new GameMessage(this.GetLocaleString("GraveDiggerNotHome", target.GetName())));
+            //                        }
+            //                        break;
+            //                }
+            //                break;
+            //            case VisitResult.VisitorDied:
+            //                // The poor visiting wolf died...
+            //                // if (target.Burning) foreach (var wolf in voteWolves) Send(this.GetLocaleString("WolvesVisitBurn", target.GetName(), visitorWuff.GetName()), wolf.Id);
+            //                if (target.Burning)
+            //                {
+            //                    foreach (var wolf in voteWolves)
+            //                    {
+            //                        await wolf.Platform.SendMessageToUser(wolf.User, new GameMessage(this.GetLocaleString("WolvesVisitBurn", target.GetName(), visitorWuff.GetName())));
+            //                    }
+            //                }
+            //                else
+            //                {
+            //                    switch (target.PlayerRole)
+            //                    {
+            //                        case IRole.SerialKiller:
+            //                            // no need to notify
+            //                            break;
+            //                        case IRole.GraveDigger:
+            //                            // foreach (var wolf in voteWolves) Send(this.GetLocaleString("WolfFellWolves", target.GetName(), visitorWuff.GetName()), wolf.Id);
+            //                            foreach (var wolf in voteWolves)
+            //                            {
+            //                                await wolf.Platform.SendMessageToUser(wolf.User, new GameMessage(this.GetLocaleString("WolfFellWolves", target.GetName(), visitorWuff.GetName())));
+            //                            }
+            //                            break;
+            //                    }
+            //                }
+            //                break;
+            //        }
+
+            //        var gd = Players.FirstOrDefault(x => x.PlayerRole == IRole.GraveDigger && !x.IsDead && x.DugGravesLastNight > 0);
+
+            //        if (gd != null)
+            //        {
+            //            //give wolves a chance to spot and kill grave digger
+            //            var spotChance = (20 + (30 - (30 * Math.Pow(0.5, gd.DugGravesLastNight - 1)))) / 2;
+
+            //            if (Random.Shared.Next(100) < spotChance)
+            //            {
+            //                await this.KillPlayer(gd, Enumerations.KillMethod.Spotted, killers: voteWolves, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
+
+            //                foreach (var w in voteWolves)
+            //                {
+            //                    // Send(this.GetLocaleString("WolvesSpotted", gd.GetName()), w.Id);
+            //                    await w.Platform.SendMessageToUser(w.User, new GameMessage(this.GetLocaleString("WolvesSpotted", gd.GetName())));
+            //                }
+
+            //                await gd.Platform.SendMessageToUser(gd.User, new GameMessage(this.GetLocaleString("WolvesSpottedYou")) { ImageUrl = GetRandomImage(VillagerDieImages), ShowPreview = false });
+            //                //SendGif(this.GetLocaleString("WolvesSpottedYou"), GetRandomImage(VillagerDieImages), gd.Id);
+            //            }
+            //        }
+            //    }
+
+            //    if (eatCount == 2)
+            //    {
+            //        var cub = Players.GetPlayersForRoles(new[] { IRole.WolfCub }, false).OrderByDescending(x => x.TimeDied).FirstOrDefault(x => x.IsDead);
+
+            //        if (cub != null)
+            //            await AddAchievement(cub, AchievementsReworked.IHelped);
+
+            //        if (Players.Count(x => wolfChoices.Contains(x.PlatformId) && x.Bitten) == 2)
+            //            await AddAchievement(voteWolves.FirstOrDefault(x => x.PlayerRole == IRole.AlphaWolf), AchievementsReworked.IncreaseThePack);
+            //    }
+
+            //    eatCount = 0;
+            //}
+            //#endregion
+
+            //#region Serial Killer Night
+
+            ////give serial killer a chance!
+            //var sk = Players.FirstOrDefault(x => x.PlayerRole == IRole.SerialKiller & !x.IsDead);
+
+            //if (sk != null && !sk.Frozen)
+            //{
+            //    var skilled = Players.FirstOrDefault(x => x.PlatformId == sk.Choice);
+
+            //    switch (await VisitPlayer(sk, skilled))
+            //    {
+            //        // otherwise player is already dead
+            //        case VisitResult.Success:
+            //            IPlayer oldSkilled = null;
+
+            //            if (sk.StumbledGrave > 0 && sk.StumbledGrave + 1 == GameDay && Random.Shared.Next(100) < 50)
+            //            {
+            //                oldSkilled = skilled;
+            //                skilled = Players.Where(x => x.PlayerRole != IRole.SerialKiller && !x.IsDead).ElementAt(Random.Shared.Next(Players.Count(x => x.PlayerRole != IRole.SerialKiller && !x.IsDead)));
+
+            //                await VisitPlayer(sk, skilled);
+
+            //                await sk.User.Platform.SendMessageToUser(sk.User, new GameMessage(this.GetLocaleString("KillerRandomKill", oldSkilled.GetName(), skilled.GetName())));
+            //            }
+
+            //            if (ga?.Choice == skilled.PlatformId && skilled.PlayerRole != IRole.Harlot) //GA doesn't find Harlot at home, therefore can't protect them
+            //            {
+            //                if (oldSkilled == null)
+            //                {
+            //                    await sk.User.Platform.SendMessageToUser(sk.User, new GameMessage(this.GetLocaleString("GuardBlockedKiller", skilled.GetName())));
+            //                }
+            //                else
+            //                {
+            //                    // Send(this.GetLocaleString("GuardBlockedRandomKiller", skilled.GetName()), sk.Id);
+            //                    await sk.User.Platform.SendMessageToUser(sk.User, new GameMessage(this.GetLocaleString("GuardBlockedRandomKiller", skilled.GetName())));
+            //                    await AddAchievement(sk, AchievementsReworked.ReallyBadLuck);
+            //                }
+
+            //                skilled.WasSavedLastNight = true;
+            //            }
+            //            else
+            //            {
+            //                await this.KillPlayer(skilled, Enumerations.KillMethod.SerialKilled, killer: sk);
+
+            //                if (RoleHelper.WolfRoles.Contains(skilled.PlayerRole) || skilled.PlayerRole == IRole.SnowWolf)
+            //                    sk.SerialKilledWolvesCount++;
+
+            //                await skilled.User.Platform.SendMessageToUser(skilled.User, new GameMessage(this.GetLocaleString("SerialKillerKilledYou")) { ImageUrl = GetRandomImage(SKKilled), ShowPreview = false });
+            //            }
+
+            //            break;
+            //    }
+
+            //    var gd = Players.FirstOrDefault(x => x.PlayerRole == IRole.GraveDigger && !x.IsDead && x.DugGravesLastNight > 0);
+
+            //    if (gd != null)
+            //    {
+            //        //give sk a chance to spot and kill grave digger
+            //        var spotChance = (20 + (30 - (30 * Math.Pow(0.5, gd.DugGravesLastNight - 1)))) / 2;
+
+            //        if (Random.Shared.Next(100) < spotChance)
+            //        {
+            //            await this.KillPlayer(gd, Enumerations.KillMethod.Spotted, killer: sk, diedByVisitingKiller: true);
+            //            await sk.User.Platform.SendMessageToUser(sk.User, new GameMessage(this.GetLocaleString("SerialKillerSpotted", gd.GetName())));
+            //            await gd.User.Platform.SendMessageToUser(gd.User, new GameMessage(this.GetLocaleString("SerialKillerSpottedYou")) { ImageUrl = GetRandomImage(SKKilled), ShowPreview = false });
+            //        }
+            //    }
+            //}
+            //#endregion
+
+            //if (Players == null)
+            //    return;
+
+            //#region Cult Hunter Night
+
+            ////cult hunter
+            //var hunter = Players.GetPlayerForRole(IRole.CultistHunter);
+
+            //if (hunter != null && !hunter.Frozen)
+            //{
+            //    var hunted = Players.FirstOrDefault(x => x.PlatformId == hunter.Choice);
+            //    // if ch died, everything will already be handled
+            //    switch (await VisitPlayer(hunter, hunted))
+            //    {
+            //        case VisitResult.Success:
+            //            if (hunted.PlayerRole == IRole.Cultist)
+            //            {
+            //                // Send(this.GetLocaleString("HunterFindCultist", hunted.GetName()), hunter.Id);
+            //                await hunter.Platform.SendMessageToUser(hunter.User, new GameMessage(this.GetLocaleString("HunterFindCultist", hunted.GetName())));
+            //                // Send(this.GetLocaleString("CHHuntedYou"), hunted.Id);
+            //                await hunted.Platform.SendMessageToUser(hunted.User, new GameMessage(this.GetLocaleString("CHHuntedYou")));
+            //                await this.KillPlayer(hunted, Enumerations.KillMethod.Hunt, killer: hunter);
+            //                hunter.CHHuntedCultCount++;
+            //            }
+            //            else
+            //            {
+            //                goto fail;
+            //            }
+            //            break;
+            //        case VisitResult.Fail:
+            //        fail:
+            //            // Send(this.GetLocaleString("HunterFailedToFind", hunted.GetName()), hunter.Id);
+            //            await hunter.Platform.SendMessageToUser(hunter.User, new GameMessage(this.GetLocaleString("HunterFailedToFind", hunted.GetName())));
+            //            break;
+            //        case VisitResult.AlreadyDead:
+            //            // Send(this.GetLocaleString("HunterVisitDead", hunted.GetName()), hunter.Id);
+            //            await hunter.Platform.SendMessageToUser(hunter.User, new GameMessage(this.GetLocaleString("HunterVisitDead", hunted.GetName())));
+            //            break;
+            //    }
+            //}
+
+            //#endregion
+
+            //#region Cult Night
+
+            ////CULT
+            //var voteCult = Players.Where(x => x.PlayerRole == IRole.Cultist & !x.IsDead & !x.Frozen);
+
+            //if (voteCult.Any())
+            //{
+            //    var votechoice = voteCult.Where(x => x.Choice != 0 && x.Choice != -1);
+            //    long choice = 0;
+
+            //    if (votechoice.Any())
+            //        choice = votechoice.GroupBy(x => x.Choice).OrderByDescending(x => x.Count()).First().Key;
+
+            //    if (choice != 0 && choice != -1)
+            //    {
+            //        var target = Players.FirstOrDefault(x => x.PlatformId == choice);
+            //        var newbie = voteCult.OrderByDescending(x => x.DayCult).First();
+
+            //        switch (await VisitPlayer(newbie, target))
+            //        {
+            //            case VisitResult.Success:
+            //                //check if they are the hunter
+            //                switch (target.PlayerRole)
+            //                {
+            //                    case IRole.Hunter:
+            //                        //first, check if they got converted....
+            //                        if (Random.Shared.Next(100) < Settings.HunterConversionChance)
+            //                        {
+            //                            await ConvertToCult(target, voteCult);
+            //                        }
+            //                        else
+            //                        {
+            //                            if (Random.Shared.Next(100) < Settings.HunterKillCultChance)
+            //                            {
+            //                                target.HasShotHunterAttacker++;
+
+            //                                if (target.HasShotHunterAttacker == 2)
+            //                                    await AddAchievement(target, AchievementsReworked.HelpfulParanoia);
+
+            //                                if (target.HasShotHunterAttackerThisNight)
+            //                                    await AddAchievement(target, AchievementsReworked.STierHunter);
+
+            //                                target.HasShotHunterAttackerThisNight = true;
+
+            //                                await this.KillPlayer(newbie, Enumerations.KillMethod.HunterCult, killer: target, diedByVisitingKiller: true);
+
+            //                                //notify everyone
+            //                                foreach (var c in voteCult)
+            //                                {
+            //                                    // Send(this.GetLocaleString("CultConvertHunter", newbie.GetName(), target.GetName()), c.Id);
+            //                                    await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultConvertHunter", newbie.GetName(), target.GetName())));
+            //                                }
+            //                            }
+            //                            else
+            //                            {
+            //                                foreach (var c in voteCult)
+            //                                {
+            //                                    // Send(this.GetLocaleString("CultUnableToConvert", newbie.GetName(), target.GetName()), c.Id);
+            //                                    await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultUnableToConvert", newbie.GetName(), target.GetName())));
+            //                                }
+
+            //                                // Send(this.GetLocaleString("CultAttempt"), target.Id);
+            //                                await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("CultAttempt")));
+            //                            }
+            //                        }
+            //                        break;
+            //                    case IRole.CultistHunter:
+            //                        //kill the newest cult member
+            //                        await this.KillPlayer(newbie, Enumerations.KillMethod.Hunt, killer: target, diedByVisitingKiller: true);
+            //                        await AddAchievement(newbie, AchievementsReworked.CultFodder);
+
+            //                        //notify everyone
+            //                        foreach (var c in voteCult)
+            //                        {
+            //                            // Send(this.GetLocaleString("CultConvertCultHunter", newbie.GetName(), target.GetName()), c.Id);
+            //                            await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultConvertCultHunter", newbie.GetName(), target.GetName())));
+            //                        }
+
+            //                        // Send(this.GetLocaleString("CultHunterKilledCultVisit", newbie.GetName(), CountCultistsAlive()), target.Id);
+            //                        await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("CultHunterKilledCultVisit", newbie.GetName(), CountCultistsAlive())));
+            //                        break;
+            //                    case IRole.Wolf:
+            //                    case IRole.AlphaWolf:
+            //                    case IRole.WolfCub:
+            //                    case IRole.Lycan:
+            //                        if (voteWolves.Any(x => (x.Choice != 0 && x.Choice != -1) || (x.Choice2 != 0 && x.Choice2 != -1))) //did wolves go eating?
+            //                        {
+            //                            foreach (var c in voteCult)
+            //                            {
+            //                                // Send(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
+            //                                await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName())));
+            //                            }
+            //                        }
+            //                        else //stayed home!
+            //                        {
+            //                            //kill the newest cult member
+            //                            await this.KillPlayer(newbie, Enumerations.KillMethod.VisitWolf, killer: target, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
+
+            //                            foreach (var c in voteCult)
+            //                            {
+            //                                // Send(this.GetLocaleString("CultConvertWolf", newbie.GetName(), target.GetName()), c.Id);
+            //                                await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultConvertWolf", newbie.GetName(), target.GetName())));
+            //                            }
+
+            //                            // Send(this.GetLocaleString("CultAttempt"), target.Id); //only notify if they were home
+            //                            await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("CultAttempt"))); //only notify if they were home
+            //                        }
+            //                        break;
+            //                    case IRole.SnowWolf:
+            //                        if (target.Choice != -1 && target.Choice != 0) // did snow wolf go freezing?
+            //                        {
+            //                            foreach (var c in voteCult)
+            //                            {
+            //                                // Send(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
+            //                                await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName())));
+            //                            }
+            //                        }
+            //                        else // stayed home!
+            //                        {
+            //                            await this.KillPlayer(newbie, Enumerations.KillMethod.VisitWolf, killer: target, diedByVisitingKiller: true, killedByRole: IRole.Wolf);
+
+            //                            foreach (var c in voteCult)
+            //                            {
+            //                                // Send(this.GetLocaleString("CultConvertWolf", newbie.GetName(), target.GetName()), c.Id);
+            //                                await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultConvertWolf", newbie.GetName(), target.GetName())));
+            //                            }
+
+            //                            // Send(this.GetLocaleString("CultAttempt"), target.Id); //only notify if they were home
+            //                            await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("CultAttempt"))); //only notify if they were home
+            //                        }
+            //                        break;
+            //                    case IRole.GuardianAngel:
+            //                        await ConvertToCult(target, voteCult, Settings.GuardianAngelConversionChance);
+            //                        break;
+            //                    case IRole.Harlot:
+            //                        await ConvertToCult(target, voteCult, Settings.HarlotConversionChance);
+            //                        break;
+            //                    case IRole.Arsonist:
+            //                        if (target.Choice == -1 || target.Frozen)
+            //                            await ConvertToCult(target, voteCult, 0);
+            //                        else
+            //                        {
+            //                            foreach (var c in voteCult)
+            //                            {
+            //                                // Send(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
+            //                                await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName())));
+            //                            }
+            //                        }
+            //                        break;
+            //                    case IRole.Seer:
+            //                        await ConvertToCult(target, voteCult, Settings.SeerConversionChance);
+            //                        break;
+            //                    case IRole.Sorcerer:
+            //                        await ConvertToCult(target, voteCult, Settings.SorcererConversionChance);
+            //                        break;
+            //                    case IRole.Blacksmith:
+            //                        await ConvertToCult(target, voteCult, Settings.BlacksmithConversionChance);
+            //                        break;
+            //                    case IRole.Detective:
+            //                        await ConvertToCult(target, voteCult, Settings.DetectiveConversionChance);
+            //                        break;
+            //                    case IRole.Cursed:
+            //                        await ConvertToCult(target, voteCult, Settings.CursedConversionChance);
+            //                        break;
+            //                    case IRole.Doppelgänger:
+            //                    case IRole.Thief:
+            //                    case IRole.Spumpkin:
+            //                        await ConvertToCult(target, voteCult, 0);
+            //                        break;
+            //                    case IRole.Oracle:
+            //                        await ConvertToCult(target, voteCult, Settings.OracleConversionChance);
+            //                        break;
+            //                    case IRole.Sandman:
+            //                        await ConvertToCult(target, voteCult, Settings.SandmanConversionChance);
+            //                        break;
+            //                    case IRole.WiseElder:
+            //                        await ConvertToCult(target, voteCult, Settings.WiseElderConversionChance);
+            //                        break;
+            //                    case IRole.Pacifist:
+            //                        await ConvertToCult(target, voteCult, Settings.PacifistConversionChance);
+            //                        break;
+            //                    case IRole.GraveDigger:
+            //                        await ConvertToCult(target, voteCult, Settings.GraveDiggerConversionChance);
+            //                        break;
+            //                    case IRole.Augur:
+            //                        await ConvertToCult(target, voteCult, Settings.AugurConversionChance);
+            //                        break;
+            //                    default:
+            //                        await ConvertToCult(target, voteCult);
+            //                        break;
+            //                }
+            //                break;
+            //            case VisitResult.AlreadyDead:
+            //                if (!target.Burning)
+            //                {
+            //                    foreach (var c in voteCult)
+            //                    {
+            //                        // Send(this.GetLocaleString("CultTargetDead", target.GetName()), c.Id);
+            //                        await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultTargetDead", target.GetName())));
+            //                    }
+            //                }
+            //                break;
+            //            case VisitResult.VisitorDied:
+            //                switch (target.PlayerRole)
+            //                {
+            //                    case IRole.SerialKiller:
+            //                        // foreach (var c in voteCult) Send(this.GetLocaleString("CultConvertSerialKiller", newbie.GetName(), target.GetName()), c.Id);
+            //                        foreach (var c in voteCult)
+            //                        {
+            //                            await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultConvertSerialKiller", newbie.GetName(), target.GetName())));
+            //                        }
+            //                        break;
+            //                    case IRole.GraveDigger:
+            //                        // foreach (var c in voteCult) Send(this.GetLocaleString("CultConvertGraveDigger", newbie.GetName(), target.GetName()), c.Id);
+            //                        foreach (var c in voteCult)
+            //                        {
+            //                            await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultConvertGraveDigger", newbie.GetName(), target.GetName())));
+            //                        }
+
+            //                        break;
+            //                }
+            //                break;
+            //            case VisitResult.Fail:
+            //                foreach (var c in voteCult)
+            //                {
+            //                    // Send(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName()), c.Id);
+            //                    await c.Platform.SendMessageToUser(c.User, new GameMessage(this.GetLocaleString("CultVisitEmpty", newbie.GetName(), target.GetName())));
+            //                }
+
+            //                break;
+            //        }
+            //    }
+            //}
+            //#endregion
+
+            //#region Chemist Night
+            //var chemist = Players.FirstOrDefault(x => x.PlayerRole == IRole.Chemist & !x.IsDead);
+            //if (chemist != null && !chemist.Frozen)
+            //{
+            //    var target = Players.FirstOrDefault(x => x.PlatformId == chemist.Choice);
+            //    switch (await VisitPlayer(chemist, target))
+            //    {
+            //        case VisitResult.Success:
+            //            if (Random.Shared.Next(100) < Settings.ChemistSuccessChance) // chemist kills his target
+            //            {
+            //                chemist.HasUsedAbility = false;
+            //                await this.KillPlayer(target, Enumerations.KillMethod.Chemistry, killer: chemist);
+            //                // Send(this.GetLocaleString("ChemistVisitYouSuccess"), target.Id);
+            //                await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ChemistVisitYouSuccess")));
+            //                // Send(this.GetLocaleString("ChemistSuccess", target.GetName()), chemist.Id);
+            //                await chemist.Platform.SendMessageToUser(chemist.User, new GameMessage(this.GetLocaleString("ChemistSuccess", target.GetName())));
+
+            //                if (++chemist.ChemistVisitSurviveCount == 3)
+            //                    await AddAchievement(chemist, AchievementsReworked.GoodChoiceForYou);
+            //                if (target.WasSavedLastNight && ga != null)
+            //                    await AddAchievement(ga, AchievementsReworked.AtLeastYouTried);
+            //            }
+            //            else // chemist commits suicide by accident... oops!
+            //            {
+            //                chemist.HasUsedAbility = false;
+            //                await this.KillPlayer(chemist, Enumerations.KillMethod.Chemistry, killer: chemist);
+            //                chemist.ChemistFailed = true;
+            //                // Send(this.GetLocaleString("ChemistVisitYouFail", chemist.GetName()), target.Id);
+            //                await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ChemistVisitYouFail", chemist.GetName())));
+            //                // Send(this.GetLocaleString("ChemistFail", target.GetName()), chemist.Id);
+            //                await chemist.Platform.SendMessageToUser(chemist.User, new GameMessage(this.GetLocaleString("ChemistFail", target.GetName())));
+            //            }
+            //            break;
+            //        case VisitResult.AlreadyDead:
+            //            // Send(this.GetLocaleString("ChemistTargetDead", target.GetName()), chemist.Id);
+            //            await chemist.Platform.SendMessageToUser(chemist.User, new GameMessage(this.GetLocaleString("ChemistTargetDead", target.GetName())));
+            //            break;
+            //        case VisitResult.Fail:
+            //            // Send(this.GetLocaleString("ChemistTargetEmpty", target.GetName()), chemist.Id);
+            //            await chemist.Platform.SendMessageToUser(chemist.User, new GameMessage(this.GetLocaleString("ChemistTargetEmpty", target.GetName())));
+            //            break;
+            //        case VisitResult.VisitorDied:
+            //            switch (target.PlayerRole)
+            //            {
+            //                case IRole.SerialKiller:
+            //                    // Send(this.GetLocaleString("ChemistVisitYouSK", chemist.GetName()), target.Id);
+            //                    await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ChemistVisitYouSK", chemist.GetName())));
+            //                    // Send(this.GetLocaleString("ChemistSK", target.GetName()), chemist.Id);
+            //                    await chemist.Platform.SendMessageToUser(chemist.User, new GameMessage(this.GetLocaleString("ChemistSK", target.GetName())));
+            //                    break;
+            //                case IRole.GraveDigger:
+            //                    // Send(this.GetLocaleString("ChemistFellDigger", chemist.GetName()), target.Id);
+            //                    await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("ChemistFellDigger", chemist.GetName())));
+            //                    // Send(this.GetLocaleString("ChemistFell", target.GetName()), chemist.Id);
+            //                    await chemist.Platform.SendMessageToUser(chemist.User, new GameMessage(this.GetLocaleString("ChemistFell", target.GetName())));
+            //                    break;
+            //            }
+            //            break;
+            //    }
+            //}
+            //#endregion
+
+            //#region Barkeep Night
+            //var barkeep = this.Players.FirstOrDefault(x => x.PlayerRole == IRole.Barkeep && (!x.IsDead || x.Burning)); // if the bar is on flames, people do visit it (and die)
+
+            //if (barkeep != null && !barkeep.Frozen)
+            //{
+            //    var goToBarChance = 1000.0 / (Players.Count + 5); // in percent, i.e. 50 means the chance is 1 in 2. This is true at 15 players.
+            //    var barGoers = this.Players.Where(x => !x.IsDead && x.PlayerRole == IRole.Villager && Random.Shared.Next(100) < goToBarChance).ToList();
+
+            //    if (barGoers.Count == 0)
+            //    {
+            //        // Send(this.GetLocaleString("BarOpenEmpty"), barkeep.Id);
+            //        await barkeep.Platform.SendMessageToUser(barkeep.User, new GameMessage(this.GetLocaleString("BarOpenEmpty")));
+
+            //        barkeep.ConsecutiveNoBarVisitors++;
+
+            //        if (this.Players.Count >= 10 && barkeep.ConsecutiveNoBarVisitors >= 3)
+            //            await AddAchievement(barkeep, AchievementsReworked.GoingOutOfBusiness);
+            //    }
+            //    else
+            //    {
+            //        barkeep.ConsecutiveNoBarVisitors = 0;
+
+            //        if (barGoers.Count >= 3)
+            //            await AddAchievement(barkeep, AchievementsReworked.LiquidBusiness);
+
+            //        List<string> newDrunks = new List<string>();
+
+            //        foreach (var barGoer in barGoers)
+            //        {
+            //            switch (await VisitPlayer(barGoer, barkeep))
+            //            {
+            //                // should always be success, unless the arsonist set the bar on fire that night, in which case the visitors die.
+            //                case VisitResult.Success:
+            //                    barGoer.BarVisits++;
+
+            //                    if (barGoer.BarVisits >= Settings.BarVisitsTillDrunk)
+            //                    {
+            //                        await this.Transform(barGoer, IRole.Drunk, TransformationMethod.VisitBarTooOften);
+            //                        // Send(this.GetLocaleString("VillagerVisitBarTurns", barkeep.GetName()), barGoer.Id);
+            //                        await barGoer.Platform.SendMessageToUser(barGoer.User, new GameMessage(this.GetLocaleString("VillagerVisitBarTurns", barkeep.GetName())));
+            //                        newDrunks.Add(barGoer.GetName());
+            //                    }
+            //                    else
+            //                        // Send(this.GetLocaleString("VillagerVisitBar", barGoer.BarVisits), barGoer.Id);
+            //                        await barGoer.Platform.SendMessageToUser(barGoer.User, new GameMessage(this.GetLocaleString("VillagerVisitBar", barGoer.BarVisits)));
+            //                    break;
+
+            //                case VisitResult.VisitorDied:
+            //                    if (barGoer.DiedByVisitingVictim && barGoer.KilledByRole == IRole.Arsonist)
+            //                    {
+            //                        await AddAchievement(barGoer, AchievementsReworked.GoingDownWithMyBeer);
+
+            //                        await barGoer.Platform.SendMessageToUser(barGoer.User, new GameMessage(this.GetLocaleString("VillagerVisitBurningBar")) { ImageUrl = GetRandomImage(BurnToDeath), ShowPreview = false });
+            //                        //SendGif(this.GetLocaleString("VillagerVisitBurningBar"), GetRandomImage(BurnToDeath), barGoer.Id);
+            //                    }
+            //                    break;
+            //            }
+            //        }
+
+            //        string barkeepMsg = this.GetLocaleString("BarOpenFull", barGoers.Count);
+
+            //        if (newDrunks.Any())
+            //            barkeepMsg += "\n" + this.GetLocaleString("BarNewDrunks", string.Join(", ", newDrunks));
+
+            //        if (!barkeep.IsDead) // if barkeep died tonight, don't bother telling them what happened in their bar.
+            //            // Send(barkeepMsg, barkeep.Id);
+            //            await barkeep.Platform.SendMessageToUser(barkeep.User, new GameMessage(barkeepMsg));
+            //    }
+            //}
+
+            //#endregion
+
+            //#region Harlot Night
+
+            ////let the harlot know
+            //var harlot = Players.FirstOrDefault(x => x.PlayerRole == IRole.Harlot & !x.IsDead);
+
+            //if (harlot != null && !harlot.Frozen)
+            //{
+            //    var target = Players.FirstOrDefault(x => x.PlatformId == harlot.Choice);
+
+            //    if (target != null)
+            //    {
+            //        if (harlot.LoverId == target.PlatformId)
+            //            await AddAchievement(harlot, AchievementsReworked.Affectionate);
+
+            //        if (harlot.PlayersVisited.Contains(target.User.PlatformId))
+            //            harlot.HasRepeatedVisit = true;
+
+            //        harlot.PlayersVisited.Add(target.User.PlatformId);
+            //    }
+            //    else
+            //    {
+            //        harlot.HasStayedHome = true;
+            //    }
+
+            //    switch (await VisitPlayer(harlot, target))
+            //    {
+            //        case VisitResult.Success:
+            //            await harlot.Platform.SendMessageToUser(harlot.User, new GameMessage(
+            //                (target.PlayerRole == IRole.Cultist && Random.Shared.Next(100) < Settings.HarlotDiscoverCultChance) ?
+            //                    this.GetLocaleString("HarlotDiscoverCult", target.GetName()) :
+            //                    this.GetLocaleString("HarlotVisitNonWolf", target.GetName())
+            //                    ));
+            //            //Send(
+            //            //    (target.PlayerRole == IRole.Cultist && Random.Shared.Next(100) < Settings.HarlotDiscoverCultChance) ?
+            //            //        this.GetLocaleString("HarlotDiscoverCult", target.GetName()) :
+            //            //        this.GetLocaleString("HarlotVisitNonWolf", target.GetName()),
+            //            //    harlot.Id);
+
+            //            if (!target.IsDead)
+            //            {
+            //                // Send(this.GetLocaleString("HarlotVisitYou"), target.Id);
+            //                await target.Platform.SendMessageToUser(target.User, new GameMessage(this.GetLocaleString("HarlotVisitYou")));
+
+            //                if (chemist != null && chemist.Choice == target.PlatformId && chemist.ChemistFailed)
+            //                    await AddAchievement(target, AchievementsReworked.LuckyNight);
+            //            }
+            //            break;
+            //        case VisitResult.VisitorDied:
+            //            if (!target.Burning)
+            //            {
+            //                switch (target.PlayerRole)
+            //                {
+            //                    case IRole.Wolf:
+            //                    case IRole.AlphaWolf:
+            //                    case IRole.WolfCub:
+            //                    case IRole.Lycan:
+            //                    case IRole.SnowWolf:
+            //                        await harlot.Platform.SendMessageToUser(harlot.User, new GameMessage(this.GetLocaleString("HarlotFuckWolf", target.GetName())));
+            //                        break;
+            //                    case IRole.SerialKiller:
+            //                        await harlot.Platform.SendMessageToUser(harlot.User, new GameMessage(this.GetLocaleString("HarlotFuckKiller", target.GetName())));
+            //                        break;
+            //                    case IRole.GraveDigger:
+            //                        await harlot.Platform.SendMessageToUser(harlot.User, new GameMessage(this.GetLocaleString("HarlotFell", target.GetName())));
+            //                        break;
+            //                }
+            //            }
+
+            //            break;
+            //        case VisitResult.AlreadyDead:
+            //            if (target.DiedLastNight && (RoleHelper.WolfRoles.Contains(target.KilledByRole) || target.KilledByRole == IRole.SerialKiller) && !target.DiedByVisitingKiller && !target.DiedByVisitingVictim)
+            //            {
+            //                await this.KillPlayer(harlot, Enumerations.KillMethod.VisitVictim, killer: target, diedByVisitingVictim: true, killedByRole: target.KilledByRole);
+            //                harlot.RoleModel = target.PlatformId; //store who they visited
+            //            }
+            //            else
+            //            {
+            //                // Send(this.GetLocaleString("HarlotVisitNotHome", target.GetName()), harlot.Id);
+            //                await harlot.Platform.SendMessageToUser(harlot.User, new GameMessage(this.GetLocaleString("HarlotVisitNotHome", target.GetName())));
+            //            }
+            //            break;
+            //        case VisitResult.Fail:
+            //            switch (target.PlayerRole)
+            //            {
+            //                case IRole.GraveDigger:
+            //                    // Send(this.GetLocaleString("HarlotVisitDigger", target.GetName()), harlot.Id);
+            //                    await harlot.Platform.SendMessageToUser(harlot.User, new GameMessage(this.GetLocaleString("HarlotVisitDigger", target.GetName())));
+            //                    break;
+            //                default:
+            //                    // Send(this.GetLocaleString("HarlotVisitNotHome", target.GetName()), harlot.Id);
+            //                    await harlot.Platform.SendMessageToUser(harlot.User, new GameMessage(this.GetLocaleString("HarlotVisitNotHome", target.GetName())));
+            //                    break;
+            //            }
+            //            break;
+            //    }
+            //}
+
+            //#endregion
+
+            //#region Seer / Sorcerer / Fool / Oracle
+
+            ////let the seer know
+            //var seers = this.Players.Where(x => x.PlayerRole == IRole.Seer && !x.IsDead && !x.Frozen).ToList();
+
+            //if (seers.Any())
+            //{
+            //    foreach (var seer in seers)
+            //    {
+            //        var target = this.Players.FirstOrDefault(x => x.PlatformId == seer.Choice);
+
+            //        if (target != null)
+            //        {
+            //            var role = target.PlayerRole;
+
+            //            switch (role)
+            //            {
+            //                case IRole.Beholder:
+            //                    await AddAchievement(seer, AchievementsReworked.ShouldHaveKnown);
+            //                    break;
+            //                case IRole.Traitor:
+            //                    role = Random.Shared.Next(100) < 50 ? IRole.Wolf : IRole.Villager;
+            //                    break;
+            //                case IRole.WolfCub: //seer doesn't see wolf type
+            //                case IRole.AlphaWolf:
+            //                    role = IRole.Wolf;
+            //                    break;
+            //                case IRole.WolfMan: //poor wolf man, is just a villager!
+            //                    role = IRole.Wolf;
+            //                    target.Trustworthy = true;
+            //                    break;
+            //                case IRole.Lycan: //sneaky wuff
+            //                    role = IRole.Villager;
+            //                    break;
+            //            }
+
+            //            // Send(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(role)), seer.Id);
+            //            await seer.Platform.SendMessageToUser(seer.User, new GameMessage(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(role))));
+            //        }
+            //    }
+            //}
+
+            //var sorcerer = this.Players.FirstOrDefault(x => x.PlayerRole == IRole.Sorcerer && !x.IsDead);
+
+            //if (sorcerer != null && !sorcerer.Frozen)
+            //{
+            //    var target = this.Players.FirstOrDefault(x => x.PlatformId == sorcerer.Choice);
+
+            //    if (target != null)
+            //    {
+            //        var role = target.PlayerRole;
+
+            //        switch (role)
+            //        {
+            //            case IRole.AlphaWolf:
+            //            case IRole.Wolf:
+            //            case IRole.WolfCub:
+            //                // Send(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.Wolf)), sorcerer.Id);
+            //                await sorcerer.User.Platform.SendMessageToUser(sorcerer.User, new GameMessage(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.Wolf))));
+            //                break;
+            //            case IRole.Seer:
+            //                // Send(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.Seer)), sorcerer.Id);
+            //                await sorcerer.User.Platform.SendMessageToUser(sorcerer.User, new GameMessage(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.Seer))));
+            //                break;
+            //            case IRole.SnowWolf:
+            //                // Send(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.SnowWolf)), sorcerer.Id);
+            //                await sorcerer.User.Platform.SendMessageToUser(sorcerer.User, new GameMessage(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(IRole.SnowWolf))));
+            //                break;
+            //            default:
+            //                // Send(this.GetLocaleString("SorcererOther", target.GetName()), sorcerer.Id);
+            //                await sorcerer.User.Platform.SendMessageToUser(sorcerer.User, new GameMessage(this.GetLocaleString("SorcererOther", target.GetName())));
+            //                break;
+            //        }
+            //    }
+
+            //}
+
+            //var fool = this.Players.FirstOrDefault(x => x.PlayerRole == IRole.Fool && !x.IsDead);
+
+            //if (fool != null && !fool.Frozen)
+            //{
+            //    var target = this.Players.FirstOrDefault(x => x.PlatformId == fool.Choice);
+
+            //    if (target != null)
+            //    {
+            //        var possibleRoles = this.Players.Where(x => !x.IsDead && x.PlatformId != fool.PlatformId && x.PlayerRole != IRole.Seer).Select(x => x.PlayerRole).ToList();
+
+            //        possibleRoles.ShuffleList();
+            //        possibleRoles.ShuffleList();
+
+            //        if (possibleRoles.Any())
+            //        {
+            //            //don't see wolf type!
+            //            if (RoleHelper.WolfRoles.Contains(possibleRoles[0]))
+            //                possibleRoles[0] = IRole.Wolf;
+
+            //            //check if it's accurate
+            //            try
+            //            {
+            //                if (possibleRoles[0] == target.PlayerRole || (possibleRoles[0] == IRole.Wolf && RoleHelper.WolfRoles.Contains(target.PlayerRole)))
+            //                    fool.FoolCorrectSeeCount++;
+            //                if (possibleRoles[0] == IRole.Beholder && target.PlayerRole == IRole.Beholder)
+            //                    fool.FoolCorrectlySeenBH = true;
+            //                if (new[] { IRole.WolfMan, IRole.Traitor }.Contains(possibleRoles[0]))
+            //                    fool.HasSeenImpossible = true;
+            //            }
+            //            catch
+            //            {
+            //                // ignored
+            //            }
+
+            //            // Send(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(possibleRoles[0])), fool.Id);
+            //            await fool.User.Platform.SendMessageToUser(fool.User, new GameMessage(this.GetLocaleString("SeerSees", target.GetName(), GetDescription(possibleRoles[0]))));
+            //        }
+            //    }
+            //}
+
+            //var oracle = this.Players.FirstOrDefault(x => x.PlayerRole == IRole.Oracle && !x.IsDead);
+
+            //if (oracle != null && !oracle.Frozen)
+            //{
+            //    var target = this.Players.FirstOrDefault(x => x.PlatformId == oracle.Choice);
+
+            //    if (target != null)
+            //    {
+            //        var possibleRoles = this.Players.Where(x => !x.IsDead && x.PlatformId != oracle.PlatformId && x.PlayerRole != target.PlayerRole).Select(x => x.PlayerRole).ToList();
+
+            //        possibleRoles.ShuffleList();
+            //        possibleRoles.ShuffleList();
+
+            //        if (possibleRoles.Any())
+            //        {
+            //            // Send(this.GetLocaleString("NegSeerSees", target.GetName(), GetDescription(possibleRoles[0])), oracle.Id);
+            //            await oracle.User.Platform.SendMessageToUser(oracle.User, new GameMessage(this.GetLocaleString("NegSeerSees", target.GetName(), GetDescription(possibleRoles[0]))));
+            //        }
+            //        else
+            //        {
+            //            await AddAchievement(oracle, AchievementsReworked.NowImBlind);
+            //        }
+            //    }
+            //}
+
+
+            //#endregion
+
+            //#region Augur
+            //var augur = this.Players.FirstOrDefault(x => !x.IsDead && x.PlayerRole == IRole.Augur);
+
+            //if (augur != null && !augur.Frozen)
+            //{
+            //    bool isNotInGame(IRole x) => !augur.SawRoles.Contains(x) && !Players.Any(y => (!y.IsDead || y.DiedLastNight) && y.PlayerRole == x);
+
+            //    PossibleRoles.ShuffleList();
+
+            //    if (PossibleRoles.Any(isNotInGame))
+            //    {
+            //        var roleToSee = PossibleRoles.FirstOrDefault(isNotInGame);
+            //        if (roleToSee == IRole.Seer && Players.Any(x => !x.IsDead && x.PlayerRole == IRole.ApprenticeSeer) && !Players.Any(x => x.PlayerRole == IRole.Seer && !x.IsDead)) roleToSee = IRole.ApprenticeSeer;  //replace Seer by AppSeer if they are about to transform
+            //        // Send(this.GetLocaleString("AugurSees", GetDescription(roleToSee)), augur.Id);
+            //        await augur.Platform.SendMessageToUser(augur.User, new GameMessage(this.GetLocaleString("AugurSees", GetDescription(roleToSee))));
+            //        augur.SawRoles.Add(roleToSee);
+            //    }
+            //    else
+            //    {
+            //        // Send(this.GetLocaleString("AugurSeesNothing"), augur.Id);
+            //        await augur.Platform.SendMessageToUser(augur.User, new GameMessage(this.GetLocaleString("AugurSeesNothing")));
+            //    }
+            //}
+            //#endregion
+
+            //#region GA Night. Only notifies the GA about the impact of his actions, and cleans kerosene. Everything else is handled in the attacker's regions.
+
+            //if (ga != null && !ga.Frozen && (!ga.IsDead || ga.DiedLastNight)) // if the GA died in the current night, their save still happens, so tell them!
+            //{
+            //    var save = this.Players.FirstOrDefault(x => x.PlatformId == ga.Choice);
+
+            //    switch (await VisitPlayer(ga, save))
+            //    {
+            //        case VisitResult.AlreadyDead: // The person might have been saved by GA (from wolves/sk/etc.) but then still have died to chemist (or others?)
+            //        case VisitResult.Success:
+            //            if (RoleHelper.WolfRoles.Contains(save.PlayerRole) && !save.WasSavedLastNight)
+            //                ga.GAGuardWolfCount++;
+
+            //            bool cleanedDoused = false;
+
+            //            if (save.WasSavedLastNight)
+            //            {
+            //                if (save.Doused && arsonist?.Choice == -2) // they were saved from burning
+            //                {
+            //                    // Send(this.GetLocaleString("GuardSavedFromFire", save.GetName()), ga.Id);
+            //                    await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("GuardSavedFromFire", save.GetName())));
+            //                    // Send(this.GetLocaleString("GuardSavedYouFromFire"), save.Id);
+            //                    await save.Platform.SendMessageToUser(save.User, new GameMessage(this.GetLocaleString("GuardSavedYouFromFire")));
+            //                    save.Doused = false;
+            //                }
+            //                else
+            //                {
+            //                    // Send(this.GetLocaleString("GuardSaved", save.GetName()), ga.Id);
+            //                    await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("GuardSaved", save.GetName())));
+            //                    // Send(this.GetLocaleString("GuardSavedYou"), save.Id);
+            //                    await save.Platform.SendMessageToUser(save.User, new GameMessage(this.GetLocaleString("GuardSavedYou")));
+            //                }
+            //            }
+            //            else if (save.Doused)
+            //            {
+            //                // Send(this.GetLocaleString("CleanDoused", save.GetName()), ga.Id);
+            //                await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("CleanDoused", save.GetName())));
+            //                save.Doused = false;
+            //                cleanedDoused = true;
+            //                ga.HasCleanedDoused++;
+
+            //                if (ga.HasCleanedDoused == 3)
+            //                {
+            //                    await AddAchievement(ga, AchievementsReworked.Firefighter);
+            //                }
+            //            }
+            //            if (!save.WasSavedLastNight && !save.DiedLastNight && !cleanedDoused) //only send if save wasn't attacked
+            //                // Send(this.GetLocaleString("GuardNoAttack", save.GetName()), ga.Id);
+            //                await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("GuardNoAttack", save.GetName())));
+            //            break;
+            //        case VisitResult.Fail:
+            //            // Send(this.GetLocaleString("GuardEmptyHouse", save.GetName()), ga.Id);
+            //            await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("GuardEmptyHouse", save.GetName())));
+            //            break;
+            //        case VisitResult.VisitorDied:
+            //            switch (save.PlayerRole)
+            //            {
+            //                case IRole.AlphaWolf:
+            //                case IRole.WolfCub:
+            //                case IRole.Wolf:
+            //                case IRole.Lycan:
+            //                case IRole.SnowWolf:
+            //                    // Send(this.GetLocaleString("GuardWolf"), ga.Id);
+            //                    await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("GuardWolf")));
+            //                    break;
+            //                case IRole.SerialKiller:
+            //                    // Send(this.GetLocaleString("GuardKiller"), ga.Id);
+            //                    await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("GuardKiller")));
+            //                    break;
+            //                case IRole.GraveDigger:
+            //                    // Send(this.GetLocaleString("GAFell", save.GetName()), ga.Id);
+            //                    await ga.Platform.SendMessageToUser(ga.User, new GameMessage(this.GetLocaleString("GAFell", save.GetName())));
+            //                    break;
+            //            }
+            //            break;
+            //    }
+            //}
+
+            //#endregion
+
+            //await CheckRoleChanges();
+
+            //// we determine the OLD chef here, so even if thief steals, the previous chef takes priority
+            //// i.e. technically, by role order: Thief is last.
+            //var chef = Players.FirstOrDefault(x => x.PlayerRole == IRole.Chef & !x.IsDead);
+            //var chefTarget = Players.FirstOrDefault(x => x.IsActionTracked && (!x.IsDead || x.DiedLastNight));
+            //// Special cases: a grave digger digging graves, an arsonist sparking, and a wolf in a pack trying to eat someone
+            //// do not *visit* anyone, but still leave their house!
+            //bool chefTargetLeft = chefTarget != null &&
+            //                      ((chefTarget.PlayerRole == IRole.GraveDigger && chefTarget.DugGravesLastNight > 0) ||
+            //                       (chefTarget.PlayerRole == IRole.Arsonist && chefTarget.Choice == -2) ||
+            //                       (voteWolves.Contains(chefTarget) && wolfChoices.Any(x => x != 0 && x != 1)));
+
+            //#region Thief Night
+            //var thief = Players.FirstOrDefault(x => x.PlayerRole == IRole.Thief && !x.IsDead);
+
+            //if (thief != null)
+            //{
+            //    if (!ThiefFull) // Not full thief, steal no matter if frozen or not
+            //    {
+            //        if (GameDay == 1)
+            //        {
+            //            var target = Players.FirstOrDefault(x => x.PlatformId == thief.Choice);
+            //            int tries = 0;
+
+            //            while (target == null && tries < 10)
+            //            {
+            //                tries++;
+            //                try
+            //                {
+            //                    var choiceid = await ChooseRandomPlayerId(thief, false);
+            //                    target = Players.FirstOrDefault(x => x.PlatformId == choiceid);
+            //                }
+            //                catch (Exception e)
+            //                {
+            //                    await LogAllExceptions(e);
+            //                }
+            //            }
+            //            // if (tries > 0) Send(this.GetLocaleString("ThiefStealChosen", target.GetName()), thief.Id);
+            //            if (tries > 0)
+            //                await thief.Platform.SendMessageToUser(thief.User, new GameMessage(this.GetLocaleString("ThiefStealChosen", target.GetName())));
+
+            //            switch (await VisitPlayer(thief, target))
+            //            {
+            //                case VisitResult.Success:
+            //                    await StealRole(thief, target);
+            //                    break;
+            //                case VisitResult.VisitorDied:
+            //                    // don't steal from SKs :P
+            //                    break;
+            //            }
+            //        }
+            //    }
+            //    else if (!thief.Frozen)
+            //    {
+            //        var target = Players.FirstOrDefault(x => x.PlatformId == thief.Choice);
+
+            //        switch (await VisitPlayer(thief, target))
+            //        {
+            //            case VisitResult.Success:
+            //                if (Random.Shared.Next(100) < Settings.ThiefStealChance && !RoleHelper.WolfRoles.Contains(target.PlayerRole) && target.PlayerRole != IRole.Cultist && target.PlayerRole != IRole.SnowWolf)
+            //                    await StealRole(thief, target);
+            //                else goto fail;
+            //                break;
+            //            case VisitResult.VisitorDied:
+            //                // if (!target.Burning && target.PlayerRole == IRole.GraveDigger) Send(this.GetLocaleString("ThiefFell", target.GetName()), thief.Id);
+            //                if (!target.Burning && target.PlayerRole == IRole.GraveDigger)
+            //                    await thief.Platform.SendMessageToUser(thief.User, new GameMessage(this.GetLocaleString("ThiefFell", target.GetName())));
+            //                // else if (target.PlayerRole == IRole.SerialKiller) Send(this.GetLocaleString("StealKiller"), thief.Id);
+            //                else if (target.PlayerRole == IRole.SerialKiller)
+            //                    await thief.Platform.SendMessageToUser(thief.User, new GameMessage(this.GetLocaleString("StealKiller")));
+
+            //                break;
+            //            case VisitResult.Fail:
+            //            fail:
+            //                // Send(this.GetLocaleString("ThiefStealFailed", target.GetName()), thief.Id);
+            //                await thief.Platform.SendMessageToUser(thief.User, new GameMessage(this.GetLocaleString("ThiefStealFailed", target.GetName())));
+            //                break;
+            //            case VisitResult.AlreadyDead:
+            //                // Send(this.GetLocaleString("ThiefStealDead", target.GetName()), thief.Id);
+            //                await thief.Platform.SendMessageToUser(thief.User, new GameMessage(this.GetLocaleString("ThiefStealDead", target.GetName())));
+            //                break;
+            //        }
+            //    }
+            //}
+            //#endregion
+
+            //#region Chef Night (By role order: Thief is last! If stolen, old chef still takes priority!)
+            //if (chef != null && !chef.Frozen)
+            //{
+            //    if (chefTarget != null) // send action tracking result to chef regardless of whether the target is already dead by now or not.
+            //    {
+            //        bool leftHouse = chefTargetLeft || chefTarget.VisitingSameNightCount > 0;
+            //        int visitors = chefTarget.BeingVisitedSameNightCount;
+
+            //        string actionTracked;
+            //        if (leftHouse)
+            //        {
+            //            if (visitors > 1)
+            //                actionTracked = this.GetLocaleString("ActionTrackNotHomeVisitedByMul", chefTarget.GetName(), visitors);
+            //            else if (visitors == 1)
+            //                actionTracked = this.GetLocaleString("ActionTrackNotHomeVisitedByOne", chefTarget.GetName());
+            //            else
+            //                actionTracked = this.GetLocaleString("ActionTrackNotHomeNotVisited", chefTarget.GetName());
+            //        }
+            //        else
+            //        {
+            //            if (visitors > 1)
+            //                actionTracked = this.GetLocaleString("ActionTrackHomeVisitedByMul", chefTarget.GetName(), visitors);
+            //            else if (visitors == 1)
+            //                actionTracked = this.GetLocaleString("ActionTrackHomeVisitedByOne", chefTarget.GetName());
+            //            else
+            //            {
+            //                actionTracked = this.GetLocaleString("ActionTrackHomeNotVisited", chefTarget.GetName());
+
+            //                chef.FoodWastedOnPlayers.Add(chefTarget.PlatformId);
+            //                if (chef.FoodWastedOnPlayers.Count >= 3)
+            //                    await AddAchievement(chef, AchievementsReworked.FoodWaste);
+            //            }
+            //        }
+
+            //        // Send(actionTracked, chef.Id);
+            //        await chef.Platform.SendMessageToUser(chef.User, new GameMessage(actionTracked));
+
+            //        if (visitors >= 3)
+            //            await AddAchievement(chef, AchievementsReworked.TrafficControl);
+
+            //        if (chefTarget.DiedLastNight)
+            //            await AddAchievement(chef, AchievementsReworked.DefinitelyDead);
+            //    }
+
+            //}
+            //#endregion
             #endregion
 
             #region Night Death Notifications to Group
-            Dictionary<IPlayer, KillMthd> hunterFinalShot = new Dictionary<IPlayer, KillMthd>();
+            var hunterFinalShot = new Dictionary<IPlayer, Enumerations.KillMethod>();
             var secret = !DbGroup.HasFlag(GroupConfig.ShowRolesDeath);
+
             if (Players.Any(x => x.DiedLastNight))
             {
                 if (!secret && Players.Any(x => x.DiedLastNight && !x.DiedByVisitingVictim && x.KilledByRole == IRole.Arsonist))
                 {
                     var burnDeaths = Players.Where(x => x.DiedLastNight && !x.DiedByVisitingVictim && x.KilledByRole == IRole.Arsonist);
-                    SendWithQueue(GetLocaleString("Burning", string.Join("\n", burnDeaths.Select(x => $"{x.GetName()} {GetLocaleString("Was")} {GetDescription(x.PlayerRole)}"))));
-                    foreach (var p in burnDeaths.Where(x => x.InLove && !burnDeaths.Any(y => y.Id == x.LoverId) && Players.Any(y => !string.IsNullOrEmpty(y.LoverMsg) && y.Id == x.LoverId)))
+                    SendWithQueue(this.GetLocaleString("Burning", string.Join("\n", burnDeaths.Select(x => $"{x.GetName()} {this.GetLocaleString("Was")} {GetDescription(x.PlayerRole)}"))));
+
+                    foreach (var p in burnDeaths.Where(x => x.InLove && !burnDeaths.Any(y => y.PlatformId == x.LoverId) && Players.Any(y => !string.IsNullOrEmpty(y.LoverMsg) && y.PlatformId == x.LoverId)))
                     {
-                        var lover = Players.First(x => x.Id == p.LoverId);
+                        var lover = Players.First(x => x.PlatformId == p.LoverId);
                         SendWithQueue(lover.LoverMsg);
+
                         if (lover.PlayerRole == IRole.Hunter)
-                            hunterFinalShot.Add(lover, KillMthd.LoverDied);
+                            hunterFinalShot.Add(lover, Enumerations.KillMethod.LoverDied);
                     }
+
                     foreach (var p in burnDeaths.Where(x => x.FinalShotDelay.HasValue))
+                    {
                         hunterFinalShot.Add(p, p.FinalShotDelay.Value);
+                    }
                 }
+
                 //notify of arsonist victims separately, if mode is not secret
                 foreach (var p in Players.Where(x => x.DiedLastNight && (secret || !(!x.DiedByVisitingVictim && x.KilledByRole == IRole.Arsonist))))
                 {
@@ -4428,7 +4408,7 @@ namespace Werewolf_Node
                     var msg2 = "";
                     if (secret)
                     {
-                        SendWithQueue(GetLocaleString("GenericDeathNoReveal", p.GetName()));
+                        SendWithQueue(this.GetLocaleString("GenericDeathNoReveal", p.GetName()));
                     }
                     else
                     {
@@ -4447,13 +4427,13 @@ namespace Werewolf_Node
                                 case IRole.Seer:
                                 case IRole.Sorcerer:
                                 case IRole.WildChild:
-                                    msg = GetLocaleString(p.PlayerRole.ToString() + "Eaten", p.GetName());
+                                    msg = this.GetLocaleString(p.PlayerRole.ToString() + "Eaten", p.GetName());
                                     break;
                                 case IRole.GuardianAngel:
-                                    msg = GetLocaleString("GuardianEaten", p.GetName());
+                                    msg = this.GetLocaleString("GuardianEaten", p.GetName());
                                     break;
                                 default:
-                                    msg = GetLocaleString("DefaultEaten", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                    msg = this.GetLocaleString("DefaultEaten", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
                                     break;
                             }
                         }
@@ -4471,10 +4451,10 @@ namespace Werewolf_Node
                                 case IRole.Mayor:
                                 case IRole.Prince:
                                 case IRole.Seer:
-                                    msg = GetLocaleString(p.PlayerRole.ToString() + "Killed", p.GetName());
+                                    msg = this.GetLocaleString(p.PlayerRole.ToString() + "Killed", p.GetName());
                                     break;
                                 default:
-                                    msg = GetLocaleString("DefaultKilled", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                    msg = this.GetLocaleString("DefaultKilled", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
                                     break;
                             }
                         }
@@ -4482,17 +4462,22 @@ namespace Werewolf_Node
                         {
                             if (p.ChemistFailed) // player is chemist and accidentally suicided
                             {
-                                msg = GetLocaleString("ChemistFailPublic", p.GetName());
+                                msg = this.GetLocaleString("ChemistFailPublic", p.GetName());
                             }
                             else // player was successfully killed by chemist
                             {
-                                msg = GetLocaleString("ChemistSuccessPublic", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                msg = this.GetLocaleString("ChemistSuccessPublic", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
 
-                                if (p.PlayerRole == IRole.WiseElder && chemist != null && !chemist.IsDead)
+                                if (p.PlayerRole == IRole.WiseElder)
                                 {
-                                    chemist.PlayerRole = IRole.Villager;
-                                    chemist.ChangedRolesCount++;
-                                    msg2 = GetLocaleString("ChemistKillWiseElder");
+                                    var chemist = Players.FirstOrDefault(o => !o.IsDead && o.PlayerRole == IRole.Chemist);
+
+                                    if (chemist != null)
+                                    {
+                                        chemist.PlayerRole = IRole.Villager;
+                                        chemist.ChangedRolesCount++;
+                                        msg2 = this.GetLocaleString("ChemistKillWiseElder");
+                                    }
                                 }
                             }
                         }
@@ -4505,15 +4490,15 @@ namespace Werewolf_Node
                                 case IRole.AlphaWolf:
                                 case IRole.Lycan:
                                 case IRole.WolfCub:
-                                    msg = GetLocaleString("WolfFellPublic", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                    msg = this.GetLocaleString("WolfFellPublic", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
                                     break;
                                 case IRole.Harlot:
                                 case IRole.Cultist:
                                 case IRole.Thief:
-                                    msg = GetLocaleString(p.PlayerRole.ToString() + "FellPublic", p.GetName());
+                                    msg = this.GetLocaleString(p.PlayerRole.ToString() + "FellPublic", p.GetName());
                                     break;
                                 default:
-                                    msg = GetLocaleString("DefaultFellPublic", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                    msg = this.GetLocaleString("DefaultFellPublic", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
                                     break;
                             }
                         }
@@ -4526,14 +4511,14 @@ namespace Werewolf_Node
                                 case IRole.Lycan:
                                 case IRole.WolfCub:
                                 case IRole.Wolf:
-                                    msg = GetLocaleString("WolfVisitBurn", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                    msg = this.GetLocaleString("WolfVisitBurn", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
                                     break;
                                 case IRole.Villager:
                                     // only way a villager can "visit" someone is by going to the bar.
-                                    msg = GetLocaleString("BarVisitorBurn", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                    msg = this.GetLocaleString("BarVisitorBurn", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
                                     break;
                                 default:
-                                    msg = GetLocaleString("DefaultVisitBurn", p.GetName(), $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+                                    msg = this.GetLocaleString("DefaultVisitBurn", p.GetName(), $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
                                     break;
                             }
                         }
@@ -4547,27 +4532,29 @@ namespace Werewolf_Node
                                 case IRole.Lycan:
                                 case IRole.Wolf: //sk and hunter can kill
                                     if (p.KilledByRole == IRole.SerialKiller)
-                                        msg = GetLocaleString("SerialKillerKilledWolf", p.GetName());
+                                        msg = this.GetLocaleString("SerialKillerKilledWolf", p.GetName());
                                     else //died from hunter
-                                        msg = GetLocaleString(voteWolvesCount > 1 ? "HunterShotWolfMulti" : "HunterShotWolf", p.GetName()) + " " + GetLocaleString("PlayerRoleWas", p.GetName(), GetDescription(p.PlayerRole));
+                                        msg = this.GetLocaleString(Players.Any(o => !o.IsDead && RoleHelper.WolfRoles.Contains(o.PlayerRole))
+                                            ? "HunterShotWolfMulti" 
+                                            : "HunterShotWolf", p.GetName()) + " " + this.GetLocaleString("PlayerRoleWas", p.GetName(), GetDescription(p.PlayerRole));
                                     break;
                                 case IRole.CultistHunter: //killed by sk
-                                    msg = GetLocaleString("SerialKillerKilledCH", p.GetName());
+                                    msg = this.GetLocaleString("SerialKillerKilledCH", p.GetName());
                                     break;
                                 case IRole.Cultist:
                                     switch (p.KilledByRole)
                                     {
                                         case IRole.CultistHunter:
-                                            msg = GetLocaleString("HunterKilledCultist", p.GetName());
+                                            msg = this.GetLocaleString("HunterKilledCultist", p.GetName());
                                             break;
                                         case IRole.Hunter:
-                                            msg = GetLocaleString("HunterKilledVisiter", p.GetName(), $"{GetDescription(p.PlayerRole)} {GetLocaleString("IsDead")}");
+                                            msg = this.GetLocaleString("HunterKilledVisiter", p.GetName(), $"{GetDescription(p.PlayerRole)} {this.GetLocaleString("IsDead")}");
                                             break;
                                         case IRole.Wolf:
-                                            msg = GetLocaleString("CultConvertWolfPublic", p.GetName());
+                                            msg = this.GetLocaleString("CultConvertWolfPublic", p.GetName());
                                             break;
                                         case IRole.SerialKiller:
-                                            msg = GetLocaleString("CultConvertKillerPublic", p.GetName());
+                                            msg = this.GetLocaleString("CultConvertKillerPublic", p.GetName());
                                             break;
                                     }
                                     break;
@@ -4576,133 +4563,139 @@ namespace Werewolf_Node
                                     {
                                         case IRole.Wolf:
                                             if (p.DiedByVisitingKiller)
-                                                msg = GetLocaleString("HarlotFuckedWolfPublic", p.GetName());
+                                                msg = this.GetLocaleString("HarlotFuckedWolfPublic", p.GetName());
                                             else if (p.DiedByVisitingVictim)
-                                                msg = GetLocaleString("HarlotFuckedVictimPublic", p.GetName(), Players.FirstOrDefault(x => x.Id == p.RoleModel).GetName());
+                                                msg = this.GetLocaleString("HarlotFuckedVictimPublic", p.GetName(), Players.FirstOrDefault(x => x.PlatformId == p.RoleModel).GetName());
                                             break;
                                         case IRole.SerialKiller:
                                             if (p.DiedByVisitingKiller)
-                                                msg = GetLocaleString("HarlotFuckKillerPublic", p.GetName());
+                                                msg = this.GetLocaleString("HarlotFuckKillerPublic", p.GetName());
                                             else if (p.DiedByVisitingVictim)
-                                                msg = GetLocaleString("HarlotFuckedKilledPublic", p.GetName(), Players.FirstOrDefault(x => x.Id == p.RoleModel).GetName());
+                                                msg = this.GetLocaleString("HarlotFuckedKilledPublic", p.GetName(), Players.FirstOrDefault(x => x.PlatformId == p.RoleModel).GetName());
                                             break;
                                     }
                                     break;
                                 case IRole.GuardianAngel:
                                     if (p.KilledByRole == IRole.Wolf)
-                                        msg = GetLocaleString("GAGuardedWolf", p.GetName());
+                                        msg = this.GetLocaleString("GAGuardedWolf", p.GetName());
                                     else if (p.KilledByRole == IRole.SerialKiller)
-                                        msg = GetLocaleString("GAGuardedKiller", p.GetName());
+                                        msg = this.GetLocaleString("GAGuardedKiller", p.GetName());
                                     break;
                                 case IRole.Thief:
                                     if (p.KilledByRole == IRole.SerialKiller)
-                                        msg = GetLocaleString("ThiefStoleKiller", p.GetName());
+                                        msg = this.GetLocaleString("ThiefStoleKiller", p.GetName());
                                     break;
                                 case IRole.Chemist:
                                     if (p.KilledByRole == IRole.SerialKiller)
-                                        msg = GetLocaleString("ChemistSKPublic", p.GetName());
+                                        msg = this.GetLocaleString("ChemistSKPublic", p.GetName());
                                     break;
                                 case IRole.SnowWolf:
                                     if (p.KilledByRole == IRole.SerialKiller)
-                                        msg = GetLocaleString("SnowFrozeKiller", p.GetName());
+                                        msg = this.GetLocaleString("SnowFrozeKiller", p.GetName());
                                     else // died from hunter
-                                        msg = GetLocaleString("SnowFrozeHunter", p.GetName());
+                                        msg = this.GetLocaleString("SnowFrozeHunter", p.GetName());
                                     break;
                                 case IRole.Arsonist:
                                     //can only die by visiting sk
-                                    msg = GetLocaleString("ArsonistVisitKiller", p.GetName());
+                                    msg = this.GetLocaleString("ArsonistVisitKiller", p.GetName());
                                     break;
                                 case IRole.GraveDigger:
                                     if (p.KilledByRole == IRole.SerialKiller)
-                                        msg = GetLocaleString("KillerSpottedDiggerPublic", p.GetName());
+                                        msg = this.GetLocaleString("KillerSpottedDiggerPublic", p.GetName());
                                     else
-                                        msg = GetLocaleString("WolvesSpottedDiggerPublic", p.GetName());
+                                        msg = this.GetLocaleString("WolvesSpottedDiggerPublic", p.GetName());
                                     break;
                             }
                         }
 
                         foreach (var pl in Players)
                         {
-                            if ((WolfRoles.Contains(pl.PlayerRole) || pl.PlayerRole == IRole.SerialKiller) && pl.KilledLastNight >= 3)
-                                AddAchievement(pl, AchievementsReworked.TripleKill);
+                            if ((RoleHelper.WolfRoles.Contains(pl.PlayerRole) || pl.PlayerRole == IRole.SerialKiller) && pl.KilledLastNight >= 3)
+                                await AddAchievement(pl, AchievementsReworked.TripleKill);
                         }
                     }
+
                     if (!String.IsNullOrEmpty(msg))
                         SendWithQueue(msg);
+
                     if (!String.IsNullOrEmpty(msg2))
                         SendWithQueue(msg2);
-                    var lover = Players.FirstOrDefault(x => x.Id == p.LoverId && !string.IsNullOrEmpty(x.LoverMsg));
-                    if (lover != null) SendWithQueue(lover.LoverMsg);
-                    if (p.FinalShotDelay.HasValue) hunterFinalShot.Add(p, p.FinalShotDelay.Value);
-                    if (lover?.FinalShotDelay.HasValue ?? false) hunterFinalShot.Add(lover, lover.FinalShotDelay.Value);
+
+                    var lover = Players.FirstOrDefault(x => x.PlatformId == p.LoverId && !string.IsNullOrEmpty(x.LoverMsg));
+
+                    if (lover != null)
+                        SendWithQueue(lover.LoverMsg);
+
+                    if (p.FinalShotDelay.HasValue)
+                        hunterFinalShot.Add(p, p.FinalShotDelay.Value);
+
+                    if (lover?.FinalShotDelay.HasValue ?? false) 
+                        hunterFinalShot.Add(lover, lover.FinalShotDelay.Value);
                 }
 
                 foreach (var h in hunterFinalShot)
-                    HunterFinalShot(h.Key, h.Value);
+                {
+                    await HunterFinalShot(h.Key, h.Value);
+                }
 
-                var bloodyVictims = Players.Where(x => x.TimeDied > nightStart && x.IsDead);
+                var deathCount = Players.Where(x => x.TimeDied > nightStart && x.IsDead);
 
-                if (bloodyVictims.Count() >= 4)
-                    foreach (var p in bloodyVictims)
-                        AddAchievement(p, AchievementsReworked.BloodyNight);
+                if (deathCount.Count() >= 4)
+                {
+                    foreach (var p in deathCount)
+                    {
+                        await AddAchievement(p, AchievementsReworked.BloodyNight);
+                    }
+                }
             }
             else
             {
-                if (IsRunning)
-                    SendWithQueue(GetLocaleString("NoAttack"));
+                if (this.State != GameState.Active)
+                    SendWithQueue(this.GetLocaleString("NoAttack"));
             }
 
             #endregion
 
-            if (CheckForGameEnd()) return;
+            if (await CheckForGameEnd()) 
+                return;
 
             //reset everything
             foreach (var p in Players)
             {
-                p.DiedLastNight = false;
-                p.KilledLastNight = 0;
-                p.WasSavedLastNight = false;
-                p.Choice = 0;
-                p.Votes = 0;
-                if (p.BeingVisitedSameNightCount >= 3)
-                {
-                    p.BusyNight = true;
-                }
-                if (p.Bitten & !p.IsDead)
-                {
-                    Send(GetLocaleString("PlayerBitten"), p.Id);
-                }
-                p.VisitingSameNightCount = 0;
-                p.BeingVisitedSameNightCount = 0;
-                p.HasShotHunterAttackerThisNight = false;
-                p.JustPromotedFromTraitor = false;
+                p.Reset();
                 p.IsActionTracked = false;
-            }
 
+                if (p.Bitten & !p.IsDead)
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("PlayerBitten")));
+            }
         }
 
-        private int CountCultistsAlive()
+        internal Int32 CountCultistsAlive()
         {
-            int cultists = 0;
+            Int32 cultists = 0;
             // check for alive cultists
             cultists += Players.Count(x => x.PlayerRole == IRole.Cultist && !x.IsDead);
             // check for dg about to transform
-            cultists += Players.Count(x => x.PlayerRole == IRole.Doppelgänger && !x.IsDead && Players.FirstOrDefault(rm => rm.Id == x.RoleModel && rm.IsDead)?.PlayerRole == IRole.Cultist);
+            cultists += Players.Count(x => x.PlayerRole == IRole.Doppelgänger && !x.IsDead && Players.FirstOrDefault(rm => rm.PlatformId == x.RoleModel && rm.IsDead)?.PlayerRole == IRole.Cultist);
             // return the sum
             return cultists;
         }
 
-        private bool CheckForGameEnd(bool checkbitten = false)
+        private async Task<Boolean> CheckForGameEnd(Boolean checkbitten = false)
         {
-            if (Players == null)
+            if (this.Players == null)
                 return true;
-            if (!IsRunning) return true;
-            var alivePlayers = Players.Where(x => !x.IsDead);
+
+            if (this.State != GameState.Active)
+                return true;
+
+            var alivePlayers = this.Players.Where(x => !x.IsDead);
 
             //first of all, check for traitor!
-            if (alivePlayers.All(x => !WolfRoles.Contains(x.PlayerRole)))
+            if (alivePlayers.All(x => !RoleHelper.WolfRoles.Contains(x.PlayerRole)))
             {
                 var snowwolf = alivePlayers.FirstOrDefault(x => x.PlayerRole == IRole.SnowWolf);
+
                 if (snowwolf != null)
                 {
                     if (!checkbitten || alivePlayers.All(x => !x.Bitten)) //snowwolf should not turn wolf if bitten is about to turn
@@ -4710,7 +4703,8 @@ namespace Werewolf_Node
                         //snowwolf becomes normal wolf!
                         snowwolf.PlayerRole = IRole.Wolf;
                         snowwolf.ChangedRolesCount++;
-                        Send(GetLocaleString("SnowWolfTurnWolf"), snowwolf.Id);
+                        // Send(this.GetLocaleString("SnowWolfTurnWolf"), snowwolf.Id);
+                        await snowwolf.Platform.SendMessageToUser(snowwolf.User, new GameMessage(this.GetLocaleString("SnowWolfTurnWolf")));
                     }
                     else return false; //bitten is turning wolf! game doesn't end
                 }
@@ -4722,7 +4716,7 @@ namespace Werewolf_Node
                         if (!checkbitten || alivePlayers.All(x => !x.Bitten)) //traitor should not turn wolf if bitten is about to turn
                         {
                             //traitor turns wolf!
-                            Transform(traitor, IRole.Wolf, TransformationMethod.Traitor);
+                            await this.Transform(traitor, IRole.Wolf, TransformationMethod.Traitor);
                         }
                         else return false; //bitten is turning wolf! game doesn't end
                     }
@@ -4732,58 +4726,59 @@ namespace Werewolf_Node
             switch (alivePlayers?.Count())
             {
                 case 0:
-                    return DoGameEnd(ITeam.NoOne);
+                    return await DoGameEnd(Team.NoOne);
                 case 1:
                     var p = alivePlayers.FirstOrDefault();
                     if (p.PlayerRole == IRole.Tanner || p.PlayerRole == IRole.Sorcerer || p.PlayerRole == IRole.Thief || p.PlayerRole == IRole.Doppelgänger)
-                        return DoGameEnd(ITeam.NoOne);
+                        return await DoGameEnd(Team.NoOne);
                     else
-                        return DoGameEnd(p.Team);
+                        return await DoGameEnd(p.Team);
                 case 2:
                     //check for lovers
                     if (alivePlayers.All(x => x.InLove))
-                        return DoGameEnd(ITeam.Lovers);
+                        return await DoGameEnd(Team.Lovers);
                     //check for Tanner + Sorcerer + Thief + Doppelgänger
                     if (alivePlayers.Select(x => x.PlayerRole).All(x => new IRole[] { IRole.Sorcerer, IRole.Tanner, IRole.Thief, IRole.Doppelgänger }.Contains(x)))
-                        return DoGameEnd(ITeam.NoOne);
+                        return await DoGameEnd(Team.NoOne);
                     //check for Hunter + SK / Wolf
                     if (alivePlayers.Any(x => x.PlayerRole == IRole.Hunter))
                     {
                         var other = alivePlayers.FirstOrDefault(x => x.PlayerRole != IRole.Hunter);
                         if (other == null)
-                            return DoGameEnd(ITeam.Village);
+                            return await DoGameEnd(Team.Village);
                         if (other.PlayerRole == IRole.SerialKiller)
-                            return DoGameEnd(ITeam.SKHunter);
-                        if (WolfRoles.Contains(other.PlayerRole) || other.PlayerRole == IRole.SnowWolf)
+                            return await DoGameEnd(Team.SKHunter);
+                        if (RoleHelper.WolfRoles.Contains(other.PlayerRole) || other.PlayerRole == IRole.SnowWolf)
                         {
                             var hunter = alivePlayers.First(x => x.PlayerRole == IRole.Hunter);
+
                             if (Random.Shared.Next(100) < Settings.HunterKillWolfChanceBase)
                             {
-                                SendWithQueue(GetLocaleString("HunterKillsWolfEnd", hunter.GetName(), other.GetName()));
-                                KillPlayer(other, KillMthd.HunterShot, killer: hunter, isNight: false);
-                                return DoGameEnd(ITeam.Village);
+                                SendWithQueue(this.GetLocaleString("HunterKillsWolfEnd", hunter.GetName(), other.GetName()));
+                                await this.KillPlayer(other, Enumerations.KillMethod.HunterShot, killer: hunter, isNight: false);
+                                return await DoGameEnd(Team.Village);
                             }
                             else
                             {
-                                SendWithQueue(GetLocaleString("WolfKillsHunterEnd", hunter.GetName(), other.GetName()));
-                                KillPlayer(hunter, KillMthd.Eat, killer: other, isNight: false, hunterFinalShot: false);
-                                return DoGameEnd(ITeam.Wolf);
+                                SendWithQueue(this.GetLocaleString("WolfKillsHunterEnd", hunter.GetName(), other.GetName()));
+                                await this.KillPlayer(hunter, Enumerations.KillMethod.Eat, killer: other, isNight: false, hunterFinalShot: false);
+                                return await DoGameEnd(Team.Wolf);
                             }
                         }
                     }
                     //check for SK
                     if (alivePlayers.Any(x => x.PlayerRole == IRole.SerialKiller))
-                        return DoGameEnd(ITeam.SerialKiller);
+                        return await DoGameEnd(Team.SerialKiller);
                     //check for Arso
                     if (alivePlayers.Any(x => x.PlayerRole == IRole.Arsonist) && !alivePlayers.Any(x => x.PlayerRole == IRole.Gunner && x.Bullet > 0))
-                        return DoGameEnd(ITeam.Arsonist);
+                        return await DoGameEnd(Team.Arsonist);
                     //check for cult
                     if (alivePlayers.Any(x => x.PlayerRole == IRole.Cultist))
                     {
                         var other = alivePlayers.FirstOrDefault(x => x.PlayerRole != IRole.Cultist);
 
                         if (other == null) //two cults
-                            return DoGameEnd(ITeam.Cult);
+                            return await DoGameEnd(Team.Cult);
 
                         switch (other.PlayerRole)
                         {
@@ -4792,94 +4787,98 @@ namespace Werewolf_Node
                             case IRole.AlphaWolf:
                             case IRole.Lycan:
                             case IRole.SnowWolf: // shouldn't happen but well
-                                return DoGameEnd(ITeam.Wolf);
+                                return await DoGameEnd(Team.Wolf);
                             case IRole.CultistHunter:
                                 var cultist = alivePlayers.FirstOrDefault(x => x.PlayerRole == IRole.Cultist);
-                                SendWithQueue(GetLocaleString("CHKillsCultistEnd", cultist.GetName(), other.GetName()));
-                                DBKill(other, cultist, KillMthd.Hunt);
-                                return DoGameEnd(ITeam.Village);
+                                SendWithQueue(this.GetLocaleString("CHKillsCultistEnd", cultist.GetName(), other.GetName()));
+                                await this.DBKill(other, cultist, Enumerations.KillMethod.Hunt);
+                                return await DoGameEnd(Team.Village);
                             default:
                                 //autoconvert the other
                                 if (other.PlayerRole != IRole.Doppelgänger && other.PlayerRole != IRole.Thief)
                                 {
-                                    Transform(other, IRole.Cultist, TransformationMethod.AutoConvertToCult);
+                                    await this.Transform(other, IRole.Cultist, TransformationMethod.AutoConvertToCult);
                                 }
-                                return DoGameEnd(ITeam.Cult);
+                                return await DoGameEnd(Team.Cult);
                         }
                     }
                     break;
                 case 3:
                     if (alivePlayers.Select(x => x.PlayerRole).All(x => new IRole[] { IRole.Sorcerer, IRole.Thief, IRole.Doppelgänger }.Contains(x)))
-                        return DoGameEnd(ITeam.NoOne);
+                        return await DoGameEnd(Team.NoOne);
                     break;
                 default:
                     break;
             }
 
 
-            if (alivePlayers.Any(x => x.Team == ITeam.SerialKiller)) //there is still SK alive, do nothing (surely more than two players)
+            if (alivePlayers.Any(x => x.Team == Team.SerialKiller)) //there is still SK alive, do nothing (surely more than two players)
                 return false;
 
-            if (alivePlayers.Any(x => x.Team == ITeam.Arsonist)) //there is still Arsonist alive, do nothing (surely more than two players)
+            if (alivePlayers.Any(x => x.Team == Team.Arsonist)) //there is still Arsonist alive, do nothing (surely more than two players)
                 return false;
             //is everyone left a cultist?
-            if (alivePlayers.All(x => x.Team == ITeam.Cult))
-                return DoGameEnd(ITeam.Cult);
+            if (alivePlayers.All(x => x.Team == Team.Cult))
+                return await DoGameEnd(Team.Cult);
 
             //do the wolves outnumber the others?
-            if (alivePlayers.Count(x => WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf) >= alivePlayers.Count(x => !WolfRoles.Contains(x.PlayerRole) && x.PlayerRole != IRole.SnowWolf))
+            if (alivePlayers.Count(x => RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf) >= alivePlayers.Count(x => !RoleHelper.WolfRoles.Contains(x.PlayerRole) && x.PlayerRole != IRole.SnowWolf))
             {
                 if (alivePlayers.Any(x => x.PlayerRole == IRole.Gunner && x.Bullet > 0))
                 {
-                    var wolves = alivePlayers.Where(x => WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf);
-                    var others = alivePlayers.Where(x => !WolfRoles.Contains(x.PlayerRole) && x.PlayerRole != IRole.SnowWolf);
+                    var wolves = alivePlayers.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf);
+                    var others = alivePlayers.Where(x => !RoleHelper.WolfRoles.Contains(x.PlayerRole) && x.PlayerRole != IRole.SnowWolf);
                     // gunner makes the difference only if wolves are exactly as many as the others, or two wolves are in love and the gunner can kill two of them at once
                     var gunnermakesthedifference = (wolves.Count() == others.Count()) || (wolves.Count() == others.Count() + 1 && wolves.Count(x => x.InLove) == 2);
                     if (gunnermakesthedifference)
                     {
                         // do nothing, gunner can still make VGs win
-                        foreach (var p in alivePlayers.Where(x => x.Team == ITeam.Village))
-                            AddAchievement(p, AchievementsReworked.GunnerSaves);
+                        foreach (var p in alivePlayers.Where(x => x.Team == Team.Village))
+                            await AddAchievement(p, AchievementsReworked.GunnerSaves);
                         return false;
                     }
                 }
-                return DoGameEnd(ITeam.Wolf);
+                return await DoGameEnd(Team.Wolf);
             }
 
-            if (alivePlayers.All(x => !WolfRoles.Contains(x.PlayerRole) && x.PlayerRole != IRole.SnowWolf && x.PlayerRole != IRole.Cultist && x.PlayerRole != IRole.SerialKiller && x.PlayerRole != IRole.Arsonist)) //checks for SK and snow wolf are actually useless...
+            if (alivePlayers.All(x => !RoleHelper.WolfRoles.Contains(x.PlayerRole) && x.PlayerRole != IRole.SnowWolf && x.PlayerRole != IRole.Cultist && x.PlayerRole != IRole.SerialKiller && x.PlayerRole != IRole.Arsonist)) //checks for SK and snow wolf are actually useless...
                 //no wolf, no cult, no SK, no Arsonist... VG wins!
                 if (!checkbitten || alivePlayers.All(x => !x.Bitten)) //unless bitten is about to turn into a wolf
-                    return DoGameEnd(ITeam.Village);
+                    return await DoGameEnd(Team.Village);
 
 
             return false;
         }
 
-        private bool DoGameEnd(ITeam team)
+        private async Task<Boolean> DoGameEnd(Team team)
         {
             using (var db = new WWCoreContext())
             {
                 //Log.WriteLine($"Doing game end.  IsRunning: {IsRunning}");
-                if (!IsRunning) return true;
-                IsRunning = false;
-                CheckLongHaul();
+
+                if (this.State != GameState.Active)
+                    return true;
+
+                this.State = GameState.Finished;
+
+                await CheckLongHaul();
                 var msg = "";
 
-                var game = db.Games.FirstOrDefault(x => x.Id == GameId) ?? new Database.Game();
+                var game = db.Games.FirstOrDefault(x => x.Id == DatabaseId) ?? new Database.Game();
                 game.TimeEnded = DateTime.Now;
 
-                if (team == ITeam.Lovers)
+                if (team == Team.Lovers)
                 {
                     var lovers = Players.Where(x => x.InLove);
-                    var forbidden = lovers.Any(x => WolfRoles.Contains(x.PlayerRole)) && lovers.Any(x => x.PlayerRole == IRole.Villager);
+                    var forbidden = lovers.Any(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)) && lovers.Any(x => x.PlayerRole == IRole.Villager);
                     foreach (var w in lovers)
                     {
                         if (forbidden)
-                            AddAchievement(w, AchievementsReworked.ForbiddenLove);
+                            await AddAchievement(w, AchievementsReworked.ForbiddenLove);
                         if (GameBalancing.IsDateAnywhere(14, 02, 2020))
-                            AddAchievement(w, AchievementsReworked.TodaysSpecial);
+                            await AddAchievement(w, AchievementsReworked.TodaysSpecial);
                         w.Won = true;
-                        var p = GetDBGamePlayer(w, db);
+                        var p = db.GetDBGamePlayer(this.DatabaseId, w);
                         p.Won = true;
                     }
                 }
@@ -4888,31 +4887,31 @@ namespace Werewolf_Node
                     foreach (var w in Players.Where(x => x.Team == team))
                     {
                         //for sk and arsonist, only let the one that is alive win
-                        if ((team == ITeam.SerialKiller || team == ITeam.Arsonist) && w.IsDead)
+                        if ((team == Team.SerialKiller || team == Team.Arsonist) && w.IsDead)
                             continue;
 
                         //the winning tanner is the only one with DiedLastNight == true
-                        if (team == ITeam.Tanner && !w.DiedLastNight)
+                        if (team == Team.Tanner && !w.DiedLastNight)
                             continue;
 
                         w.Won = true;
-                        var p = GetDBGamePlayer(w, db);
+                        var p = db.GetDBGamePlayer(this.DatabaseId, w);
                         p.Won = true;
                         if (w.InLove)
                         {
                             //find lover
-                            var lover = Players.FirstOrDefault(x => x.Id == w.LoverId);
+                            var lover = Players.FirstOrDefault(x => x.PlatformId == w.LoverId);
                             if (lover != null)
                             {
                                 lover.Won = true;
-                                GetDBGamePlayer(lover, db).Won = true;
+                                db.GetDBGamePlayer(this.DatabaseId, lover).Won = true;
                             }
                         }
                     }
                 }
                 switch (team)
                 {
-                    case ITeam.NoOne:
+                    case Team.NoOne:
                         var alives = Players.Where(x => !x.IsDead);
                         var deathmessage = "";
                         switch (alives.Count())
@@ -4924,13 +4923,13 @@ namespace Werewolf_Node
                                     var doppelganger = alives.FirstOrDefault(x => x.PlayerRole == IRole.Doppelgänger);
                                     var thief = alives.FirstOrDefault(x => x.PlayerRole == IRole.Thief);
                                     var sorc = alives.FirstOrDefault(x => x.PlayerRole == IRole.Sorcerer);
-                                    
+
                                     if (doppelganger != null && thief != null && sorc != null)
                                     {
-                                        AddAchievement(sorc, AchievementsReworked.TimeToRetire);
-                                        deathmessage = GetLocaleString("SorcererEnd", sorc.GetName()) + Environment.NewLine;
-                                        deathmessage += Environment.NewLine + GetLocaleString("DoppelgangerEnd", doppelganger.GetName()) + Environment.NewLine;
-                                        deathmessage += Environment.NewLine + GetLocaleString("ThiefEnd", thief.GetName());
+                                        await AddAchievement(sorc, AchievementsReworked.TimeToRetire);
+                                        deathmessage = this.GetLocaleString("SorcererEnd", sorc.GetName()) + Environment.NewLine;
+                                        deathmessage += Environment.NewLine + this.GetLocaleString("DoppelgangerEnd", doppelganger.GetName()) + Environment.NewLine;
+                                        deathmessage += Environment.NewLine + this.GetLocaleString("ThiefEnd", thief.GetName());
                                     }
                                 }
                                 break;
@@ -4943,31 +4942,32 @@ namespace Werewolf_Node
 
                                     if (sorcOrThiefOrDG != null && tann != null)
                                     {
-                                        KillPlayer(tann, KillMthd.Suicide, killer: tann, isNight: false);
-                                        deathmessage = GetLocaleString("TannerEnd", tann.GetName()) + Environment.NewLine;
-                                        
+                                        await this.KillPlayer(tann, Enumerations.KillMethod.Suicide, killer: tann, isNight: false);
+                                        deathmessage = this.GetLocaleString("TannerEnd", tann.GetName()) + Environment.NewLine;
+
                                         //check if the tanner is role model of doppelganger or not. If yes, also kill the doppelganger after his transform
                                         if (sorcOrThiefOrDG.PlayerRole == IRole.Doppelgänger)
                                         {
-                                            CheckDoppelganger();
+                                            await CheckDoppelganger();
+
                                             if (sorcOrThiefOrDG.PlayerRole == IRole.Tanner)
                                             {
-                                                KillPlayer(sorcOrThiefOrDG, KillMthd.Suicide, killer: sorcOrThiefOrDG, isNight: false);
-                                                deathmessage += Environment.NewLine + GetLocaleString("TannerEnd", sorcOrThiefOrDG.GetName());
+                                                await this.KillPlayer(sorcOrThiefOrDG, Enumerations.KillMethod.Suicide, killer: sorcOrThiefOrDG, isNight: false);
+                                                deathmessage += Environment.NewLine + this.GetLocaleString("TannerEnd", sorcOrThiefOrDG.GetName());
                                             }
                                             else
                                             {
-                                                deathmessage += Environment.NewLine + GetLocaleString("DoppelgangerEnd", sorcOrThiefOrDG.GetName());
+                                                deathmessage += Environment.NewLine + this.GetLocaleString("DoppelgangerEnd", sorcOrThiefOrDG.GetName());
                                             }
                                         }
                                         else
                                         {
-                                            deathmessage += Environment.NewLine + GetLocaleString($"{sorcOrThiefOrDG.PlayerRole}End", sorcOrThiefOrDG.GetName());
+                                            deathmessage += Environment.NewLine + this.GetLocaleString($"{sorcOrThiefOrDG.PlayerRole}End", sorcOrThiefOrDG.GetName());
                                         }
-                                        
+
                                         if (sorcOrThiefOrDG.PlayerRole == IRole.Sorcerer)
                                         {
-                                            AddAchievement(sorcOrThiefOrDG, AchievementsReworked.TimeToRetire);
+                                            await AddAchievement(sorcOrThiefOrDG, AchievementsReworked.TimeToRetire);
                                         }
                                     }
                                 }
@@ -4979,15 +4979,15 @@ namespace Werewolf_Node
 
                                     if (sorcerer != null && thiefOrDG != null)
                                     {
-                                        deathmessage = GetLocaleString("SorcererEnd", sorcerer.GetName()) + Environment.NewLine;
-                                        AddAchievement(sorcerer, AchievementsReworked.TimeToRetire);
+                                        deathmessage = this.GetLocaleString("SorcererEnd", sorcerer.GetName()) + Environment.NewLine;
+                                        await AddAchievement(sorcerer, AchievementsReworked.TimeToRetire);
                                         if (thiefOrDG.PlayerRole == IRole.Doppelgänger)
                                         {
-                                            deathmessage += Environment.NewLine + GetLocaleString("DoppelgangerEnd", thiefOrDG.GetName());
+                                            deathmessage += Environment.NewLine + this.GetLocaleString("DoppelgangerEnd", thiefOrDG.GetName());
                                         }
                                         else
                                         {
-                                            deathmessage += Environment.NewLine + GetLocaleString("ThiefEnd", thiefOrDG.GetName());
+                                            deathmessage += Environment.NewLine + this.GetLocaleString("ThiefEnd", thiefOrDG.GetName());
                                         }
                                     }
                                 }
@@ -4996,11 +4996,11 @@ namespace Werewolf_Node
                                 {
                                     var theThief = alives.FirstOrDefault(x => x.PlayerRole == IRole.Thief);
                                     var DG = alives.FirstOrDefault(x => x.PlayerRole == IRole.Doppelgänger);
-                                    
+
                                     if (theThief != null && DG != null)
                                     {
-                                        deathmessage = GetLocaleString("ThiefEnd", theThief.GetName()) + Environment.NewLine;
-                                        deathmessage += Environment.NewLine + GetLocaleString("DoppelgangerEnd", DG.GetName());
+                                        deathmessage = this.GetLocaleString("ThiefEnd", theThief.GetName()) + Environment.NewLine;
+                                        deathmessage += Environment.NewLine + this.GetLocaleString("DoppelgangerEnd", DG.GetName());
                                     }
                                 }
                                 break;
@@ -5010,14 +5010,14 @@ namespace Werewolf_Node
                                 if (lastone != null)
                                 {
                                     if (lastone.PlayerRole == IRole.Tanner)
-                                        KillPlayer(lastone, KillMthd.Suicide, killer: lastone, isNight: false);
+                                        await this.KillPlayer(lastone, Enumerations.KillMethod.Suicide, killer: lastone, isNight: false);
                                     else if (lastone.PlayerRole == IRole.Sorcerer)
-                                        AddAchievement(lastone, AchievementsReworked.TimeToRetire);
-                                    
+                                        await AddAchievement(lastone, AchievementsReworked.TimeToRetire);
+
                                     if (lastone.PlayerRole == IRole.Doppelgänger)
-                                        deathmessage = GetLocaleString("DoppelgangerEnd", lastone.GetName());
+                                        deathmessage = this.GetLocaleString("DoppelgangerEnd", lastone.GetName());
                                     else
-                                        deathmessage = GetLocaleString($"{lastone.PlayerRole}End", lastone.GetName());
+                                        deathmessage = this.GetLocaleString($"{lastone.PlayerRole}End", lastone.GetName());
                                 }
                                 break;
 
@@ -5027,97 +5027,98 @@ namespace Werewolf_Node
 
                         if (!string.IsNullOrEmpty(deathmessage)) SendWithQueue(deathmessage);
 
-                        msg += GetLocaleString("NoWinner");
+                        msg += this.GetLocaleString("NoWinner");
                         game.Winner = "NoOne";
                         SendWithQueue(msg, GetRandomImage(NoWinner));
                         break;
 
-                    case ITeam.Wolf:
-                        if (Players.Count(x => !x.IsDead && (WolfRoles.Contains(x.PlayerRole)) || x.PlayerRole == IRole.SnowWolf) > 1)
+                    case Team.Wolf:
+                        if (Players.Count(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole)) || x.PlayerRole == IRole.SnowWolf) > 1)
                         {
-                            msg += GetLocaleString("WolvesWin");
+                            msg += this.GetLocaleString("WolvesWin");
                             game.Winner = "Wolves";
                             SendWithQueue(msg, GetRandomImage(WolvesWin));
                         }
                         else
                         {
-                            msg += GetLocaleString("WolfWins");
+                            msg += this.GetLocaleString("WolfWins");
                             game.Winner = "Wolf";
                             SendWithQueue(msg, GetRandomImage(WolfWin));
                         }
                         break;
-                    case ITeam.Tanner:
-                        msg += GetLocaleString("TannerWins");
+                    case Team.Tanner:
+                        msg += this.GetLocaleString("TannerWins");
                         game.Winner = "Tanner";
                         SendWithQueue(msg, GetRandomImage(TannerWin));
                         break;
-                    case ITeam.Arsonist:
+                    case Team.Arsonist:
                         if (Players.Count(x => !x.IsDead) > 1)
                         {
                             var alive = Players.Where(x => !x.IsDead);
                             var otherPerson = alive.FirstOrDefault(x => x.PlayerRole != IRole.Arsonist);
                             var arsonist = alive.FirstOrDefault(x => x.PlayerRole == IRole.Arsonist);
-                            SendWithQueue(GetLocaleString("ArsonistWinsOverpower", arsonist.GetName(), otherPerson.GetName()));
-                            DBKill(arsonist, otherPerson, KillMthd.Burn);
+                            SendWithQueue(this.GetLocaleString("ArsonistWinsOverpower", arsonist.GetName(), otherPerson.GetName()));
+                            await this.DBKill(arsonist, otherPerson, Enumerations.KillMethod.Burn);
                             if (otherPerson != null)
                             {
                                 otherPerson.IsDead = true;
                                 otherPerson.TimeDied = DateTime.Now;
                             }
                         }
-                        msg += GetLocaleString("ArsonistWins");
+                        msg += this.GetLocaleString("ArsonistWins");
                         game.Winner = "Arsonist";
                         SendWithQueue(msg, GetRandomImage(ArsonistWins));
                         break;
-                    case ITeam.Cult:
-                        msg += GetLocaleString("CultWins");
+                    case Team.Cult:
+                        msg += this.GetLocaleString("CultWins");
                         game.Winner = "Cult";
                         SendWithQueue(msg, GetRandomImage(CultWins)); //, GetRandomImage(Program.VillagersWin));
                         break;
-                    case ITeam.SerialKiller:
+                    case Team.SerialKiller:
                         if (Players.Count(x => !x.IsDead) > 1)
                         {
                             var alive = Players.Where(x => !x.IsDead);
                             var otherPerson = alive.FirstOrDefault(x => x.PlayerRole != IRole.SerialKiller);
                             var sk = alive.FirstOrDefault(x => x.PlayerRole == IRole.SerialKiller);
-                            SendWithQueue(GetLocaleString("SerialKillerWinsOverpower", sk.GetName(), otherPerson.GetName()));
+                            SendWithQueue(this.GetLocaleString("SerialKillerWinsOverpower", sk.GetName(), otherPerson.GetName()));
                             if (otherPerson != null)
                             {
-                                KillPlayer(otherPerson, KillMthd.SerialKilled, killer: sk, isNight: false, hunterFinalShot: false);
+                                await this.KillPlayer(otherPerson, Enumerations.KillMethod.SerialKilled, killer: sk, isNight: false, hunterFinalShot: false);
                             }
                         }
-                        msg += GetLocaleString("SerialKillerWins");
+                        msg += this.GetLocaleString("SerialKillerWins");
                         game.Winner = "SerialKiller";
                         SendWithQueue(msg, GetRandomImage(SerialKillerWins));
                         break;
-                    case ITeam.Lovers:
-                        msg += GetLocaleString("LoversWin");
+                    case Team.Lovers:
+                        msg += this.GetLocaleString("LoversWin");
                         game.Winner = "Lovers";
                         if (GameBalancing.IsDateAnywhere(14, 2, 2021))
                             LoversWin = new List<string> { "CgACAgQAAxkBY4AFS2Am26QAAVRzfm3kG7wxS9Mq7PFpsAACnQIAAkAwtVI_dFDRMF2c_h4E" };
                         SendWithQueue(msg, GetRandomImage(LoversWin));
                         break;
-                    case ITeam.SKHunter:
+                    case Team.SKHunter:
                         var skhunter = Players.Where(x => !x.IsDead);
                         var hunter = skhunter.FirstOrDefault(x => x.PlayerRole != IRole.SerialKiller);
                         var skh = skhunter.FirstOrDefault(x => x.PlayerRole == IRole.SerialKiller);
-                        msg += GetLocaleString("NoWinner");
+                        msg += this.GetLocaleString("NoWinner");
                         game.Winner = "NoOne";
-                        AddAchievement(skh, AchievementsReworked.DoubleKill);
-                        AddAchievement(hunter, AchievementsReworked.DoubleKill);
+                        await AddAchievement(skh, AchievementsReworked.DoubleKill);
+                        await AddAchievement(hunter, AchievementsReworked.DoubleKill);
                         if (skh != null)
                         {
-                            KillPlayer(skh, KillMthd.HunterShot, killer: hunter, isNight: false);
+                            await this.KillPlayer(skh, Enumerations.KillMethod.HunterShot, killer: hunter, isNight: false);
+
                             if (hunter != null)
                             {
-                                KillPlayer(hunter, KillMthd.SerialKilled, killer: skh, isNight: false, hunterFinalShot: false);
-                                SendWithQueue(GetLocaleString("SKHunterEnd", skh.GetName(), hunter.GetName()));
+                                await this.KillPlayer(hunter, Enumerations.KillMethod.SerialKilled, killer: skh, isNight: false, hunterFinalShot: false);
+                                SendWithQueue(this.GetLocaleString("SKHunterEnd", skh.GetName(), hunter.GetName()));
                             }
                         }
                         SendWithQueue(msg, GetRandomImage(NoWinner));
                         break;
                     default: //village
-                        msg += GetLocaleString("VillageWins");
+                        msg += this.GetLocaleString("VillageWins");
                         game.Winner = "Village";
                         SendWithQueue(msg, GetRandomImage(VillagersWin));
                         break;
@@ -5126,27 +5127,27 @@ namespace Werewolf_Node
                 switch (DbGroup.ShowRolesEnd)
                 {
                     case "None":
-                        msg = $"{GetLocaleString("PlayersAlive")}: {Players.Count(x => !x.IsDead)} / {Players.Count}\n" + Players.OrderBy(x => x.TimeDied).Aggregate(msg, (current, p) => current + $"\n{p.GetName()}");
+                        msg = $"{this.GetLocaleString("PlayersAlive")}: {Players.Count(x => !x.IsDead)} / {Players.Count}\n" + Players.OrderBy(x => x.TimeDied).Aggregate(msg, (current, p) => current + $"\n{p.GetName()}");
                         break;
                     case "All":
-                        msg = $"{GetLocaleString("PlayersAlive")}: {Players.Count(x => !x.IsDead)} / {Players.Count}\n" + Players.OrderBy(x => x.TimeDied).Aggregate("", (current, p) => current + ($"{p.GetName()}: {(p.IsDead ? (p.Fled ? GetLocaleString("RanAway") : GetLocaleString("Dead")) : GetLocaleString("Alive")) + " - " + GetDescription(p.PlayerRole) + (p.InLove ? "❤️" : "")} {(p.Won ? GetLocaleString("Won") : GetLocaleString("Lost"))}\n"));
+                        msg = $"{this.GetLocaleString("PlayersAlive")}: {Players.Count(x => !x.IsDead)} / {Players.Count}\n" + Players.OrderBy(x => x.TimeDied).Aggregate("", (current, p) => current + ($"{p.GetName()}: {(p.IsDead ? (p.Fled ? this.GetLocaleString("RanAway") : this.GetLocaleString("Dead")) : this.GetLocaleString("Alive")) + " - " + GetDescription(p.PlayerRole) + (p.InLove ? "❤️" : "")} {(p.Won ? this.GetLocaleString("Won") : this.GetLocaleString("Lost"))}\n"));
                         break;
                     default:
-                        msg = GetLocaleString("RemainingPlayersEnd") + Environment.NewLine;
-                        msg = Players.Where(x => !x.IsDead).OrderBy(x => x.Team).Aggregate(msg, (current, p) => current + $"\n{p.GetName()}: {GetDescription(p.PlayerRole)} {GetLocaleString(p.Team + "TeamEnd")} {(p.InLove ? "❤️" : "")} {GetLocaleString(p.Won ? "Won" : "Lost")}");
+                        msg = this.GetLocaleString("RemainingPlayersEnd") + Environment.NewLine;
+                        msg = Players.Where(x => !x.IsDead).OrderBy(x => x.Team).Aggregate(msg, (current, p) => current + $"\n{p.GetName()}: {GetDescription(p.PlayerRole)} {this.GetLocaleString(p.Team + "TeamEnd")} {(p.InLove ? "❤️" : "")} {this.GetLocaleString(p.Won ? "Won" : "Lost")}");
                         break;
                 }
                 if (game.TimeStarted.HasValue)
                 {
                     _timePlayed = game.TimeEnded.Value - game.TimeStarted.Value;
-                    msg += "\n" + GetLocaleString("EndTime", _timePlayed.Value.ToString(@"hh\:mm\:ss"));
+                    msg += "\n" + this.GetLocaleString("EndTime", _timePlayed.Value.ToString(@"hh\:mm\:ss"));
                 }
                 SendWithQueue(msg);
-                var customwins = CustomWinMessages.Where(x => Players.Any(y => y.Id == x.Key && y.Won));
+                var customwins = CustomWinMessages.Where(x => Players.Any(y => y.PlatformId == x.Key && y.Won));
                 if (customwins.Any())
-                    SendWithQueue(customwins.ElementAt(Program.R.Next(customwins.Count())).Value);
+                    SendWithQueue(customwins.ElementAt(Random.Shared.Next(customwins.Count())).Value);
                 //Program.Bot.SendTextMessage(ChatId, "[Enjoy playing? Support the developers and get some swag!](https://teespring.com/stores/werewolf-for-telegram)", parseMode: ParseMode.Markdown, disableWebPagePreview: true);
-                UpdateAchievements();
+                await UpdateAchievements();
                 UpdateGroupRanking();
                 //if (ChatId == -1001094614730)
                 //{
@@ -5161,413 +5162,94 @@ namespace Werewolf_Node
                 return true;
             }
         }
-
-
         #endregion
 
         #region Send Menus
-
-        private void SendLynchMenu()
+        private async Task SendLynchMenu()
         {
-            if (Players == null)
+            if (this.Players == null)
                 return;
+
             NoOneCastLynch = true;
-            foreach (var player in Players.Where(x => !x.IsDead).OrderBy(x => x.Name))
+
+            foreach (var player in this.Players.Where(x => !x.IsDead).OrderBy(x => x.Name))
             {
                 player.CurrentQuestion = null;
                 player.Choice = 0;
-                var possibleChoices = Players.Where(x => !x.IsDead && x.Id != player.Id).ToList();
+
+                var possibleChoices = this.Players.Where(x => !x.IsDead && x.PlatformId != player.PlatformId).ToList();
+
                 if (ShufflePlayerList)
-                    possibleChoices.Shuffle();
-                var choices = possibleChoices.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Lynch}|{x.Id}") }).ToList();
-                SendMenu(choices, player, GetLocaleString("AskLynch"), QuestionType.Lynch);
-                Thread.Sleep(100);
-            }
-        }
+                    possibleChoices.ShuffleList();
 
-        private void SendMenu(List<InlineKeyboardButton[]> choices, IPlayer to, string text, QuestionType qtype)
-        {
-            choices = choices.ToList();
-            var skip = choices.FirstOrDefault(x => x[0].Text == GetLocaleString("Skip"));
+                var lynchAction = new LynchActionRequest(possibleChoices.Select(o => new Option(o.User.PlatformId.ToString(), o.User.Name)));
 
-            if (skip != null)
-            {
-                var index = choices.IndexOf(skip);
-                skip = choices[index];
-                choices.Remove(skip);
-                choices.Add(skip);
-            }
-            var menu = new InlineKeyboardMarkup(choices.ToArray());
-            try
-            {
-                var msgId = 0;
-
-                try
+                var message = await player.Platform.SendMessageToUser(player.User, new GameMessage(this.GetLocaleString("AskLynch"))
                 {
-                    var result = Program.Send(text, to.Id, false, menu).Result;
-                    msgId = result.MessageId;
-                }
-                catch (AggregateException ex)
-                {
-                    var e = ex.InnerExceptions.First();
-                    Console.WriteLine($"Error getting menu send result: {e.Message} {to.User.Username} {to.Name}");
-                }
-                catch (Exception e)
-                {
-                    Console.WriteLine($"Error getting menu send result: {e.Message} {to.User.Username} {to.Name}");
-                }
-                to.CurrentQuestion = (new QuestionAsked
-                {
-                    QType = qtype,
-                    ValidAnswers = choices.Select(x => x[0].CallbackData).ToArray(),
-                    MessageId = msgId
+                    Actions = [lynchAction]
                 });
-            }
-            catch (AggregateException ex)
-            {
-                var e = ex.InnerExceptions.First();
-                Send(e.Message, to.Id);
-                Console.WriteLine($"Error sending menu: {e.Message}");
-            }
-            catch (Exception e)
-            {
-                Send(e.Message, to.Id);
-                Console.WriteLine($"Error sending menu: {e.Message}");
+
+                player.CurrentQuestion = new(message, lynchAction);
+
+                await Task.Delay(100);
             }
         }
 
-        private void SendDayActions()
+        private async Task SendDayActions()
         {
-            if (Players == null) return;
-            foreach (var p in Players)
+            if (this.Players == null)
+                return;
+
+            await Task.Delay(1000); //sleep to let any clear keyboard messages go through....
+
+            if (this.GameDay == 1)
             {
-                p.CurrentQuestion = null;
-                p.Choice = 0;
-            }
-            Thread.Sleep(1000); //sleep to let any clear keyboard messages go through....
-            //really, the only day action is the detective, if there is one...
-            var detective = Players.FirstOrDefault(x => x != null && x.PlayerRole == IRole.Detective & !x.IsDead);
-            if (detective != null)
-            {
-                detective.Choice = 0;
-                var options = Players.Where(x => !x.IsDead && x.Id != detective.Id).ToList();
-                if (options.Any())
+                foreach (var player in Players.Where(x => !x.IsDead))
                 {
-                    if (ShufflePlayerList)
-                        options.Shuffle();
-                    var choices = options.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Detect}|{x.Id}") }).ToList();
-                    choices.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Skip"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Detect}|-1") });
-                    SendMenu(choices, detective, GetLocaleString("AskDetect"), QuestionType.Detect);
+                    await player.Role.SendFirstDayAction(this, player, this.ShufflePlayerList ? this.Players.Shuffle() : this.Players); // This will shuffle the playerlist again and again for every player. This avoids making under the table agreements to always vote the first/last/etc ... player.
                 }
             }
 
-            var mayor = Players.FirstOrDefault(x => x.PlayerRole == IRole.Mayor & !x.IsDead);
-            if (mayor != null && GameDay == 1)
-            {
-                var choices = new[]
-                {
-                    new[]
-                    {
-                        InlineKeyboardButton.WithCallbackData(GetLocaleString("Reveal"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Mayor}|reveal")
-                    }
-                }.ToList();
-                SendMenu(choices, mayor, GetLocaleString("AskMayor"), QuestionType.Mayor);
-            }
-
-            var pacifist = Players.FirstOrDefault(x => x.PlayerRole == IRole.Pacifist & !x.IsDead);
-            if (pacifist != null && GameDay == 1)
-            {
-                var choices = new[]
-                {
-                    new[]
-                    {
-                        InlineKeyboardButton.WithCallbackData(GetLocaleString("Peace"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Pacifist}|peace")
-                    }
-                }.ToList();
-                SendMenu(choices, pacifist, GetLocaleString("AskPacifist"), QuestionType.Pacifist);
-            }
-
-            var sandman = Players.FirstOrDefault(x => x.PlayerRole == IRole.Sandman & !x.IsDead & !x.HasUsedAbility);
-            if (sandman != null)
-            {
-                var choices = new[]
-                {
-                    new[]
-                    {
-                        InlineKeyboardButton.WithCallbackData(GetLocaleString("Yes"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Sandman}|yes"), InlineKeyboardButton.WithCallbackData(GetLocaleString("No"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Sandman}|no")
-                    }
-                }.ToList();
-                SendMenu(choices, sandman, GetLocaleString("AskSandman"), QuestionType.Sandman);
-            }
-
-            var blacksmith = Players.FirstOrDefault(x => x.PlayerRole == IRole.Blacksmith & !x.IsDead & !x.HasUsedAbility);
-
-            if (blacksmith != null)
-            {
-                var choices = new[]
-                {
-                    new[]
-                    {
-                        InlineKeyboardButton.WithCallbackData(GetLocaleString("Yes"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.SpreadSilver}|yes"), InlineKeyboardButton.WithCallbackData(GetLocaleString("No"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.SpreadSilver}|no")
-                    }
-                }.ToList();
-                SendMenu(choices, blacksmith, GetLocaleString("SpreadDust"), QuestionType.SpreadSilver);
-            }
-
-            var gunner = Players.FirstOrDefault(x => x.PlayerRole == IRole.Gunner & !x.IsDead);
-
-            if (gunner != null)
-            {
-                gunner.Choice = 0;
-                if (gunner.Bullet > 0)
-                {
-                    var options = Players.Where(x => !x.IsDead && x.Id != gunner.Id).ToList();
-                    if (options.Any())
-                    {
-                        if (ShufflePlayerList)
-                            options.Shuffle();
-                        var choices = options.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Shoot}|{x.Id}") }).ToList();
-                        choices.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Skip"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Shoot}|-1") });
-                        SendMenu(choices, gunner, GetLocaleString("AskShoot", gunner.Bullet), QuestionType.Shoot);
-                    }
-                }
-            }
-
-            var spumpkin = Players.FirstOrDefault(x => x.PlayerRole == IRole.Spumpkin & !x.IsDead);
-
-            if (spumpkin != null)
-            {
-                spumpkin.Choice = 0;
-                var options = Players.Where(x => !x.IsDead && x.Id != spumpkin.Id).ToList();
-                if (options.Any())
-                {
-                    if (ShufflePlayerList)
-                        options.Shuffle();
-                    var choices = options.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Shoot}|{x.Id}") }).ToList();
-                    choices.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Skip"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Shoot}|-1") });
-                    SendMenu(choices, spumpkin, GetLocaleString("AskDetonate"), QuestionType.Shoot);
-                }
-            }
-
-            var troublemaker = Players.FirstOrDefault(x => x.PlayerRole == IRole.Troublemaker & !x.IsDead & !x.HasUsedAbility);
-
-            if (troublemaker != null)
-            {
-                troublemaker.Choice = 0;
-                var choices = new[]
-                {
-                    new[]
-                    {
-                        InlineKeyboardButton.WithCallbackData(GetLocaleString("Yes"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Trouble}|yes"), InlineKeyboardButton.WithCallbackData(GetLocaleString("No"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.Trouble}|no")
-                    }
-                }.ToList();
-                SendMenu(choices, troublemaker, GetLocaleString("AskTroublemaker"), QuestionType.Trouble);
-            }
-
-            var chef = Players.FirstOrDefault(x => x.PlayerRole == IRole.Chef && !x.IsDead);
-            if (chef != null)
-            {
-                chef.Choice = 0;
-                var options = Players.Where(x => !x.IsDead && x.Id != chef.Id).ToList();
-                if (options.Any())
-                {
-                    if (ShufflePlayerList)
-                        options.Shuffle();
-                    var choices = options.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.ScatterRice}|{x.Id}") }).ToList();
-                    choices.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Skip"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.ScatterRice}|-1") });
-                    SendMenu(choices, chef, GetLocaleString("AskChef"), QuestionType.ScatterRice);
-                }
-            }
-        }
-
-        private void SendNightActions()
-        {
-            if (Players == null) return;
-            Thread.Sleep(1000); //sleep to let any clear keyboard messages go through....
             foreach (var player in Players.Where(x => !x.IsDead))
             {
                 player.CurrentQuestion = null;
                 player.Choice = 0;
-                string msg = "";
-                var targetBase = Players.Where(x => !x.IsDead && x.Id != player.Id).ToList();
 
-                List<IPlayer> targets = new List<IPlayer>();
+                await player.Role.SendDayAction(this, player, this.ShufflePlayerList ? this.Players.Shuffle() : this.Players); // This will shuffle the playerlist again and again for every player. This avoids making under the table agreements to always vote the first/last/etc ... player.
+            }
+        }
 
-                QuestionType qtype = QuestionType.Lynch;
-                switch (player.PlayerRole)
+        private async Task SendNightActions()
+        {
+            if (this.Players == null)
+                return;
+
+            await Task.Delay(1000); //sleep to let any clear keyboard messages go through....
+
+            if (this.GameDay == 1)
+            {
+                foreach (var player in Players.Where(x => !x.IsDead))
                 {
-                    case IRole.SerialKiller:
-                        targets = targetBase.ToList();
-                        msg = GetLocaleString("AskKill");
-                        qtype = QuestionType.SerialKill;
-                        break;
-                    case IRole.Harlot:
-                        targets = targetBase.ToList();
-                        msg = GetLocaleString("AskVisit");
-                        qtype = QuestionType.Visit;
-                        break;
-                    case IRole.Fool:
-                    case IRole.Seer:
-                    case IRole.Sorcerer:
-                    case IRole.Oracle:
-                        targets = targetBase.ToList();
-                        msg = GetLocaleString("AskSee");
-                        qtype = QuestionType.See;
-                        break;
-                    case IRole.GuardianAngel:
-                        targets = targetBase.ToList();
-                        msg = GetLocaleString("AskGuard");
-                        qtype = QuestionType.Guard;
-                        break;
-                    case IRole.Wolf:
-                    case IRole.AlphaWolf:
-                    case IRole.WolfCub:
-                    case IRole.Lycan:
-                        if (!_silverSpread)
-                        {
-                            targets = targetBase.Where(x => !WolfRoles.Contains(x.PlayerRole) && x.PlayerRole != IRole.SnowWolf).ToList();
-                            msg = GetLocaleString("AskEat");
-                            var others = targetBase.GetPlayersForRoles(WolfRoles, exceptPlayer: player).Where(x => !x.Drunk).ToList();
-                            if (others.Any())
-                            {
-                                var andStr = $" {GetLocaleString("And").Trim()} ";
-                                msg += GetLocaleString("DiscussWith", others.Select(x => x.GetName()).Aggregate((current, a) => current + andStr + a));
-                            }
-                            qtype = QuestionType.Kill;
-                        }
-                        else
-                            msg = null;
-                        break;
-                    case IRole.Cultist:
-                        targets = targetBase.Where(x => x.PlayerRole != IRole.Cultist).ToList();
-                        msg = GetLocaleString("AskConvert");
-                        var otherCults = targetBase.Where(x => x.PlayerRole == IRole.Cultist).ToList();
-                        if (otherCults.Any())
-                        {
-                            var andStr = GetLocaleString("And");
-                            msg += GetLocaleString("DiscussWith", otherCults.Select(x => x.GetName()).Aggregate((current, a) => current + andStr + a));
-                        }
-                        qtype = QuestionType.Convert;
-                        break;
-                    case IRole.CultistHunter:
-                        targets = targetBase.ToList();
-                        msg = GetLocaleString("AskHunt");
-                        qtype = QuestionType.Hunt;
-                        break;
-                    case IRole.WildChild:
-                        if (GameDay == 1)
-                        {
-                            targets = targetBase.ToList();
-                            msg = GetLocaleString("AskRoleModel");
-                            qtype = QuestionType.RoleModel;
-                        }
-                        else player.Choice = -1;
-                        break;
-                    case IRole.Doppelgänger:
-                        if (GameDay == 1)
-                        {
-                            targets = targetBase.ToList();
-                            msg = GetLocaleString("AskDoppelganger");
-                            qtype = QuestionType.RoleModel;
-                        }
-                        else player.Choice = -1;
-                        break;
-                    case IRole.Cupid:
-                        //this is a bit more difficult....
-                        if (GameDay == 1)
-                        {
-                            targets = Players.Where(x => !x.IsDead).ToList();
-                            msg = GetLocaleString("AskCupid1");
-                            qtype = QuestionType.Lover1;
-                        }
-                        else player.Choice = -1;
-                        break;
-                    case IRole.Thief:
-                        if ((!ThiefFull && GameDay == 1) || ThiefFull)
-                        {
-                            targets = targetBase.ToList();
-                            msg = GetLocaleString("AskThief");
-                            qtype = QuestionType.Thief;
-                        }
-                        else player.Choice = -1;
-                        break;
-                    case IRole.Chemist:
-                        if (player.HasUsedAbility)
-                        {
-                            targets = targetBase.ToList();
-                            msg = GetLocaleString("AskChemist");
-                            qtype = QuestionType.Chemistry;
-                        }
-                        else
-                        {
-                            player.HasUsedAbility = true;
-                            player.Choice = -1;
-                            Send(GetLocaleString("ChemistBrewing"), player.Id);
-                        }
-                        break;
-                    case IRole.SnowWolf:
-                        if (!_silverSpread)
-                        {
-                            targets = targetBase.Where(x => !WolfRoles.Contains(x.PlayerRole) && !x.Frozen).ToList(); // don't freeze one player twice in a row
-                            msg = GetLocaleString("AskFreeze");
-                            qtype = QuestionType.Freeze;
-                        }
-                        break;
-                    case IRole.Arsonist:
-                        targets = targetBase.Where(x => !x.Doused).ToList();
-                        var alreadyDoused = targetBase.Where(x => !x.IsDead && x.Doused).ToList();
-                        if (alreadyDoused.Any())
-                        {
-                            var andStr = GetLocaleString("And");
-                            msg = GetLocaleString("AskArsonist") + "\n";
-                            msg += GetLocaleString("AlreadyDousedList", alreadyDoused.Select(x => x.GetName()).Aggregate((current, a) => current + andStr + a));
-                        }
-                        else
-                            msg = GetLocaleString("AskArsonistNoDoused");
-                        qtype = QuestionType.Douse;
-                        break;
-                    case IRole.GraveDigger:
-                        var diedSinceLastGrave = Players
-                            .Where(x => x.IsDead && x.TimeDied > lastGrave && !x.DiedByFleeOrIdle).ToList();
-
-                        secondLastGrave = lastGrave;
-                        lastGrave = DateTime.Now;
-                        player.DugGravesLastNight = diedSinceLastGrave.Count;
-                        player.Choice = -1;
-                        if (diedSinceLastGrave.Count < 1)
-                        {
-                            Send(GetLocaleString("DigNoGraves"), player.Id);
-                        }
-                        else
-                        {
-                            string playersDead = string.Join(GetLocaleString("And"), diedSinceLastGrave.Select(x => x.GetName()));
-                            Send(GetLocaleString("DigGraves", playersDead), player.Id);
-                        }
-                        break;
-                    default:
-                        continue;
+                    await player.Role.SendFirstNightAction(this, player, this.ShufflePlayerList ? this.Players.Shuffle() : this.Players); // This will shuffle the playerlist again and again for every player. This avoids making under the table agreements to always vote the first/last/etc ... player.
                 }
+            }
 
-                if (player.Drunk || string.IsNullOrEmpty(msg))
+            foreach (var player in Players.Where(x => !x.IsDead))
+            {
+                player.CurrentQuestion = null;
+
+                if (player.Drunk)
                 {
                     player.Choice = -1;
                     continue;
                 }
 
-                if (ShufflePlayerList)
-                    targets.Shuffle();
+                player.Choice = 0;
 
-                var buttons = targets.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)qtype}|{x.Id}") }).ToList();
-                if (player.PlayerRole == IRole.Arsonist && Players.Any(x => !x.IsDead && x.Doused))
-                    buttons.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Spark"), $"vote|{Program.ClientId}|{Guid}|{(int)qtype}|-2") });
-                if ((player.PlayerRole != IRole.WildChild && player.PlayerRole != IRole.Cupid && player.PlayerRole != IRole.Doppelgänger && player.PlayerRole != IRole.Thief) || (player.PlayerRole == IRole.Thief && ThiefFull))
-                    buttons.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Skip"), $"vote|{Program.ClientId}|{Guid}|{(int)qtype}|-1") });
-
-                SendMenu(buttons, player, msg, qtype);
-                Thread.Sleep(100);
-
+                await player.Role.SendNightAction(this, player, this.ShufflePlayerList ? this.Players.Shuffle() : this.Players); // This will shuffle the playerlist again and again for every player. This avoids making under the table agreements to always vote the first/last/etc ... player.
             } // alive players foreach
-            _silverSpread = false;
+
+            this.SilverSpread = false;
 
             foreach (var p in Players)
             {
@@ -5577,85 +5259,143 @@ namespace Werewolf_Node
                 p.Burning = false;
             }
         }
-
         #endregion
 
         #region Helpers
-        public void CleanupButtons()
+        /// <summary>
+        /// Perform a basic voting/target selection without any special mechanics
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="response"></param>
+        /// <param name="roles"></param>
+        /// <returns></returns>
+        private async Task PerformBasicTargetSelection<T>(NodeActionCallback<T> response, params IRole[] roles) where T : ActionRequest
         {
-            foreach (var id in _joinButtons)
-            {
+            var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
-                Program.Bot.SendRequest(new DeleteMessageRequest { ChatId = ChatId, MessageId = id });
+            if (player == null)
+                return;
+
+            // Verify the player has the right role
+            if (!roles.Contains(player.PlayerRole))
+                return;
+
+            if (player?.CurrentQuestion?.Action?.GetType() != response.RequestType)
+                return; // Player has no current action or the action does not match the response
+
+            IPlayer target = null;
+
+            if (!String.IsNullOrWhiteSpace(response.Value))
+            {
+                // Get the target
+                var targetId = Convert.ToInt64(response.Value);
+                target = this.Players.FirstOrDefault(x => x.PlatformId == targetId);
+
+                if (target == null)
+                {
+                    // Invalid target
+
+                    // Confirm the choice of the player. This property will be used on night end.
+                    player.Choice = -1;
+
+                    await player.Platform.SendMessageToUser(player.User, new GameMessage(this.GetLocaleString("NoPlayerName"))
+                    {
+                        ReplySource = this.Platform.CallbackSourceFactory.DeserializeSource(response.Source)
+                    });
+                }
+                else
+                {
+                    // Confirm the choice of the player. This property will be used on night end.
+                    player.Choice = target.PlatformId;
+
+                    await player.Platform.SendMessageToUser(player.User, new GameMessage(this.GetLocaleString("ChoiceAccepted") + $" - {target.GetName(true)}")
+                    {
+                        ReplySource = this.Platform.CallbackSourceFactory.DeserializeSource(response.Source)
+                    });
+                }
+            }
+            else
+            {
+                // Confirm the choice of the player. This property will be used on night end.
+                player.Choice = -1;
+
+                await player.Platform.SendMessageToUser(player.User, new GameMessage(this.GetLocaleString("ChoiceAccepted") + $" - {this.GetLocaleString("Skip")}")
+                {
+                    ReplySource = this.Platform.CallbackSourceFactory.DeserializeSource(response.Source)
+                });
+            }
+
+            player.CurrentQuestion = null;
+        }
+
+        /// <summary>
+        /// Removes all the messages that have a 'Join' button. Called when the game starts (or gets canceled?).
+        /// </summary>
+        /// <returns></returns>
+        public async Task RemoveJoinMessages()
+        {
+            this.GameStartMessage.Actions = [];
+
+            // Remove the join button from the player list
+            await this.Platform.ModifyMessage(this.Channel, this.PlayerListMessage);
+
+            // Remove all follow up messages
+            foreach (var message in this.JoinMessages)
+            {
+                await this.Platform.DeleteMessageFromChannel(this.Channel, message);
                 Thread.Sleep(500);
             }
+
+            this.JoinMessages.Clear();
         }
-        public void FleePlayer(long banid)
+
+        public async Task FleePlayer(IUser user, ICallbackSource source)
         {
-            if (IsInitializing)
+            if (this.State == GameState.Initializing)
             {
                 SendWithQueue("Cannot flee while game is initializing.  Try again once game is done starting.");
                 return;
             }
-            var p = Players?.FirstOrDefault(x => x.Id == banid);
+
+            var p = Players?.FirstOrDefault(x => x.PlatformId == user.PlatformId);
+
             if (p != null)
             {
                 if (p.IsDead)
-                {
                     return;
-                }
-                SendWithQueue(GetLocaleString("Flee", p.GetName()));
 
-                if (IsRunning)
+                SendWithQueue(this.GetLocaleString("Flee", p.GetName()));
+
+                if (this.State == GameState.Active)
                 {
                     //kill the player
-                    KillPlayer(p, KillMthd.Flee, killer: p, isNight: false, hunterFinalShot: false);
+                    await this.KillPlayer(p, Enumerations.KillMethod.Flee, killer: p, isNight: false, hunterFinalShot: false);
+
                     p.Fled = true;
+
                     if (DbGroup.HasFlag(GroupConfig.ShowRolesDeath))
-                        SendWithQueue(GetLocaleString("PlayerRoleWas", p.GetName(), GetDescription(p.PlayerRole)));
-                    CheckRoleChanges();
+                        SendWithQueue(this.GetLocaleString("PlayerRoleWas", p.GetName(), GetDescription(p.PlayerRole)));
 
-                    CheckForGameEnd();
+                    await CheckRoleChanges();
+                    await CheckForGameEnd();
                 }
-                else if (IsJoining)
+                else if (this.State == GameState.Joining)
                 {
-                    _playerListChanged = true;
-                    Players.Remove(p);
-                    //SendWithQueue(GetLocaleString("CountPlayersRemain", Players.Count.ToBold()));
+                    this._playerListChanged = true;
+                    this.Players.Remove(p);
                 }
             }
         }
 
-        public void Kill()
-        {
-            //forces game to exit
-            try
-            {
-                if (IsJoining) //try to remove the joining button...
-                    Program.Bot.SendRequest(new EditMessageReplyMarkupRequest { ChatId = ChatId, MessageId = _joinMessage });
-            }
-            catch
-            {
-                //ignored
-            }
-            Send("Game removed");
-            Node.RemoveGame(this);
-        }
-
-        private string GetRandomImage(List<string> input)
+        internal String GetRandomImage(List<String> input)
         {
             return input[Random.Shared.Next(0, input.Count)];
         }
 
-        public void SkipVote()
+        public async Task HunterFinalShot(IPlayer hunter, Enumerations.KillMethod method, bool delay = false)
         {
-            foreach (var p in Players.Where(x => x.Choice == 0))
-                p.Choice = -1;
-        }
+            await CheckRoleChanges();
 
-        public void HunterFinalShot(IPlayer hunter, KillMthd method, bool delay = false)
-        {
-            CheckRoleChanges();
             if (delay)
             {
                 hunter.FinalShotDelay = method;
@@ -5663,19 +5403,27 @@ namespace Werewolf_Node
             }
 
             //send a menu to the hunter, asking who he wants to kill as he is hung....
-            var hunterChoices = new List<InlineKeyboardButton[]>();
-            var possibleTargets = Players.Where(x => !x.IsDead).ToList();
+            var targets = this.Players.Where(x => !x.IsDead).ToList();
+
             if (ShufflePlayerList)
-                possibleTargets.Shuffle();
-            hunterChoices.AddRange(possibleTargets.Select(x => new[] { InlineKeyboardButton.WithCallbackData(x.Name, $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.HunterKill}|{x.Id}") }));
-            hunterChoices.Add(new[] { InlineKeyboardButton.WithCallbackData(GetLocaleString("Skip"), $"vote|{Program.ClientId}|{Guid}|{(int)QuestionType.HunterKill}|-1") });
+                targets.ShuffleList();
+
+            var action = new HunterLastShotRequest()
+            {
+                Options = targets.Select(o => new Option(o.User.PlatformId.ToString(), o.User.Name)).Append(new(null, "Skip")).ToList()
+            };
+
+            var message = await hunter.Platform.SendMessageToUser(hunter.User, new GameMessage(this.GetLocaleString(method == Enumerations.KillMethod.Lynch ? "HunterLynchedChoice" : "HunterShotChoice"))
+            {
+                Actions = [action]
+            });
+
+            hunter.CurrentQuestion = new QuestionAsked(message, action);
 
             //raise hunter from dead long enough to shoot
             hunter.IsDead = false;
-
-            SendMenu(hunterChoices, hunter, GetLocaleString(method == KillMthd.Lynch ? "HunterLynchedChoice" : "HunterShotChoice"), QuestionType.HunterKill);
-
             hunter.Choice = 0;
+
             //hunter gets 30 seconds to choose
             for (int i = 0; i < 30; i++)
             {
@@ -5683,42 +5431,54 @@ namespace Werewolf_Node
                 {
                     i = 30;
                 }
-                Thread.Sleep(1000);
+
+                await Task.Delay(1000);
             }
+
             hunter.IsDead = true;
+
             if (hunter.Choice == 0)
             {
-                SendWithQueue(GetLocaleString(method == KillMthd.Lynch ? "HunterNoChoiceLynched" : "HunterNoChoiceShot", hunter.GetName()));
-                Program.Bot.EditMessageTextAsync(chatId: hunter.Id, messageId: hunter.CurrentQuestion.MessageId, text: GetLocaleString("TimesUp"));
+                this.SendWithQueue(this.GetLocaleString(method == Enumerations.KillMethod.Lynch ? "HunterNoChoiceLynched" : "HunterNoChoiceShot", hunter.GetName()));
+
+                hunter.CurrentQuestion.Message.Text = this.GetLocaleString("TimesUp");
+                hunter.CurrentQuestion.Message.Actions = [];
+
+                await hunter.Platform.ModifyPlayerMessage(hunter.User, hunter.CurrentQuestion.Message);
             }
             else
             {
                 if (hunter.Choice == -1)
                 {
-                    SendWithQueue(GetLocaleString(method == KillMthd.Lynch ? "HunterSkipChoiceLynched" : "HunterSkipChoiceShot", hunter.GetName()));
+                    this.SendWithQueue(this.GetLocaleString(method == Enumerations.KillMethod.Lynch ? "HunterSkipChoiceLynched" : "HunterSkipChoiceShot", hunter.GetName()));
                 }
                 else
                 {
                     //someone has been killed.....
-                    var killed = Players.FirstOrDefault(x => x.Id == hunter.Choice);
+                    var killed = Players.FirstOrDefault(x => x.PlatformId == hunter.Choice);
+
                     if (killed != null)
                     {
-                        SendWithQueue(GetLocaleString(method == KillMthd.Lynch ? "HunterKilledFinalLynched" : "HunterKilledFinalShot", hunter.GetName(), killed.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{killed.GetName()} {GetLocaleString("Was")} {GetDescription(killed.PlayerRole)}"));
+                        this.SendWithQueue(this.GetLocaleString(method == Enumerations.KillMethod.Lynch ? "HunterKilledFinalLynched" : "HunterKilledFinalShot", hunter.GetName(), killed.GetName(), !this.DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{killed.GetName()} {this.GetLocaleString("Was")} {this.GetDescription(killed.PlayerRole)}"));
+
                         if (killed.PlayerRole == IRole.WiseElder)
                         {
-                            SendWithQueue(GetLocaleString("HunterKilledWiseElder", hunter.GetName(), killed.GetName()));
-                            Transform(hunter, IRole.Villager, TransformationMethod.KillElder);
-                            AddAchievement(hunter, AchievementsReworked.DemotedByTheDeath);
+                            SendWithQueue(this.GetLocaleString("HunterKilledWiseElder", hunter.GetName(), killed.GetName()));
+                            await this.Transform(hunter, IRole.Villager, TransformationMethod.KillElder);
+                            await AddAchievement(hunter, AchievementsReworked.DemotedByTheDeath);
                         }
+
                         if (killed.PlayerRole == IRole.Wolf || killed.PlayerRole == IRole.AlphaWolf || killed.PlayerRole == IRole.WolfCub || killed.PlayerRole == IRole.SerialKiller || killed.PlayerRole == IRole.Lycan || killed.PlayerRole == IRole.SnowWolf)
-                            AddAchievement(hunter, AchievementsReworked.HeyManNiceShot);
+                            await AddAchievement(hunter, AchievementsReworked.HeyManNiceShot);
 
-                        CheckRoleChanges(); // In case the hunter shot their own doppelgänger, they should die as hunter too
+                        await CheckRoleChanges(); // In case the hunter shot their own doppelgänger, they should die as hunter too
+
                         if (killed.PlayerRole == IRole.Hunter)
-                            AddAchievement(hunter, AchievementsReworked.Domino);
-                        KillPlayer(killed, KillMthd.HunterShot, killer: hunter, isNight: false);
+                            await AddAchievement(hunter, AchievementsReworked.Domino);
 
-                        CheckRoleChanges(); // In case the hunter shot someone's role model / the seer / ...
+                        await this.KillPlayer(killed, Enumerations.KillMethod.HunterShot, killer: hunter, isNight: false);
+
+                        await CheckRoleChanges(); // In case the hunter shot someone's role model / the seer / ...
                     }
                 }
             }
@@ -5726,129 +5486,112 @@ namespace Werewolf_Node
 
         public void Dispose()
         {
-            Players?.Clear();
-            Players = null;
-            MessageQueueing = false;
+            this.Players?.Clear();
+            //this.Players = null;
+            this.MessageQueueing = false;
         }
 
-        public enum GameTime
-        {
-            Day,
-            Lynch,
-            Night
-        }
-
-        private long ChooseRandomPlayerId(IPlayer exclude, bool all = true)
+        internal async Task<Int64> ChooseRandomPlayerId(IPlayer exclude, bool all = true)
         {
             try
             {
-                var possible = Players.Where(x => x.Id != exclude?.Id).ToList();
+                var possible = Players.Where(x => x.PlatformId != exclude?.PlatformId).ToList();
+
                 if (!all)
                     possible = possible.Where(x => !x.IsDead).ToList();
-                possible.Shuffle();
-                possible.Shuffle();
-                return possible[0].Id;
+
+                possible.ShuffleList();
+                possible.ShuffleList();
+
+                return possible[0].PlatformId;
             }
             catch (Exception ex)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ex.Message);
                 Console.ForegroundColor = ConsoleColor.Gray;
-                Send("Unable to choose random player\n" + Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}", Program.ErrorGroup);
+
+                // Send("Unable to choose random player\n" + Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}", Program.ErrorGroup);
+                await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel,
+                    new GameMessage("Unable to choose random player\n" + Program.Version.FileVersion + $"\nGroup: {this.Channel.Id} ({this.Channel.Name}))\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}"));
+
                 return -1;
             }
         }
 
-        //private int ChooseRandomPlayerId(IEnumerable<IPlayer> exclude)
-        //{
-        //    try
-        //    {
-        //        var possible = Players.Where(x => exclude.All(y => y?.TeleUser.Id != x?.TeleUser.Id)).ToList();
-        //        possible.Shuffle();
-        //        possible.Shuffle();
-        //        return possible[0].Id;
-        //    }
-        //    catch
-        //    {
-        //        return -1;
-        //    }
-        //}
-
-        internal static void ReplyToCallback(CallbackQuery query, string text = null, bool edit = true, bool showAlert = false, InlineKeyboardMarkup replyMarkup = null)
-        {
-            //first answer the callback
-            Program.Bot.SendRequest(new AnswerCallbackQueryRequest { CallbackQueryId = query.Id, Text = edit ? null : text, ShowAlert = showAlert });
-            //edit the original message
-            if (edit)
-                Edit(query, text, replyMarkup);
-        }
-
-        internal static Task<Telegram.Bot.Types.Message> Edit(CallbackQuery query, string text, InlineKeyboardMarkup replyMarkup = null)
-        {
-            return Edit(query.Message.Chat.Id, query.Message.MessageId, text, replyMarkup);
-        }
-
-        internal static Task<Telegram.Bot.Types.Message> Edit(long id, int msgId, string text, InlineKeyboardMarkup replyMarkup = null)
-        {
-            //Program.MessagesSent++;
-            return Program.Bot.EditMessageTextAsync(chatId: id, messageId: msgId, text: text, replyMarkup: replyMarkup);
-        }
-
-        internal void LogException(AggregateException ae)
+        internal async Task LogException(AggregateException ae)
         {
             foreach (var e in ae.InnerExceptions)
-                LogAllExceptions(e);
+                await LogAllExceptions(e);
         }
 
-        internal void LogAllExceptions(Exception e)
+        internal async Task LogAllExceptions(Exception e)
         {
             do
             {
-                LogException(e);
+                await LogException(e);
                 e = e.InnerException;
             } while (e != null);
+
             return;
         }
 
-        internal void LogException(Exception e)
+        internal async Task LogException(Exception e)
         {
-            Send(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{e.Message}\n{e.StackTrace}", Program.ErrorGroup);
+            if (this.Platform.ErrorChannel == null)
+                return;
+
+            // Send(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{e.Message}\n{e.StackTrace}", Program.ErrorGroup);
+            await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage(Program.Version.FileVersion + $"\nGroup: {this.Channel.Id} ({this.Channel.Name}))\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{e.Message}\n{e.StackTrace}"));
         }
 
-        private void KillPlayer(IPlayer p, KillMthd? killMethod, IPlayer killer = null, bool isNight = true, bool diedByVisitingVictim = false, bool diedByVisitingKiller = false, IRole? killedByRole = null, bool hunterFinalShot = true, List<IPlayer> dyingSimultaneously = null)
-            => KillPlayer(p, killMethod, killers: new IPlayer[] { killer }, isNight: isNight, diedByVisitingVictim: diedByVisitingVictim, diedByVisitingKiller: diedByVisitingKiller, killedByRole: killedByRole ?? killer?.PlayerRole, hunterFinalShot: hunterFinalShot, dyingSimultaneously: dyingSimultaneously);
+        internal async Task KillPlayer(IPlayer p, Enumerations.KillMethod? killMethod, IPlayer killer = null, bool isNight = true, bool diedByVisitingVictim = false, bool diedByVisitingKiller = false, IRole? killedByRole = null, bool hunterFinalShot = true, List<IPlayer> dyingSimultaneously = null)
+            => await KillPlayer(p, killMethod, killers: [killer], isNight: isNight, diedByVisitingVictim: diedByVisitingVictim, diedByVisitingKiller: diedByVisitingKiller, killedByRole: killedByRole ?? killer?.PlayerRole, hunterFinalShot: hunterFinalShot, dyingSimultaneously: dyingSimultaneously);
 
-        private void KillPlayer(IPlayer p, KillMthd? killMethod, IEnumerable<IPlayer> killers = null, bool isNight = true, bool diedByVisitingVictim = false, bool diedByVisitingKiller = false, IRole? killedByRole = null, bool hunterFinalShot = true, List<IPlayer> dyingSimultaneously = null)
+        internal async Task KillPlayer(IPlayer p, Enumerations.KillMethod? killMethod, IEnumerable<IPlayer> killers = null, bool isNight = true, bool diedByVisitingVictim = false, bool diedByVisitingKiller = false, IRole? killedByRole = null, bool hunterFinalShot = true, List<IPlayer> dyingSimultaneously = null)
         {
             // if it was a death by love, don't handle it separately
-            p.DiedLastNight = isNight && killMethod != KillMthd.LoverDied;
+            p.DiedLastNight = isNight && killMethod != Enumerations.KillMethod.LoverDied;
             p.TimeDied = DateTime.Now;
-            if (killedByRole.HasValue) p.KilledByRole = killedByRole.Value;
+
+            if (killedByRole.HasValue)
+                p.KilledByRole = killedByRole.Value;
+
             p.DiedByVisitingKiller = diedByVisitingKiller;
             p.DiedByVisitingVictim = diedByVisitingVictim;
             p.IsDead = true;
+
             if (killers != null && killMethod.HasValue)
             {
-                DBKill(killers, p, killMethod.Value);
+                await DBKill(killers, p, killMethod.Value);
 
                 if (isNight)
-                    foreach (var k in killers) 
+                {
+                    foreach (var k in killers)
+                    {
                         k.KilledLastNight++;
+                    }
+                }
             }
+
             // if it was an idle kill or flee, all further consequences will be skipped
-            if (killMethod == KillMthd.Idle || killMethod == KillMthd.Flee)
+            if (killMethod == Enumerations.KillMethod.Idle || killMethod == Enumerations.KillMethod.Flee)
             {
                 p.DiedByFleeOrIdle = true;
                 return;
             }
 
             // Only kill the lover if they are not already dying at the very same time (that is, when both of them are burnt by arsonist).
-            if (p.InLove && Players.Any(x => x.Id == p.LoverId && !x.IsDead && !(dyingSimultaneously?.Contains(x) ?? false)))
+            if (p.InLove && Players.Any(x => x.PlatformId == p.LoverId && !x.IsDead && !(dyingSimultaneously?.Contains(x) ?? false)))
             {
-                if (killMethod.HasValue && new[] { KillMthd.HunterShot, KillMthd.Shoot }.Contains(killMethod.Value) && killers.Count() == 1
-                && !new[] { p, Players.First(x => x.Id == p.LoverId) }.Any(x => new[] { ITeam.Village, ITeam.Neutral, ITeam.Thief }.Contains(x.Team)))
-                    AddAchievement(killers.First(), AchievementsReworked.DoubleShot);
-                KillLover(p, sendNoMessage: isNight);
+                if (killMethod.HasValue
+                    && (new[] { Enumerations.KillMethod.HunterShot, Enumerations.KillMethod.Shoot }).Contains(killMethod.Value)
+                    && killers.Count() == 1
+                    && !(new[] { p, this.Players.First(x => x.PlatformId == p.LoverId) }).Any(x => (new[] { Team.Village, Team.Neutral, Team.Thief }).Contains(x.Team)))
+                {
+                    await this.AddAchievement(killers.First(), AchievementsReworked.DoubleShot);
+                    await this.KillLover(p, sendNoMessage: isNight);
+                }
             }
 
             switch (p.PlayerRole)
@@ -5857,47 +5600,53 @@ namespace Werewolf_Node
                     WolfCubKilled = true;
                     break;
                 case IRole.Hunter:
-                    if (killMethod.HasValue && hunterFinalShot) HunterFinalShot(p, killMethod.Value, delay: isNight);
+                    if (killMethod.HasValue && hunterFinalShot)
+                        await HunterFinalShot(p, killMethod.Value, delay: isNight);
                     break;
             }
         }
-
         #endregion
 
         #region Database Helpers
-        private void DBKill(IPlayer killer, IPlayer victim, KillMthd method)
+        private async Task DBKill(IPlayer killer, IPlayer victim, Enumerations.KillMethod method)
         {
             _playerListChanged = true;
+
             using (var db = new WWCoreContext())
             {
                 try
                 {
                     var killerid = killer.DBPlayerId;
+
                     if (killerid == 0)
                     {
                         var dbpKiller = GetDBPlayer(killer, db);
                         killerid = dbpKiller.Id;
                     }
+
                     Player dbpVictim = null;
+
                     var victimid = victim.DBPlayerId;
+
                     if (victimid == 0)
                     {
                         dbpVictim = GetDBPlayer(victim, db);
                         victimid = dbpVictim.Id;
                     }
-                    if (DBGameId == 0)
-                    {
-                        DBGameId = db.Games.FirstOrDefault(x => x.Id == GameId)?.Id ?? 0;
-                    }
 
-                    var dbgp = dbpVictim == null ? GetDBGamePlayer(victim, db) : GetDBGamePlayer(dbpVictim);
+                    if (this.DatabaseId == 0)
+                        this.DatabaseId = db.Games.FirstOrDefault(x => x.Id == this.DatabaseId)?.Id ?? 0;
+
+                    var dbgp = dbpVictim == null ? db.GetDBGamePlayer(this.DatabaseId, victim) : db.GetDBGamePlayer(this.DatabaseId, dbpVictim);
+
                     dbgp.Survived = false;
                     db.SaveChanges();
+
                     var gk = new GameKill
                     {
-                        Day = GameDay,
-                        GameId = DBGameId,
-                        KillMethodId = (int)method,
+                        Day = this.GameDay,
+                        GameId = this.DatabaseId,
+                        KillMethodId = (Int32)method,
                         KillerId = killerid,
                         TimeStamp = DateTime.Now,
                         VictimId = victimid
@@ -5929,56 +5678,60 @@ namespace Werewolf_Node
                 }
             }
 
-            if (victim.LoverId == killer.Id && Time == GameTime.Night && method != KillMthd.LoverDied)
+            if (victim.LoverId == killer.PlatformId && this.Time == GameTime.Night && method != Enumerations.KillMethod.LoverDied)
             {
-                if (GameDay == 1) //killed lover on first night
-                    AddAchievement(killer, AchievementsReworked.OhShi);
-                else if (WolfRoles.Contains(killer.PlayerRole)) //wolf pack killed lover, not on first night
-                    AddAchievement(killer, AchievementsReworked.ShouldveMentioned);
+                if (this.GameDay == 1) //killed lover on first night
+                    await this.AddAchievement(killer, AchievementsReworked.OhShi);
+                else if (RoleHelper.WolfRoles.Contains(killer.PlayerRole)) //wolf pack killed lover, not on first night
+                    await this.AddAchievement(killer, AchievementsReworked.ShouldveMentioned);
             }
 
         }
 
-        private void KillLover(IPlayer victim, bool sendNoMessage = false)
+        private async Task KillLover(IPlayer victim, bool sendNoMessage = false)
         {
-            var p = Players.FirstOrDefault(x => x.Id == victim.LoverId && !x.IsDead);
+            var p = Players.FirstOrDefault(x => x.PlatformId == victim.LoverId && !x.IsDead);
+
             if (p != null)
             {
-                if (!sendNoMessage) SendWithQueue(GetLocaleString("LoverDied", victim.GetName(), p.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}"));
-                else p.LoverMsg = GetLocaleString("LoverDied", victim.GetName(), p.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{p.GetName()} {GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
-                KillPlayer(p, KillMthd.LoverDied, killer: victim, isNight: sendNoMessage);
+                if (!sendNoMessage)
+                    SendWithQueue(this.GetLocaleString("LoverDied", victim.GetName(), p.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}"));
+                else
+                    p.LoverMsg = this.GetLocaleString("LoverDied", victim.GetName(), p.GetName(), !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) ? "" : $"{p.GetName()} {this.GetLocaleString("Was")} {GetDescription(p.PlayerRole)}");
+
+                await this.KillPlayer(p, Enumerations.KillMethod.LoverDied, killer: victim, isNight: sendNoMessage);
             }
-            CheckRoleChanges();
+
+            await CheckRoleChanges();
         }
 
-        private bool _longHaulReached;
-
-        private void CheckLongHaul()
+        private async Task CheckLongHaul()
         {
-            if (Players == null) return;
-            if ((DateTime.Now - _timeStarted).Hours >= 1 & !_longHaulReached)
+            if (Players == null)
+                return;
+
+            if ((DateTime.Now - _timeStarted).Hours >= 1 & !LongHaulReached)
             {
                 foreach (var p in Players.Where(x => !x.IsDead && !x.Fled))
                 {
-                    AddAchievement(p, AchievementsReworked.LongHaul);
+                    await AddAchievement(p, AchievementsReworked.LongHaul);
                 }
-                _longHaulReached = true;
+
+                LongHaulReached = true;
             }
         }
 
-        public int DBGameId { get; set; }
-
-        private void DBKill(IEnumerable<IPlayer> killers, IPlayer victim, KillMthd method)
+        private async Task DBKill(IEnumerable<IPlayer> killers, IPlayer victim, Enumerations.KillMethod method)
         {
             foreach (var killer in killers)
-                DBKill(killer, victim, method);
+                await DBKill(killer, victim, method);
         }
 
         private Player GetDBPlayer(IPlayer player, WWCoreContext db)
         {
             if (player.DBPlayerId == 0)
             {
-                var p = db.Players.FirstOrDefault(x => x.TelegramId == player.Id);
+                var p = db.Players.FirstOrDefault(x => x.PlatformId == player.PlatformId);
                 player.DBPlayerId = p?.Id ?? 0;
                 return p;
             }
@@ -5992,205 +5745,51 @@ namespace Werewolf_Node
             }
         }
 
-        private GamePlayer GetDBGamePlayer(Player player)
-        {
-            return player?.GamePlayers.FirstOrDefault(x => x.GameId == GameId);
-        }
-
-        private GamePlayer GetDBGamePlayer(IPlayer player, WWCoreContext db)
-        {
-            if (player.DBGamePlayerId == 0)
-            {
-                var p = GetDBGamePlayer(GetDBPlayer(player, db));
-                player.DBGamePlayerId = p?.Id ?? 0;
-                return p;
-            }
-
-            try
-            {
-                return db.GamePlayers.Find(player.DBGamePlayerId);
-            }
-            catch
-            {
-                return null;
-            }
-        }
-
-        private void UpdateAchievements()
-        {
-            if (Players == null) return;
-            using (var db = new WWCoreContext())
-            {
-                //check for convention
-                var convention = Players.Count(x => x.PlayerRole == IRole.Cultist && !x.IsDead) >= 10;
-                var beastResisted = new[] { IRole.WildChild, IRole.Cursed, IRole.Traitor }.Count(r => Players.Any(x => x.Won && x.PlayerRole == r)) == 3;
-
-                foreach (var player in Players.Where(x => !x.Fled)) //flee / afk? no achievements for you.
-                {
-                    var p = GetDBPlayer(player, db);
-                    if (p != null)
-                    {
-
-                        // switching to new achv system, do not notify now
-
-                        /*
-                        var newFlags = newAch.GetUniqueFlags().ToList();
-                        if (newAch == Achievements.None) continue;
-                        var msg = "New Unlocks!".ToBold() + Environment.NewLine;
-                        msg = newFlags.Aggregate(msg, (current, a) => current + $"{a.GetName().ToBold()}\n{a.GetDescription()}\n\n");
-                        Send(msg, p.TelegramId);
-                        */
-
-                        //
-                        //
-                        // new achievements system
-                        //
-                        //
-
-                        // saving new achvs
-                        BitArray newAch2 = new BitArray(200);
-
-                        // existing achvs
-                        var ach2 = p.NewAchievements == null ? new BitArray(200) : new BitArray(p.NewAchievements);
-
-
-                        //calculate achievements
-                        //automatically get welcome to hell
-                        if (!ach2.HasFlag(AchievementsReworked.WelcomeToHell))
-                            newAch2.Set(AchievementsReworked.WelcomeToHell);
-                        if (!ach2.HasFlag(AchievementsReworked.WelcomeToAsylum) && GameMode == GameMode.Chaos)
-                            newAch2.Set(AchievementsReworked.WelcomeToAsylum);
-                        if (!ach2.HasFlag(AchievementsReworked.AlzheimerPatient) && Language.Contains("Amnesia"))
-                            newAch2.Set(AchievementsReworked.AlzheimerPatient);
-                        //if (!ach2.HasFlag(AchievementsReworked.OHAIDER) && Players.Any(x => x.TeleUser.Id == Program.Para))
-                        //    newAch2.Set(AchievementsReworked.OHAIDER);
-                        if (!ach2.HasFlag(AchievementsReworked.SpyVsSpy) & !DbGroup.HasFlag(GroupConfig.ShowRolesDeath))
-                            newAch2.Set(AchievementsReworked.SpyVsSpy);
-                        if (!ach2.HasFlag(AchievementsReworked.NoIdeaWhat) & !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) && Language.Contains("Amnesia"))
-                            newAch2.Set(AchievementsReworked.NoIdeaWhat);
-                        if (!ach2.HasFlag(AchievementsReworked.Enochlophobia) && Players.Count == 35)
-                            newAch2.Set(AchievementsReworked.Enochlophobia);
-                        if (!ach2.HasFlag(AchievementsReworked.Introvert) && Players.Count == 5)
-                            newAch2.Set(AchievementsReworked.Introvert);
-                        if (!ach2.HasFlag(AchievementsReworked.Naughty) && Language.Contains("NSFW"))
-                            newAch2.Set(AchievementsReworked.Naughty);
-                        if (!ach2.HasFlag(AchievementsReworked.Dedicated) && p.GamePlayers.Count >= 100)
-                            newAch2.Set(AchievementsReworked.Dedicated);
-                        if (!ach2.HasFlag(AchievementsReworked.Obsessed) && p.GamePlayers.Count >= 1000)
-                            newAch2.Set(AchievementsReworked.Obsessed);
-                        if (!ach2.HasFlag(AchievementsReworked.Veteran) && p.GamePlayers.Count >= 500)
-                            newAch2.Set(AchievementsReworked.Veteran);
-                        if (!ach2.HasFlag(AchievementsReworked.Masochist) && player.Won && player.PlayerRole == IRole.Tanner)
-                            newAch2.Set(AchievementsReworked.Masochist);
-                        if (!ach2.HasFlag(AchievementsReworked.Wobble) && !player.IsDead && player.PlayerRole == IRole.Drunk && Players.Count >= 10)
-                            newAch2.Set(AchievementsReworked.Wobble);
-                        if (!ach2.HasFlag(AchievementsReworked.Survivalist) && p.GamePlayers.Count(x => x.Survived) >= 100)
-                            newAch2.Set(AchievementsReworked.Survivalist);
-                        if (!ach2.HasFlag(AchievementsReworked.MasonBrother) && player.PlayerRole == IRole.Mason && !player.IsDead && Players.Count(x => x.PlayerRole == IRole.Mason && !x.IsDead) >= 2)
-                            newAch2.Set(AchievementsReworked.MasonBrother);
-                        if (!ach2.HasFlag(AchievementsReworked.ChangingSides) && player.ChangedRolesCount > 0 && player.Won)
-                            newAch2.Set(AchievementsReworked.ChangingSides);
-                        if (!ach2.HasFlag(AchievementsReworked.LoneWolf) && GameMode == GameMode.Chaos && Players.Count >= 10 && WolfRoles.Contains(player.PlayerRole) && Players.GetPlayersForRoles(WolfRoles, false).Count() == 1 && player.Won)
-                            newAch2.Set(AchievementsReworked.LoneWolf);
-                        if (!ach2.HasFlag(AchievementsReworked.Inconspicuous) && !player.HasBeenVoted & !player.IsDead)
-                            newAch2.Set(AchievementsReworked.Inconspicuous);
-                        if (!ach2.HasFlag(AchievementsReworked.Promiscuous) && !player.HasStayedHome & !player.HasRepeatedVisit && player.PlayersVisited.Count >= 5)
-                            newAch2.Set(AchievementsReworked.Promiscuous);
-                        if (!ach2.HasFlag(AchievementsReworked.DoubleShifter) && player.ChangedRolesCount - (player.ConvertedToCult ? 1 : 0) >= 2)
-                            newAch2.Set(AchievementsReworked.DoubleShifter);
-                        if (!ach2.HasFlag(AchievementsReworked.BrokenClock) && player.FoolCorrectSeeCount >= 2)
-                            newAch2.Set(AchievementsReworked.BrokenClock);
-                        if (!ach2.HasFlag(AchievementsReworked.SmartGunner) && player.PlayerRole == IRole.Gunner & player.BulletHitBaddies >= 2)
-                            newAch2.Set(AchievementsReworked.SmartGunner);
-                        if (!ach2.HasFlag(AchievementsReworked.CultCon) && player.PlayerRole == IRole.Cultist && !player.IsDead && convention)
-                            newAch2.Set(AchievementsReworked.CultCon);
-                        if (!ach2.HasFlag(AchievementsReworked.SerialSamaritan) && player.PlayerRole == IRole.SerialKiller && player.SerialKilledWolvesCount >= 3)
-                            newAch2.Set(AchievementsReworked.SerialSamaritan);
-                        if (!ach2.HasFlag(AchievementsReworked.CultistTracker) && player.PlayerRole == IRole.CultistHunter && player.CHHuntedCultCount >= 3)
-                            newAch2.Set(AchievementsReworked.CultistTracker);
-                        if (!ach2.HasFlag(AchievementsReworked.ImNotDrunk) && player.PlayerRole == IRole.ClumsyGuy && player.ClumsyCorrectLynchCount >= 3)
-                            newAch2.Set(AchievementsReworked.ImNotDrunk);
-                        if (!ach2.HasFlag(AchievementsReworked.WuffieCult) && player.PlayerRole == IRole.AlphaWolf && player.AlphaConvertCount >= 3)
-                            newAch2.Set(AchievementsReworked.WuffieCult);
-                        if (!ach2.HasFlag(AchievementsReworked.DidYouGuardYourself) && player.PlayerRole == IRole.GuardianAngel && player.GAGuardWolfCount >= 3)
-                            newAch2.Set(AchievementsReworked.DidYouGuardYourself);
-                        if (!ach2.HasFlag(AchievementsReworked.ThreeLittleWolves) && player.PlayerRole == IRole.Sorcerer && !player.IsDead && Players.GetPlayersForRoles(WolfRoles, true).Count() >= 3)
-                            newAch2.Set(AchievementsReworked.ThreeLittleWolves);
-                        if (!ach2.HasFlag(AchievementsReworked.President) && player.PlayerRole == IRole.Mayor && player.MayorLynchAfterRevealCount >= 3)
-                            newAch2.Set(AchievementsReworked.President);
-                        if (!ach2.HasFlag(AchievementsReworked.ItWasABusyNight) && player.BusyNight)
-                            newAch2.Set(AchievementsReworked.ItWasABusyNight);
-                        if (!ach2.HasFlag(AchievementsReworked.StrongestAlpha) && player.StrongestAlpha)
-                            newAch2.Set(AchievementsReworked.StrongestAlpha);
-                        if (!ach2.HasFlag(AchievementsReworked.AmIYourSeer) && player.FoolCorrectlySeenBH)
-                            newAch2.Set(AchievementsReworked.AmIYourSeer);
-                        if (!ach2.HasFlag(AchievementsReworked.Trustworthy) && player.Trustworthy && !player.IsDead && player.Won)
-                            newAch2.Set(AchievementsReworked.Trustworthy);
-                        if (!ach2.HasFlag(AchievementsReworked.CultLeader) && player.CultLeader && !player.IsDead && player.Won)
-                            newAch2.Set(AchievementsReworked.CultLeader);
-                        if (!ach2.HasFlag(AchievementsReworked.DeathVillage) && Players.Count(x => x.Won) == 0)
-                            newAch2.Set(AchievementsReworked.DeathVillage);
-                        if (!ach2.HasFlag(AchievementsReworked.PsychopathKiller) && Players.Count >= 35 && player.PlayerRole == IRole.SerialKiller && player.Won)
-                            newAch2.Set(AchievementsReworked.PsychopathKiller);
-                        if (!ach2.HasFlag(AchievementsReworked.ColdAsIce) && player.FrozeHarlot)
-                            newAch2.Set(AchievementsReworked.ColdAsIce);
-                        if (!ach2.HasFlag(AchievementsReworked.ResistTheBeast) && beastResisted && player.Won && new[] { IRole.WildChild, IRole.Cursed, IRole.Traitor }.Contains(player.PlayerRole))
-                            newAch2.Set(AchievementsReworked.ResistTheBeast);
-                        if (!ach2.HasFlag(AchievementsReworked.AmIHallucinating) && player.HasSeenImpossible)
-                            newAch2.Set(AchievementsReworked.AmIHallucinating);
-                        if (!ach2.HasFlag(AchievementsReworked.InTheMiddleOfTheTrouble) && player.InMiddleOfTrouble)
-                            newAch2.Set(AchievementsReworked.InTheMiddleOfTheTrouble);
-                        if (!ach2.HasFlag(AchievementsReworked.AlcoholicsAnonymous) && player.PlayerRole == IRole.Drunk && Players.Count(x => x.PlayerRole == IRole.Drunk) >= 3)
-                            newAch2.Set(AchievementsReworked.AlcoholicsAnonymous);
-
-                        //now save
-                        p.NewAchievements = ach2.Or(newAch2).ToByteArray();
-                        db.SaveChanges();
-
-                        //notify
-                        var newFlags2 = newAch2.GetUniqueFlags().ToList();
-                        if (newAch2.Cast<bool>().All(x => x == false)) continue;
-                        var msg2 = "New Unlocks!".ToBold() + Environment.NewLine;
-                        msg2 = newFlags2.Aggregate(msg2, (current, a) => current + $"{a.GetName().ToBold()}\n{a.GetDescription()}\n\n");
-                        Send(msg2, p.TelegramId);
-                    }
-                }
-            }
-        }
-
         private void UpdateGroupRanking()
         {
             using (var db = new WWCoreContext())
             {
-                var refreshdate = db.RefreshDate.FirstOrDefault().Date;
-                if (DateTime.Now.Date - refreshdate >= TimeSpan.FromDays(7))
+                var dbRefreshDate = db.RefreshDates.FirstOrDefault();
+
+                if (dbRefreshDate == null)
                 {
-                    refreshdate = DateTime.Now.Date;
-                    db.RefreshDate.FirstOrDefault().Date = refreshdate;
+                    dbRefreshDate = new()
+                    {
+                        Lock = "X"
+                    };
+                    db.Add(dbRefreshDate);
+                }
+
+                if (DateTime.Now.Date - dbRefreshDate.Date >= TimeSpan.FromDays(7))
+                {
+                    dbRefreshDate.Date = DateTime.Now.Date;
+                    //db.RefreshDate.FirstOrDefault().Date = refreshdate;
                     db.SaveChanges();
                 }
 
-                var curRanking = db.GroupRanking.FirstOrDefault(x => x.GroupId == DbGroup.Id && x.Language == Locale.Language);
+                var curRanking = db.GroupRanking.FirstOrDefault(x => x.GroupId == DbGroup.Id && x.Language == Language.Name);
+
                 if (curRanking == null)
                 {
-                    curRanking = new GroupRanking { GroupId = DbGroup.Id, Language = Locale.Language, LastRefresh = refreshdate };
+                    curRanking = new GroupRanking { GroupId = DbGroup.Id, Language = Language.Name, LastRefresh = dbRefreshDate.Date };
                     db.GroupRanking.Add(curRanking);
                     db.SaveChanges();
                 }
 
-                var allVarRanking = db.GroupRanking.FirstOrDefault(x => x.GroupId == DbGroup.Id && x.Language == Locale.Base + "BaseAllVariants");
-                if (allVarRanking == null && !string.IsNullOrEmpty(Locale.Base)) // Locale.Base shouldn't be empty but better be careful...
+                var allVarRanking = db.GroupRanking.FirstOrDefault(x => x.GroupId == DbGroup.Id && x.Language == Language.Base + "BaseAllVariants");
+
+                if (allVarRanking == null && !string.IsNullOrEmpty(Language.Base)) // Locale.Base shouldn't be empty but better be careful...
                 {
-                    allVarRanking = new GroupRanking { GroupId = DbGroup.Id, Language = Locale.Base + "BaseAllVariants", LastRefresh = refreshdate };
+                    allVarRanking = new GroupRanking { GroupId = DbGroup.Id, Language = Language.Base + "BaseAllVariants", LastRefresh = dbRefreshDate.Date };
                     db.GroupRanking.Add(allVarRanking);
                     db.SaveChanges();
                 }
 
-                var rankings = db.GroupRanking.Where(x => x.GroupId == DbGroup.Id && x.LastRefresh < refreshdate && x.GamesPlayed != 0); //games played should always be != 0, but you never know..
+                var rankings = db.GroupRanking.Where(x => x.GroupId == DbGroup.Id && x.LastRefresh < dbRefreshDate.Date && x.GamesPlayed != 0); //games played should always be != 0, but you never know..
 
                 foreach (var grpranking in rankings)
                 {
-                    var daysspan = (refreshdate - grpranking.LastRefresh).Days; //well really this should be 7
+                    var daysspan = (dbRefreshDate.Date - grpranking.LastRefresh).Days; //well really this should be 7
                     daysspan = daysspan == 0 ? 1 : daysspan;
 
                     var avgPlayersPerGame = (decimal)grpranking.PlayersCount / grpranking.GamesPlayed;
@@ -6227,7 +5826,7 @@ namespace Werewolf_Node
                     grpranking.PlayersCount = 0;
                     grpranking.MinutesPlayed = 0;
                     grpranking.GamesPlayed = 0;
-                    grpranking.LastRefresh = refreshdate;
+                    grpranking.LastRefresh = dbRefreshDate.Date;
                 }
 
                 if (_timePlayed.HasValue)
@@ -6248,32 +5847,142 @@ namespace Werewolf_Node
             }
         }
 
-        /*
-        private void AddAchievement(IPlayer player, Achievements a)
+        private async Task UpdateAchievements()
         {
+            if (Players == null)
+                return;
+
             using (var db = new WWCoreContext())
             {
-                var p = GetDBPlayer(player, db);
-                if (p != null)
+                //check for convention
+                var convention = Players.Count(x => x.PlayerRole == IRole.Cultist && !x.IsDead) >= 10;
+                var beastResisted = new[] { IRole.WildChild, IRole.Cursed, IRole.Traitor }.Count(r => Players.Any(x => x.Won && x.PlayerRole == r)) == 3;
+
+                foreach (var player in Players.Where(x => !x.Fled)) //flee / afk? no achievements for you.
                 {
-                    if (p.Achievements == null)
-                        p.Achievements = 0;
-                    var ach = (Achievements)p.Achievements;
-                    if (ach.HasFlag(a)) return; //no point making another db call if they already have it
-                    ach = ach | a;
-                    p.Achievements = (long)ach;
-                    db.SaveChanges();
+                    var p = GetDBPlayer(player, db);
 
-                    // switching to new achv system, do not notify now
-                    // Send($"Achievement Unlocked!\n{a.GetName().ToBold()}\n{a.GetDescription()}", player.Id);
+                    if (p != null)
+                    {
+                        //
+                        //
+                        // new achievements system
+                        //
+                        //
 
-                    // add to new achv system
-                    AddAchievement(player, (AchievementsReworked)Enum.Parse(typeof(AchievementsReworked), a.ToString()));
+                        // saving new achvs
+                        BitArray newAch2 = new BitArray(200);
+
+                        // existing achvs
+                        var ach2 = p.NewAchievements == null ? new BitArray(200) : new BitArray(p.NewAchievements);
+
+                        //calculate achievements
+                        //automatically get welcome to hell
+                        if (!ach2.HasFlag(AchievementsReworked.WelcomeToHell))
+                            newAch2.Set(AchievementsReworked.WelcomeToHell);
+                        if (!ach2.HasFlag(AchievementsReworked.WelcomeToAsylum) && GameMode == GameMode.Chaos)
+                            newAch2.Set(AchievementsReworked.WelcomeToAsylum);
+                        if (!ach2.HasFlag(AchievementsReworked.AlzheimerPatient) && this.Language.Name.Contains("Amnesia"))
+                            newAch2.Set(AchievementsReworked.AlzheimerPatient);
+                        //if (!ach2.HasFlag(AchievementsReworked.OHAIDER) && Players.Any(x => x.TeleUser.Id == Program.Para))
+                        //    newAch2.Set(AchievementsReworked.OHAIDER);
+                        if (!ach2.HasFlag(AchievementsReworked.SpyVsSpy) & !DbGroup.HasFlag(GroupConfig.ShowRolesDeath))
+                            newAch2.Set(AchievementsReworked.SpyVsSpy);
+                        if (!ach2.HasFlag(AchievementsReworked.NoIdeaWhat) & !DbGroup.HasFlag(GroupConfig.ShowRolesDeath) && this.Language.Name.Contains("Amnesia"))
+                            newAch2.Set(AchievementsReworked.NoIdeaWhat);
+                        if (!ach2.HasFlag(AchievementsReworked.Enochlophobia) && Players.Count == 35)
+                            newAch2.Set(AchievementsReworked.Enochlophobia);
+                        if (!ach2.HasFlag(AchievementsReworked.Introvert) && Players.Count == 5)
+                            newAch2.Set(AchievementsReworked.Introvert);
+                        if (!ach2.HasFlag(AchievementsReworked.Naughty) && this.Language.Name.Contains("NSFW"))
+                            newAch2.Set(AchievementsReworked.Naughty);
+                        if (!ach2.HasFlag(AchievementsReworked.Dedicated) && p.GamePlayers.Count >= 100)
+                            newAch2.Set(AchievementsReworked.Dedicated);
+                        if (!ach2.HasFlag(AchievementsReworked.Obsessed) && p.GamePlayers.Count >= 1000)
+                            newAch2.Set(AchievementsReworked.Obsessed);
+                        if (!ach2.HasFlag(AchievementsReworked.Veteran) && p.GamePlayers.Count >= 500)
+                            newAch2.Set(AchievementsReworked.Veteran);
+                        if (!ach2.HasFlag(AchievementsReworked.Masochist) && player.Won && player.PlayerRole == IRole.Tanner)
+                            newAch2.Set(AchievementsReworked.Masochist);
+                        if (!ach2.HasFlag(AchievementsReworked.Wobble) && !player.IsDead && player.PlayerRole == IRole.Drunk && Players.Count >= 10)
+                            newAch2.Set(AchievementsReworked.Wobble);
+                        if (!ach2.HasFlag(AchievementsReworked.Survivalist) && p.GamePlayers.Count(x => x.Survived) >= 100)
+                            newAch2.Set(AchievementsReworked.Survivalist);
+                        if (!ach2.HasFlag(AchievementsReworked.MasonBrother) && player.PlayerRole == IRole.Mason && !player.IsDead && Players.Count(x => x.PlayerRole == IRole.Mason && !x.IsDead) >= 2)
+                            newAch2.Set(AchievementsReworked.MasonBrother);
+                        if (!ach2.HasFlag(AchievementsReworked.ChangingSides) && player.ChangedRolesCount > 0 && player.Won)
+                            newAch2.Set(AchievementsReworked.ChangingSides);
+                        if (!ach2.HasFlag(AchievementsReworked.LoneWolf) && GameMode == GameMode.Chaos && Players.Count >= 10 && RoleHelper.WolfRoles.Contains(player.PlayerRole) && Players.GetPlayersForRoles(RoleHelper.WolfRoles, false).Count() == 1 && player.Won)
+                            newAch2.Set(AchievementsReworked.LoneWolf);
+                        if (!ach2.HasFlag(AchievementsReworked.Inconspicuous) && !player.HasBeenVoted & !player.IsDead)
+                            newAch2.Set(AchievementsReworked.Inconspicuous);
+                        if (!ach2.HasFlag(AchievementsReworked.Promiscuous) && !player.HasStayedHome & !player.HasRepeatedVisit && player.PlayersVisited.Count >= 5)
+                            newAch2.Set(AchievementsReworked.Promiscuous);
+                        if (!ach2.HasFlag(AchievementsReworked.DoubleShifter) && player.ChangedRolesCount - (player.ConvertedToCult ? 1 : 0) >= 2)
+                            newAch2.Set(AchievementsReworked.DoubleShifter);
+                        if (!ach2.HasFlag(AchievementsReworked.BrokenClock) && player.FoolCorrectSeeCount >= 2)
+                            newAch2.Set(AchievementsReworked.BrokenClock);
+                        if (!ach2.HasFlag(AchievementsReworked.SmartGunner) && player.PlayerRole == IRole.Gunner & player.BulletHitBaddies >= 2)
+                            newAch2.Set(AchievementsReworked.SmartGunner);
+                        if (!ach2.HasFlag(AchievementsReworked.CultCon) && player.PlayerRole == IRole.Cultist && !player.IsDead && convention)
+                            newAch2.Set(AchievementsReworked.CultCon);
+                        if (!ach2.HasFlag(AchievementsReworked.SerialSamaritan) && player.PlayerRole == IRole.SerialKiller && player.SerialKilledWolvesCount >= 3)
+                            newAch2.Set(AchievementsReworked.SerialSamaritan);
+                        if (!ach2.HasFlag(AchievementsReworked.CultistTracker) && player.PlayerRole == IRole.CultistHunter && player.CHHuntedCultCount >= 3)
+                            newAch2.Set(AchievementsReworked.CultistTracker);
+                        if (!ach2.HasFlag(AchievementsReworked.ImNotDrunk) && player.PlayerRole == IRole.ClumsyGuy && player.ClumsyCorrectLynchCount >= 3)
+                            newAch2.Set(AchievementsReworked.ImNotDrunk);
+                        if (!ach2.HasFlag(AchievementsReworked.WuffieCult) && player.PlayerRole == IRole.AlphaWolf && player.AlphaConvertCount >= 3)
+                            newAch2.Set(AchievementsReworked.WuffieCult);
+                        if (!ach2.HasFlag(AchievementsReworked.DidYouGuardYourself) && player.PlayerRole == IRole.GuardianAngel && player.GAGuardWolfCount >= 3)
+                            newAch2.Set(AchievementsReworked.DidYouGuardYourself);
+                        if (!ach2.HasFlag(AchievementsReworked.ThreeLittleWolves) && player.PlayerRole == IRole.Sorcerer && !player.IsDead && Players.GetPlayersForRoles(RoleHelper.WolfRoles, true).Count() >= 3)
+                            newAch2.Set(AchievementsReworked.ThreeLittleWolves);
+                        if (!ach2.HasFlag(AchievementsReworked.President) && player.PlayerRole == IRole.Mayor && player.MayorLynchAfterRevealCount >= 3)
+                            newAch2.Set(AchievementsReworked.President);
+                        if (!ach2.HasFlag(AchievementsReworked.ItWasABusyNight) && player.BusyNight)
+                            newAch2.Set(AchievementsReworked.ItWasABusyNight);
+                        if (!ach2.HasFlag(AchievementsReworked.StrongestAlpha) && player.StrongestAlpha)
+                            newAch2.Set(AchievementsReworked.StrongestAlpha);
+                        if (!ach2.HasFlag(AchievementsReworked.AmIYourSeer) && player.FoolCorrectlySeenBH)
+                            newAch2.Set(AchievementsReworked.AmIYourSeer);
+                        if (!ach2.HasFlag(AchievementsReworked.Trustworthy) && player.Trustworthy && !player.IsDead && player.Won)
+                            newAch2.Set(AchievementsReworked.Trustworthy);
+                        if (!ach2.HasFlag(AchievementsReworked.CultLeader) && player.CultLeader && !player.IsDead && player.Won)
+                            newAch2.Set(AchievementsReworked.CultLeader);
+                        if (!ach2.HasFlag(AchievementsReworked.DeathVillage) && Players.Count(x => x.Won) == 0)
+                            newAch2.Set(AchievementsReworked.DeathVillage);
+                        if (!ach2.HasFlag(AchievementsReworked.PsychopathKiller) && Players.Count >= 35 && player.PlayerRole == IRole.SerialKiller && player.Won)
+                            newAch2.Set(AchievementsReworked.PsychopathKiller);
+                        if (!ach2.HasFlag(AchievementsReworked.ColdAsIce) && player.FrozeHarlot)
+                            newAch2.Set(AchievementsReworked.ColdAsIce);
+                        if (!ach2.HasFlag(AchievementsReworked.ResistTheBeast) && beastResisted && player.Won && new[] { IRole.WildChild, IRole.Cursed, IRole.Traitor }.Contains(player.PlayerRole))
+                            newAch2.Set(AchievementsReworked.ResistTheBeast);
+                        if (!ach2.HasFlag(AchievementsReworked.AmIHallucinating) && player.HasSeenImpossible)
+                            newAch2.Set(AchievementsReworked.AmIHallucinating);
+                        if (!ach2.HasFlag(AchievementsReworked.InTheMiddleOfTheTrouble) && player.InMiddleOfTrouble)
+                            newAch2.Set(AchievementsReworked.InTheMiddleOfTheTrouble);
+                        if (!ach2.HasFlag(AchievementsReworked.AlcoholicsAnonymous) && player.PlayerRole == IRole.Drunk && Players.Count(x => x.PlayerRole == IRole.Drunk) >= 3)
+                            newAch2.Set(AchievementsReworked.AlcoholicsAnonymous);
+
+                        //now save
+                        p.NewAchievements = ach2.Or(newAch2).ToByteArray();
+                        db.SaveChanges();
+
+                        //notify
+                        var newFlags2 = newAch2.GetUniqueFlags().ToList();
+                        if (newAch2.Cast<bool>().All(x => x == false)) continue;
+                        var msg2 = "New Unlocks!".ToBold(TextMode.Markdown) + Environment.NewLine;
+                        msg2 = newFlags2.Aggregate(msg2, (current, a) => current + $"{a.GetName().ToBold(TextMode.Markdown)}\n{a.GetDescription()}\n\n");
+
+                        await player.Platform.SendMessageToUser(player.User, new GameMessage(msg2));
+                        //Send(msg2, p.TelegramId);
+                    }
                 }
             }
-        }*/
+        }
 
-        private void AddAchievement(IPlayer player, AchievementsReworked a)
+        internal async Task AddAchievement(IPlayer player, AchievementsReworked a)
         {
             using (var db = new WWCoreContext())
             {
@@ -6286,32 +5995,11 @@ namespace Werewolf_Node
                     p.NewAchievements = ach.ToByteArray();
                     db.SaveChanges();
 
-                    Send($"Achievement Unlocked!\n{a.GetName().ToBold()}\n{a.GetDescription()}", player.Id);
+                    // Send($"Achievement Unlocked!\n{a.GetName().ToBold()}\n{a.GetDescription()}", player.Id);
+                    await player.Platform.SendMessageToUser(player.User, new GameMessage($"Achievement Unlocked!\n{a.GetName().ToBold(TextMode.Markdown)}\n{a.GetDescription()}"));
                 }
             }
         }
-
-        /*
-        private void SwitchAchievementsSystem(IPlayer player)
-        {
-            using (var db = new WWCoreContext())
-            {
-                var p = GetDBPlayer(player, db);
-                var ach2 = p.NewAchievements == null ? new BitArray(200) : new BitArray(p.NewAchievements);
-
-                // copy existing achievements to new achievements field
-                var oldAchList = ((Achievements)(p.Achievements ?? 0)).GetUniqueFlags();
-                foreach (var achv in oldAchList)
-                {
-                    var newAchv = (AchievementsReworked)Enum.Parse(typeof(AchievementsReworked), achv.ToString());
-                    ach2.Set(newAchv);
-                }
-                p.NewAchievements = ach2.ToByteArray();
-                player.NewAchievements = ach2;
-                db.SaveChanges();
-            }
-        }*/
-
         #endregion
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Database;
+using Shared.Enumerations;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,32 +16,7 @@ namespace Werewolf_Control.Helpers
 {
     public static class Extensions
     {
-        public static string ToBold(this string str)
-        {
-            return $"<b>{str.FormatHTML()}</b>";
-        }
 
-        public static string ToItalic(this string str)
-        {
-            return $"<i>{str.FormatHTML()}</i>";
-        }
-
-        public static string FormatHTML(this string str)
-        {
-            return str?.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;");
-        }
-        public static void Shuffle<T>(this IList<T> list)
-        {
-            int n = list.Count;
-            while (n > 1)
-            {
-                int k = RandomNumberGenerator.GetInt32(n);
-                n--;
-                T value = list[k];
-                list[k] = list[n];
-                list[n] = value;
-            }
-        }
 
         //public static int GetStrength(this IRole role, List<IRole> allRoles)
         //{
@@ -125,7 +101,7 @@ namespace Werewolf_Control.Helpers
             if (String.IsNullOrEmpty(input)) return new[] { "", "" };
             // ReSharper disable StringIndexOfIsCultureSpecific.1  -- It's a space, I don't care about culture.
             var result = input.Contains(" ") ? new[] { input.Substring(1, input.IndexOf(" ")).Trim(), input.Substring(input.IndexOf(" ") + 1) } : new[] { input.Substring(1).Trim(), null };
-            result[0] = result[0].Replace("@" + Bot.Me.Username, "");
+            result[0] = result[0].Replace("@" + StaticBot.Me.Username, "");
             return result;
         }
 
@@ -139,7 +115,7 @@ namespace Werewolf_Control.Helpers
             {
                 var m = message.ReplyToMessage;
                 var userid = m.ForwardFrom?.Id ?? m.From.Id;
-                return db.Players.FirstOrDefault(x => x.TelegramId == userid) ?? sourceUser;
+                return db.Players.FirstOrDefault(x => x.PlatformId == userid) ?? sourceUser;
             }
 
             var args = message.GetParameters()[1];
@@ -172,18 +148,18 @@ namespace Werewolf_Control.Helpers
                 result = db.Players.FirstOrDefault(
                     x => username.Equals(x.UserName, StringComparison.InvariantCultureIgnoreCase));
             else if (id != 0)
-                result = db.Players.FirstOrDefault(x => x.TelegramId == id);
+                result = db.Players.FirstOrDefault(x => x.PlatformId == id);
             else
                 result = db.Players.FirstOrDefault(
                         x =>
-                            String.Equals(x.TelegramId.ToString(), args, StringComparison.InvariantCultureIgnoreCase) ||
+                            String.Equals(x.PlatformId.ToString(), args, StringComparison.InvariantCultureIgnoreCase) ||
                             String.Equals(x.UserName?? "", args.Replace("@", ""), StringComparison.InvariantCultureIgnoreCase));
             return result ?? sourceUser;
         }
 
         public static Player GetBasePlayer(this Message m, WWCoreContext db)
         {
-            return db.Players.FirstOrDefault(x => x.TelegramId == m.From.Id);
+            return db.Players.FirstOrDefault(x => x.PlatformId == m.From.Id);
         }
 
         public static InlineKeyboardMarkup CreateMarkupFromMenu(this Menu menu)

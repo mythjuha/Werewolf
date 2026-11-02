@@ -72,7 +72,6 @@ public partial class WWCoreContext : DbContext
 
     public virtual DbSet<GroupAdmin> GroupAdmins { get; set; }
 
-    public virtual DbSet<GroupRanking> GroupRankings { get; set; }
     public virtual DbSet<GroupRanking> GroupRanking { get; set; }
 
     public virtual DbSet<GroupStat> GroupStats { get; set; }
@@ -82,7 +81,6 @@ public partial class WWCoreContext : DbContext
     public virtual DbSet<LangPackGif> LangPackGifs { get; set; }
 
     public virtual DbSet<Language> Languages { get; set; }
-    public virtual DbSet<Language> Language { get; set; }
 
     public virtual DbSet<NotifyGame> NotifyGames { get; set; }
 
@@ -91,7 +89,6 @@ public partial class WWCoreContext : DbContext
     public virtual DbSet<PlayerStat> PlayerStats { get; set; }
 
     public virtual DbSet<RefreshDate> RefreshDates { get; set; }
-    public virtual DbSet<RefreshDate> RefreshDate { get; set; }
 
     public virtual DbSet<__MigrationHistory> __MigrationHistories { get; set; }
 

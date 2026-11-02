@@ -1,0 +1,29 @@
+﻿using System;
+
+namespace Shared.Commands.Actions.GameActions
+{
+    public class PacifistPeaceActionRequest : CommandActionRequest
+    {
+        public const String ActionId = "Pacifist";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public PacifistPeaceActionRequest()
+        {
+        }
+
+        public PacifistPeaceActionRequest(String commandText) : base(commandText)
+        {
+        }
+    }
+
+    public class PacifistPeaceActionResponseCallback : NodeActionCallback<PacifistPeaceActionRequest>
+    {
+
+    }
+
+    public class PacifistPeaceActionResponse : ActionResponse<PacifistPeaceActionRequest, PacifistPeaceActionResponseCallback>
+    {
+
+    }
+}

@@ -2,9 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Telegram.Bot.Types;
-using Shared;
 using Shared.Interfaces;
+using Shared.Enumerations;
+using Werewolf_Node.Enumerations;
+using Werewolf_Node.Models.Roles;
+using Werewolf_Node.Helpers;
 
 namespace Werewolf_Node.Models
 {
@@ -13,177 +15,189 @@ namespace Werewolf_Node.Models
         /// <summary>
         /// Reference to the user
         /// </summary>
-        public IUser User { get; set; }
+        public IUser User { get; init; }
+
+        public String PlatformName => this.User.PlatformName;
+        public Int64 PlatformId => this.User.PlatformId;
+        public String Name => this.User.Name;
+        public IGamePlatform Platform => this.User.Platform;
 
         /// <summary>
         /// The players role
         /// </summary>
-        [JsonConverter(typeof(JsonStringEnumConverter))]
-        public IRole PlayerRole { get; set; } = IRole.Villager;
+        public IRole PlayerRole
+        {
+            get
+            {
+                return this.Role.RoleValue; // _playerRole;
+            }
+            set
+            {
+                //_playerRole = value;
+                this.Role = PlayerRoleFactory.Create(value);
+            }
+        }
+
+        internal PlayerRole Role { get; set; }
+
+        public Team Team => this.Role.Team;
+
+        //[JsonConverter(typeof(JsonStringEnumConverter))]
+        //public Team Team { get; set; } = Team.Village;
+
 
         /// <summary>
         /// Whether or not the player has used their ability this round
         /// </summary>
-        public bool HasUsedAbility { get; set; } = false;
+        public Boolean HasUsedAbility { get; set; } = false;
+
+        /// <summary>
+        /// Tracks wether or not the user's action (day/night) was executed. Needed especially for group actions such as wolves or cultists to prevent double execution.
+        /// </summary>
+        public Boolean ActionCompleted { get; internal set; }
 
         /// <summary>
         /// Choice of the player they want to use their ability on
         /// </summary>
-        public long Choice { get; set; } = 0;
+        public Int64 Choice { get; set; } = 0;
 
-        public long Choice2 { get; set; } = 0;
+        /// <summary>
+        /// Secondary choice of the player they want to use their ability on. Used by Cupid amongst others.
+        /// </summary>
+        public Int64 Choice2 { get; set; } = 0;
 
         /// <summary>
         /// Whooops! you died...
         /// </summary>
-        public bool IsDead { get; set; } = false;
+        public Boolean IsDead { get; set; } = false;
 
         /// <summary>
         /// If this reaches 2, they are automatically executed
         /// </summary>
-        public int NonVote { get; set; } = 0;
+        public Int32 NonVote { get; set; } = 0;
 
         /// <summary>
         /// Indicates this person died overnight
         /// </summary>
-        public bool DiedLastNight { get; set; }
+        public Boolean DiedLastNight { get; set; }
 
         /// <summary>
         /// Number of people whom this player killed last night
         /// </summary>
-        public int KilledLastNight { get; set; } = 0;
+        public Int32 KilledLastNight { get; set; } = 0;
 
         /// <summary>
         /// How many votes against them they have (lynching)
         /// </summary>
-        public int Votes { get; set; } = 0;
+        public Int32 Votes { get; set; } = 0;
 
         /// <summary>
         /// Who lynched who? (For secret lynching)
         /// </summary>
-        public Dictionary<IPlayer, int> VotedBy = new Dictionary<IPlayer, int>();
+        public Dictionary<IPlayer, Int32> VotedBy = new Dictionary<IPlayer, Int32>();
 
         /// <summary>
         /// For the gunner only
         /// </summary>
-        public int Bullet { get; set; } = 2;
+        public Int32 Bullet { get; set; } = 2;
 
         /// <summary>
         /// Werewolf gets drunk after killing the drunk, so sits out one turn
         /// </summary>
-        public bool Drunk { get; set; } = false;
+        public Boolean Drunk { get; set; } = false;
 
         /// <summary>
         /// Indicates whether user has PM'd the bot.  this is required by telegram.
         /// </summary>
-        public bool HasPM { get; set; } = false;
+        public Boolean HasPM { get; set; } = false;
 
-        public bool Fled { get; set; } = false;
-        [JsonConverter(typeof(JsonStringEnumConverter))]
-        public ITeam Team { get; set; } = ITeam.Village;
-        //public bool HasNightAction { get; set; } = false;
-        //public bool HasDayAction { get; set; } = false;
-        public int DayCult { get; set; } = 0;
-        public long RoleModel { get; set; } = 0;
+        public Boolean Fled { get; set; } = false;
+
+
+        public Int32 DayCult { get; set; } = 0;
+        public Int64 RoleModel { get; set; } = 0;
+
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public IRole KilledByRole { get; set; }
-        public bool DiedByVisitingKiller { get; set; } = false;
-        public bool DiedByVisitingVictim { get; set; } = false;
-        public bool DiedByFleeOrIdle { get; set; } = false;
-        public bool WasSavedLastNight { get; set; } = false;
-        public bool ChemistFailed { get; set; } = false;
-        public bool Frozen { get; set; } = false;
-        public int DugGravesLastNight { get; set; } = 0;
-        public int StumbledGrave { get; set; } = 0;
-        public int MessageId { get; set; }
-        public string Name { get; set; }
-        public bool InLove { get; set; } = false;
-        public long LoverId { get; set; } = 0;
-        public bool Doused { get; set; } = false;
-        public bool Burning { get; set; } = false;
-        public int DBPlayerId { get; set; } = 0;
-        public int DBGamePlayerId { get; set; } = 0;
+
+        public Boolean DiedByVisitingKiller { get; set; } = false;
+        public Boolean DiedByVisitingVictim { get; set; } = false;
+        public Boolean DiedByFleeOrIdle { get; set; } = false;
+        public Boolean WasSavedLastNight { get; set; } = false;
+        public Boolean ChemistFailed { get; set; } = false;
+        public Boolean Frozen { get; set; } = false;
+        public Int32 DugGravesLastNight { get; set; } = 0;
+        public Int32 StumbledGrave { get; set; } = 0;
+
+        public Boolean InLove { get; set; } = false;
+        public Int64 LoverId { get; set; } = 0;
+        public Boolean Doused { get; set; } = false;
+        public Boolean Burning { get; set; } = false;
+        public Int32 DBPlayerId { get; set; } = 0;
+        public Int32 DBGamePlayerId { get; set; } = 0;
         public DateTime TimeDied { get; set; } = DateTime.MaxValue;
+
         /// <summary>
         /// Currently only used for augur
         /// </summary>
         public List<IRole> SawRoles { get; set; } = new List<IRole>();
-        public bool IsActionTracked { get; set; } = false;
-        public int BarVisits { get; set; } = 0;
+        public Boolean IsActionTracked { get; set; } = false;
+        public Int32 BarVisits { get; set; } = 0;
 
-        public string Language { get; set; } = "English";
-        public bool Won { get; set; } = false;
+        public String Language { get; set; } = "English";
+        public Boolean Won { get; set; } = false;
 
-        public long Id;
-        [JsonConverter(typeof(JsonStringEnumConverter))]
         public QuestionAsked CurrentQuestion { get; set; }
-
 
         #region Achievement Related Stuff
         public BitArray NewAchievements { get; set; }
 
-        public bool HasBeenVoted { get; set; } = false;
-        public bool HasStayedHome { get; set; } = false;
-        public bool HasRepeatedVisit { get; set; } = false;
-        public HashSet<long> PlayersVisited { get; set; } = new HashSet<long>();
-        public int ChangedRolesCount { get; set; } = 0;
-        public int FirstToLynchCount { get; set; } = 0;
-        public int BulletHitBaddies { get; set; } = 0;
-        public int FoundBadRolesRowCount { get; set; } = 0;
-        public int FoolCorrectSeeCount { get; set; } = 0;
-        public int SerialKilledWolvesCount { get; set; } = 0;
-        public bool PackHunter { get; set; } = false;
-        public bool LastShotWasSKWolf { get; set; } = false;
-        public bool DoubleKillEnding { get; set; } = false;
-        public bool Bitten { get; set; }
-        public List<long> CorrectSnooped { get; set; } = new List<long>();
-        public bool SpeedDating { get; set; } = false;
-        public int FirstStone { get; set; } = 0;
-        public int CHHuntedCultCount { get; set; } = 0;
-        public int ClumsyCorrectLynchCount { get; set; } = 0;
-        public int AlphaConvertCount { get; set; } = 0;
-        public int GAGuardWolfCount { get; set; } = 0;
-        public int MayorLynchAfterRevealCount { get; set; } = 0;
-        public int VisitingSameNightCount { get; set; } = 0;
-        public int BeingVisitedSameNightCount { get; set; } = 0;
-        public int ChemistVisitSurviveCount { get; set; } = 0;
-        public bool BusyNight { get; set; } = false;
-        public bool StrongestAlpha { get; set; } = false;
-        public bool FoolCorrectlySeenBH { get; set; } = false;
-        public bool Trustworthy { get; set; } = false;
-        public bool CultLeader { get; set; } = false;
-        public bool ConvertedToCult { get; set; } = false;
-        public bool FrozeHarlot { get; set; } = false;
-        public int HasCleanedDoused { get; set; } = 0;
-        public int HasShotHunterAttacker { get; set; } = 0;
-        public bool HasShotHunterAttackerThisNight { get; set; } = false;
-        public bool HasSeenImpossible { get; set; } = false;
-        public bool InMiddleOfTrouble { get; set; } = false;
-        public bool JustPromotedFromTraitor { get; set; } = false;
-        public int ConsecutiveNoBarVisitors { get; set; } = 0;
-        public HashSet<long> FoodWastedOnPlayers { get; set; } = new HashSet<long>();
+        public Boolean HasBeenVoted { get; set; } = false;
+        public Boolean HasStayedHome { get; set; } = false;
+        public Boolean HasRepeatedVisit { get; set; } = false;
+        public HashSet<Int64> PlayersVisited { get; set; } = new HashSet<Int64>();
+        public Int32 ChangedRolesCount { get; set; } = 0;
+        public Int32 FirstToLynchCount { get; set; } = 0;
+        public Int32 BulletHitBaddies { get; set; } = 0;
+        public Int32 FoundBadRolesRowCount { get; set; } = 0;
+        public Int32 FoolCorrectSeeCount { get; set; } = 0;
+        public Int32 SerialKilledWolvesCount { get; set; } = 0;
+        public Boolean PackHunter { get; set; } = false;
+        public Boolean LastShotWasSKWolf { get; set; } = false;
+        public Boolean DoubleKillEnding { get; set; } = false;
+        public Boolean Bitten { get; set; }
+        public List<Int64> CorrectSnooped { get; set; } = new List<Int64>();
+        public Boolean SpeedDating { get; set; } = false;
+        public Int32 FirstStone { get; set; } = 0;
+        public Int32 CHHuntedCultCount { get; set; } = 0;
+        public Int32 ClumsyCorrectLynchCount { get; set; } = 0;
+        public Int32 AlphaConvertCount { get; set; } = 0;
+        public Int32 GAGuardWolfCount { get; set; } = 0;
+        public Int32 MayorLynchAfterRevealCount { get; set; } = 0;
+        public Int32 VisitingSameNightCount { get; set; } = 0;
+        public Int32 BeingVisitedSameNightCount { get; set; } = 0;
+        public Int32 ChemistVisitSurviveCount { get; set; } = 0;
+        public Boolean BusyNight { get; set; } = false;
+        public Boolean StrongestAlpha { get; set; } = false;
+        public Boolean FoolCorrectlySeenBH { get; set; } = false;
+        public Boolean Trustworthy { get; set; } = false;
+        public Boolean CultLeader { get; set; } = false;
+        public Boolean ConvertedToCult { get; set; } = false;
+        public Boolean FrozeHarlot { get; set; } = false;
+        public Int32 HasCleanedDoused { get; set; } = 0;
+        public Int32 HasShotHunterAttacker { get; set; } = 0;
+        public Boolean HasShotHunterAttackerThisNight { get; set; } = false;
+        public Boolean HasSeenImpossible { get; set; } = false;
+        public Boolean InMiddleOfTrouble { get; set; } = false;
+        //public Boolean JustPromotedFromTraitor { get; set; } = false;
+        public Int32 ConsecutiveNoBarVisitors { get; set; } = 0;
+        public HashSet<Int64> FoodWastedOnPlayers { get; set; } = new HashSet<Int64>();
 
-        public int DonationLevel { get; set; } = 0;
-        public bool Founder { get; set; } = false;
+        public Int32 DonationLevel { get; set; } = 0;
+        public Boolean Founder { get; set; } = false;
         public CustomGifData GifPack { get; set; } = null;
-        public string LoverMsg { get; set; } = null;
-        public KillMthd? FinalShotDelay { get; set; } = null;
-
+        public String LoverMsg { get; set; } = null;
+        public KillMethod? FinalShotDelay { get; set; } = null;
         #endregion
-
-    }
-
-    public enum ITeam
-    {
-        Village, Cult, Wolf, Tanner,
-        Neutral, SerialKiller, Lovers, Arsonist,
-        SKHunter,
-        NoOne, Thief
-    }
-
-    public enum KillMthd
-    {
-        None, Lynch, Eat, Shoot, VisitWolf, VisitVictim, GuardWolf, Detected, Flee, Hunt, HunterShot, LoverDied, SerialKilled, HunterCult, GuardKiller, VisitKiller, Idle, Suicide, StealKiller, Chemistry, FallGrave,
-        Spotted, Burn, VisitBurning
     }
 }

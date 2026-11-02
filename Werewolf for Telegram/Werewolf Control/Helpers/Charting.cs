@@ -45,7 +45,7 @@ namespace Werewolf_Control.Helpers
                             start = DateTime.UtcNow.AddHours(-amount);
                             break;
                         default:
-                            Bot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: "Acceptable intervals are: hour(s), day(s), week(s)", messageThreadId: u.Message.MessageThreadId);
+                            StaticBot.Api.SendTextMessageAsync(chatId: u.Message.Chat.Id, text: "Acceptable intervals are: hour(s), day(s), week(s)", messageThreadId: u.Message.MessageThreadId);
                             break;
                     }
                 }
@@ -121,7 +121,7 @@ sum(count(x.Gameid)) over (partition by players) as Games
                     chart.AddScatter(players, wins, color, label: team, lineWidth: 2, markerSize: 5);
             }
             chart.Legend(location: Alignment.UpperRight);
-            var path = Path.Combine(Bot.RootDirectory, "myChart.png");
+            var path = Path.Combine(StaticBot.RootDirectory, "myChart.png");
             chart.SaveFig(path);
             SendImage(path, u.Message.Chat.Id);
             UpdateHandler.Send(result.Select(x => new { x.Players, x.Games}).Distinct().Aggregate("", (a, b) => $"{a}\n{b.Players}: {b.Games}"), u.Message.Chat.Id);

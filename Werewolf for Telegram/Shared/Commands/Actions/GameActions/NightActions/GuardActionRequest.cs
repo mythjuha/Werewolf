@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Shared.Commands.Actions.GameActions.NightActions
+{
+    public class GuardActionRequest : SelectionActionRequest
+    {
+        public const String ActionId = "Guard";
+        public override String Id => ActionId;
+        public override String Icon => "👋";
+
+        public GuardActionRequest()
+        {
+        }
+
+        public GuardActionRequest(IEnumerable<Option> options) : base(options)
+        {
+        }
+    }
+
+    public class GuardActionResponseCallback : NodeActionCallback<GuardActionRequest>
+    {
+    }
+
+    public class GuardActionResponse : ActionResponse<GuardActionRequest, GuardActionResponseCallback>
+    {
+    }
+}

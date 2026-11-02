@@ -1,5 +1,5 @@
 ﻿using System;
-using Shared;
+using Shared.Enumerations;
 
 namespace Werewolf_Control.Models
 {

@@ -43,7 +43,7 @@ namespace Werewolf_Control.Helpers
         {
             var msg = query.Message.Text + $"\n\nBeginning build...\n";
 
-            Bot.ReplyToCallback(query, msg);
+            StaticBot.ReplyToCallback(query, msg);
             //determine what we are building
             var updateType = query.Data.Split('|')[1];
             var beta = updateType.StartsWith("beta");
@@ -67,11 +67,11 @@ namespace Werewolf_Control.Helpers
             msg = definitions.Aggregate(msg, (current, a) => current + "\n" + a);
             Thread.Sleep(500);
 
-            Bot.Edit(query, msg);
+            StaticBot.Edit(query, msg);
             Thread.Sleep(500);
             //now let's actually kick off that build
             msg = definitions.Aggregate(msg, (current, def) => current + ("\n" + QueueBuild(def).Result));
-            Bot.Edit(query, msg);
+            StaticBot.Edit(query, msg);
         }
 
 
@@ -82,7 +82,7 @@ namespace Werewolf_Control.Helpers
             try
             {
 
-                Bot.ReplyToCallback(query, msg);
+                StaticBot.ReplyToCallback(query, msg);
                 //directories
                 var uDir = "c:\\build\\";
                 var controlDir = uDir + "Werewolf Control\\bin\\";
@@ -120,7 +120,7 @@ namespace Werewolf_Control.Helpers
                             System.IO.File.Copy(file, botBaseDir + b.BotDirSuffix + "\\Control\\Update\\" + fName, true);
                         }
                         msg += $"\nCopied {b.BuildName} Control files";
-                        Bot.ReplyToCallback(query, msg);
+                        StaticBot.ReplyToCallback(query, msg);
                     }
 
                     if (!updateType.Contains("control")) //if control only, don't update nodes
@@ -161,7 +161,7 @@ namespace Werewolf_Control.Helpers
                             if (copied)
                             {
                                 msg += $"\nCopied {b.BuildName} Node files to " + d.Substring(d.LastIndexOf("\\") + 1);
-                                Bot.ReplyToCallback(query, msg);
+                                StaticBot.ReplyToCallback(query, msg);
                                 break;
                             }
                         }
@@ -178,11 +178,11 @@ namespace Werewolf_Control.Helpers
 
                 //tell each bot to update
                 msg += "\n\nCompleted Call, bots should now auto load updated files";
-                Bot.ReplyToCallback(query, msg);
+                StaticBot.ReplyToCallback(query, msg);
             }
             catch (Exception e)
             {
-                Bot.ReplyToCallback(query, msg + "\n" + e.Message);
+                StaticBot.ReplyToCallback(query, msg + "\n" + e.Message);
             }
         }
 
@@ -192,7 +192,7 @@ namespace Werewolf_Control.Helpers
             try
             {
                 var url = "https://greywolfdev.visualstudio.com/DefaultCollection/";
-                var build = new BuildHttpClient(new Uri(url), new VssCredentials(new VssBasicCredential("", Program.Configuration["VSTSToken"])));
+                var build = new BuildHttpClient(new Uri(url), new VssCredentials(new VssBasicCredential("", Control.Configuration["VSTSToken"])));
 
                 // First we get project's GUID and buildDefinition's ID.
                 // Get the list of build definitions.
@@ -238,11 +238,11 @@ namespace Werewolf_Control.Helpers
             try
 #endif
             {
-                var baseDirectory = Path.Combine(Bot.RootDirectory, ".."); //go up one directory
-                var updateDirectory = Path.Combine(Bot.RootDirectory, "Update");
-                while (Bot.Nodes.Count == 0)
+                var baseDirectory = Path.Combine(StaticBot.RootDirectory, ".."); //go up one directory
+                var updateDirectory = Path.Combine(StaticBot.RootDirectory, "Update");
+                while (StaticBot.Nodes.Count == 0)
                     await Task.Delay(500);
-                var currentVersion = Bot.Nodes.Max(x => Version.Parse(x.Version));
+                var currentVersion = StaticBot.Nodes.Max(x => Version.Parse(x.Version));
                 var currentChoice = new NodeChoice();
                 while (true)
                 {
@@ -263,12 +263,14 @@ namespace Werewolf_Control.Helpers
 
                         currentVersion = currentChoice.Version;
                         //alert dev group
-                        Bot.Send($"New node with version {currentVersion} found.  Stopping old nodes.", -1001077134233);
+                        StaticBot.SendMessageToChannel($"New node with version {currentVersion} found.  Stopping old nodes.", -1001077134233);
                         //kill existing nodes
-                        foreach (var node in Bot.Nodes)
+                        foreach (var node in StaticBot.Nodes)
                             node.ShutDown();
+
                         await Task.Delay(500);
-                        foreach (var node in Bot.Nodes)
+
+                        foreach (var node in StaticBot.Nodes)
                             node.ShutDown();
                     }
 
@@ -281,9 +283,9 @@ namespace Werewolf_Control.Helpers
                         await Task.Delay(5000);
                         //await Bot.Send($"New control found.  Updating.", -1001077134233);
                         //fire off the updater
-                        Process.Start(Path.Combine(Bot.RootDirectory, "Resources\\update.exe"), "-1001077134233");
-                        Bot.Running = false;
-                        Program.Running = false;
+                        Process.Start(Path.Combine(StaticBot.RootDirectory, "Resources\\update.exe"), "-1001077134233");
+                        StaticBot.Running = false;
+                        Control.Running = false;
                         //Bot.Api.StopReceiving();
                         //Thread.Sleep(500);
 #pragma warning disable CS0219 // Variable is assigned but its value is never used

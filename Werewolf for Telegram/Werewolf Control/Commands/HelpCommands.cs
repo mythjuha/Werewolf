@@ -58,7 +58,7 @@ namespace Werewolf_Control
 
                 if (messageId != 0)
                 {
-                    var result = Bot.Api.EditMessageTextAsync(chatId: chatId, messageId: messageId,
+                    var result = StaticBot.Api.EditMessageTextAsync(chatId: chatId, messageId: messageId,
                             text: GetLocaleString("WhatLangGroup", GetLanguage(fromId)),
                             replyMarkup: menu).Result;
                 }
@@ -66,7 +66,7 @@ namespace Werewolf_Control
                 {
                     try
                     {
-                        var result = Bot.Api.SendTextMessageAsync(chatId: fromId,
+                        var result = StaticBot.Api.SendTextMessageAsync(chatId: fromId,
                             text: GetLocaleString("WhatLangGroup", GetLanguage(fromId)),
                             replyMarkup: menu).Result;
                         if (chatId != fromId)
@@ -104,7 +104,7 @@ namespace Werewolf_Control
             reply += "/aboutGA - " + GetLocaleString("GuardianAngel", lang) + "\n";
             try
             {
-                var result = Bot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: reply).Result;
+                var result = StaticBot.Api.SendTextMessageAsync(chatId: update.Message.From.Id, text: reply).Result;
                 if (update.Message.Chat.Type != ChatType.Private)
                     Send(GetLocaleString("SentPrivate", GetLanguage(update.Message.From.Id)), update.Message.Chat.Id);
             }

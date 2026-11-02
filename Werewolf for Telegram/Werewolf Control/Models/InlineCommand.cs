@@ -7,6 +7,7 @@ using Database;
 using Telegram.Bot.Types;
 using Werewolf_Control.Helpers;
 using System.Text.Json;
+using Shared.Extensions;
 
 namespace Werewolf_Control.Models
 {
@@ -41,7 +42,7 @@ namespace Werewolf_Control.Models
                 {
                     Content = "";
                     //find the player
-                    var p = db.Players.FirstOrDefault(x => x.TelegramId == u.Id);
+                    var p = db.Players.FirstOrDefault(x => x.PlatformId == u.Id);
                     if (p == null)
                     {
                         //remove the command
@@ -70,7 +71,7 @@ namespace Werewolf_Control.Models
 
                     var count = ach.GetUniqueFlags().Count();
 
-                    Content = $"<a href='tg://user?id={p.TelegramId}'>{p.Name.FormatHTML()} the {roleInfo.OrderByDescending(x => x.times).FirstOrDefault()?.role ?? "Noob"}</a>";
+                    Content = $"<a href='tg://user?id={p.PlatformId}'>{p.Name.FormatHTML()} the {roleInfo.OrderByDescending(x => x.times).FirstOrDefault()?.role ?? "Noob"}</a>";
                     Content += $"\n{count.Pad()}Achievements Unlocked!\n" +
                                $"{won.Pad()}Games won ({won*100/gamesPlayed}%)\n" +
                                $"{lost.Pad()}Games lost ({lost*100/gamesPlayed}%)\n" +
@@ -130,7 +131,7 @@ namespace Werewolf_Control.Models
                     Content = "";
                     //find the player
                     Player p;
-                    p = db.Players.FirstOrDefault(x => x.TelegramId == u.Id);
+                    p = db.Players.FirstOrDefault(x => x.PlatformId == u.Id);
                     if (p == null)
                     {
                         //remove the command
@@ -139,8 +140,8 @@ namespace Werewolf_Control.Models
                     }
                     Description = $"Gets the players who {p.Name} most killed";
 
-                    var killed = db.PlayerMostKilled(p.TelegramId).AsEnumerable().Take(5);
-                    Content += $"\nPlayers <a href='tg://user?id={p.TelegramId}'>{p.Name.FormatHTML()}</a> most killed:\n";
+                    var killed = db.PlayerMostKilled(p.PlatformId).AsEnumerable().Take(5);
+                    Content += $"\nPlayers <a href='tg://user?id={p.PlatformId}'>{p.Name.FormatHTML()}</a> most killed:\n";
                     foreach (var a in killed)
                     {
                         Content += $"{a.times?.Pad()} {a.Name.ToBold()}\n";
@@ -167,7 +168,7 @@ namespace Werewolf_Control.Models
                     Content = "";
                     //find the player
                     Player p;
-                    p = db.Players.FirstOrDefault(x => x.TelegramId == u.Id);
+                    p = db.Players.FirstOrDefault(x => x.PlatformId == u.Id);
                     if (p == null)
                     {
                         //remove the command
@@ -176,8 +177,8 @@ namespace Werewolf_Control.Models
                     }
                     Description = $"Get the players who killed {p.Name} the most";
 
-                    var killed = db.PlayerMostKilledBy(p.TelegramId).AsEnumerable().Take(5);
-                    Content += $"\nPlayers who killed <a href='tg://user?id={p.TelegramId}'>{p.Name.FormatHTML()}</a> most:\n";
+                    var killed = db.PlayerMostKilledBy(p.PlatformId).AsEnumerable().Take(5);
+                    Content += $"\nPlayers who killed <a href='tg://user?id={p.PlatformId}'>{p.Name.FormatHTML()}</a> most:\n";
                     foreach (var a in killed)
                     {
                         Content += $"{a.times?.Pad()} {a.Name.ToBold()}\n";
@@ -246,7 +247,7 @@ namespace Werewolf_Control.Models
                     //find the player
                     Player p;
                     
-                    p = db.Players.FirstOrDefault(x => x.TelegramId == u.Id);
+                    p = db.Players.FirstOrDefault(x => x.PlatformId == u.Id);
                     if (p == null)
                     {
                         //remove the command
@@ -258,7 +259,7 @@ namespace Werewolf_Control.Models
 
                     var deaths = (from gk in db.GameKills
                                   join pla in db.Players on gk.VictimId equals pla.Id
-                                  where pla.TelegramId == p.TelegramId
+                                  where pla.PlatformId == p.PlatformId
                                   where gk.KillMethodId != 0
                                   group gk by new { kid = gk.KillMethodId, gid = gk.GameId, day = gk.Day });
                     var temp = (from i in deaths
@@ -268,7 +269,7 @@ namespace Werewolf_Control.Models
                     // var deathInfo = deaths.OrderByDescending(x => x.Count()).Take(5);
                     var deathInfo = temp.OrderByDescending(x => x.Count()).Take(5);
 
-                    Content += $"\nTypes of deaths that <a href='tg://user?id={p.TelegramId}'>{p.Name.FormatHTML()}</a> most had:\n";
+                    Content += $"\nTypes of deaths that <a href='tg://user?id={p.PlatformId}'>{p.Name.FormatHTML()}</a> most had:\n";
                     foreach (var a in deathInfo)
                     {
                         var killMethod = Enum.GetName(typeof(KillMthd), a.Key);

@@ -2,22 +2,25 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
+using Shared.Interfaces;
 
 namespace Database;
 
 [Table("Player")]
-public partial class Player
+public partial class Player //: IUser
 {
     [Key]
-    public int Id { get; set; }
+    public Int32 Id { get; set; }
 
-    public long TelegramId { get; set; }
+    [StringLength(20)]
+    [Column("Platform")]
+    public String PlatformName { get; set; }
+    public Int64 PlatformId { get; set; }
 
     [Required]
-    public string Name { get; set; }
+    public String Name { get; set; }
 
-    public string UserName { get; set; }
+    public String UserName { get; set; }
 
     public bool? Banned { get; set; }
 

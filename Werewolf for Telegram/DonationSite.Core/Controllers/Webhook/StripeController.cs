@@ -48,7 +48,7 @@ public sealed class StripeController : ControllerBase
             }
 
             var amount = Convert.ToInt32(invoice.Total / 100);
-            var player = await _db.Players.FirstOrDefaultAsync(x => x.TelegramId == userId, cancellationToken);
+            var player = await _db.Players.FirstOrDefaultAsync(x => x.PlatformId == userId, cancellationToken);
             if (player is null)
             {
                 return BadRequest("Invalid User ID");

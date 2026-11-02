@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Database;
 using System.IO;
 using System.Xml.Linq;
+using Shared.Helpers;
 
 namespace Werewolf_Control.Helpers
 {
@@ -90,7 +91,8 @@ namespace Werewolf_Control.Helpers
             if (_lastGetBase < DateTime.UtcNow.AddMinutes(-20) || _langs == null) //only refresh the list cache once every 20 minutes
             {
                 var langs = new List<string>();
-                foreach (var lang in LanguageHelper.GetAllLanguages())
+
+                foreach (var lang in LanguageHelper.Languages.Values)
                 {
                     if (GetAll().Any(x => x.Language == lang.FileName && x.LastRefresh >= DateTime.Now.Date.AddDays(-21)))
                     {
@@ -110,7 +112,7 @@ namespace Werewolf_Control.Helpers
             if (!_lastGetVariant.ContainsKey(baseLang) || _lastGetVariant[baseLang] < DateTime.UtcNow.AddMinutes(-20)) //only refresh the list cache once every 20 minutes
             {
                 var langs = new List<string>();
-                foreach (var lang in LanguageHelper.GetAllLanguages().Where(x => x.Base == baseLang))
+                foreach (var lang in LanguageHelper.Languages.Values.Where(x => x.Base == baseLang))
                 {
                     if (GetAll().Any(x => x.Language == lang.FileName && x.LastRefresh >= DateTime.Now.Date.AddDays(-21)))
                     {
@@ -129,7 +131,7 @@ namespace Werewolf_Control.Helpers
         {
             string lang = variant == "all"
                 ? $"{baseLang}BaseAllVariants"
-                : LanguageHelper.GetAllLanguages().FirstOrDefault(x => x.Base == baseLang && x.Variant == variant).FileName;
+                : LanguageHelper.Languages.Values.FirstOrDefault(x => x.Base == baseLang && x.Variant == variant).FileName;
 
             foreach (var g in GetAll())
             {

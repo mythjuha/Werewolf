@@ -74,7 +74,7 @@ public sealed class XsollaController : ControllerBase
     private async Task<IActionResult> ValidateUserAsync(string? value, CancellationToken cancellationToken)
     {
         if (!long.TryParse(value, out var userId) || userId == 0 ||
-            !await _db.Players.AnyAsync(x => x.TelegramId == userId, cancellationToken))
+            !await _db.Players.AnyAsync(x => x.PlatformId == userId, cancellationToken))
         {
             return Error("INVALID_USER");
         }
@@ -89,7 +89,7 @@ public sealed class XsollaController : ControllerBase
             return Error("INVALID_USER");
         }
 
-        var player = await _db.Players.FirstOrDefaultAsync(x => x.TelegramId == userId, cancellationToken);
+        var player = await _db.Players.FirstOrDefaultAsync(x => x.PlatformId == userId, cancellationToken);
         if (player is null)
         {
             return Error("INVALID_USER");
