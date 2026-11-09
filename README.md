@@ -1,3 +1,7 @@
+# About this branch
+
+This branch is just an upgraded version of the project from .Net framework to .Net core 10 that compiles successfully. No code real code changes or even testing has taken place.
+
 # Werewolf for Telegram
 
 [![@werewolfbot MAU](https://tgbotmau.quoi.dev/api/bot/werewolfbot/mau/badge?style=flat "@werewolfbot MAU")](https://tgbotmau.quoi.dev/?bot=werewolfbot)
