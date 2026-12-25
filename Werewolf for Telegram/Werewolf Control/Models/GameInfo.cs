@@ -19,7 +19,7 @@ namespace Werewolf_Control.Models
         public static void LoadLanguage(this GameInfo gameInfo, string fileName)
         {
 
-            var json = JsonSerializer.Serialize(new LoadLanguageCommandCallback { Channel = new() { PlatformId = gameInfo.ChannelId, Name = gameInfo.ChannelName }, Language = fileName });
+            var json = JsonSerializer.Serialize(new LoadLanguageCommandMessage { Channel = new() { PlatformId = gameInfo.ChannelId, Name = gameInfo.ChannelName }, Language = fileName });
             var n = StaticBot.Nodes.FirstOrDefault(x => x.ClientId == gameInfo.NodeId);
             n?.Broadcast(json);
         }

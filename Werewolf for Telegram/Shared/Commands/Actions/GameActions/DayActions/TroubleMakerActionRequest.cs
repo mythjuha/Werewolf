@@ -17,12 +17,12 @@ namespace Shared.Commands.Actions.GameActions.DayActions
         }
     }
 
-    public class TroubleMakerActionResponseCallback : NodeActionCallback<TroubleMakerActionRequest>
+    public class TroubleMakerActionResponseMessage : ActionResponseMessage<TroubleMakerActionRequest, TroubleMakerActionResponse>
     {
 
     }
 
-    public class TroubleMakerActionResponse : ActionResponse<TroubleMakerActionRequest, TroubleMakerActionResponseCallback>
+    public class TroubleMakerActionResponse : ActionResponse<TroubleMakerActionRequest, TroubleMakerActionResponseMessage>
     {
 
     }

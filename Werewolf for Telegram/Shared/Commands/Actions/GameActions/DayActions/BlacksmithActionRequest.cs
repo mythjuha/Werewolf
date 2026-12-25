@@ -17,12 +17,12 @@ namespace Shared.Commands.Actions.GameActions.DayActions
         }
     }
 
-    public class BlackSmithActionResponseCallback : NodeActionCallback<BlacksmithActionRequest>
+    public class BlackSmithActionResponseMessage : ActionResponseMessage<BlacksmithActionRequest, BlackSmithActionResponse>
     {
 
     }
 
-    public class BlackSmithActionResponse : ActionResponse<BlacksmithActionRequest, BlackSmithActionResponseCallback>
+    public class BlackSmithActionResponse : ActionResponse<BlacksmithActionRequest, BlackSmithActionResponseMessage>
     {
 
     }

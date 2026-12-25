@@ -118,7 +118,7 @@ namespace Werewolf_Control
                     Source = command.Source
                 };
 
-                await this.ProcessActionResponse(buttonRequestCommand, buttonRequestCommand.GetCallback());
+                await this.ProcessActionResponse(buttonRequestCommand, buttonRequestCommand.GetMessage());
 
                 return;
             }
@@ -320,9 +320,9 @@ namespace Werewolf_Control
                     }
 
                     // Forward the message to the node
-                    await this.ProcessActionResponse(command, command.GetCallback());
+                    await this.ProcessActionResponse(command, command.GetMessage());
 
-                    //var json = JsonSerializer.Serialize(new JoinGameCommandCallback(gameId: game.Guid, source: command.Source).Configure(command.User, command.Channel));
+                    //var json = JsonSerializer.Serialize(new JoinGameCommandMessage(gameId: game.Guid, source: command.Source).Configure(command.User, command.Channel));
                     //node.Broadcast(json);
                 }
                 catch (AggregateException e)
@@ -369,7 +369,7 @@ namespace Werewolf_Control
 
         public Task ProcessCommand(ForceStartCommand command, IGamePlatform platform)
         {
-            return this.ProcessActionResponse(command, command.GetCallback());
+            return this.ProcessActionResponse(command, command.GetMessage());
         }
 
         public async Task ProcessCommand(ExtendCommand command, IGamePlatform platform)
@@ -397,7 +397,7 @@ namespace Werewolf_Control
                 command.Seconds = Math.Abs(command.Seconds.Value) > maxextend ? maxextend * Math.Sign(command.Seconds.Value) : command.Seconds.Value;
             }
 
-            var callback = command.GetCallback();
+            var callback = command.GetMessage();
             callback.IsAdmin = isadmin;
 
             await this.ProcessActionResponse(command, callback);
@@ -405,7 +405,7 @@ namespace Werewolf_Control
 
         public Task ProcessCommand(FleeCommand command, IGamePlatform platform)
         {
-            return this.ProcessActionResponse(command, command.GetCallback());
+            return this.ProcessActionResponse(command, command.GetMessage());
 
             //var id = update.Message.Chat.Id;
 
@@ -439,12 +439,12 @@ namespace Werewolf_Control
 
         public Task ProcessCommand(JoinButtonRequestCommand command, IGamePlatform platform)
         {
-            return this.ProcessActionResponse(command, command.GetCallback());
+            return this.ProcessActionResponse(command, command.GetMessage());
         }
 
         public Task ProcessCommand(PlayerListRequestCommand command, IGamePlatform platform)
         {
-            return this.ProcessActionResponse(command, command.GetCallback());
+            return this.ProcessActionResponse(command, command.GetMessage());
         }
     }
 }

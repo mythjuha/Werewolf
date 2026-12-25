@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.DayActions
         }
     }
 
-    public class PumpkinActionResponseCallback : NodeActionCallback<PumpkinActionRequest>
+    public class PumpkinActionResponseMessage : ActionResponseMessage<PumpkinActionRequest, PumpkinActionResponse>
     {
     }
 
-    public class PumpkinActionResponse : ActionResponse<PumpkinActionRequest, PumpkinActionResponseCallback>
+    public class PumpkinActionResponse : ActionResponse<PumpkinActionRequest, PumpkinActionResponseMessage>
     {
     }
 }

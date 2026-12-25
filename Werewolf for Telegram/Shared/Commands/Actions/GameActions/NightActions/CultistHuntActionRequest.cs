@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class CultistHuntActionResponseCallback : NodeActionCallback<CultistHuntActionRequest>
+    public class CultistHuntActionResponseMessage : ActionResponseMessage<CultistHuntActionRequest, CultistHuntActionResponse>
     {
     }
 
-    public class CultistHuntActionResponse : ActionResponse<CultistHuntActionRequest, CultistHuntActionResponseCallback>
+    public class CultistHuntActionResponse : ActionResponse<CultistHuntActionRequest, CultistHuntActionResponseMessage>
     {
     }
 }

@@ -17,12 +17,12 @@ namespace Shared.Commands.Actions.GameActions.DayActions
         }
     }
 
-    public class SandmanActionResponseCallback : NodeActionCallback<SandmanActionRequest>
+    public class SandmanActionResponseMessage : ActionResponseMessage<SandmanActionRequest, SandmanActionResponse>
     {
 
     }
 
-    public class SandmanActionResponse: ActionResponse<SandmanActionRequest, SandmanActionResponseCallback>
+    public class SandmanActionResponse: ActionResponse<SandmanActionRequest, SandmanActionResponseMessage>
     {
 
     }

@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class SnowWolfFreezeActionResponseCallback : NodeActionCallback<SnowWolfFreezeActionRequest>
+    public class SnowWolfFreezeActionResponseMessage : ActionResponseMessage<SnowWolfFreezeActionRequest, SnowWolfFreezeActionResponse>
     {
     }
 
-    public class SnowWolfFreezeActionResponse : ActionResponse<SnowWolfFreezeActionRequest, SnowWolfFreezeActionResponseCallback>
+    public class SnowWolfFreezeActionResponse : ActionResponse<SnowWolfFreezeActionRequest, SnowWolfFreezeActionResponseMessage>
     {
     }
 }

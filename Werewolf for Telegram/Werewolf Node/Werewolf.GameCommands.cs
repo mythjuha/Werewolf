@@ -16,7 +16,7 @@ namespace Werewolf_Node
 {
     internal partial class Werewolf
     {
-        public async Task ExtendTime(ExtendCommandCallback callback) // IUser user, bool admin, int seconds)
+        public async Task ExtendTime(ExtendCommandMessage callback) // IUser user, bool admin, int seconds)
         {
             if (this.State != GameState.Joining)
                 return;
@@ -45,7 +45,7 @@ namespace Werewolf_Node
             }
         }
 
-        public async Task OutputPlayers(PlayerListRequestCommandCallback callback)
+        public async Task OutputPlayers(PlayerListRequestCommandMessage callback)
         {
             var userPlatform = this.ServiceProvider.GetRequiredKeyedService<IGamePlatform>(callback.User.PlatformName);
             var source = userPlatform.CallbackSourceFactory.DeserializeSource(callback.Source);

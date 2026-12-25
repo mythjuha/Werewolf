@@ -23,7 +23,7 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="response"></param>
         /// <returns></returns>
-        public async Task ArsonistBurn(ArsonistActionResponseCallback response)
+        public async Task ArsonistBurn(ArsonistActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -110,12 +110,12 @@ namespace Werewolf_Node
             player.CurrentQuestion = null;
         }
 
-        public async Task Chemist(ChemistActionResponseCallback response)
+        public async Task Chemist(ChemistActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.Chemist);
         }
 
-        public async Task CultistConvert(CultistConvertActionResponseCallback response)
+        public async Task CultistConvert(CultistConvertActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -143,7 +143,7 @@ namespace Werewolf_Node
                     // Confirm the choice of the player. This property will be used on night end.
                     player.Choice = -1;
 
-                    await player.Platform.SendMessageToUser(player.Platform.UserFactory.GetUser(response.User.PlatformId, null), new GameMessage(this.GetLocaleString("NoPlayerName"))
+                    await player.Platform.SendMessageToUser(response.User, new GameMessage(this.GetLocaleString("NoPlayerName"))
                     {
                         ReplySource = this.Platform.CallbackSourceFactory.DeserializeSource(response.Source)
                     });
@@ -181,7 +181,7 @@ namespace Werewolf_Node
             player.CurrentQuestion = null;
         }
 
-        public async Task CultistHunt(CultistHuntActionResponseCallback response)
+        public async Task CultistHunt(CultistHuntActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.CultistHunter);
         }
@@ -191,7 +191,7 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="response"></param>
         /// <returns></returns>
-        public async Task Eat(EatActionResponseCallback response)
+        public async Task Eat(EatActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -220,7 +220,7 @@ namespace Werewolf_Node
                     // Confirm the choice of the player. This property will be used on night end.
                     player.Choice = -1;
 
-                    await player.Platform.SendMessageToUser(player.Platform.UserFactory.GetUser(response.User.PlatformId, null), new GameMessage(this.GetLocaleString("NoPlayerName"))
+                    await player.Platform.SendMessageToUser(response.User, new GameMessage(this.GetLocaleString("NoPlayerName"))
                     {
                         ReplySource = this.Platform.CallbackSourceFactory.DeserializeSource(response.Source)
                     });
@@ -279,7 +279,7 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="response"></param>
         /// <returns></returns>
-        public async Task EatMore(EatMoreActionResponseCallback response)
+        public async Task EatMore(EatMoreActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -346,7 +346,7 @@ namespace Werewolf_Node
             player.CurrentQuestion = null;
         }
 
-        public async Task GuardianAngelGuard(GuardActionResponseCallback response)
+        public async Task GuardianAngelGuard(GuardActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.GuardianAngel);
         }
@@ -356,7 +356,7 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="callback"></param>
         /// <returns></returns>
-        public async Task HarlotVisit(HarlotVisitActionResponseCallback response)
+        public async Task HarlotVisit(HarlotVisitActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.Harlot);
         }
@@ -366,7 +366,7 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="response"></param>
         /// <returns></returns>
-        public async Task See(SeeActionResponseCallback response)
+        public async Task See(SeeActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, RoleHelper.SeerRoles);
         }
@@ -376,17 +376,17 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="callback"></param>
         /// <returns></returns>
-        public async Task SerialKiller(SerialKillerActionResponseCallback response)
+        public async Task SerialKiller(SerialKillerActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.SerialKiller);
         }
 
-        public async Task SnowWolfFreeze(SnowWolfFreezeActionResponseCallback response)
+        public async Task SnowWolfFreeze(SnowWolfFreezeActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.SnowWolf);
         }
 
-        public async Task Thief(ThiefActionResponseCallback response)
+        public async Task Thief(ThiefActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.Thief);
         }

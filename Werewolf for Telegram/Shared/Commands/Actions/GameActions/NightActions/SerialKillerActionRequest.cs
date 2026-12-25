@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class SerialKillerActionResponseCallback : NodeActionCallback<SerialKillerActionRequest>
+    public class SerialKillerActionResponseMessage : ActionResponseMessage<SerialKillerActionRequest, SerialKillerActionResponse>
     {
     }
 
-    public class SerialKillerActionResponse : ActionResponse<SerialKillerActionRequest, SerialKillerActionResponseCallback>
+    public class SerialKillerActionResponse : ActionResponse<SerialKillerActionRequest, SerialKillerActionResponseMessage>
     {
     }
 }

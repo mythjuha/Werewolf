@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions
         }
     }
 
-    public class LynchActionResponseCallback : NodeActionCallback<LynchActionRequest>
+    public class LynchActionResponseMessage : ActionResponseMessage<LynchActionRequest, LynchActionResponse>
     {
     }
 
-    public class LynchActionResponse : ActionResponse<LynchActionRequest, LynchActionResponseCallback>
+    public class LynchActionResponse : ActionResponse<LynchActionRequest, LynchActionResponseMessage>
     {
     }
 }

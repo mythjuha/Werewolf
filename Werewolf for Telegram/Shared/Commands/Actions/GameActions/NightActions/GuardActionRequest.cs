@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class GuardActionResponseCallback : NodeActionCallback<GuardActionRequest>
+    public class GuardActionResponseMessage : ActionResponseMessage<GuardActionRequest, GuardActionResponse>
     {
     }
 
-    public class GuardActionResponse : ActionResponse<GuardActionRequest, GuardActionResponseCallback>
+    public class GuardActionResponse : ActionResponse<GuardActionRequest, GuardActionResponseMessage>
     {
     }
 }

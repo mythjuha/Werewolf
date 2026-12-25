@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions
         }
     }
 
-    public class WildChildRoleModelActionResponseCallback : NodeActionCallback<WildChildRoleModelActionRequest>
+    public class WildChildRoleModelActionResponseMessage : ActionResponseMessage<WildChildRoleModelActionRequest, WildChildRoleModelActionResponse>
     {
     }
 
-    public class WildChildRoleModelActionResponse : ActionResponse<WildChildRoleModelActionRequest, WildChildRoleModelActionResponseCallback>
+    public class WildChildRoleModelActionResponse : ActionResponse<WildChildRoleModelActionRequest, WildChildRoleModelActionResponseMessage>
     {
     }
 }

@@ -23,7 +23,7 @@ namespace Werewolf_Control
     {
         public Task ProcessCommand(SkipVoteCommand command, IGamePlatform platform)
         {
-            return this.ProcessActionResponse(command, command.GetCallback());
+            return this.ProcessActionResponse(command, command.GetMessage());
         }
 
         public Task ProcessCommand(TestCommand command, IGamePlatform platform)
@@ -47,7 +47,7 @@ namespace Werewolf_Control
                 Source = command.Source
             };
 
-            var info = JsonSerializer.Serialize(testCommand.GetCallback());
+            var info = JsonSerializer.Serialize(testCommand.GetMessage());
             node.Broadcast(info);
 
             return Task.CompletedTask;
@@ -82,7 +82,7 @@ namespace Werewolf_Control
 
                 foreach (var p in players)
                 {
-                    var joinMessage = new JoinGameCommandCallback()
+                    var joinMessage = new JoinGameCommandMessage()
                     {
                         User = new() { PlatformName = p.PlatformName, PlatformId = p.PlatformId, Name = p.Name},
                         Channel = new() { PlatformId = game.ChannelId, Name = game.ChannelName }
@@ -109,7 +109,7 @@ namespace Werewolf_Control
             }
 
             node.ShuttingDown = true;
-            await this.ProcessActionResponse(command, command.GetCallback());
+            await this.ProcessActionResponse(command, command.GetMessage());
 
             node?.ShutDown(command.Kill);
 

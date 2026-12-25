@@ -2,15 +2,15 @@
 
 namespace Shared.Commands.GameCommands
 {
-    public class StartGameCommandCallback : NodeCallback
+    public class StartGameCommandMessage : NodeCommandMessage
     {
-        public override CallBackDestination Destination { get; } = CallBackDestination.Node;
+        public override NodeMessageDestination Destination { get; } = NodeMessageDestination.Node;
 
         public GameMode GameMode { get; set; } = GameMode.Normal;
         public Guid GameId { get; set; }
     }
 
-    public class StartGameCommand : NodeCommand<StartGameCommandCallback>
+    public class StartGameCommand : NodeCommand<StartGameCommandMessage>
     {
         public override Boolean Blockable => true;
         public override Boolean InGroupOnly => true;
@@ -18,9 +18,9 @@ namespace Shared.Commands.GameCommands
 
         public GameMode GameMode { get; set; } = GameMode.Normal;
 
-        public override StartGameCommandCallback GetCallback()
+        public override StartGameCommandMessage GetMessage()
         {
-            var callback =  base.GetCallback();
+            var callback =  base.GetMessage();
             callback.GameMode = this.GameMode;
             return callback;
         }

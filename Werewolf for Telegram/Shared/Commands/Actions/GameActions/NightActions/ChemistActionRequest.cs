@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class ChemistActionResponseCallback : NodeActionCallback<ChemistActionRequest>
+    public class ChemistActionResponseMessage : ActionResponseMessage<ChemistActionRequest, ChemistActionResponse>
     {
     }
 
-    public class ChemistActionResponse : ActionResponse<ChemistActionRequest, ChemistActionResponseCallback>
+    public class ChemistActionResponse : ActionResponse<ChemistActionRequest, ChemistActionResponseMessage>
     {
     }
 }

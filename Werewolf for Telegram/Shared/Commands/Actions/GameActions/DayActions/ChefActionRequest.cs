@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.DayActions
         }
     }
 
-    public class ChefActionResponseCallback : NodeActionCallback<ChefActionRequest>
+    public class ChefActionResponseMessage : ActionResponseMessage<ChefActionRequest, ChefActionResponse>
     {
     }
 
-    public class ChefActionResponse : ActionResponse<ChefActionRequest, ChefActionResponseCallback>
+    public class ChefActionResponse : ActionResponse<ChefActionRequest, ChefActionResponseMessage>
     {
     }
 }

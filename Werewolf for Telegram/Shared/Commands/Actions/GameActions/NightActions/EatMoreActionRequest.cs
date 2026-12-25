@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class EatMoreActionResponseCallback : NodeActionCallback<EatMoreActionRequest>
+    public class EatMoreActionResponseMessage : ActionResponseMessage<EatMoreActionRequest, EatMoreActionResponse>
     {
     }
 
-    public class EatMoreActionResponse : ActionResponse<EatMoreActionRequest, EatMoreActionResponseCallback>
+    public class EatMoreActionResponse : ActionResponse<EatMoreActionRequest, EatMoreActionResponseMessage>
     {
     }
 }

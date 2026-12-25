@@ -19,7 +19,7 @@ namespace Werewolf_Node
         /// </summary>
         /// <param name="response"></param>
         /// <returns></returns>
-        public async Task Lynch(LynchActionResponseCallback response)
+        public async Task Lynch(LynchActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -86,7 +86,7 @@ namespace Werewolf_Node
             });
         }
 
-        public async Task CupidFirstPick(CupidFirstPickActionResponseCallback response)
+        public async Task CupidFirstPick(CupidFirstPickActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -142,7 +142,7 @@ namespace Werewolf_Node
             player.CurrentQuestion = new(followupMessage);
         }
 
-        public async Task CupidSecondPick(CupidSecondPickActionResponseCallback response)
+        public async Task CupidSecondPick(CupidSecondPickActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -193,7 +193,7 @@ namespace Werewolf_Node
                 await AddAchievement(player, AchievementsReworked.SelfLoving);
         }
 
-        public async Task DoppelGangerRoleModel(DoppelgangerActionResponseCallback response)
+        public async Task DoppelGangerRoleModel(DoppelgangerActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -252,7 +252,7 @@ namespace Werewolf_Node
             player.CurrentQuestion = null;
         }
 
-        public async Task MayorReveal(MayorRevealActionResponseCallback response)
+        public async Task MayorReveal(MayorRevealActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -278,7 +278,7 @@ namespace Werewolf_Node
             SendWithQueue(this.GetLocaleString("MayorReveal", player.GetName()));
         }
 
-        public async Task PacifistPeace(PacifistPeaceActionResponseCallback response)
+        public async Task PacifistPeace(PacifistPeaceActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -306,7 +306,7 @@ namespace Werewolf_Node
             SendWithQueue(this.GetLocaleString("PacifistNoLynch", player.GetName()));
         }
 
-        public async Task WildChildRoleModel(WildChildRoleModelActionResponseCallback response)
+        public async Task WildChildRoleModel(WildChildRoleModelActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 

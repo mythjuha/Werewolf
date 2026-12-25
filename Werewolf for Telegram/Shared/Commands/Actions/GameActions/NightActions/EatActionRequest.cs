@@ -18,14 +18,14 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class EatActionResponseCallback : NodeActionCallback<EatActionRequest>
+    public class EatActionResponseMessage : ActionResponseMessage<EatActionRequest, EatActionResponse>
     {
-        public EatActionResponseCallback() : base()
+        public EatActionResponseMessage() : base()
         {
         }
     }
 
-    public class EatActionResponse : ActionResponse<EatActionRequest, EatActionResponseCallback>
+    public class EatActionResponse : ActionResponse<EatActionRequest, EatActionResponseMessage>
     {
         public EatActionResponse() : base()
         {

@@ -2,25 +2,25 @@
 
 namespace Shared.Commands.GameCommands
 {
-    public class ExtendCommandCallback : NodeCallback
+    public class ExtendCommandMessage : NodeCommandMessage
     {
         public Boolean IsAdmin { get; set; }
         public Int32 Seconds { get; set; }
     }
 
-    public class ExtendCommand : NodeCommand<ExtendCommandCallback>
+    public class ExtendCommand : NodeCommand<ExtendCommandMessage>
     {
         public override Boolean Blockable => true;
         public override Boolean InGroupOnly => true;
 
         public Int32? Seconds { get; set; }
 
-        public override ExtendCommandCallback GetCallback()
+        public override ExtendCommandMessage GetMessage()
         {
             if (this.Seconds == null)
                 throw new ArgumentNullException(nameof(this.Seconds));
 
-            var callback = base.GetCallback();
+            var callback = base.GetMessage();
             callback.Seconds = this.Seconds.Value;
             return callback;
         }

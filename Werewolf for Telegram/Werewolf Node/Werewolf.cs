@@ -5262,6 +5262,17 @@ namespace Werewolf_Node
         #endregion
 
         #region Helpers
+        internal TResponse RehydrateActionResponse<TRequest, TResponse>(NodeActionResponseMessage<TRequest, TResponse> callback)
+            where TRequest : ActionRequest
+            where TResponse : GameCommand, IActionResponse, new()
+        {
+            var player = callback.User == null
+                ? null
+                : this.Players.FirstOrDefault(x => x.User.Equals(callback.User));
+
+            return callback.ToResponse(this.ServiceProvider, player?.User, this.Channel);
+        }
+
         /// <summary>
         /// Perform a basic voting/target selection without any special mechanics
         /// </summary>
@@ -5269,7 +5280,9 @@ namespace Werewolf_Node
         /// <param name="response"></param>
         /// <param name="roles"></param>
         /// <returns></returns>
-        private async Task PerformBasicTargetSelection<T>(NodeActionCallback<T> response, params IRole[] roles) where T : ActionRequest
+        private async Task PerformBasicTargetSelection<TRequest, TMessage>(ActionResponse<TRequest, TMessage> response, params IRole[] roles)
+            where TRequest : ActionRequest
+            where TMessage : NodeActionResponseMessage<TRequest>
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 

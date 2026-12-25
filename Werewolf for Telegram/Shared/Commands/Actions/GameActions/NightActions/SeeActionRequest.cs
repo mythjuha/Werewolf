@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class SeeActionResponseCallback : NodeActionCallback<SeeActionRequest>
+    public class SeeActionResponseMessage : ActionResponseMessage<SeeActionRequest, SeeActionResponse>
     {
     }
 
-    public class SeeActionResponse : ActionResponse<SeeActionRequest, SeeActionResponseCallback>
+    public class SeeActionResponse : ActionResponse<SeeActionRequest, SeeActionResponseMessage>
     {
     }
 }

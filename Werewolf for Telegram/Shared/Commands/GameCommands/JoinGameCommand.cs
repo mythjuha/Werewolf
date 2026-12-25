@@ -2,12 +2,12 @@
 
 namespace Shared.Commands.GameCommands
 {
-    public class JoinGameCommandCallback : NodeCallback
+    public class JoinGameCommandMessage : NodeCommandMessage
     {
 
     }
 
-    public class JoinGameCommand : NodeCommand<JoinGameCommandCallback>
+    public class JoinGameCommand : NodeCommand<JoinGameCommandMessage>
     {
         public override Boolean Blockable => true;
         public override Boolean InGroupOnly => true;

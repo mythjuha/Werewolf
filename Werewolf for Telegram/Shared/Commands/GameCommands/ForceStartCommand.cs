@@ -2,12 +2,12 @@
 
 namespace Shared.Commands.GameCommands
 {
-    public class ForceStartCommandCallback : NodeCallback
+    public class ForceStartCommandMessage : NodeCommandMessage
     {
 
     }
 
-    public class ForceStartCommand : NodeCommand<ForceStartCommandCallback>
+    public class ForceStartCommand : NodeCommand<ForceStartCommandMessage>
     {
         public override Boolean Blockable => true;
         public override Boolean InGroupOnly => true;

@@ -4,77 +4,77 @@ using Werewolf_Node.Interfaces;
 
 namespace Werewolf_Node
 {
-    internal partial class Node : IGameCallbackHandler<ArsonistActionResponseCallback>,
-        IGameCallbackHandler<ChemistActionResponseCallback>,
-        IGameCallbackHandler<CultistConvertActionResponseCallback>,
-        IGameCallbackHandler<EatActionResponseCallback>, 
-        IGameCallbackHandler<EatMoreActionResponseCallback>,
-        IGameCallbackHandler<GuardActionResponseCallback>,
-        IGameCallbackHandler<HarlotVisitActionResponseCallback>,
-        IGameCallbackHandler<CultistHuntActionResponseCallback>,
-        IGameCallbackHandler<SeeActionResponseCallback>,
-        IGameCallbackHandler<SerialKillerActionResponseCallback>,
-        IGameCallbackHandler<SnowWolfFreezeActionResponseCallback>,
-        IGameCallbackHandler<ThiefActionResponseCallback>
+    internal partial class Node : IGameMessageHandler<ArsonistActionResponseMessage>,
+        IGameMessageHandler<ChemistActionResponseMessage>,
+        IGameMessageHandler<CultistConvertActionResponseMessage>,
+        IGameMessageHandler<EatActionResponseMessage>, 
+        IGameMessageHandler<EatMoreActionResponseMessage>,
+        IGameMessageHandler<GuardActionResponseMessage>,
+        IGameMessageHandler<HarlotVisitActionResponseMessage>,
+        IGameMessageHandler<CultistHuntActionResponseMessage>,
+        IGameMessageHandler<SeeActionResponseMessage>,
+        IGameMessageHandler<SerialKillerActionResponseMessage>,
+        IGameMessageHandler<SnowWolfFreezeActionResponseMessage>,
+        IGameMessageHandler<ThiefActionResponseMessage>
     {
-        public Task ProcessCallback(ArsonistActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(ArsonistActionResponseMessage callback, Werewolf game)
         {
-            return game.ArsonistBurn(callback);
+            return game.ArsonistBurn(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(ChemistActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(ChemistActionResponseMessage callback, Werewolf game)
         {
-            return game.Chemist(callback);
+            return game.Chemist(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(CultistConvertActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(CultistConvertActionResponseMessage callback, Werewolf game)
         {
-            return game.CultistConvert(callback);
+            return game.CultistConvert(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(CultistHuntActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(CultistHuntActionResponseMessage callback, Werewolf game)
         {
-            return game.CultistHunt(callback);
+            return game.CultistHunt(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(EatActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(EatActionResponseMessage callback, Werewolf game)
         {
-            return game.Eat(callback);
+            return game.Eat(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(EatMoreActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(EatMoreActionResponseMessage callback, Werewolf game)
         {
-            return game.EatMore(callback);
+            return game.EatMore(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(GuardActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(GuardActionResponseMessage callback, Werewolf game)
         {
-            return game.GuardianAngelGuard(callback);
+            return game.GuardianAngelGuard(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(HarlotVisitActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(HarlotVisitActionResponseMessage callback, Werewolf game)
         {
-            return game.HarlotVisit(callback);
+            return game.HarlotVisit(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(SeeActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(SeeActionResponseMessage callback, Werewolf game)
         {
-            return game.See(callback);
+            return game.See(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(SerialKillerActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(SerialKillerActionResponseMessage callback, Werewolf game)
         {
-            return game.SerialKiller(callback);
+            return game.SerialKiller(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(SnowWolfFreezeActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(SnowWolfFreezeActionResponseMessage callback, Werewolf game)
         {
-            return game.SnowWolfFreeze(callback);
+            return game.SnowWolfFreeze(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(ThiefActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(ThiefActionResponseMessage callback, Werewolf game)
         {
-            return game.Thief(callback);
+            return game.Thief(game.RehydrateActionResponse(callback));
         }
     }
 }

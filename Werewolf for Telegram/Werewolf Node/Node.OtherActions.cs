@@ -4,47 +4,47 @@ using Werewolf_Node.Interfaces;
 
 namespace Werewolf_Node
 {
-    internal partial class Node : IGameCallbackHandler<LynchActionResponseCallback>,
-        IGameCallbackHandler<CupidFirstPickActionResponseCallback>,
-        IGameCallbackHandler<CupidSecondPickActionResponseCallback>,
-        IGameCallbackHandler<DoppelgangerActionResponseCallback>,
-        IGameCallbackHandler<MayorRevealActionResponseCallback>,
-        IGameCallbackHandler<PacifistPeaceActionResponseCallback>,
-        IGameCallbackHandler<WildChildRoleModelActionResponseCallback>
+    internal partial class Node : IGameMessageHandler<LynchActionResponseMessage>,
+        IGameMessageHandler<CupidFirstPickActionResponseMessage>,
+        IGameMessageHandler<CupidSecondPickActionResponseMessage>,
+        IGameMessageHandler<DoppelgangerActionResponseMessage>,
+        IGameMessageHandler<MayorRevealActionResponseMessage>,
+        IGameMessageHandler<PacifistPeaceActionResponseMessage>,
+        IGameMessageHandler<WildChildRoleModelActionResponseMessage>
     {
-        public Task ProcessCallback(LynchActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(LynchActionResponseMessage callback, Werewolf game)
         {
-            return game.Lynch(callback);
+            return game.Lynch(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(CupidFirstPickActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(CupidFirstPickActionResponseMessage callback, Werewolf game)
         {
-            return game.CupidFirstPick(callback);
+            return game.CupidFirstPick(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(CupidSecondPickActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(CupidSecondPickActionResponseMessage callback, Werewolf game)
         {
-            return game.CupidSecondPick(callback);
+            return game.CupidSecondPick(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(DoppelgangerActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(DoppelgangerActionResponseMessage callback, Werewolf game)
         {
-            return game.DoppelGangerRoleModel(callback);
+            return game.DoppelGangerRoleModel(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(MayorRevealActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(MayorRevealActionResponseMessage callback, Werewolf game)
         {
-            return game.MayorReveal(callback);
+            return game.MayorReveal(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(PacifistPeaceActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(PacifistPeaceActionResponseMessage callback, Werewolf game)
         {
-            return game.PacifistPeace(callback);
+            return game.PacifistPeace(game.RehydrateActionResponse(callback));
         }
 
-        public Task ProcessCallback(WildChildRoleModelActionResponseCallback callback, Werewolf game)
+        public Task ProcessMessage(WildChildRoleModelActionResponseMessage callback, Werewolf game)
         {
-            return game.WildChildRoleModel(callback);
+            return game.WildChildRoleModel(game.RehydrateActionResponse(callback));
         }
     }
 }

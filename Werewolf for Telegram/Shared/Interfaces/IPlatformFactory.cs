@@ -35,6 +35,7 @@ namespace Shared.Interfaces
     public interface ICallbackSourceFactory
     {
         public ICallbackSource DeserializeSource(String source);
+        public ICallbackSource DeserializeSource(ICallbackSource source) => source;
     }
 
     public interface ICallbackSourceFactory<Source> : ICallbackSourceFactory where Source : ICallbackSource

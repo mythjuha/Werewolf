@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions
         }
     }
 
-    public class CupidSecondPickActionResponseCallback : NodeActionCallback<CupidSecondPickActionRequest>
+    public class CupidSecondPickActionResponseMessage : ActionResponseMessage<CupidSecondPickActionRequest, CupidSecondPickActionResponse>
     {
     }
 
-    public class CupidSecondPickActionResponse : ActionResponse<CupidSecondPickActionRequest, CupidSecondPickActionResponseCallback>
+    public class CupidSecondPickActionResponse : ActionResponse<CupidSecondPickActionRequest, CupidSecondPickActionResponseMessage>
     {
     }
 }

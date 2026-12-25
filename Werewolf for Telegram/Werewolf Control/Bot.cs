@@ -520,7 +520,7 @@ namespace Werewolf_Control
             return Nodes.Where(x => x.ShuttingDown == false && x.CurrentGames < Settings.MaxGamesPerNode).OrderBy(x => x.CurrentGames).FirstOrDefault(); //if this is null, there are no nodes
         }
 
-        private async Task ProcessActionResponse(GameCommand command, NodeCallback callback)
+        private async Task ProcessActionResponse(GameCommand command, NodeCommandMessage callback)
         {
             this.MessagesReceived++;
 

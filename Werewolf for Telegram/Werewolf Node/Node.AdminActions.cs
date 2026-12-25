@@ -7,9 +7,9 @@ using Werewolf_Node.Interfaces;
 
 namespace Werewolf_Node
 {
-    internal partial class Node : IGameCallbackHandler<SmiteCommandCallback>
+    internal partial class Node : IGameMessageHandler<SmiteCommandMessage>
     {
-        public async Task ProcessCallback(SmiteCommandCallback callback, Werewolf game)
+        public async Task ProcessMessage(SmiteCommandMessage callback, Werewolf game)
         {
             var userPlatform = this.ServiceProvider.GetRequiredKeyedService<IGamePlatform>(callback.User.PlatformName);
             var source = userPlatform.CallbackSourceFactory.DeserializeSource(callback.Source);

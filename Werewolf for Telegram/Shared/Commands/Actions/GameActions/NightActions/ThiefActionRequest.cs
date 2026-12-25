@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class ThiefActionResponseCallback : NodeActionCallback<ThiefActionRequest>
+    public class ThiefActionResponseMessage : ActionResponseMessage<ThiefActionRequest, ThiefActionResponse>
     {
     }
 
-    public class ThiefActionResponse : ActionResponse<ThiefActionRequest, ThiefActionResponseCallback>
+    public class ThiefActionResponse : ActionResponse<ThiefActionRequest, ThiefActionResponseMessage>
     {
     }
 }

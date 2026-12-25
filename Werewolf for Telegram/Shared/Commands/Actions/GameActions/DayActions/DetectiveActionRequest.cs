@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.DayActions
         }
     }
 
-    public class DetectiveActionResponseCallback : NodeActionCallback<DetectiveActionRequest>
+    public class DetectiveActionResponseMessage : ActionResponseMessage<DetectiveActionRequest, DetectiveActionResponse>
     {
     }
 
-    public class DetectiveActionResponse : ActionResponse<DetectiveActionRequest, DetectiveActionResponseCallback>
+    public class DetectiveActionResponse : ActionResponse<DetectiveActionRequest, DetectiveActionResponseMessage>
     {
     }
 }

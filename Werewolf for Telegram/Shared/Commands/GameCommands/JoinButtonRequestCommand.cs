@@ -2,12 +2,12 @@
 
 namespace Shared.Commands.GameCommands
 {
-    public class JoinButtonRequestCommandCallback : NodeCallback
+    public class JoinButtonRequestCommandMessage : NodeCommandMessage
     {
 
     }
 
-    public class JoinButtonRequestCommand : NodeCommand<JoinButtonRequestCommandCallback>
+    public class JoinButtonRequestCommand : NodeCommand<JoinButtonRequestCommandMessage>
     {
         public override Boolean Blockable => true;
         public override Boolean InGroupOnly => true;

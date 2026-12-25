@@ -13,7 +13,7 @@ namespace Werewolf_Node
     internal partial class Werewolf
     {
 
-        public async Task BlacksmithSpreadSilver(BlackSmithActionResponseCallback response)
+        public async Task BlacksmithSpreadSilver(BlackSmithActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -44,27 +44,27 @@ namespace Werewolf_Node
             });
         }
 
-        public async Task Chef(ChefActionResponseCallback response)
+        public async Task Chef(ChefActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.Chef);
         }
 
-        public async Task Detective(DetectiveActionResponseCallback response)
+        public async Task Detective(DetectiveActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.Detective);
         }
 
-        public async Task Gunner(GunnerActionResponseCallback response)
+        public async Task Gunner(GunnerActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.Gunner);
         }
 
-        public async Task Pumpkin(PumpkinActionResponseCallback response)
+        public async Task Pumpkin(PumpkinActionResponse response)
         {
             await this.PerformBasicTargetSelection(response, IRole.Spumpkin);
         }
 
-        public async Task Sandman(SandmanActionResponseCallback response)
+        public async Task Sandman(SandmanActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 
@@ -95,7 +95,7 @@ namespace Werewolf_Node
             });          
         }
 
-        public async Task TroubleMaker(TroubleMakerActionResponseCallback response)
+        public async Task TroubleMaker(TroubleMakerActionResponse response)
         {
             var player = this.Players.FirstOrDefault(x => x.User.Equals(response.User) && !x.IsDead);
 

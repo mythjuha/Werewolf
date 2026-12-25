@@ -52,7 +52,7 @@ namespace Werewolf_Control.Models
                 State = GameState.Joining
             });
 
-            var callback = command.GetCallback();
+            var callback = command.GetMessage();
             callback.GameId = id;
 
             var info = JsonSerializer.Serialize(callback, callback.GetType());
@@ -76,7 +76,7 @@ namespace Werewolf_Control.Models
         {
             this.ShuttingDown = true;
             
-            this.Broadcast(JsonSerializer.Serialize(new StopNodeCommandCallback()
+            this.Broadcast(JsonSerializer.Serialize(new StopNodeCommandMessage()
             {
                 Kill = kill
             }));

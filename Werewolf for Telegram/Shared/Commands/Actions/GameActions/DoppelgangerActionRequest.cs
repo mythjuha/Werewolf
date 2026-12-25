@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions
         }
     }
 
-    public class DoppelgangerActionResponseCallback : NodeActionCallback<DoppelgangerActionRequest>
+    public class DoppelgangerActionResponseMessage : ActionResponseMessage<DoppelgangerActionRequest, DoppelgangerActionResponse>
     {
     }
 
-    public class DoppelgangerActionResponse : ActionResponse<DoppelgangerActionRequest, DoppelgangerActionResponseCallback>
+    public class DoppelgangerActionResponse : ActionResponse<DoppelgangerActionRequest, DoppelgangerActionResponseMessage>
     {
     }
 }

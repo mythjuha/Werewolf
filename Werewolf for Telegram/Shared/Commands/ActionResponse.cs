@@ -1,5 +1,6 @@
 ﻿using Shared.Interfaces;
 using System;
+using System.Text.Json.Serialization;
 
 namespace Shared.Commands
 {
@@ -14,22 +15,21 @@ namespace Shared.Commands
     /// <summary>
     /// Represents a response to a game <see cref="ActionRequest">Action Request</see> that needs to be forwarded to a game node
     /// </summary>
-    public abstract class ActionResponse<TRequest, TCallback> : NodeCommand<TCallback>, IActionResponse
+    public abstract class ActionResponse<TRequest, TMessage> : NodeCommand<TMessage>, IActionResponse
         where TRequest : ActionRequest 
-        where TCallback : NodeActionCallback<TRequest>
+        where TMessage : NodeActionResponseMessage<TRequest>
     {
         public String Value { get; set; }
 
-        public override TCallback GetCallback()
+        [JsonIgnore]
+        public Type RequestType => typeof(TRequest);
+
+        public override TMessage GetMessage()
         {
-            var callback = Activator.CreateInstance<TCallback>();
+            var message = base.GetMessage();
+            message.Value = this.Value;
 
-            callback.User = UserInfo.Create(this.User);
-            callback.Channel = ChannelInfo.Create(this.Channel);
-            callback.SetSource(this.Source);
-            callback.Value = this.Value;
-
-            return callback;
+            return message;
         }
     }
 }

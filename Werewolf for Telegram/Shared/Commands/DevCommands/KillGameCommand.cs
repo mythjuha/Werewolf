@@ -2,11 +2,11 @@
 
 namespace Shared.Commands.DevCommands
 {
-    public class KillGameCommandCallback : NodeCallback
+    public class KillGameCommandMessage : NodeCommandMessage
     {
     }
 
-    public class KillGameCommand : NodeCommand<KillGameCommandCallback>
+    public class KillGameCommand : NodeCommand<KillGameCommandMessage>
     {
         public override Boolean InGroupOnly => true;
         public override Boolean DevOnly => true;

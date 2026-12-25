@@ -2,13 +2,13 @@
 
 namespace Shared.Commands.DevCommands
 {
-    public class LoadLanguageCommandCallback : NodeCallback
+    public class LoadLanguageCommandMessage : NodeCommandMessage
     {
         public Boolean Reload { get; set; }
         public String Language { get; set; }
     }
 
-    public class LoadLanguageCommand : NodeCommand<LoadLanguageCommandCallback>
+    public class LoadLanguageCommand : NodeCommand<LoadLanguageCommandMessage>
     {
         public override Boolean InGroupOnly => true;
         public override Boolean DevOnly => true;
@@ -16,9 +16,9 @@ namespace Shared.Commands.DevCommands
         public Boolean Reload { get; set; }
         public String Language { get; set; }
 
-        public override LoadLanguageCommandCallback GetCallback()
+        public override LoadLanguageCommandMessage GetMessage()
         {
-            var callback = base.GetCallback();
+            var callback = base.GetMessage();
             callback.Reload = this.Reload;
             callback.Language = this.Language;
             return callback;

@@ -17,12 +17,12 @@ namespace Shared.Commands.Actions.GameActions
         }
     }
 
-    public class MayorRevealActionResponseCallback : NodeActionCallback<MayorRevealActionRequest>
+    public class MayorRevealActionResponseMessage : ActionResponseMessage<MayorRevealActionRequest, MayorRevealActionResponse>
     {
 
     }
 
-    public class MayorRevealActionResponse : ActionResponse<MayorRevealActionRequest, MayorRevealActionResponseCallback>
+    public class MayorRevealActionResponse : ActionResponse<MayorRevealActionRequest, MayorRevealActionResponseMessage>
     {
 
     }

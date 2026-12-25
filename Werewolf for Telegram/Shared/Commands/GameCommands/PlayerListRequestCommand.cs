@@ -2,12 +2,12 @@
 
 namespace Shared.Commands.GameCommands
 {
-    public class PlayerListRequestCommandCallback : NodeCallback
+    public class PlayerListRequestCommandMessage : NodeCommandMessage
     {
 
     }
 
-    public class PlayerListRequestCommand : NodeCommand<PlayerListRequestCommandCallback>
+    public class PlayerListRequestCommand : NodeCommand<PlayerListRequestCommandMessage>
     {
         public override Boolean Blockable => true;
         public override Boolean InGroupOnly => true;

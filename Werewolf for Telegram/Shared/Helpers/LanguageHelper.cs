@@ -519,7 +519,7 @@ namespace Shared.Helpers
             //    db.SaveChanges();
             //}
 
-            //var info = new LoadLanguageCommandCallback()
+            //var info = new LoadLanguageCommandMessage()
             //{
             //    Language = Path.GetFileNameWithoutExtension(copyToPath),
             //    Reload = true

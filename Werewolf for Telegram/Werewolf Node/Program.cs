@@ -109,8 +109,8 @@ namespace Werewolf_Node
                     services.UseDevPlayerPlatform(DevPlayerPlatform.Hosting.DevPlatformSource.Node);
                     services.AddSingleton(sp => sp.GetRequiredKeyedService<IGamePlatform>(defaultPlatform));
 
-                    services.AddInterfaceHandlers(typeof(INodeCallbackHandler<>), Assembly.GetExecutingAssembly());
-                    services.AddInterfaceHandlers(typeof(IGameCallbackHandler<>), Assembly.GetExecutingAssembly());
+                    services.AddInterfaceHandlers(typeof(INodeMessageHandler<>), Assembly.GetExecutingAssembly());
+                    services.AddInterfaceHandlers(typeof(IGameMessageHandler<>), Assembly.GetExecutingAssembly());
                     services.AddSingleton<Node>();
                     services.AddHostedService(sp => sp.GetRequiredService<Node>());
                 });

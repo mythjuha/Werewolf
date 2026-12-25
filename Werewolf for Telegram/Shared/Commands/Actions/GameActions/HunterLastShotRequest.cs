@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions
         }
     }
 
-    public class HunterLastShotResponseCallback : NodeActionCallback<HunterLastShotRequest>
+    public class HunterLastShotResponseMessage : NodeActionResponseMessage<HunterLastShotRequest>
     {
     }
 
-    public class HunterLastShotResponse : ActionResponse<HunterLastShotRequest, HunterLastShotResponseCallback>
+    public class HunterLastShotResponse : ActionResponse<HunterLastShotRequest, HunterLastShotResponseMessage>
     {
     }
 }

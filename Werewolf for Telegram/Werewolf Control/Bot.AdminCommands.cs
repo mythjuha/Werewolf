@@ -157,7 +157,7 @@ namespace Werewolf_Control
 
         public Task ProcessCommand(SmiteCommand command, IGamePlatform platform)
         {
-            return this.ProcessActionResponse(command, command.GetCallback());
+            return this.ProcessActionResponse(command, command.GetMessage());
 
             //if (u.Message.ReplyToMessage == null)
             //{

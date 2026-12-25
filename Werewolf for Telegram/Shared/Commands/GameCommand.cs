@@ -55,18 +55,18 @@ namespace Shared.Commands
     /// <summary>
     /// Command or function call triggered by a user in the game platform, that needs to be forwarded to a game node
     /// </summary>
-    public abstract class NodeCommand<TNodeCallback> : GameCommand
-        where TNodeCallback : NodeCallback
+    public abstract class NodeCommand<TNodeCommandMessage> : GameCommand
+        where TNodeCommandMessage : NodeCommandMessage
     {
-        public virtual TNodeCallback GetCallback()
+        public virtual TNodeCommandMessage GetMessage()
         {
-            var callback = Activator.CreateInstance<TNodeCallback>();
+            var message = Activator.CreateInstance<TNodeCommandMessage>();
 
-            callback.User = UserInfo.Create(this.User);
-            callback.Channel = ChannelInfo.Create(this.Channel);
-            callback.SetSource(this.Source);
+            message.User = UserInfo.Create(this.User);
+            message.Channel = ChannelInfo.Create(this.Channel);
+            message.SetSource(this.Source);
 
-            return callback;
+            return message;
         }
     }
 }

@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class ArsonistActionResponseCallback : NodeActionCallback<ArsonistActionRequest>
+    public class ArsonistActionResponseMessage : ActionResponseMessage<ArsonistActionRequest, ArsonistActionResponse>
     {
     }
 
-    public class ArsonistActionResponse : ActionResponse<ArsonistActionRequest, ArsonistActionResponseCallback>
+    public class ArsonistActionResponse : ActionResponse<ArsonistActionRequest, ArsonistActionResponseMessage>
     {
     }
 }

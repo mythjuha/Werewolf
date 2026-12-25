@@ -17,12 +17,12 @@ namespace Shared.Commands.Actions.GameActions
         }
     }
 
-    public class PacifistPeaceActionResponseCallback : NodeActionCallback<PacifistPeaceActionRequest>
+    public class PacifistPeaceActionResponseMessage : ActionResponseMessage<PacifistPeaceActionRequest, PacifistPeaceActionResponse>
     {
 
     }
 
-    public class PacifistPeaceActionResponse : ActionResponse<PacifistPeaceActionRequest, PacifistPeaceActionResponseCallback>
+    public class PacifistPeaceActionResponse : ActionResponse<PacifistPeaceActionRequest, PacifistPeaceActionResponseMessage>
     {
 
     }

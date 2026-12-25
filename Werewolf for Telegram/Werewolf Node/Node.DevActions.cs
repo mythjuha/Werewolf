@@ -6,23 +6,23 @@ using Werewolf_Node.Interfaces;
 namespace Werewolf_Node
 {
     internal partial class Node :
-        IGameCallbackHandler<SkipVoteCommandCallback>,
-        IGameCallbackHandler<KillGameCommandCallback>,
-        IGameCallbackHandler<LoadLanguageCommandCallback>,
-        IGameCallbackHandler<StopNodeCommandCallback>
+        IGameMessageHandler<SkipVoteCommandMessage>,
+        IGameMessageHandler<KillGameCommandMessage>,
+        IGameMessageHandler<LoadLanguageCommandMessage>,
+        IGameMessageHandler<StopNodeCommandMessage>
     {
-        public Task ProcessCallback(SkipVoteCommandCallback callback, Werewolf game)
+        public Task ProcessMessage(SkipVoteCommandMessage callback, Werewolf game)
         {
             game.SkipVote();
             return Task.CompletedTask;
         }
 
-        public Task ProcessCallback(KillGameCommandCallback callback, Werewolf game)
+        public Task ProcessMessage(KillGameCommandMessage callback, Werewolf game)
         {
             return game.Kill();
         }
 
-        public Task ProcessCallback(LoadLanguageCommandCallback callback, Werewolf game)
+        public Task ProcessMessage(LoadLanguageCommandMessage callback, Werewolf game)
         {
             if (callback.Reload)
                 LanguageHelper.ReloadLang(callback.Language);
@@ -32,7 +32,7 @@ namespace Werewolf_Node
             return Task.CompletedTask;
         }
 
-        public Task ProcessCallback(StopNodeCommandCallback callback, Werewolf game)
+        public Task ProcessMessage(StopNodeCommandMessage callback, Werewolf game)
         {
             IsShuttingDown = true;
 

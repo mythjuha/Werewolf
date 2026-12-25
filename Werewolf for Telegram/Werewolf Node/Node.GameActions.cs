@@ -11,15 +11,15 @@ using Werewolf_Node.Interfaces;
 
 namespace Werewolf_Node
 {
-    internal partial class Node : INodeCallbackHandler<StartGameCommandCallback>,
-        IGameCallbackHandler<JoinGameCommandCallback>,
-        IGameCallbackHandler<JoinButtonRequestCommandCallback>,
-        IGameCallbackHandler<ForceStartCommandCallback>,
-        IGameCallbackHandler<ExtendCommandCallback>,
-        IGameCallbackHandler<FleeCommandCallback>,
-        IGameCallbackHandler<PlayerListRequestCommandCallback>
+    internal partial class Node : INodeMessageHandler<StartGameCommandMessage>,
+        IGameMessageHandler<JoinGameCommandMessage>,
+        IGameMessageHandler<JoinButtonRequestCommandMessage>,
+        IGameMessageHandler<ForceStartCommandMessage>,
+        IGameMessageHandler<ExtendCommandMessage>,
+        IGameMessageHandler<FleeCommandMessage>,
+        IGameMessageHandler<PlayerListRequestCommandMessage>
     {
-        public async Task ProcessCallback(StartGameCommandCallback callback)
+        public async Task ProcessMessage(StartGameCommandMessage callback)
         {
             var channel = this.Platform.ChannelFactory.GetChannel(callback.Channel.PlatformId, callback.Channel.Name);
             var user = this.Platform.UserFactory.GetUser(callback.User.PlatformId, callback.User.Name);
@@ -67,7 +67,7 @@ namespace Werewolf_Node
             }
         }
 
-        public async Task ProcessCallback(JoinGameCommandCallback callback, Werewolf game)
+        public async Task ProcessMessage(JoinGameCommandMessage callback, Werewolf game)
         {
             var platform = this.ServiceProvider.GetKeyedService<IGamePlatform>(callback.User.PlatformName); // This action could be executed by a bot. Make sure we get the right platform
             var user = platform.UserFactory.GetUser(callback.User.PlatformId, callback.User.Name);
@@ -76,7 +76,7 @@ namespace Werewolf_Node
             await game?.AddPlayer(user, source);
         }
 
-        public async Task ProcessCallback(JoinButtonRequestCommandCallback callback, Werewolf game)
+        public async Task ProcessMessage(JoinButtonRequestCommandMessage callback, Werewolf game)
         {
             var userPlatform = this.ServiceProvider.GetRequiredKeyedService<IGamePlatform>(callback.User.PlatformName);
             var source = userPlatform.CallbackSourceFactory.DeserializeSource(callback.Source);
@@ -84,7 +84,7 @@ namespace Werewolf_Node
             await game.ShowJoinButton(source);
         }
 
-        public async Task ProcessCallback(ForceStartCommandCallback callback, Werewolf game)
+        public async Task ProcessMessage(ForceStartCommandMessage callback, Werewolf game)
         {
             var platform = this.ServiceProvider.GetKeyedService<IGamePlatform>(callback.User.PlatformName); // This action could be executed by a bot. Make sure we get the right platform
             var user = platform.UserFactory.GetUser(callback.User.PlatformId, callback.User.Name);
@@ -93,7 +93,7 @@ namespace Werewolf_Node
             await game.ForceStart(user, source);
         }
 
-        public async Task ProcessCallback(ExtendCommandCallback callback, Werewolf game)
+        public async Task ProcessMessage(ExtendCommandMessage callback, Werewolf game)
         {
             var platform = this.ServiceProvider.GetKeyedService<IGamePlatform>(callback.User.PlatformName); // This action could be executed by a bot. Make sure we get the right platform
             var user = platform.UserFactory.GetUser(callback.User.PlatformId, callback.User.Name);
@@ -102,7 +102,7 @@ namespace Werewolf_Node
             await game.ExtendTime(callback);
         }
 
-        public async Task ProcessCallback(FleeCommandCallback callback, Werewolf game)
+        public async Task ProcessMessage(FleeCommandMessage callback, Werewolf game)
         {
             var userPlatform = this.ServiceProvider.GetRequiredKeyedService<IGamePlatform>(callback.User.PlatformName);
             var user = userPlatform.UserFactory.GetUser(callback.User.PlatformId, callback.User.Name);
@@ -118,7 +118,7 @@ namespace Werewolf_Node
             //break;
         }
 
-        public async Task ProcessCallback(PlayerListRequestCommandCallback callback, Werewolf game)
+        public async Task ProcessMessage(PlayerListRequestCommandMessage callback, Werewolf game)
         {
             await game.OutputPlayers(callback);
         }

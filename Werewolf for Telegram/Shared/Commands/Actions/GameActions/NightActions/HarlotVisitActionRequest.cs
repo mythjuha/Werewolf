@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.NightActions
         }
     }
 
-    public class HarlotVisitActionResponseCallback : NodeActionCallback<HarlotVisitActionRequest>
+    public class HarlotVisitActionResponseMessage : ActionResponseMessage<HarlotVisitActionRequest, HarlotVisitActionResponse>
     {
     }
 
-    public class HarlotVisitActionResponse : ActionResponse<HarlotVisitActionRequest, HarlotVisitActionResponseCallback>
+    public class HarlotVisitActionResponse : ActionResponse<HarlotVisitActionRequest, HarlotVisitActionResponseMessage>
     {
     }
 }

@@ -18,11 +18,11 @@ namespace Shared.Commands.Actions.GameActions.DayActions
         }
     }
 
-    public class GunnerActionResponseCallback : NodeActionCallback<GunnerActionRequest>
+    public class GunnerActionResponseMessage : ActionResponseMessage<GunnerActionRequest, GunnerActionResponse>
     {
     }
 
-    public class GunnerActionResponse : ActionResponse<GunnerActionRequest, GunnerActionResponseCallback>
+    public class GunnerActionResponse : ActionResponse<GunnerActionRequest, GunnerActionResponseMessage>
     {
     }
 }

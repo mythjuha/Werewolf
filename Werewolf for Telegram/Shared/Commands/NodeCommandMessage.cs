@@ -7,15 +7,15 @@ namespace Shared.Commands
     /// <summary>
     /// Base class for commands/action responses transmitted from the Controller to a Node
     /// </summary>
-    public abstract class NodeCallback
+    public abstract class NodeCommandMessage
     {
         public String JType { get; }
 
         /// <summary>
-        /// Is the target of this callback the node itself, for example for start-game commands, or a game, for example for player actions
-        /// Defaults to Game because thats used the most
+        /// Whether the message is addressed to the node itself or to a game.
+        /// Defaults to Game because thats used the most.
         /// </summary>
-        public virtual CallBackDestination Destination { get; } = CallBackDestination.Game;
+        public virtual NodeMessageDestination Destination { get; } = NodeMessageDestination.Game;
 
         /// <summary>
         /// The user who replied to an action
@@ -33,32 +33,32 @@ namespace Shared.Commands
         /// </summary>
         public String Source { get; set; }
 
-        public NodeCallback()
+        public NodeCommandMessage()
         {
             this.JType = this.GetType().Name;
         }
 
-        public NodeCallback(UserInfo user, ChannelInfo channel) : this()
+        public NodeCommandMessage(UserInfo user, ChannelInfo channel) : this()
         {
             this.User = user;
             this.Channel = channel;
         }
 
-        public NodeCallback(UserInfo user, ChannelInfo channel, Object source) : this(user, channel)
+        public NodeCommandMessage(UserInfo user, ChannelInfo channel, Object source) : this(user, channel)
         {
             this.SetSource(source);
         }
 
-        public NodeCallback(IUser user, IChannel channel) : this(UserInfo.Create(user), ChannelInfo.Create(channel))
+        public NodeCommandMessage(IUser user, IChannel channel) : this(UserInfo.Create(user), ChannelInfo.Create(channel))
         {
         }
 
-        public NodeCallback(IUser user, IChannel channel, Object source) : this(UserInfo.Create(user), ChannelInfo.Create(channel))
+        public NodeCommandMessage(IUser user, IChannel channel, Object source) : this(UserInfo.Create(user), ChannelInfo.Create(channel))
         {
             this.SetSource(source);
         }
 
-        public NodeCallback(Object source) : this()
+        public NodeCommandMessage(Object source) : this()
         {
             this.SetSource(source);
         }
@@ -70,7 +70,7 @@ namespace Shared.Commands
         }
     }
 
-    public enum CallBackDestination
+    public enum NodeMessageDestination
     {
         Node,
         Game

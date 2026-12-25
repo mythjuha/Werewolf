@@ -42,13 +42,13 @@ namespace Werewolf_Node
 
         public IServiceProvider ServiceProvider { get; }
         public IGamePlatform Platform { get; }
-        public Dictionary<String, Type> CallbackTypes { get; }
+        public Dictionary<String, Type> MessageTypes { get; }
 
         public Node(IServiceProvider serviceProvider)
         {
             this.ServiceProvider = serviceProvider;
             this.Platform = this.ServiceProvider.GetRequiredService<IGamePlatform>();
-            this.CallbackTypes = ReflectionHelper.GetTypesImplementingAbstract<NodeCallback>(typeof(NodeCallback).Assembly).ToDictionary(o => o.Name, o => o);
+            this.MessageTypes = ReflectionHelper.GetTypesImplementingAbstract<NodeCommandMessage>(typeof(NodeCommandMessage).Assembly).ToDictionary(o => o.Name, o => o);
 
             LanguageHelper.LoadAllLanguages();
         }
@@ -117,12 +117,12 @@ namespace Werewolf_Node
                         continue;
                     }
 
-                    if (jType != null && this.CallbackTypes.ContainsKey(jType))
+                    if (jType != null && this.MessageTypes.ContainsKey(jType))
                     {
                         Console.WriteLine(jType);
 
-                        var callbackType = this.CallbackTypes[jType];
-                        var callback = (NodeCallback)JsonSerializer.Deserialize(msg, callbackType);
+                        var callbackType = this.MessageTypes[jType];
+                        var callback = (NodeCommandMessage)JsonSerializer.Deserialize(msg, callbackType);
 
                         var userPlatform = this.ServiceProvider.GetKeyedService<IGamePlatform>(callback.User.PlatformName); // This action could be executed by a bot. Make sure we get the right platform
                         var user = userPlatform.UserFactory.GetUser(callback.User.PlatformId, callback.User.Name);
@@ -134,25 +134,29 @@ namespace Werewolf_Node
 
                         switch (callback.Destination)
                         {
-                            case CallBackDestination.Node:
-                                handlerType = typeof(INodeCallbackHandler<>).MakeGenericType(callbackType);
-                                method = handlerType.GetMethod(nameof(INodeCallbackHandler<>.ProcessCallback) ??
+                            case NodeMessageDestination.Node:
+                                handlerType = typeof(INodeMessageHandler<>).MakeGenericType(callbackType);
+                                method = handlerType.GetMethod(nameof(INodeMessageHandler<>.ProcessMessage) ??
                                       throw new InvalidOperationException($"HandleAsync not found on {handlerType.Name}"));
 
                                 parameters = [callback];
 
                                 break;
-                            case CallBackDestination.Game:
-                                handlerType = typeof(IGameCallbackHandler<>).MakeGenericType(callbackType);
-                                method = handlerType.GetMethod(nameof(IGameCallbackHandler<>.ProcessCallback) ??
+                            case NodeMessageDestination.Game:
+                                handlerType = typeof(IGameMessageHandler<>).MakeGenericType(callbackType);
+                                method = handlerType.GetMethod(nameof(IGameMessageHandler<>.ProcessMessage) ??
                                       throw new InvalidOperationException($"HandleAsync not found on {handlerType.Name}"));
 
-                                var game = Games.FirstOrDefault(g => g.Channel.Id == callback.Channel?.PlatformId);
+                                var game = callback.Channel == null
+                                    ? null
+                                    : Games.FirstOrDefault(g =>
+                                        g.Channel.Platform.PlatformName == callback.Channel.PlatformName &&
+                                        g.Channel.Id == callback.Channel.PlatformId);
 
                                 if (game == null)
                                 {
                                     // Fallback to lookup through user
-                                    game = Games.FirstOrDefault(g => g.Players.Any(p => p.User.PlatformId == callback.User.PlatformId));
+                                    game = Games.FirstOrDefault(g => g.Players.Any(p => p.User.Equals(callback.User)));
 
                                     if (game == null)
                                     {
