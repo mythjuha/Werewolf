@@ -26,9 +26,7 @@ using Werewolf_Control.Attributes;
 using File = System.IO.File;
 using Group = Database.Group;
 using System.Collections;
-using System.Drawing;
 using Telegram.Bot;
-using Color = System.Drawing.Color;
 using Plot = ScottPlot.Plot;
 using Alignment = ScottPlot.Alignment;
 using ControlSettings = Werewolf_Control.Helpers.Settings;
@@ -192,7 +190,13 @@ namespace Werewolf_Control
         {
             if (update.Message.Date > DateTime.UtcNow.AddSeconds(-3))
             {
-                Process.Start(Path.Combine(StaticBot.RootDirectory, "Resources\\update.exe"), update.Message.Chat.Id.ToString());
+                if (!OperatingSystem.IsWindows())
+                {
+                    Send("The file-based updater is only supported on Windows.", update.Message.Chat.Id);
+                    return;
+                }
+
+                Process.Start(Path.Combine(StaticBot.RootDirectory, "Resources", "update.exe"), update.Message.Chat.Id.ToString());
                 StaticBot.Running = false;
                 Control.Running = false;
                 //Bot.Api.StopReceiving();
@@ -308,13 +312,15 @@ namespace Werewolf_Control
             var currentChoice = new NodeChoice();
             foreach (var dir in Directory.GetDirectories(baseDirectory, "*Node*"))
             {
-                //get the node exe in this directory
-                var file = Directory.GetFiles(dir, "Werewolf Node.exe").First();
-                System.Version fvi = System.Version.Parse(FileVersionInfo.GetVersionInfo(file).FileVersion);
-                if (fvi > currentChoice.Version)
+                var assemblyPath = Path.Combine(dir, "Werewolf Node.dll");
+                if (!File.Exists(assemblyPath))
+                    continue;
+
+                var version = System.Reflection.AssemblyName.GetAssemblyName(assemblyPath).Version;
+                if (version > currentChoice.Version)
                 {
-                    currentChoice.Path = file;
-                    currentChoice.Version = fvi;
+                    currentChoice.Path = assemblyPath;
+                    currentChoice.Version = version;
                 }
             }
 
@@ -510,7 +516,7 @@ namespace Werewolf_Control
         {
             StaticBot.SendMessageToChannel("Please hold, creating chart...", update.Message.Chat.Id);
 
-            var chart = new Plot(5000, 2000);
+            var chart = new Plot();
             chart.Title("Usage per month over time");
             chart.XLabel("Month");
             chart.YLabel("Players");
@@ -530,14 +536,20 @@ namespace Werewolf_Control
                 }
             }
 
-            chart.AddScatter(xValues.ToArray(), yValues.ToArray(), Color.RoyalBlue, label: "Players", lineWidth: 4, markerSize: 8);
-            chart.Legend(location: Alignment.UpperLeft);
-            chart.XTicks(xValues.ToArray(), xLabels.ToArray());
-            chart.SaveFig("Test.jpg");
+            var scatter = chart.Add.Scatter(xValues.ToArray(), yValues.ToArray());
+            scatter.Color = ScottPlot.Colors.RoyalBlue;
+            scatter.LegendText = "Players";
+            scatter.LineWidth = 4;
+            scatter.MarkerSize = 8;
+            chart.ShowLegend();
+            chart.Legend.Alignment = Alignment.UpperLeft;
+            chart.Axes.Bottom.SetTicks(xValues.ToArray(), xLabels.ToArray());
+            var chartPath = Path.Combine(StaticBot.RootDirectory, "Test.png");
+            chart.SavePng(chartPath, 5000, 2000);
 
-            using (var fs = new FileStream("Test.jpg", FileMode.Open))
+            using (var fs = new FileStream(chartPath, FileMode.Open))
             {
-                StaticBot.Api.SendPhotoAsync(chatId: update.Message.Chat.Id, photo: new InputFileStream(fs, "Chart.jpg"), messageThreadId: update.Message.MessageThreadId).Wait();
+                StaticBot.Api.SendPhotoAsync(chatId: update.Message.Chat.Id, photo: new InputFileStream(fs, "Chart.png"), messageThreadId: update.Message.MessageThreadId).Wait();
             }
         }
 
@@ -550,26 +562,26 @@ namespace Werewolf_Control
         public static void Usage(Update update, string[] args)
         {
             var msgId = StaticBot.SendMessageToChannel("Please hold, reading values", update.Message.Chat.Id).Result.MessageId;
-            var cpuCount = new PerformanceCounter
-            {
-                CategoryName = "Processor",
-                CounterName = "% Processor Time",
-                InstanceName = "_Total"
-            };
-            var cpu = cpuCount.NextValue() + "%";
-            var cpuTimes = new List<int>();
+            using var process = Process.GetCurrentProcess();
+            var cpuTimes = new List<double>();
 
             for (var i = 0; i < 10; i++)
             {
+                var previousCpuTime = process.TotalProcessorTime;
+                var sampleTimer = Stopwatch.StartNew();
                 Thread.Sleep(500);
-                cpuTimes.Add((int)cpuCount.NextValue());
+                process.Refresh();
+                var cpuTime = process.TotalProcessorTime - previousCpuTime;
+                var cpuPercentage = cpuTime.TotalMilliseconds / (sampleTimer.Elapsed.TotalMilliseconds * Environment.ProcessorCount) * 100;
+                cpuTimes.Add(cpuPercentage);
             }
 
             var cpuAvg = (int)cpuTimes.Average();
+            var memoryInfo = GC.GetGCMemoryInfo();
+            var availableMemoryBytes = Math.Max(0, memoryInfo.TotalAvailableMemoryBytes - memoryInfo.MemoryLoadBytes);
+            var availableMemoryMb = availableMemoryBytes / (1024 * 1024);
 
-            var ram = new PerformanceCounter("Memory", "Available MBytes").NextValue() + "MB";
-
-            StaticBot.Edit(update.Message.Chat.Id, msgId, $"CPU Usage: {cpuAvg}%\r\nRAM available: {ram}");
+            StaticBot.Edit(update.Message.Chat.Id, msgId, $"Process CPU usage: {cpuAvg}%\r\nEstimated memory available: {availableMemoryMb}MB");
         }
 
         [Attributes.Command(Trigger = "checkgroups", DevOnly = true)]
@@ -1367,20 +1379,20 @@ namespace Werewolf_Control
         [Attributes.Command(Trigger = "clearlogs", DevOnly = true)]
         public static void ClearLogs(Update u, string[] args)
         {
-            var LogPath = Path.Combine(StaticBot.RootDirectory, "..\\Logs\\");
+            var logPath = Path.Combine(StaticBot.RootDirectory, "..", "Logs");
             var files = new[] { "NodeFatalError.log", "error.log", "tcperror.log", "apireceiveerror.log", "getUpdates.log" };
             foreach (var file in files)
             {
                 try
                 {
-                    System.IO.File.Delete(LogPath + file);
+                    System.IO.File.Delete(Path.Combine(logPath, file));
                 }
                 catch
                 {
                     Thread.Sleep(50);
                     try
                     {
-                        System.IO.File.Delete(LogPath + file);
+                        System.IO.File.Delete(Path.Combine(logPath, file));
                     }
                     catch
                     {
@@ -1395,9 +1407,9 @@ namespace Werewolf_Control
         {
             try
             {
-                var LogPath = Path.Combine(StaticBot.RootDirectory, "..\\Logs\\");
+                var logPath = Path.Combine(StaticBot.RootDirectory, "..", "Logs");
 
-                var path = LogPath + "errors.zip";
+                var path = Path.Combine(logPath, "errors.zip");
                 if (File.Exists(path))
                 {
                     File.Delete(path);
@@ -1409,7 +1421,7 @@ namespace Werewolf_Control
 
                     foreach (var file in files)
                     {
-                        var fp = LogPath + file;
+                        var fp = Path.Combine(logPath, file);
                         if (!File.Exists(fp)) continue;
                         someFileExists = true;
                         zip.CreateEntryFromFile(fp, file, CompressionLevel.Optimal);
@@ -1491,6 +1503,12 @@ namespace Werewolf_Control
         [Attributes.Command(Trigger = "commitlangs", DevOnly = true)]
         public static void CommitLangs(Update u, string[] args)
         {
+            if (!OperatingSystem.IsWindows())
+            {
+                Send("The language commit command is only supported on the Windows build host.", u.Message.Chat.Id);
+                return;
+            }
+
             var msg = "Processing...";
             var msgid = Send(msg, u.Message.Chat.Id).Result.MessageId;
             try

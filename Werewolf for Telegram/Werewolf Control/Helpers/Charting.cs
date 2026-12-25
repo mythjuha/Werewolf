@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -12,7 +11,7 @@ using Telegram.Bot;
 using Telegram.Bot.Types;
 using Werewolf_Control.Handler;
 using Werewolf_Control.Models;
-using Color = System.Drawing.Color;
+using Color = ScottPlot.Color;
 
 namespace Werewolf_Control.Helpers
 {
@@ -78,51 +77,40 @@ sum(count(x.Gameid)) over (partition by players) as Games
                 result = db.ExecuteQuery<TeamWinResult>(query);
             }
 
-            // ScottPlot is used headlessly because the chart is written to disk for Telegram delivery.
-            var chart = new Plot(1000, 400);
+            var chart = new Plot();
             chart.Title("Team win percentage by player count");
             chart.XLabel("Players");
             chart.YLabel("Wins (%)");
 
             foreach (var team in new[] { "Wolf", "Village", "Tanner", "Cult", "SerialKiller", "Arsonist", "Lovers" })
             {
-                Color color;
-                switch (team)
+                var color = team switch
                 {
-                    case "Wolf":
-                        color = Color.SaddleBrown;
-                        break;
-                    case "Village":
-                        color = Color.Green;
-                        break;
-                    case "Tanner":
-                        color = Color.Red;
-                        break;
-                    case "Cult":
-                        color = Color.Blue;
-                        break;
-                    case "SerialKiller":
-                        color = Color.Black;
-                        break;
-                    case "Arsonist":
-                        color = Color.Orange;
-                        break;
-                    case "Lovers":
-                        color = Color.Pink;
-                        break;
-                    default:
-                        color = Color.Gray;
-                        break;
-                }
+                    "Wolf" => Color.FromHex("#8B4513"),
+                    "Village" => Color.FromHex("#008000"),
+                    "Tanner" => Color.FromHex("#FF0000"),
+                    "Cult" => Color.FromHex("#0000FF"),
+                    "SerialKiller" => Color.FromHex("#000000"),
+                    "Arsonist" => Color.FromHex("#FFA500"),
+                    "Lovers" => Color.FromHex("#FFC0CB"),
+                    _ => Color.FromHex("#808080")
+                };
                 var teamResults = result.Where(x => x.Team == team).OrderBy(x => x.Players).ToList();
                 var players = teamResults.Select(x => (double)x.Players).ToArray();
                 var wins = teamResults.Select(x => (double)x.Wins).ToArray();
                 if (players.Length > 0)
-                    chart.AddScatter(players, wins, color, label: team, lineWidth: 2, markerSize: 5);
+                {
+                    var scatter = chart.Add.Scatter(players, wins);
+                    scatter.Color = color;
+                    scatter.LegendText = team;
+                    scatter.LineWidth = 2;
+                    scatter.MarkerSize = 5;
+                }
             }
-            chart.Legend(location: Alignment.UpperRight);
+            chart.ShowLegend();
+            chart.Legend.Alignment = Alignment.UpperRight;
             var path = Path.Combine(StaticBot.RootDirectory, "myChart.png");
-            chart.SaveFig(path);
+            chart.SavePng(path, 1000, 400);
             SendImage(path, u.Message.Chat.Id);
             UpdateHandler.Send(result.Select(x => new { x.Players, x.Games}).Distinct().Aggregate("", (a, b) => $"{a}\n{b.Players}: {b.Games}"), u.Message.Chat.Id);
         }

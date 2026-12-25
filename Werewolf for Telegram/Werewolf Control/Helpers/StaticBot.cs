@@ -50,15 +50,15 @@ namespace Werewolf_Control.Helpers
                 return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             }
         }
-        internal static string LogDirectory = Path.Combine(RootDirectory, "..\\Logs\\");
+        internal static string LogDirectory = Path.Combine(RootDirectory, "..", "Logs");
         internal delegate void ChatCommandMethod(Update u, string[] args);
         internal static List<Command> Commands = new List<Command>();
 #if DEBUG
-        internal static string LanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, @"..\..\..\..\Languages"));
+        internal static string LanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, "..", "..", "..", "..", "Languages"));
 #else
-        internal static string LanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, @"..\..\Languages"));
+        internal static string LanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, "..", "..", "Languages"));
 #endif
-        internal static string TempLanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, @"..\..\TempLanguageFiles"));
+        internal static string TempLanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, "..", "..", "TempLanguageFiles"));
         public static void Initialize(string updateid = null)
         {
             
@@ -113,7 +113,8 @@ namespace Werewolf_Control.Helpers
 
             Me = Api.GetMeAsync().Result;
             //Api.OnMessage += ApiOnOnMessage;
-            Console.Title += " " + Me.Username;
+            if (OperatingSystem.IsWindows())
+                Console.Title += " " + Me.Username;
             if (!String.IsNullOrEmpty(updateid))
                 Api.SendTextMessageAsync(chatId: updateid, text: "Control updated\n" + Control.GetVersion());
             StartTime = DateTime.UtcNow;
@@ -368,7 +369,7 @@ namespace Werewolf_Control.Helpers
             //    Api.StartReceiving();
             //}
             var e = exception;
-            using (var sw = new StreamWriter(Path.Combine(RootDirectory, "..\\Logs\\apireceiveerror.log"), true))
+            using (var sw = new StreamWriter(Path.Combine(RootDirectory, "..", "Logs", "apireceiveerror.log"), true))
             {
                 sw.WriteLine($"{DateTime.UtcNow} - {e.Message}\n{e.Source}");
             }
@@ -381,9 +382,23 @@ namespace Werewolf_Control.Helpers
         {
             Running = false;
             Control.Running = false;
-            Process.Start(Assembly.GetExecutingAssembly().Location);
+            Process.Start(GetRestartStartInfo());
             Environment.Exit(4);
 
+        }
+
+        internal static ProcessStartInfo GetRestartStartInfo()
+        {
+            var processPath = Environment.ProcessPath ?? throw new InvalidOperationException("Could not determine the current process path.");
+            var startInfo = new ProcessStartInfo(processPath);
+            if (string.Equals(Path.GetFileNameWithoutExtension(processPath), "dotnet", StringComparison.OrdinalIgnoreCase))
+            {
+                var assemblyPath = Assembly.GetEntryAssembly()?.Location
+                    ?? throw new InvalidOperationException("Could not determine the entry assembly path.");
+                startInfo.ArgumentList.Add(assemblyPath);
+            }
+
+            return startInfo;
         }
 
         //TODO this needs to be an event

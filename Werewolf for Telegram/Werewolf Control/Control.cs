@@ -196,8 +196,10 @@ namespace Werewolf_Control
         {
             //wait a bit to allow nodes to register
             Thread.Sleep(2000);
-            
-            Console.Clear();
+
+            var hasInteractiveConsole = !Console.IsOutputRedirected;
+            if (hasInteractiveConsole)
+                Console.Clear();
 
 #if !DEBUG
             new Task(Updater.MonitorUpdates).Start();
@@ -247,20 +249,16 @@ namespace Werewolf_Control
                         // ignored
                     }
 
-                    msg += new string(' ', Console.WindowWidth);
-                    msg += Environment.NewLine + new string(' ', Console.WindowWidth);
+                    if (hasInteractiveConsole)
+                    {
+                        msg += new string(' ', Console.WindowWidth);
+                        msg += Environment.NewLine + new string(' ', Console.WindowWidth);
 
-                    //now dump all this to the console
-                    //first get our current caret position
-                    //_writingInfo = true;
-                    //var ypos = Math.Max(Console.CursorTop, 30);
-                    //if (ypos >= 60)
-                    //    ypos = 30;
-                    Console.CursorTop = 0;
-                    //var xpos = Console.CursorLeft;
-                    Console.CursorLeft = 0;
-                    //Console.Clear();
-                    //write the info
+                        //now dump all this to the console
+                        Console.CursorTop = 0;
+                        Console.CursorLeft = 0;
+                    }
+
                     Console.WriteLine(msg);
                     //put the cursor back;
                     //Console.CursorTop = ypos;
@@ -309,14 +307,17 @@ namespace Werewolf_Control
 
             foreach (var dir in Directory.GetDirectories(baseDirectory, "*Node*"))
             {
-                //get the node exe in this directory
-                var file = Directory.GetFiles(dir, "Werewolf Node.exe").First();
-                Version fvi = Version.Parse(FileVersionInfo.GetVersionInfo(file).FileVersion);
+                var assemblyPath = Path.Combine(dir, "Werewolf Node.dll");
+                if (!File.Exists(assemblyPath))
+                    continue;
 
-                if (fvi > currentChoice.Version)
+                var version = AssemblyName.GetAssemblyName(assemblyPath).Version;
+                if (version > currentChoice.Version)
                 {
-                    currentChoice.Path = file;
-                    currentChoice.Version = fvi;
+                    var appHostName = OperatingSystem.IsWindows() ? "Werewolf Node.exe" : "Werewolf Node";
+                    var appHostPath = Path.Combine(dir, appHostName);
+                    currentChoice.Path = File.Exists(appHostPath) ? appHostPath : assemblyPath;
+                    currentChoice.Version = version;
                 }
             }
 
@@ -326,7 +327,16 @@ namespace Werewolf_Control
             //now we have the most recent version, launch the nodes
             for (int i = 0; i < nodeCount; i++)
             {
-                Process.Start(currentChoice.Path);
+                var startInfo = new ProcessStartInfo(currentChoice.Path)
+                {
+                    WorkingDirectory = Path.GetDirectoryName(currentChoice.Path)
+                };
+                if (Path.GetExtension(currentChoice.Path).Equals(".dll", StringComparison.OrdinalIgnoreCase))
+                {
+                    startInfo.FileName = "dotnet";
+                    startInfo.ArgumentList.Add(currentChoice.Path);
+                }
+                Process.Start(startInfo);
             }
         }
     }    

@@ -61,5 +61,14 @@ public partial class Player //: IUser
 
     [InverseProperty("Player")]
     public virtual ICollection<GamePlayer> GamePlayers { get; set; } = new List<GamePlayer>();
+
+    [InverseProperty(nameof(GameKill.Victim))]
+    public virtual ICollection<GameKill> GameKillsAsVictim { get; set; } = new List<GameKill>();
+
+    [InverseProperty(nameof(GroupAdmin.Player))]
+    public virtual ICollection<GroupAdmin> GroupAdmins { get; set; } = new List<GroupAdmin>();
+
+    [InverseProperty(nameof(PlayerStat.Player))]
+    public virtual ICollection<PlayerStat> PlayerStats { get; set; } = new List<PlayerStat>();
 }
 

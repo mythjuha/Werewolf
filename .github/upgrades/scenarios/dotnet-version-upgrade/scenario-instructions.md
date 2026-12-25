@@ -7,7 +7,7 @@
 
 ### Technical Preferences
 - **Werewolf Control cache**: Replace `System.Runtime.Caching.MemoryCache` with `Microsoft.Extensions.Caching.Memory` and preserve one-hour expiration semantics.
-- **Werewolf Control charting**: Replace `System.Windows.Forms.DataVisualization.Charting` with stable `ScottPlot.WinForms` and preserve PNG/JPEG Telegram chart output.
+- **Werewolf Control charting**: Use the platform-neutral `ScottPlot` package for headless chart rendering and preserve Telegram chart output.
 - **.NET 10 executable hosting**: Use `Host.CreateApplicationBuilder` and the Generic Host lifecycle for all .NET 10 executable projects; leave legacy .NET Framework executables for their later migration.
 - **Obsolete-warning cleanup scope**: Inspect and modify only projects targeting .NET 10; ignore legacy .NET Framework websites.
 - **BuildAutomation migration**: Proceed with a side-by-side .NET 10 Web API migration, keeping the existing .NET Framework project live until the replacement is validated.

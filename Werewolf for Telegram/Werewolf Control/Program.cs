@@ -4,10 +4,14 @@ using DiscordPlatform;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Shared.Helpers;
 using Shared.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using TelegramPlatform;
@@ -35,7 +39,7 @@ namespace Werewolf_Control
                     AppDomain.CurrentDomain.UnhandledException += (sender, eventArgs) =>
                     {
                         //drop the error to log file and exit
-                        using (var sw = new StreamWriter(Path.Combine(Bot.RootDirectory, "..\\Logs\\error.log"), true))
+                        using (var sw = new StreamWriter(Path.Combine(Bot.RootDirectory, "..", "Logs", "error.log"), true))
                         {
                             var e = (eventArgs.ExceptionObject as Exception);
                             sw.WriteLine("\n\nCONTROL: UNHANDLED EXCEPTION");
@@ -64,7 +68,8 @@ namespace Werewolf_Control
                 return;
             }
 
-            Console.Title = $"Werewolf Moderator {Version.FileVersion}";
+            if (OperatingSystem.IsWindows())
+                Console.Title = $"Werewolf Moderator {Version.FileVersion}";
 
             //attempt to get id from update
             if (args.Length > 0)
@@ -87,7 +92,30 @@ namespace Werewolf_Control
                       throw new InvalidOperationException("ConnectionStrings:BotConnectionString is required.");
                   }
 
-                  WWCoreContext.Configure(connectionString);
+                  WWCoreContext.Configure(connectionString, hostContext.Configuration["DatabaseProvider"]);
+
+                  using (var db = new WWCoreContext())
+                  {
+                      var pendingMigrations = db.Database.GetPendingMigrations().ToArray();
+                      if (pendingMigrations.Length > 0)
+                      {
+                          var databaseCreator = db.Database.GetService<IRelationalDatabaseCreator>();
+                          if (databaseCreator.Exists())
+                          {
+                              var appliedMigrations = db.Database.GetAppliedMigrations().Any();
+                              var hasTables = databaseCreator.HasTables();
+                              if (!appliedMigrations && hasTables)
+                              {
+                                  throw new InvalidOperationException(
+                                      "The database already contains tables but has no EF Core migration history. " +
+                                      "Refusing to apply the initial migration to an existing schema. Create and verify a baseline migration first.");
+                              }
+                          }
+
+                          Console.WriteLine($"Applying pending database migrations: {string.Join(", ", pendingMigrations)}");
+                          db.Database.Migrate();
+                      }
+                  }
 
                   var platforms = hostContext.Configuration.GetSection("Platforms").GetChildren();
 
@@ -116,11 +144,6 @@ namespace Werewolf_Control
                   services.AddSingleton<Bot>();
                   services.AddSingleton<TCP>();
                   services.AddInterfaceHandlers(typeof(IGameCommandListener<>), Assembly.GetExecutingAssembly());
-                  //services.AddSingleton<IGameCommandListener<StartGameCommand>, Bot>(sp => sp.GetRequiredService<Bot>());
-                  //services.AddSingleton<IGameCommandListener<StartChaosCommand>, Bot>(sp => sp.GetRequiredService<Bot>());
-                  //services.AddSingleton<IGameCommandListener<ForceStartCommand>, Bot>(sp => sp.GetRequiredService<Bot>());
-                  //services.AddSingleton<IGameCommandListener<JoinGameCommand>, Bot>(sp => sp.GetRequiredService<Bot>());
-                  //services.AddSingleton<IGameCommandListener<StartNodesCommand>, Control>(sp => sp.GetRequiredService<Control>());
                   services.AddHostedService(sp => sp.GetRequiredService<Control>());
 
                   services.UseDevPlayerPlatform(DevPlayerPlatform.Hosting.DevPlatformSource.Control);

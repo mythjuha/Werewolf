@@ -46,7 +46,7 @@ namespace ClearUpdates
                 throw new InvalidOperationException("ConnectionStrings:BotConnectionString is required.");
             }
 
-            WWCoreContext.Configure(connectionString);
+            WWCoreContext.Configure(connectionString, builder.Configuration["DatabaseProvider"]);
             using var host = builder.Build();
             host.Start();
 
@@ -59,7 +59,7 @@ namespace ClearUpdates
             var key =
                     RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64)
                         .OpenSubKey("SOFTWARE\\Werewolf");
-            
+
 #if DEBUG
             TelegramAPIKey = key.GetValue("DebugAPI").ToString();
 #elif RELEASE

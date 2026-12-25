@@ -78,5 +78,14 @@ public partial class Group
 
     [InverseProperty("Grp")]
     public virtual ICollection<Game> Games { get; set; } = new List<Game>();
+
+    [InverseProperty(nameof(GroupAdmin.Group))]
+    public virtual ICollection<GroupAdmin> GroupAdmins { get; set; } = new List<GroupAdmin>();
+
+    [InverseProperty(nameof(GroupRanking.Group))]
+    public virtual ICollection<GroupRanking> GroupRankings { get; set; } = new List<GroupRanking>();
+
+    [InverseProperty(nameof(GroupStat.Group))]
+    public virtual ICollection<GroupStat> GroupStats { get; set; } = new List<GroupStat>();
 }
 

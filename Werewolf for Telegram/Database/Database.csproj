@@ -16,6 +16,7 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Legacy\**\*.cs" />
     <Compile Remove="Admin.cs;AspNetRole.cs;AspNetUser.cs;AspNetUserClaim.cs;AspNetUserLogin.cs;BotStatu.cs;C__MigrationHistory.cs;ContestTerm.cs;DailyCount.cs;Game.cs;GameKill.cs;GamePlayer.cs;GlobalBan.cs;GlobalStat.cs;Group.cs;GroupRanking.cs;GroupStat.cs;KillMethod.cs;Language.cs;NotifyGame.cs;Player.cs;PlayerStat.cs;RefreshDate.cs;v_GroupRanking.cs;v_IdleKill24HoursMain.cs;v_InactivePlayersMain.cs;v_NonDefaultGroups.cs;v_PreferredGroups.cs;v_PublicGroups.cs;v_WaitList.cs;WerewolfModel.Context.cs;WerewolfModel.cs;WerewolfModel.Designer.cs" />
     <Compile Update="Admin.cs">
       <DependentUpon>WerewolfModel.tt</DependentUpon>
@@ -203,6 +204,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
+    <PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Shared\Shared.csproj" />

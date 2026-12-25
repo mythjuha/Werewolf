@@ -10,14 +10,21 @@ namespace Database;
 public partial class WWCoreContext : DbContext
 {
     private static string _defaultConnectionString;
+    private static DatabaseEngine _defaultEngine = DatabaseEngine.SqlServer;
 
     /// <summary>
-    /// Configures the connection string used by parameterless contexts created by legacy consumers.
+    /// Configures the connection used by parameterless contexts created by legacy consumers.
     /// </summary>
-    public static void Configure(string connectionString)
+    public static void Configure(string connectionString, string? providerName = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
         _defaultConnectionString = connectionString;
+        _defaultEngine = DatabaseConfiguration.ParseEngine(providerName);
+    }
+
+    public static void Configure(DbContextOptionsBuilder optionsBuilder, string connectionString, string? providerName = null)
+    {
+        DatabaseConfiguration.Configure(optionsBuilder, DatabaseConfiguration.ParseEngine(providerName), connectionString);
     }
 
     public WWCoreContext()
@@ -37,9 +44,9 @@ public partial class WWCoreContext : DbContext
             throw new InvalidOperationException("WWCoreContext has not been configured. Call WWCoreContext.Configure with the host configuration connection string before creating a context.");
         }
 
-        return new DbContextOptionsBuilder<WWCoreContext>()
-            .UseSqlServer(_defaultConnectionString)
-            .Options;
+        var optionsBuilder = new DbContextOptionsBuilder<WWCoreContext>();
+        DatabaseConfiguration.Configure(optionsBuilder, _defaultEngine, _defaultConnectionString);
+        return optionsBuilder.Options;
     }
 
     public virtual DbSet<Admin> Admins { get; set; }
@@ -90,31 +97,8 @@ public partial class WWCoreContext : DbContext
 
     public virtual DbSet<RefreshDate> RefreshDates { get; set; }
 
-    public virtual DbSet<__MigrationHistory> __MigrationHistories { get; set; }
-
-    public virtual DbSet<v_BotInGroup> v_BotInGroups { get; set; }
-
-    public virtual DbSet<v_GroupRanking> v_GroupRankings { get; set; }
     public virtual DbSet<v_GroupRanking> v_GroupRanking { get; set; }
 
-    public virtual DbSet<v_IdleKill24HoursMain> v_IdleKill24HoursMains { get; set; }
-
-    public virtual DbSet<v_InactivePlayersMain> v_InactivePlayersMains { get; set; }
-
-    public virtual DbSet<v_LanguageCount> v_LanguageCounts { get; set; }
-
-    public virtual DbSet<v_NonDefaultGroup> v_NonDefaultGroups { get; set; }
-
-    public virtual DbSet<v_PreferredGroup> v_PreferredGroups { get; set; }
-
-    public virtual DbSet<v_PublicGroup> v_PublicGroups { get; set; }
-
-    public virtual DbSet<v_SummaryTotal> v_SummaryTotals { get; set; }
-
-    public virtual DbSet<v_WaitList> v_WaitLists { get; set; }
-    public virtual DbSet<v_WaitList> v_WaitList { get; set; }
-
-    public virtual DbSet<v_WinRatio> v_WinRatios { get; set; }
     public virtual DbSet<getDailyCounts_Result> DailyCountsResult { get; set; }
     public virtual DbSet<GlobalDay1Death_Result1> GlobalDay1DeathResult { get; set; }
     public virtual DbSet<GlobalDay1Lynch_Result1> GlobalDay1LynchResult { get; set; }
@@ -212,6 +196,10 @@ public partial class WWCoreContext : DbContext
             entity.HasOne(d => d.KillMethod).WithMany(p => p.GameKills).HasConstraintName("FK_GameKill_KillMethod");
 
             entity.HasOne(d => d.Killer).WithMany(p => p.GameKills).HasConstraintName("FK_GameKill_Killer");
+
+            entity.HasOne(d => d.Victim).WithMany(p => p.GameKillsAsVictim)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_GameKill_Victim");
         });
 
         modelBuilder.Entity<GamePlayer>(entity =>
@@ -230,19 +218,28 @@ public partial class WWCoreContext : DbContext
 
         modelBuilder.Entity<GroupAdmin>(entity =>
         {
-            entity.HasOne(d => d.Group).WithMany().HasConstraintName("FK_GroupAdmin_Group");
+            entity.HasKey(e => new { e.GroupId, e.PlayerId }).HasName("PK_GroupAdmin");
 
-            entity.HasOne(d => d.Player).WithMany().HasConstraintName("FK_GroupAdmin_Player");
+            entity.HasOne(d => d.Group).WithMany(p => p.GroupAdmins).HasConstraintName("FK_GroupAdmin_Group");
+
+            entity.HasOne(d => d.Player).WithMany(p => p.GroupAdmins).HasConstraintName("FK_GroupAdmin_Player");
         });
 
         modelBuilder.Entity<GroupRanking>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK_groupranking");
+
+            entity.HasOne(d => d.Group).WithMany(p => p.GroupRankings)
+                .HasConstraintName("FK_GroupRanking_Group");
         });
 
         modelBuilder.Entity<GroupStat>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__GroupSta__3214EC07D0FE1CB9");
+
+            entity.HasOne(d => d.Group).WithMany(p => p.GroupStats)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_GroupStats_Group");
         });
 
         modelBuilder.Entity<Player>(entity =>
@@ -255,6 +252,10 @@ public partial class WWCoreContext : DbContext
         modelBuilder.Entity<PlayerStat>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__PlayerSt__3214EC07B1D226B3");
+
+            entity.HasOne(d => d.Player).WithMany(p => p.PlayerStats)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_PlayerStats_Player");
         });
 
         modelBuilder.Entity<RefreshDate>(entity =>
@@ -264,68 +265,9 @@ public partial class WWCoreContext : DbContext
                 .IsFixedLength();
         });
 
-        modelBuilder.Entity<__MigrationHistory>(entity =>
-        {
-            entity.HasKey(e => new { e.MigrationId, e.ContextKey }).HasName("PK_dbo.__MigrationHistory");
-        });
-
-        modelBuilder.Entity<v_BotInGroup>(entity =>
-        {
-            entity.ToView("v_BotInGroups", "db_owner");
-        });
-
         modelBuilder.Entity<v_GroupRanking>(entity =>
         {
             entity.ToView("v_GroupRanking");
-        });
-
-        modelBuilder.Entity<v_IdleKill24HoursMain>(entity =>
-        {
-            entity.ToView("v_IdleKill24HoursMain");
-        });
-
-        modelBuilder.Entity<v_InactivePlayersMain>(entity =>
-        {
-            entity.ToView("v_InactivePlayersMain", "db_owner");
-        });
-
-        modelBuilder.Entity<v_LanguageCount>(entity =>
-        {
-            entity.ToView("v_LanguageCounts", "db_owner");
-        });
-
-        modelBuilder.Entity<v_NonDefaultGroup>(entity =>
-        {
-            entity.ToView("v_NonDefaultGroups", "db_owner");
-        });
-
-        modelBuilder.Entity<v_PreferredGroup>(entity =>
-        {
-            entity.ToView("v_PreferredGroups", "db_owner");
-
-            entity.Property(e => e.Id).ValueGeneratedOnAdd();
-        });
-
-        modelBuilder.Entity<v_PublicGroup>(entity =>
-        {
-            entity.ToView("v_PublicGroups", "db_owner");
-
-            entity.Property(e => e.Id).ValueGeneratedOnAdd();
-        });
-
-        modelBuilder.Entity<v_SummaryTotal>(entity =>
-        {
-            entity.ToView("v_SummaryTotals", "db_owner");
-        });
-
-        modelBuilder.Entity<v_WaitList>(entity =>
-        {
-            entity.ToView("v_WaitList", "db_owner");
-        });
-
-        modelBuilder.Entity<v_WinRatio>(entity =>
-        {
-            entity.ToView("v_WinRatios", "db_owner");
         });
 
         OnModelCreatingPartial(modelBuilder);

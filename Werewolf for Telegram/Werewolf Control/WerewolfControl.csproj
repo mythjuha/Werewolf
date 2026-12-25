@@ -1,35 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>Werewolf_Control</RootNamespace>
     <AssemblyName>Werewolf Control</AssemblyName>
     <AssemblyName Condition=" '$(Configuration)' == 'Release 2' ">Werewolf Control 2</AssemblyName>
     <AssemblyName Condition=" '$(Configuration)' == 'Beta' ">Werewolf Control Beta</AssemblyName>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
-    <PublishUrl>publish\</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
-    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
-    <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
-    <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Deterministic>false</Deterministic>
-    <UseWindowsForms>true</UseWindowsForms>
-    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <Configurations>Beta;Debug;Release 2;Release</Configurations>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release 2|AnyCPU'">
     <OutputPath>bin\Release 2\</OutputPath>
@@ -44,6 +24,9 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Database\Database.csproj" />
+    <ProjectReference Include="..\Database.Migrations.MySql\Database.Migrations.MySql.csproj" />
+    <ProjectReference Include="..\Database.Migrations.Sqlite\Database.Migrations.Sqlite.csproj" />
+    <ProjectReference Include="..\Database.Migrations.SqlServer\Database.Migrations.SqlServer.csproj" />
     <ProjectReference Include="..\DevPlayerPlatform\DevPlayerPlatform.csproj" />
     <ProjectReference Include="..\DiscordPlatform\DiscordPlatform.csproj" />
     <ProjectReference Include="..\Shared\Shared.csproj" />
@@ -82,7 +65,7 @@
     <PackageReference Include="Microsoft.TeamFoundationServer.Client" Version="20.281.0-preview" />
     <PackageReference Include="Microsoft.VisualStudio.Services.Client" Version="20.281.0-preview" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.14" />
-    <PackageReference Include="ScottPlot.WinForms" Version="4.1.73" />
+    <PackageReference Include="ScottPlot" Version="5.1.59" />
     <PackageReference Include="Telegram.Bot" Version="22.10.3.3" />
   </ItemGroup>
 </Project>

@@ -9,14 +9,15 @@ if (string.IsNullOrWhiteSpace(connectionString))
     throw new InvalidOperationException("ConnectionStrings:BotConnectionString is required.");
 }
 
-WWCoreContext.Configure(connectionString);
+var databaseProvider = builder.Configuration["DatabaseProvider"];
+WWCoreContext.Configure(connectionString, databaseProvider);
 builder.Services.AddSystemWebAdapters();
 builder.Services.AddHttpForwarder();
 builder.Services.AddDbContext<WWCoreContext>((services, options) =>
 {
-    var configuredConnectionString = services.GetRequiredService<IConfiguration>()
-        .GetConnectionString("BotConnectionString");
-    options.UseSqlServer(configuredConnectionString);
+    var configuration = services.GetRequiredService<IConfiguration>();
+    var configuredConnectionString = configuration.GetConnectionString("BotConnectionString");
+    WWCoreContext.Configure(options, configuredConnectionString!, configuration["DatabaseProvider"]);
 });
 
 // Add services to the container.

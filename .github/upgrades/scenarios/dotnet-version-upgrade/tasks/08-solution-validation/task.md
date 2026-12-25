@@ -4,9 +4,9 @@ Run targeted validation for the .NET 10 projects and fix obsolete API warnings w
 
 ## Research findings
 
-- Modern project inventory: `Bot Watcher/Bot Watcher.csproj` (`net10.0`), `ClearUpdates/ClearUpdates.csproj` (`net10.0-windows`), `Database/Database.csproj` (`net10.0`), `DonationSite.Core/DonationSite.Core.csproj` (`net10.0`), `Shared/Shared.csproj` (`net10.0`), `StatsRotation/StatsRotation.csproj` (`net10.0`), `TcpFramework/TcpFramework.csproj` (`net10.0`), `Updater/Updater.csproj` (`net10.0`), `Werewolf Control/WerewolfControl.csproj` (`net10.0-windows`), `Werewolf Node/WerewolfNode.csproj` (`net10.0-windows`), and `WerewolfWebsite.Core/WerewolfWebsite.Core.csproj` (`net10.0`).
+- Modern project inventory: `Bot Watcher/Bot Watcher.csproj` (`net10.0`), `ClearUpdates/ClearUpdates.csproj` (`net10.0-windows`), `Database/Database.csproj` (`net10.0`), `DonationSite.Core/DonationSite.Core.csproj` (`net10.0`), `Shared/Shared.csproj` (`net10.0`), `StatsRotation/StatsRotation.csproj` (`net10.0`), `TcpFramework/TcpFramework.csproj` (`net10.0`), `Updater/Updater.csproj` (`net10.0`), `Werewolf Control/WerewolfControl.csproj` (`net10.0`), `Werewolf Node/WerewolfNode.csproj` (`net10.0`), and `WerewolfWebsite.Core/WerewolfWebsite.Core.csproj` (`net10.0`).
 - Explicitly excluded: legacy `Werewolf Website` and `DonationSite` Framework websites, plus any other project not targeting .NET 10.
-- `WerewolfControl.csproj` is SDK-style, Windows-targeted, uses WinForms and ScottPlot, and references Database, Shared, and TcpFramework; it should be validated with Visual Studio MSBuild if the SDK build encounters Windows/resource limitations.
+- `WerewolfControl.csproj` and `WerewolfNode.csproj` target cross-platform .NET 10 and have been validated with Linux RID publishes. `ClearUpdates.csproj` remains Windows-targeted because it reads credentials from the Windows Registry.
 - Initial source search found modern candidates in `Werewolf Control/Program.cs` (`ServicePointManager.SecurityProtocol`), `Werewolf Control/Helpers/LanguageHelper.cs` (`WebClient`), and `Werewolf Control/Helpers/Extensions.cs` (`RNGCryptoServiceProvider`). Exact compiler/analyzer diagnostics must drive edits; no warning suppression is permitted.
 - `WerewolfWebsite.Core` previously built with zero warnings/errors; it still requires targeted confirmation.
 

@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace Database;
 
-[Keyless]
+[PrimaryKey(nameof(GroupId), nameof(PlayerId))]
 [Table("GroupAdmin")]
 public partial class GroupAdmin
 {
@@ -14,10 +13,10 @@ public partial class GroupAdmin
 
     public int PlayerId { get; set; }
 
-    [ForeignKey("GroupId")]
+    [ForeignKey(nameof(GroupId))]
     public virtual Group Group { get; set; }
 
-    [ForeignKey("PlayerId")]
+    [ForeignKey(nameof(PlayerId))]
     public virtual Player Player { get; set; }
 }
 

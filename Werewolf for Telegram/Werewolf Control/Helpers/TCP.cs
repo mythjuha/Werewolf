@@ -172,7 +172,7 @@ namespace Werewolf_Control.Helpers
                 while (e.InnerException != null)
                     e = e.InnerException;
 
-                using (var sw = new StreamWriter(Path.Combine(DirectoryHelper.RootDirectory, "..\\Logs\\tcperror.log"), true))
+                using (var sw = new StreamWriter(Path.Combine(DirectoryHelper.RootDirectory, "..", "Logs", "tcperror.log"), true))
                     sw.WriteLine(e.Message + "\n" + e.StackTrace + "\n");
             }
             finally

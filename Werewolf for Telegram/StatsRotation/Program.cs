@@ -17,13 +17,13 @@ namespace StatsRotation
         static void Main(string[] args)
         {
             var builder = Host.CreateApplicationBuilder(args);
-            var connectionString = builder.Configuration.GetConnectionString("BotConnectionString");
+            var connectionString = builder.Configuration["ConnectionStrings:BotConnectionString"];
             if (string.IsNullOrWhiteSpace(connectionString))
             {
                 throw new InvalidOperationException("ConnectionStrings:BotConnectionString is required.");
             }
 
-            WWCoreContext.Configure(connectionString);
+            WWCoreContext.Configure(connectionString, builder.Configuration["DatabaseProvider"]);
             using var host = builder.Build();
             host.Start();
 
@@ -183,10 +183,10 @@ namespace StatsRotation
                 {
                     //first, check that we should even run stats on this group
                     var grp = db.Groups.FirstOrDefault(x => x.GroupId == groupid);
-                    var stat = db.GroupStats.FirstOrDefault(x => x.GroupId == groupid);
-
                     if (grp == null) //that's a problem..
                         return;
+
+                    var stat = db.GroupStats.FirstOrDefault(x => x.GroupId == grp.Id);
                     if (stat == null)
                         runStats = true;
                     else
@@ -208,7 +208,7 @@ namespace StatsRotation
                     if (stat == null)
                     {
                         stat = new GroupStat();
-                        stat.GroupId = groupid;
+                        stat.GroupId = grp.Id;
                         db.GroupStats.Add(stat);
                     }
 

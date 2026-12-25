@@ -8,7 +8,7 @@ namespace Shared.Helpers
     {
         public static string RootDirectory => Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
         internal static String LanguageDirectory { get; }
-        internal static String TempLanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, @"..\..\TempLanguageFiles"));
+        internal static String TempLanguageDirectory => Path.GetFullPath(Path.Combine(RootDirectory, "..", "..", "TempLanguageFiles"));
 
         static DirectoryHelper()
         {

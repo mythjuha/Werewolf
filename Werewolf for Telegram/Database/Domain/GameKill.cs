@@ -34,7 +34,11 @@ public partial class GameKill
     public virtual KillMethod KillMethod { get; set; }
 
     [ForeignKey("KillerId")]
-    [InverseProperty("GameKills")]
+    [InverseProperty(nameof(Player.GameKills))]
     public virtual Player Killer { get; set; }
+
+    [ForeignKey(nameof(VictimId))]
+    [InverseProperty(nameof(Player.GameKillsAsVictim))]
+    public virtual Player Victim { get; set; }
 }
 

@@ -77,6 +77,12 @@ namespace Werewolf_Control.Helpers
 
         public static void DoUpdate(CallbackQuery query)
         {
+            if (!OperatingSystem.IsWindows())
+            {
+                StaticBot.ReplyToCallback(query, "File-based updates are only supported on Windows.");
+                return;
+            }
+
             var msg = query.Message.Text + "\n\nBeginning file moving...";
             var updateType = query.Data.Split('|')[1];
             try
@@ -234,6 +240,12 @@ namespace Werewolf_Control.Helpers
 
         internal static async void MonitorUpdates()
         {
+            if (!OperatingSystem.IsWindows())
+            {
+                Control.Log.Warn("Automatic file updates are only supported on Windows; the update monitor will not start.");
+                return;
+            }
+
 #if !DEBUG
             try
 #endif
@@ -283,7 +295,7 @@ namespace Werewolf_Control.Helpers
                         await Task.Delay(5000);
                         //await Bot.Send($"New control found.  Updating.", -1001077134233);
                         //fire off the updater
-                        Process.Start(Path.Combine(StaticBot.RootDirectory, "Resources\\update.exe"), "-1001077134233");
+                        Process.Start(Path.Combine(StaticBot.RootDirectory, "Resources", "update.exe"), "-1001077134233");
                         StaticBot.Running = false;
                         Control.Running = false;
                         //Bot.Api.StopReceiving();

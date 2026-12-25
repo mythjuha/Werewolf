@@ -45,7 +45,7 @@ namespace Werewolf_Control
         //        return Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
         //    }
         //}
-        internal string LogDirectory => Path.Combine(DirectoryHelper.RootDirectory, "..\\Logs\\");
+        internal string LogDirectory => Path.Combine(DirectoryHelper.RootDirectory, "..", "Logs");
         internal delegate void ChatCommandMethod(Update u, string[] args);
         internal List<Command> Commands = [];
         
@@ -344,7 +344,7 @@ namespace Werewolf_Control
             //    Api.StartReceiving();
             //}
             var e = exception;
-            using (var sw = new StreamWriter(Path.Combine(RootDirectory, "..\\Logs\\apireceiveerror.log"), true))
+            using (var sw = new StreamWriter(Path.Combine(RootDirectory, "..", "Logs", "apireceiveerror.log"), true))
             {
                 sw.WriteLine($"{DateTime.UtcNow} - {e.Message}\n{e.Source}");
             }
@@ -357,12 +357,13 @@ namespace Werewolf_Control
         {
             Running = false;
             Control.Running = false;
-            Process.Start(Assembly.GetExecutingAssembly().Location);
+            Process.Start(StaticBot.GetRestartStartInfo());
             Environment.Exit(4);
 
         }
 
-        
+
+
 
         //TODO this needs to be an event as well
         public void Disconnect(this Node n, bool notify = true)

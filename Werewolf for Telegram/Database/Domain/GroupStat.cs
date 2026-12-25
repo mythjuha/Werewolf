@@ -11,7 +11,7 @@ public partial class GroupStat
     [Key]
     public int Id { get; set; }
 
-    public long GroupId { get; set; }
+    public int GroupId { get; set; }
 
     public int GamesPlayed { get; set; }
 
@@ -35,5 +35,9 @@ public partial class GroupStat
     public DateTime? LastRun { get; set; }
 
     public string GroupName { get; set; }
+
+    [ForeignKey(nameof(GroupId))]
+    [InverseProperty(nameof(Database.Group.GroupStats))]
+    public virtual Group Group { get; set; }
 }
 

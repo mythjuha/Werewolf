@@ -32,5 +32,9 @@ public partial class GroupRanking
     public int GamesPlayed { get; set; }
 
     public bool? Show { get; set; }
+
+    [ForeignKey(nameof(GroupId))]
+    [InverseProperty(nameof(Database.Group.GroupRankings))]
+    public virtual Group Group { get; set; }
 }
 

@@ -1,10 +1,16 @@
-# Werewolf for Telegram
+# Werewolf
 
 [![@werewolfbot MAU](https://tgbotmau.quoi.dev/api/bot/werewolfbot/mau/badge?style=flat "@werewolfbot MAU")](https://tgbotmau.quoi.dev/?bot=werewolfbot)
 
-This is the main repo for Werewolf for Telegram.
+This is the main repository for Werewolf, an online chat game originally built for Telegram and now supporting multiple chat platforms, including Discord.
 
-For language file updates, please submit the xml file on Telegram to the [support chat](http://telegram.me/werewolfsupport) and ask for assistance
+## Architecture overview
+
+- **WerewolfControl** connects to chat platforms and routes messages to one or more game nodes when needed.
+- **WerewolfNode** runs and administers games. Each node serves one platform, and may run multiple games concurrently—for example, in different Telegram group chats or Discord servers.
+- Telegram, Discord, and other chat integrations are called **platforms**. Keep platform-specific communication in the platform integrations and platform-independent game behavior in the shared game/node logic.
+
+For language file updates, please submit the XML file on Telegram to the [support chat](http://telegram.me/werewolfsupport) and ask for assistance.
 
 ### Visual Studio Team Services Continuous Integration		
 ![build status](https://parabola949.visualstudio.com/_apis/public/build/definitions/c0505bb4-b972-452b-88be-acdc00501797/2/badge)

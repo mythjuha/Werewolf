@@ -33,5 +33,9 @@ public partial class PlayerStat
 
     [Column(TypeName = "datetime")]
     public DateTime? LastRun { get; set; }
+
+    [ForeignKey(nameof(PlayerId))]
+    [InverseProperty(nameof(Database.Player.PlayerStats))]
+    public virtual Player Player { get; set; }
 }
 

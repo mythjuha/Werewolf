@@ -40,7 +40,7 @@ namespace Werewolf_Node
             AppDomain.CurrentDomain.UnhandledException += (sender, eventArgs) =>
             {
                 var ex = eventArgs.ExceptionObject as Exception;
-                using (var sw = new StreamWriter(Path.Combine(RootDirectory, "..\\Logs\\NodeFatalError.log"), true))
+                using (var sw = new StreamWriter(Path.Combine(RootDirectory, "..", "Logs", "NodeFatalError.log"), true))
                 {
 
                     sw.WriteLine($"{DateTime.Now} - {Version} - {ex.Message}");
@@ -63,7 +63,8 @@ namespace Werewolf_Node
             }
             while (!ClientId.All(x => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".Contains(x)));
 
-            Console.Title = $"Node - {defaultPlatform} - {ClientId} - {Version.FileVersion}";
+            if (OperatingSystem.IsWindows())
+                Console.Title = $"Node - {defaultPlatform} - {ClientId} - {Version.FileVersion}";
 
             var builder = Host.CreateDefaultBuilder(args)
                 .ConfigureAppConfiguration((hostingContext, config) =>
@@ -82,7 +83,7 @@ namespace Werewolf_Node
                         throw new InvalidOperationException("ConnectionStrings:BotConnectionString is required.");
                     }
 
-                    WWCoreContext.Configure(connectionString);
+                    WWCoreContext.Configure(connectionString, hostContext.Configuration["DatabaseProvider"]);
 
                     var platforms = hostContext.Configuration.GetSection("Platforms").GetChildren();
 
