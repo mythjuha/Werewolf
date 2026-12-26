@@ -68,6 +68,7 @@ shared, platform-independent architecture.
 
 The following areas still require development or validation:
 
+- **Dev, admin and moderator commands:** Gameplay commands, and important administrative and moderation commands have implemented, but many other admin and moderator commands remain unimplemented.
 - **Telegram integration:** Reimplement Telegram support using the new
   platform-independent architecture.
 - **Websites and frontends:** Existing web components have not yet been
