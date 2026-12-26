@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging.Abstractions;
 using NetCord;
 using NetCord.Rest;
-using Shared.Commands;
+using Werewolf.Commands;
 
-namespace DiscordPlatform.Helpers
+namespace Werewolf.Discord.Helpers
 {
     internal class Actions
     {

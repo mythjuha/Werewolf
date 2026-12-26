@@ -1,5 +1,5 @@
 ﻿
-namespace Werewolf_Node.Models.Roles
+namespace Werewolf.Node.Models.Roles
 {
     internal enum DayActionOrder
     {

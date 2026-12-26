@@ -1,12 +1,12 @@
-﻿using Shared.Enumerations;
-using Shared.Helpers;
+﻿using Werewolf.Enumerations;
+using Werewolf.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Werewolf_Node.Models.Roles;
+using Werewolf.Node.Models.Roles;
 
-namespace Werewolf_Node.Helpers
+namespace Werewolf.Node.Helpers
 {
     internal class PlayerRoleFactory
     {

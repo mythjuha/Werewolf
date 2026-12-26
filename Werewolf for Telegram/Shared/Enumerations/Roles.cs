@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Shared.Enumerations
+namespace Werewolf.Enumerations
 {
     // If you add a role, make sure to add it into the SetTeam and GetStrength methods!
     [Flags]

@@ -1,4 +1,4 @@
-﻿using DiscordPlatform.Factories;
+﻿using Werewolf.Discord.Factories;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NetCord;
@@ -7,9 +7,9 @@ using NetCord.Hosting.Services;
 using NetCord.Hosting.Services.ApplicationCommands;
 using NetCord.Hosting.Services.ComponentInteractions;
 using NetCord.Services.ComponentInteractions;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace DiscordPlatform
+namespace Werewolf.Discord
 {
     public static class Hosting
     {

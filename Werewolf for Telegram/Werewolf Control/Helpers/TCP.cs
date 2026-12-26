@@ -9,15 +9,15 @@ using System.Threading.Tasks;
 using System.Text.Json;
 using TcpFramework;
 using TcpFramework.Server;
-using Werewolf_Control.Models;
+using Werewolf.Control.Models;
 using TcpData;
-using Shared;
-using Shared.Helpers;
+using Werewolf;
+using Werewolf.Helpers;
 using System.Configuration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     internal class TCP
     {

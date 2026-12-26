@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 using System;
 using System.Text.Json.Serialization;
 
-namespace Shared.Commands
+namespace Werewolf.Commands
 {
     public abstract class NodeActionResponseMessage<TRequest> : NodeCommandMessage where TRequest : ActionRequest
     {

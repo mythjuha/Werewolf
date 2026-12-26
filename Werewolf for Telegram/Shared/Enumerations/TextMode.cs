@@ -1,4 +1,4 @@
-﻿namespace Shared.Enumerations
+﻿namespace Werewolf.Enumerations
 {
     public enum TextMode
     {

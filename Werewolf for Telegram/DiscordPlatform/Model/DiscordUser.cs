@@ -1,12 +1,12 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 
-namespace DiscordPlatform.Model
+namespace Werewolf.Discord.Model
 {
     public class DiscordUser: IUser
     {
         public String Name { get; }
-        public String PlatformName => DiscordPlatform.Platform.Name;
+        public String PlatformName => Werewolf.Discord.Platform.Name;
         public Int64 PlatformId { get; }
 
         public IGamePlatform Platform { get; }

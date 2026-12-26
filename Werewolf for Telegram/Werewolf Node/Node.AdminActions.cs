@@ -1,15 +1,15 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
-using Shared.Commands.AdminCommands;
-using Shared.Interfaces;
+using Werewolf.Commands.AdminCommands;
+using Werewolf.Interfaces;
 
-using Werewolf_Node.Interfaces;
+using Werewolf.Node.Interfaces;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
     internal partial class Node : IGameMessageHandler<SmiteCommandMessage>
     {
-        public async Task ProcessMessage(SmiteCommandMessage callback, Werewolf game)
+        public async Task ProcessMessage(SmiteCommandMessage callback, Game game)
         {
             var userPlatform = this.ServiceProvider.GetRequiredKeyedService<IGamePlatform>(callback.User.PlatformName);
             var source = userPlatform.CallbackSourceFactory.DeserializeSource(callback.Source);

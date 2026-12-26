@@ -5,7 +5,7 @@ using System.Data.Common;
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 
-namespace Database;
+namespace Werewolf.Database;
 
 public partial class WWCoreContext : DbContext
 {

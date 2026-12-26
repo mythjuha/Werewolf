@@ -1,14 +1,14 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 using System.Text.Json.Serialization;
 using Telegram.Bot.Types;
 
-namespace TelegramPlatform
+namespace Werewolf.Telegram
 {
     public class TelegramUser: IUser
     {
         public String Name { get; set; }
-        public String PlatformName => TelegramPlatform.Platform.Name;
+        public String PlatformName => Telegram.Platform.Name;
         public Int64 PlatformId { get; set; }
 
         public User? User { get; }

@@ -1,6 +1,6 @@
-using Shared.Commands.DevCommands;
-using Shared.Extensions;
-using Shared.Interfaces;
+using Werewolf.Commands.DevCommands;
+using Werewolf.Extensions;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,7 +17,7 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace Shared.Helpers
+namespace Werewolf.Helpers
 {
     public class LangFile
     {

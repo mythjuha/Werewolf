@@ -1,10 +1,10 @@
-using Database;
+using Werewolf.Database;
 using Microsoft.Extensions.DependencyInjection;
-using Shared;
-using Shared.Commands;
-using Shared.Commands.GameCommands;
-using Shared.Helpers;
-using Shared.Interfaces;
+using Werewolf;
+using Werewolf.Commands;
+using Werewolf.Commands.GameCommands;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,11 +16,11 @@ using System.Threading.Tasks;
 using TcpData;
 using Telegram.Bot.Polling;
 using Telegram.Bot.Types.Enums;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
 using Update = Telegram.Bot.Types.Update;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     internal partial class Bot
     {

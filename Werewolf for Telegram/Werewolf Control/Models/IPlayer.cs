@@ -1,7 +1,7 @@
 ﻿using System;
-using Shared.Enumerations;
+using Werewolf.Enumerations;
 
-namespace Werewolf_Control.Models
+namespace Werewolf.Control.Models
 {
     public class IPlayer
     {

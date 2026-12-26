@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace TelegramPlatform.Factories
+namespace Werewolf.Telegram.Factories
 {
     public class TelegramUserFactory : IUserFactory<TelegramUser>
     {

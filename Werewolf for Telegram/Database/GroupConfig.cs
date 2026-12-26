@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
 
-namespace Database
+namespace Werewolf.Database
 {
     [Flags]
     public enum GroupConfig : long

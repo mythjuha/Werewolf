@@ -1,9 +1,9 @@
-﻿using Database;
+﻿using Werewolf.Database;
 using System;
 using System.Linq;
-using Werewolf_Node.Models;
+using Werewolf.Node.Models;
 
-namespace Werewolf_Node.Extensions
+namespace Werewolf.Node.Extensions
 {
     public static class WWCoreContextExtensions
     {

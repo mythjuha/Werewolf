@@ -1,18 +1,18 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions;
-using Shared.Enumerations;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions;
+using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
-using Werewolf_Node.Models;
-using static Shared.Commands.SelectionActionRequest;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
+using Werewolf.Node.Models;
+using static Werewolf.Commands.SelectionActionRequest;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
-    internal partial class Werewolf
+    internal partial class Game
     {
         /// <summary>
         /// Votes to lynch a player

@@ -1,6 +1,6 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 
-namespace DevPlayerPlatform
+namespace Werewolf.Bot.Platform
 {
     public class InteractionCallbackSource: ICallbackSource
     {

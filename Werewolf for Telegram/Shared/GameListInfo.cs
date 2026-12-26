@@ -1,4 +1,4 @@
-﻿namespace Shared
+﻿namespace Werewolf
 {
     public class GameListInfo
     {

@@ -1,8 +1,8 @@
-﻿using Shared.Enumerations;
-using Shared.Interfaces;
+﻿using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 using System.Diagnostics.CodeAnalysis;
 
-namespace DiscordPlatform.Model
+namespace Werewolf.Discord.Model
 {
     public class DiscordMessage : GameMessage
     {

@@ -1,7 +1,7 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 using System;
 
-namespace Shared.Commands.AdminCommands
+namespace Werewolf.Commands.AdminCommands
 {
     public class SmiteCommandMessage : NodeCommandMessage
     {

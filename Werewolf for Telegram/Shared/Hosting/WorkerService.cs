@@ -3,7 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
 
-namespace Shared.Hosting
+namespace Werewolf.Hosting
 {
     public abstract class WorkerService : BackgroundService
     {

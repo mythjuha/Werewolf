@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Telegram.Bot.Types;
 
-namespace Werewolf_Control.Models
+namespace Werewolf.Control.Models
 {
     class UserMessage
     {

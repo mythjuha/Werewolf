@@ -1,8 +1,8 @@
 ﻿using System.Threading.Tasks;
-using Shared.Commands.Actions.GameActions.DayActions;
-using Shared.Interfaces;
+using Werewolf.Commands.Actions.GameActions.DayActions;
+using Werewolf.Interfaces;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     internal partial class Bot:
         IGameCommandListener<BlackSmithActionResponse>,

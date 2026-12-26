@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Werewolf_Node.Models
+namespace Werewolf.Node.Models
 {
     internal class NightData
     {

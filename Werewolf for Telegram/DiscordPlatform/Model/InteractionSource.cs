@@ -1,7 +1,7 @@
 ﻿using NetCord;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace DiscordPlatform.Model
+namespace Werewolf.Discord.Model
 {
     public class InteractionSource : ICallbackSource
     {

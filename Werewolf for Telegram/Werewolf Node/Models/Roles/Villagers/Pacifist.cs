@@ -1,13 +1,13 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions;
-using Shared.Enumerations;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions;
+using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
 
-namespace Werewolf_Node.Models.Roles.Villagers
+namespace Werewolf.Node.Models.Roles.Villagers
 {
     internal class Pacifist : PlayerRole
     {
@@ -17,7 +17,7 @@ namespace Werewolf_Node.Models.Roles.Villagers
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => null;
 
-        internal override async Task SendFirstDayAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal override async Task SendFirstDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {            
             var pacifistMessage = await currentPlayer.Platform.SendMessageToUser(currentPlayer.User, new GameMessage(game.GetLocaleString("AskPacifist"))
             {

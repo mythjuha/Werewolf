@@ -1,12 +1,12 @@
-﻿using Shared.Commands.Actions.GameActions.DayActions;
-using Shared.Enumerations;
-using Shared.Interfaces;
+﻿using Werewolf.Commands.Actions.GameActions.DayActions;
+using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
 
-namespace Werewolf_Node.Models.Roles.Villagers
+namespace Werewolf.Node.Models.Roles.Villagers
 {
     internal class Troublemaker : PlayerRole
     {
@@ -16,7 +16,7 @@ namespace Werewolf_Node.Models.Roles.Villagers
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => null;
 
-        internal override async Task SendDayAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (currentPlayer.HasUsedAbility)
                 return;

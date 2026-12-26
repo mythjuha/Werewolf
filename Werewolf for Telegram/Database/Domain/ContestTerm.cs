@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace Database;
+namespace Werewolf.Database;
 
 [Table("ContestTerms", Schema = "db_owner")]
 public partial class ContestTerm

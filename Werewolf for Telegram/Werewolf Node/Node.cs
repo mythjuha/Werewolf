@@ -10,23 +10,23 @@ using System.Timers;
 using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
 
-using Shared;
-using Shared.Commands;
-using Shared.Helpers;
-using Shared.Hosting;
-using Shared.Interfaces;
+using Werewolf;
+using Werewolf.Commands;
+using Werewolf.Helpers;
+using Werewolf.Hosting;
+using Werewolf.Interfaces;
 
 using TcpData;
 using TcpFramework;
 using Message = TcpFramework.Message;
 
-using Werewolf_Node.Helpers;
-using Werewolf_Node.Interfaces;
+using Werewolf.Node.Helpers;
+using Werewolf.Node.Interfaces;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System.Runtime.CompilerServices;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
     partial class Node: WorkerService
     {
@@ -35,7 +35,7 @@ namespace Werewolf_Node
         internal static SimpleTcpClient Client;
         internal static Boolean Running = true;
         internal static Boolean IsShuttingDown = false;
-        internal static HashSet<Werewolf> Games { get; } = new HashSet<Werewolf>();
+        internal static HashSet<Game> Games { get; } = new HashSet<Game>();
         internal static Int32 GamesStarted = 0;
 
         internal static readonly DateTime StartupTime = DateTime.Now;
@@ -221,7 +221,7 @@ namespace Werewolf_Node
             }
         }        
 
-        public void RemoveGame(Werewolf werewolf)
+        public void RemoveGame(Game werewolf)
         {
             try
             {

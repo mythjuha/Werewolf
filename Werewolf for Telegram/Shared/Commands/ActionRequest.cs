@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Shared.Commands
+namespace Werewolf.Commands
 {
     /// <summary>
     /// Respresents a question or call to action to a user

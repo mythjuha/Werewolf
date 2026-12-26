@@ -1,16 +1,16 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
 
-namespace Werewolf_Node.Models.Roles.Villagers
+namespace Werewolf.Node.Models.Roles.Villagers
 {
     internal class GuardianAngel : PlayerRole
     {
@@ -20,12 +20,12 @@ namespace Werewolf_Node.Models.Roles.Villagers
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.GuardianAngel;
 
-        internal override async Task SendNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             await this.SendBasicQuestion<GuardActionRequest>(game, currentPlayer, playerList, "AskGuard");
         }
 
-        internal override async Task NightInitialization(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal override async Task NightInitialization(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice <= 0)
                 return;
@@ -33,7 +33,7 @@ namespace Werewolf_Node.Models.Roles.Villagers
             nightData.GuardianAngel = currentPlayer;
         }
 
-        internal override async Task PerformNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             // Only notifies the GA about the impact of his actions, and cleans kerosene. Everything else is handled in the attacker's regions.
 

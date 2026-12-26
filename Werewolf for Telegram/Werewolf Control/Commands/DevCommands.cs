@@ -11,7 +11,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Database;
+using Werewolf.Database;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using ScottPlot;
@@ -19,27 +19,27 @@ using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.Payments;
 using Telegram.Bot.Types.ReplyMarkups;
-using Werewolf_Control.Handler;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
-using Werewolf_Control.Attributes;
+using Werewolf.Control.Handler;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
+using Werewolf.Control.Attributes;
 using File = System.IO.File;
-using Group = Database.Group;
+using Group = Werewolf.Database.Group;
 using System.Collections;
 using Telegram.Bot;
 using Plot = ScottPlot.Plot;
 using Alignment = ScottPlot.Alignment;
-using ControlSettings = Werewolf_Control.Helpers.Settings;
-using Shared.Extensions;
-using Shared.Commands.AdminCommands;
+using ControlSettings = Werewolf.Control.Helpers.Settings;
+using Werewolf.Extensions;
+using Werewolf.Commands.AdminCommands;
 using System.Runtime.CompilerServices;
-using Shared.Helpers;
+using Werewolf.Helpers;
 using Microsoft.Extensions.Logging;
 
 #pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
 #pragma warning disable IDE0060 // Remove unused parameter
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     public static partial class Commands
     {

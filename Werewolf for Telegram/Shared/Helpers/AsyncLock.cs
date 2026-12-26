@@ -2,7 +2,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Shared.Helpers
+namespace Werewolf.Helpers
 {
     /// <summary>
     /// Multithreaded (async proof) locking mechanism.

@@ -1,11 +1,11 @@
-﻿using Shared.Enumerations;
-using Shared.Extensions;
-using Shared.Helpers;
+﻿using Werewolf.Enumerations;
+using Werewolf.Extensions;
+using Werewolf.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Shared
+namespace Werewolf
 {
     public static class GameBalancing
     {

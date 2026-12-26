@@ -1,7 +1,7 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 
-namespace DiscordPlatform.Model
+namespace Werewolf.Discord.Model
 {
     public class DiscordChannel: IChannel
     {

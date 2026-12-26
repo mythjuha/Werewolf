@@ -1,7 +1,7 @@
-﻿using Shared.Interfaces;
-using Werewolf_Node.Models;
+﻿using Werewolf.Interfaces;
+using Werewolf.Node.Models;
 
-namespace Werewolf_Node.Extensions
+namespace Werewolf.Node.Extensions
 {
     internal static class PlayerExtensions
     {

@@ -1,15 +1,15 @@
-﻿using DiscordPlatform.Commands;
-using DiscordPlatform.Factories;
-using DiscordPlatform.Model;
+﻿using Werewolf.Discord.Commands;
+using Werewolf.Discord.Factories;
+using Werewolf.Discord.Model;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NetCord;
 using NetCord.Rest;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 using System.Diagnostics;
 using System.Text.Json;
 
-namespace DiscordPlatform
+namespace Werewolf.Discord
 {
     public class Platform : GamePlatform<DiscordChannel, DiscordMessage, DiscordUser, InteractionCallbackSource>
     {

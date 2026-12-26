@@ -1,6 +1,6 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 
-namespace TelegramPlatform.Factories
+namespace Werewolf.Telegram.Factories
 {
     public class TelegramChannelFactory : IChannelFactory<TelegramChannel>
     {

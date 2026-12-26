@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Shared.Commands.GameCommands
+namespace Werewolf.Commands.GameCommands
 {
     public class FleeCommandMessage : NodeCommandMessage
     {

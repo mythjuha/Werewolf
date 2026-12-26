@@ -1,5 +1,5 @@
 using System.Collections;
-using Database;
+using Werewolf.Database;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

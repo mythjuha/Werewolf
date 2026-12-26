@@ -6,7 +6,7 @@ using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
 
-namespace TelegramPlatform;
+namespace Werewolf.Telegram;
 
 internal static class TelegramBotClientExtensions
 {

@@ -1,11 +1,11 @@
-﻿using Shared.Commands.Actions.GameActions;
-using Shared.Enumerations;
+﻿using Werewolf.Commands.Actions.GameActions;
+using Werewolf.Enumerations;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
 
-namespace Werewolf_Node.Models.Roles.Thieves
+namespace Werewolf.Node.Models.Roles.Thieves
 {
     internal class Doppelganger : PlayerRole
     {
@@ -15,7 +15,7 @@ namespace Werewolf_Node.Models.Roles.Thieves
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => null;
 
-        internal override async Task SendFirstNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal override async Task SendFirstNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (game.GameDay != 1)
                 return;

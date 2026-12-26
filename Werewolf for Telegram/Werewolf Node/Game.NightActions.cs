@@ -2,21 +2,21 @@
 using System.Linq;
 using System.Threading.Tasks;
 
-using Database;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 
-using Werewolf_Node.Helpers;
-using Werewolf_Node.Models;
-using static Shared.Commands.SelectionActionRequest;
+using Werewolf.Node.Helpers;
+using Werewolf.Node.Models;
+using static Werewolf.Commands.SelectionActionRequest;
 
-using Werewolf_Node.Extensions;
+using Werewolf.Node.Extensions;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
-    internal partial class Werewolf
+    internal partial class Game
     {
         /// <summary>
         /// An arsonist voted to burn a house

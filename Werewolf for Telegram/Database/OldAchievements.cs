@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Database
+namespace Werewolf.Database
 {
     [Flags]
     public enum OldAchievements : long

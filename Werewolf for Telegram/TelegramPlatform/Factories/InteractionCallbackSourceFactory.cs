@@ -1,7 +1,7 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 using System.Text.Json;
 
-namespace TelegramPlatform.Factories
+namespace Werewolf.Telegram.Factories
 {
     public class InteractionCallbackSourceFactory : ICallbackSourceFactory<InteractionCallbackSource>
     {

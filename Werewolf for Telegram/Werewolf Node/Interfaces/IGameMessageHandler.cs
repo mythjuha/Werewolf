@@ -1,6 +1,6 @@
-﻿using Shared.Commands;
+﻿using Werewolf.Commands;
 
-namespace Werewolf_Node.Interfaces
+namespace Werewolf.Node.Interfaces
 {
     internal interface INodeMessageHandler<T> where T : NodeCommandMessage
     {
@@ -9,6 +9,6 @@ namespace Werewolf_Node.Interfaces
 
     internal interface IGameMessageHandler<T> where T : NodeCommandMessage
     {
-        public System.Threading.Tasks.Task ProcessMessage(T callback, Werewolf game);
+        public System.Threading.Tasks.Task ProcessMessage(T callback, Game game);
     }
 }

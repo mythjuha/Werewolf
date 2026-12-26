@@ -1,11 +1,11 @@
 ﻿using NetCord.Services.ApplicationCommands;
-using Shared.Commands.AdminCommands;
-using DiscordPlatform.Factories;
-using DiscordPlatform.Providers;
+using Werewolf.Commands.AdminCommands;
+using Werewolf.Discord.Factories;
+using Werewolf.Discord.Providers;
 using NetCord;
-using Shared.Commands.GameCommands;
+using Werewolf.Commands.GameCommands;
 
-namespace DiscordPlatform.Commands
+namespace Werewolf.Discord.Commands
 {
     [SlashCommand("admin", "Developer only commands")]
     public class AdminCommand : BaseCommandComponent

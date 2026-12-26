@@ -1,8 +1,8 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 using System;
 using System.Text.Json;
 
-namespace Shared.Commands
+namespace Werewolf.Commands
 {
     /// <summary>
     /// Base class for commands/action responses transmitted from the Controller to a Node

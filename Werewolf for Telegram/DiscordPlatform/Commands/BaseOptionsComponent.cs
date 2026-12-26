@@ -2,13 +2,13 @@
 
 using NetCord.Rest;
 using NetCord.Services.ComponentInteractions;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-using DiscordPlatform.Factories;
-using DiscordPlatform.Model;
-using Shared.Commands;
+using Werewolf.Discord.Factories;
+using Werewolf.Discord.Model;
+using Werewolf.Commands;
 
-namespace DiscordPlatform.Commands
+namespace Werewolf.Discord.Commands
 {
     public class BaseOptionsComponent : ComponentInteractionModule<StringMenuInteractionContext>
     {

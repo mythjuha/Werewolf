@@ -1,18 +1,18 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
 
-namespace Werewolf_Node.Models.Roles.Thieves
+namespace Werewolf.Node.Models.Roles.Thieves
 {
     internal class Thief : PlayerRole
     {
@@ -22,7 +22,7 @@ namespace Werewolf_Node.Models.Roles.Thieves
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Thief;
 
-        internal override async Task SendNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             if (game.GameDay != 1 && !game.ThiefFull)
                 return; // Thief can only steal a role at the beginning of the game
@@ -30,7 +30,7 @@ namespace Werewolf_Node.Models.Roles.Thieves
             await this.SendBasicQuestion<ThiefActionRequest>(game, currentPlayer, playerList, "AskThief", game.ThiefFull);
         }
 
-        internal override async Task PerformNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead)
                 return;
@@ -109,7 +109,7 @@ namespace Werewolf_Node.Models.Roles.Thieves
         }
 
 
-        private async Task StealRole(Werewolf game, IPlayer thief, IPlayer target, IEnumerable<IPlayer> players)
+        private async Task StealRole(Game game, IPlayer thief, IPlayer target, IEnumerable<IPlayer> players)
         {
             if (target.IsDead) // ThiefFull must be false at this point, because of the VisitPlayer method
             {

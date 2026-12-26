@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Database;
+using Werewolf.Database;
 using Telegram.Bot.Types;
-using Werewolf_Control.Helpers;
+using Werewolf.Control.Helpers;
 using System.Text.Json;
-using Shared.Extensions;
+using Werewolf.Extensions;
 
-namespace Werewolf_Control.Models
+namespace Werewolf.Control.Models
 {
     public class InlineCommand
     {

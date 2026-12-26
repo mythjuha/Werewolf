@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using Werewolf;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,19 +7,19 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Database;
+using Werewolf.Database;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
-using Werewolf_Control.Handler;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
+using Werewolf.Control.Handler;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
 using Telegram.Bot;
-using Shared.Interfaces;
-using Shared.Extensions;
+using Werewolf.Interfaces;
+using Werewolf.Extensions;
 #pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     public static partial class Commands
     {

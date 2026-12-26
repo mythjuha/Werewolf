@@ -1,5 +1,5 @@
-﻿using Shared;
-using Shared.Commands;
+﻿using Werewolf;
+using Werewolf.Commands;
 
 namespace TcpData
 {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Werewolf_Control.Models
+namespace Werewolf.Control.Models
 {
     public class CustomGifData
     {

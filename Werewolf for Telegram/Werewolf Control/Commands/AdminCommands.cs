@@ -1,4 +1,4 @@
-using Database;
+using Werewolf.Database;
 using System.Text.Json;
 using System;
 using System.Collections;
@@ -13,15 +13,15 @@ using Telegram.Bot.Exceptions;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
-using Werewolf_Control.Handler;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
-using Shared.Extensions;
-using Shared.Helpers;
+using Werewolf.Control.Handler;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
+using Werewolf.Extensions;
+using Werewolf.Helpers;
 
 #pragma warning disable IDE0060 // Remove unused parameter
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     public static partial class Commands
     {

@@ -1,10 +1,10 @@
 ﻿using NetCord;
 using NetCord.Services.ComponentInteractions;
 
-using DiscordPlatform.Factories;
-using Shared.Commands.Actions.GameActions;
+using Werewolf.Discord.Factories;
+using Werewolf.Commands.Actions.GameActions;
 
-namespace DiscordPlatform.Commands.Actions
+namespace Werewolf.Discord.Commands.Actions
 {
     public class OtherCommandActionsComponent : BaseButtonActionComponent
     {

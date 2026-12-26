@@ -1,16 +1,16 @@
 ﻿using System.Linq;
 using System.Threading.Tasks;
 
-using Database;
-using Shared.Commands.Actions.GameActions.DayActions;
-using Shared.Enumerations;
-using Shared.Interfaces;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
+using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.DayActions;
+using Werewolf.Enumerations;
+using Werewolf.Interfaces;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
-    internal partial class Werewolf
+    internal partial class Game
     {
 
         public async Task BlacksmithSpreadSilver(BlackSmithActionResponse response)

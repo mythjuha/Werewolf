@@ -4,9 +4,9 @@ using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Werewolf_Control.Helpers;
+using Werewolf.Control.Helpers;
 
-namespace Werewolf_Control.Models
+namespace Werewolf.Control.Models
 {
     class Command
     {

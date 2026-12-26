@@ -1,8 +1,8 @@
-﻿using Shared.Commands;
+﻿using Werewolf.Commands;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
-namespace Shared.Interfaces
+namespace Werewolf.Interfaces
 {
     public interface IGameCommandListener<T> where T : GameCommand
     {

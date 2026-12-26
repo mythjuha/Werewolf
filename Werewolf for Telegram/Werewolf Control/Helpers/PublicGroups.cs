@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Database;
+using Werewolf.Database;
 using System.IO;
 using System.Xml.Linq;
-using Shared.Helpers;
+using Werewolf.Helpers;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     internal static class PublicGroups
     {

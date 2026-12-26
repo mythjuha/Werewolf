@@ -1,7 +1,7 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 using System;
 
-namespace Shared.Commands.DevCommands
+namespace Werewolf.Commands.DevCommands
 {
     public class StartNodesCommand : GameCommand
     {

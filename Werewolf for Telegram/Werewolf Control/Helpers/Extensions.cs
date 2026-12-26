@@ -1,5 +1,5 @@
-﻿using Database;
-using Shared.Enumerations;
+﻿using Werewolf.Database;
+using Werewolf.Enumerations;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +10,9 @@ using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 //using Telegram.Bot.Types.InlineKeyboardButtons;
 using Telegram.Bot.Types.ReplyMarkups;
-using Werewolf_Control.Models;
+using Werewolf.Control.Models;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     public static class Extensions
     {

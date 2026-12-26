@@ -1,4 +1,4 @@
-namespace Werewolf_Node.Enumerations
+namespace Werewolf.Node.Enumerations
 {
     internal enum TransformationMethod
     {

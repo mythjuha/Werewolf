@@ -1,9 +1,9 @@
-﻿using DevPlayerPlatform.Extensions;
-using DevPlayerPlatform.Factories;
+﻿using Werewolf.Bot.Platform.Extensions;
+using Werewolf.Bot.Platform.Factories;
 using Microsoft.Extensions.DependencyInjection;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace DevPlayerPlatform
+namespace Werewolf.Bot.Platform
 {
     public static class Hosting
     {

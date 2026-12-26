@@ -1,4 +1,4 @@
-﻿namespace Shared.Interfaces
+﻿namespace Werewolf.Interfaces
 {
     public interface ICallbackSource
     {

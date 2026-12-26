@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Shared.Commands.AdminCommands
+namespace Werewolf.Commands.AdminCommands
 {
     public class ToggleRoleCommand: GameCommand
     {

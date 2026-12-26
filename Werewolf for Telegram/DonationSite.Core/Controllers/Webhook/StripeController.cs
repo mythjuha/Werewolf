@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Database;
+using Werewolf.Database;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Stripe;

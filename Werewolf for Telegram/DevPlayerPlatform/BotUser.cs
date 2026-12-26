@@ -1,12 +1,12 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 
-namespace DevPlayerPlatform
+namespace Werewolf.Bot.Platform
 {
     public class BotUser : IUser
     {
         public String Name { get; }
-        public String PlatformName => DevPlayerPlatform.Platform.Name;
+        public String PlatformName => Werewolf.Bot.Platform.Platform.Name;
         public Int64 PlatformId { get; }
         public IGamePlatform Platform { get; }
 

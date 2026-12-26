@@ -1,4 +1,4 @@
-using Database;
+using Werewolf.Database;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlTypes;
@@ -14,18 +14,18 @@ using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.InlineQueryResults;
 using Telegram.Bot.Types.Payments;
 using Telegram.Bot.Types.ReplyMarkups;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
 using System.Collections;
-using Shared;
+using Werewolf;
 using Telegram.Bot;
-using Shared.Enumerations;
-using Shared.Extensions;
-using Database.Helpers;
-using Shared.Helpers;
+using Werewolf.Enumerations;
+using Werewolf.Extensions;
+using Werewolf.Database.Helpers;
+using Werewolf.Helpers;
 
 #pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
-namespace Werewolf_Control.Handler
+namespace Werewolf.Control.Handler
 {
     internal static class UpdateHandler
     {

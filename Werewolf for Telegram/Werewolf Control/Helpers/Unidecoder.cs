@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     /// <summary>
     /// ASCII transliterations of Unicode text

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.Win32;
 using System.Runtime.Versioning;
 
-namespace Database
+namespace Werewolf.Database
 {
     [SupportedOSPlatform("windows")]
     public static class RegHelper

@@ -11,7 +11,7 @@ using Telegram.Bot;
 using Telegram.Bot.Args;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.ReplyMarkups;
-using Database;
+using Werewolf.Database;
 using Telegram.Bot.Types.InputFiles;
 using System.Data.SqlTypes;
 using System.Net.Http;

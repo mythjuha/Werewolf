@@ -2,8 +2,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <RootNamespace>Werewolf_Control</RootNamespace>
-    <AssemblyName>Werewolf Control</AssemblyName>
+    <RootNamespace>Werewolf.Control</RootNamespace>
+    <AssemblyName>WerewolfControl</AssemblyName>
     <AssemblyName Condition=" '$(Configuration)' == 'Release 2' ">Werewolf Control 2</AssemblyName>
     <AssemblyName Condition=" '$(Configuration)' == 'Beta' ">Werewolf Control Beta</AssemblyName>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
@@ -27,7 +27,7 @@
     <ProjectReference Include="..\Database.Migrations.MySql\Database.Migrations.MySql.csproj" />
     <ProjectReference Include="..\Database.Migrations.Sqlite\Database.Migrations.Sqlite.csproj" />
     <ProjectReference Include="..\Database.Migrations.SqlServer\Database.Migrations.SqlServer.csproj" />
-    <ProjectReference Include="..\DevPlayerPlatform\DevPlayerPlatform.csproj" />
+    <ProjectReference Include="..\DevPlayerPlatform\BotPlatform.csproj" />
     <ProjectReference Include="..\DiscordPlatform\DiscordPlatform.csproj" />
     <ProjectReference Include="..\Shared\Shared.csproj" />
     <ProjectReference Include="..\TcpData\TcpData.csproj" />

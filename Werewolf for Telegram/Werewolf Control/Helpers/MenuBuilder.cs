@@ -1,14 +1,14 @@
-﻿using Database;
-using Shared.Commands;
-using Shared.Commands.Actions.AdminActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands;
+using Werewolf.Commands.Actions.AdminActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     internal class MenuBuilder
     {

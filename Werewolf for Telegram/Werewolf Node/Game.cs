@@ -7,34 +7,32 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-using Database;
-using Shared;
-using Shared.Commands;
-using Shared.Commands.Actions.GameActions;
-using Shared.Commands.Actions.GameActions.DayActions;
-using Shared.Enumerations;
-using Shared.Extensions;
-using Shared.Helpers;
-using Shared.Interfaces;
-using static Shared.Commands.SelectionActionRequest;
+using Werewolf.Database;
+using Werewolf;
+using Werewolf.Commands;
+using Werewolf.Commands.Actions.GameActions;
+using Werewolf.Enumerations;
+using Werewolf.Extensions;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
+using static Werewolf.Commands.SelectionActionRequest;
 
-using DevPlayerPlatform;
-
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
-using Werewolf_Node.Models;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
+using Werewolf.Node.Models;
 using Azure.Identity;
-using Werewolf_Node.Models.Roles;
+using Werewolf.Node.Models.Roles;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.DependencyInjection;
+using Werewolf.Bot.Platform;
 
 // ReSharper disable PossibleMultipleEnumeration warning
 #pragma warning disable 4014
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
-    internal partial class Werewolf : IDisposable
+    internal partial class Game : IDisposable
     {
         #region Base game information
         public Node Node { get; }
@@ -207,10 +205,10 @@ namespace Werewolf_Node
         /// <summary>
         /// Starts a new instance of a werewolf game
         /// </summary>
-        public Werewolf(IServiceProvider serviceProvider, Node node, IGamePlatform gamePlatform, IChannel channel, IUser user, Guid gameId, GameMode gameMode)
+        public Game(IServiceProvider serviceProvider, Node node, IGamePlatform gamePlatform, IChannel channel, IUser user, Guid gameId, GameMode gameMode)
         {
             this.ServiceProvider = serviceProvider;
-            this.Log = serviceProvider.GetRequiredService<ILogger<Werewolf>>();
+            this.Log = serviceProvider.GetRequiredService<ILogger<Game>>();
 
             this.Node = node;
             this.Platform = gamePlatform;
@@ -1218,7 +1216,7 @@ namespace Werewolf_Node
             {
                 var roleflags = (IRole)(DbGroup.RoleFlags ?? 0);
 
-                var rolesToAssign = GameBalancing.Balance(roleflags, Players.Count, GameMode == Shared.GameMode.Chaos, BurningOverkill, out var possibleRoles);
+                var rolesToAssign = GameBalancing.Balance(roleflags, Players.Count, GameMode == GameMode.Chaos, BurningOverkill, out var possibleRoles);
                 this.PossibleRoles = possibleRoles;
 
                 //shuffle things

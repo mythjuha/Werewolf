@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Database;
+using Werewolf.Database;
 using Telegram.Bot;
 using Telegram.Bot.Args;
 using Telegram.Bot.Types;
@@ -16,15 +16,15 @@ using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
 using Telegram.Bot.Polling;
 using Telegram.Bot.Requests;
-using Werewolf_Control.Handler;
-using Werewolf_Control.Models;
+using Werewolf.Control.Handler;
+using Werewolf.Control.Models;
 using Telegram.Bot.Exceptions;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
-using Shared;
+using Werewolf;
 using Microsoft.Extensions.Logging;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     internal static class StaticBot
     {

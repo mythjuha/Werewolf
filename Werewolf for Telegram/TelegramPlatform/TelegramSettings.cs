@@ -1,4 +1,4 @@
-﻿namespace TelegramPlatform
+﻿namespace Werewolf.Telegram
 {
     public class TelegramSettings
     {

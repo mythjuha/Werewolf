@@ -1,8 +1,8 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 using System.Text.Json.Serialization;
 
-namespace DevPlayerPlatform.TcpData
+namespace Werewolf.Bot.Platform.TcpData
 {
     [JsonDerivedType(typeof(TcpMessageRequest), "Request")]
     [JsonDerivedType(typeof(TcpMessageResponse), "Response")]

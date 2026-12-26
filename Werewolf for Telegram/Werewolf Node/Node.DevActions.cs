@@ -1,9 +1,9 @@
-﻿using Shared.Commands.DevCommands;
-using Shared.Helpers;
+﻿using Werewolf.Commands.DevCommands;
+using Werewolf.Helpers;
 using System.Threading.Tasks;
-using Werewolf_Node.Interfaces;
+using Werewolf.Node.Interfaces;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
     internal partial class Node :
         IGameMessageHandler<SkipVoteCommandMessage>,
@@ -11,18 +11,18 @@ namespace Werewolf_Node
         IGameMessageHandler<LoadLanguageCommandMessage>,
         IGameMessageHandler<StopNodeCommandMessage>
     {
-        public Task ProcessMessage(SkipVoteCommandMessage callback, Werewolf game)
+        public Task ProcessMessage(SkipVoteCommandMessage callback, Game game)
         {
             game.SkipVote();
             return Task.CompletedTask;
         }
 
-        public Task ProcessMessage(KillGameCommandMessage callback, Werewolf game)
+        public Task ProcessMessage(KillGameCommandMessage callback, Game game)
         {
             return game.Kill();
         }
 
-        public Task ProcessMessage(LoadLanguageCommandMessage callback, Werewolf game)
+        public Task ProcessMessage(LoadLanguageCommandMessage callback, Game game)
         {
             if (callback.Reload)
                 LanguageHelper.ReloadLang(callback.Language);
@@ -32,7 +32,7 @@ namespace Werewolf_Node
             return Task.CompletedTask;
         }
 
-        public Task ProcessMessage(StopNodeCommandMessage callback, Werewolf game)
+        public Task ProcessMessage(StopNodeCommandMessage callback, Game game)
         {
             IsShuttingDown = true;
 

@@ -1,18 +1,18 @@
-﻿using Database;
+﻿using Werewolf.Database;
 using Microsoft.Extensions.DependencyInjection;
-using Shared;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Commands.DevCommands;
-using Shared.Commands.GameCommands;
-using Shared.Interfaces;
+using Werewolf;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Commands.DevCommands;
+using Werewolf.Commands.GameCommands;
+using Werewolf.Interfaces;
 using System;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     internal partial class Bot :
         IGameCommandListener<SkipVoteCommand>,
@@ -66,7 +66,7 @@ namespace Werewolf_Control
             if (game == null || node == null)
                 return;
 
-            var botPlatform = this.ServiceProvider.GetRequiredService<DevPlayerPlatform.Platform>();
+            var botPlatform = this.ServiceProvider.GetRequiredService<Werewolf.Bot.Platform.Platform>();
 
             using (var db = new WWCoreContext())
             {

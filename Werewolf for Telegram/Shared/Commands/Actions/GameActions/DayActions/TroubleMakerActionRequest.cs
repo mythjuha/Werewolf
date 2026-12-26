@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Shared.Commands.Actions.GameActions.DayActions
+namespace Werewolf.Commands.Actions.GameActions.DayActions
 {
     public class TroubleMakerActionRequest : CommandActionRequest
     {

@@ -1,7 +1,7 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 
-namespace Werewolf_Control.Extensions
+namespace Werewolf.Control.Extensions
 {
     internal static class TcpNodeMessageExtensions
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Werewolf_Control.Attributes
+namespace Werewolf.Control.Attributes
 {
     public class Command : Attribute
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Shared.Commands.Actions.GameActions.DayActions
+namespace Werewolf.Commands.Actions.GameActions.DayActions
 {
     public class DetectiveActionRequest : SelectionActionRequest
     {

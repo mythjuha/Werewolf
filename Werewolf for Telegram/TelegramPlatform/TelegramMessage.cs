@@ -1,10 +1,10 @@
-﻿using Shared.Enumerations;
-using Shared.Interfaces;
+﻿using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 using System.Diagnostics.CodeAnalysis;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.ReplyMarkups;
 
-namespace TelegramPlatform
+namespace Werewolf.Telegram
 {
     public class TelegramMessage : GameMessage
     {

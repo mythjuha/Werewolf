@@ -1,8 +1,8 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 using System.Linq;
 
-namespace Werewolf_Node.Models
+namespace Werewolf.Node.Models
 {
     public class QuestionAsked
     {

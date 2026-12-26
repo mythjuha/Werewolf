@@ -1,7 +1,7 @@
-﻿using Shared.Enumerations;
+﻿using Werewolf.Enumerations;
 using Telegram.Bot.Types.Enums;
 
-namespace TelegramPlatform.Extensions
+namespace Werewolf.Telegram.Extensions
 {
     internal static class EnumExtensions
     {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace Database;
+namespace Werewolf.Database;
 
 [PrimaryKey(nameof(GroupId), nameof(PlayerId))]
 [Table("GroupAdmin")]

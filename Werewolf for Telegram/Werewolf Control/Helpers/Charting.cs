@@ -4,16 +4,16 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Database;
+using Werewolf.Database;
 using ScottPlot;
 using Plot = ScottPlot.Plot;
 using Telegram.Bot;
 using Telegram.Bot.Types;
-using Werewolf_Control.Handler;
-using Werewolf_Control.Models;
+using Werewolf.Control.Handler;
+using Werewolf.Control.Models;
 using Color = ScottPlot.Color;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     public static class Charting
     {

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     class NodeChoice
     {

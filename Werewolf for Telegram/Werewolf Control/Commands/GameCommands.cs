@@ -1,12 +1,12 @@
 ﻿using System;
 using Telegram.Bot.Types;
-using Database;
-using Shared.Extensions;
-using Command = Werewolf_Control.Attributes.Command;
+using Werewolf.Database;
+using Werewolf.Extensions;
+using Command = Werewolf.Control.Attributes.Command;
 
 #pragma warning disable IDE0060 // Remove unused parameter
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     public static partial class Commands
     {

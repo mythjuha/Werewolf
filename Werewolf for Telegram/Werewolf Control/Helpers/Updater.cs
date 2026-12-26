@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Database;
+using Werewolf.Database;
 using Microsoft.Extensions.Logging;
 using Microsoft.TeamFoundation.Build.WebApi;
 using Microsoft.VisualStudio.Services.Common;
@@ -15,7 +15,7 @@ using Onova.Services;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 
-namespace Werewolf_Control.Helpers
+namespace Werewolf.Control.Helpers
 {
     public static class Updater
     {

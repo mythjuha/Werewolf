@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Database.Migrations.SqlServer.Migrations
+namespace Werewolf.Database.Migrations.SqlServer.Migrations
 {
     /// <inheritdoc />
     public partial class AddModelRelationships : Migration

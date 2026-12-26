@@ -1,10 +1,10 @@
-﻿using Database;
+﻿using Werewolf.Database;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Shared.Helpers;
-using Shared.Interfaces;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -16,10 +16,10 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Timers;
-using Werewolf_Control.Handler;
-using Werewolf_Control.Helpers;
+using Werewolf.Control.Handler;
+using Werewolf.Control.Helpers;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     partial class Control: IHostedService
     {

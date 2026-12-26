@@ -1,18 +1,18 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
-using static Shared.Commands.SelectionActionRequest;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
+using static Werewolf.Commands.SelectionActionRequest;
 
-namespace Werewolf_Node.Models.Roles
+namespace Werewolf.Node.Models.Roles
 {
     internal class Arsonist : PlayerRole
     {
@@ -22,7 +22,7 @@ namespace Werewolf_Node.Models.Roles
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Arsonist;
 
-        internal override async Task SendNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             players = players.Where(o => o != currentPlayer && !o.IsDead).ToList();
             var targets = players.Where(o => !o.Doused).ToList();
@@ -58,7 +58,7 @@ namespace Werewolf_Node.Models.Roles
             currentPlayer.CurrentQuestion = new QuestionAsked(message, action);
         }
 
-        internal override async Task PerformNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice == 0 || currentPlayer.Choice == -1)
                 return;

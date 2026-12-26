@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Shared.Helpers
+namespace Werewolf.Helpers
 {
     public static class SpecialStrings
     {

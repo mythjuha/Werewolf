@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Database.Migrations.Sqlite.Migrations
+namespace Werewolf.Database.Migrations.Sqlite.Migrations
 {
     /// <inheritdoc />
     public partial class LinkStatisticsToEntities : Migration

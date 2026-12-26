@@ -1,7 +1,7 @@
-﻿using Shared.Enumerations;
-using Werewolf_Node.Enumerations;
+﻿using Werewolf.Enumerations;
+using Werewolf.Node.Enumerations;
 
-namespace Werewolf_Node.Models.Roles
+namespace Werewolf.Node.Models.Roles
 {
     internal class Tanner : PlayerRole
     {

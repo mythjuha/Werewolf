@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Shared.Commands.Actions.GameActions.NightActions
+namespace Werewolf.Commands.Actions.GameActions.NightActions
 {
     public class ArsonistActionRequest : SelectionActionRequest
     {

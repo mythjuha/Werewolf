@@ -4,24 +4,24 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Database;
-using Shared;
-using Shared.Extensions;
-using Shared.Helpers;
+using Werewolf.Database;
+using Werewolf;
+using Werewolf.Extensions;
+using Werewolf.Helpers;
 using Telegram.Bot;
 using Telegram.Bot.Exceptions;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 using Telegram.Bot.Types.ReplyMarkups;
 
-using Werewolf_Control.Attributes;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
-using Command = Werewolf_Control.Attributes.Command;
+using Werewolf.Control.Attributes;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
+using Command = Werewolf.Control.Attributes.Command;
 
 #pragma warning disable IDE0060 // Remove unused parameter
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     public static partial class Commands
     {

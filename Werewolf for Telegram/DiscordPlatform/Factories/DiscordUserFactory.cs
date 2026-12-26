@@ -1,8 +1,8 @@
-﻿using DiscordPlatform.Model;
+﻿using Werewolf.Discord.Model;
 using Microsoft.Extensions.DependencyInjection;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace DiscordPlatform.Factories
+namespace Werewolf.Discord.Factories
 {
     public class DiscordUserFactory : IUserFactory<DiscordUser>
     {

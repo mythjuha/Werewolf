@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Shared.Commands.DevCommands
+namespace Werewolf.Commands.DevCommands
 {
     public class StopNodeCommandMessage : NodeCommandMessage
     {

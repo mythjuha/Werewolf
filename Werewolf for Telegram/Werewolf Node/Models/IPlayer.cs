@@ -2,13 +2,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Shared.Interfaces;
-using Shared.Enumerations;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Models.Roles;
-using Werewolf_Node.Helpers;
+using Werewolf.Interfaces;
+using Werewolf.Enumerations;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Models.Roles;
+using Werewolf.Node.Helpers;
 
-namespace Werewolf_Node.Models
+namespace Werewolf.Node.Models
 {
     public class IPlayer
     {

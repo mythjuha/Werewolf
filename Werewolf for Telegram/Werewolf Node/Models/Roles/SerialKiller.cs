@@ -1,17 +1,17 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
 
-namespace Werewolf_Node.Models.Roles
+namespace Werewolf.Node.Models.Roles
 {
     internal class SerialKiller : PlayerRole
     {
@@ -21,12 +21,12 @@ namespace Werewolf_Node.Models.Roles
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.SerialKiller;
 
-        internal override async Task SendNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             await this.SendBasicQuestion<SerialKillerActionRequest>(game, currentPlayer, playerList, "AskKill");
         }
 
-        internal override async Task PerformNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Frozen || currentPlayer.Choice <= 0)
                 return;

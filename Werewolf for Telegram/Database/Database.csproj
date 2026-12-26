@@ -4,6 +4,7 @@
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Configurations>Beta;Debug;Release 2;Release</Configurations>
+    <RootNamespace>Werewolf.Database</RootNamespace>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release 2|AnyCPU'">
     <OutputPath>bin\Release 2\</OutputPath>

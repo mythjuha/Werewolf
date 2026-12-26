@@ -1,12 +1,12 @@
-﻿using Database;
-using DevPlayerPlatform;
-using DiscordPlatform;
+﻿using Werewolf.Database;
+using Werewolf.Bot.Platform;
+using Werewolf.Discord;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Shared.Helpers;
-using Shared.Interfaces;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using System;
@@ -14,13 +14,13 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using TelegramPlatform;
-using Werewolf_Control.Helpers;
+using Werewolf.Telegram;
+using Werewolf.Control.Helpers;
 using System.IO;
 using Microsoft.Extensions.Logging;
 using NLog.Extensions.Logging;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     class Program
     {
@@ -160,11 +160,11 @@ namespace Werewolf_Control
                   services.AddInterfaceHandlers(typeof(IGameCommandListener<>), Assembly.GetExecutingAssembly());
                   services.AddHostedService(sp => sp.GetRequiredService<Control>());
 
-                  services.UseDevPlayerPlatform(DevPlayerPlatform.Hosting.DevPlatformSource.Control);
+                  services.UseDevPlayerPlatform(Werewolf.Bot.Platform.Hosting.DevPlatformSource.Control);
               });
 
             var host = builder.Build();
-            DiscordPlatform.Hosting.Initialize(host);
+            Werewolf.Discord.Hosting.Initialize(host);
             await host.RunAsync();
         }
     }

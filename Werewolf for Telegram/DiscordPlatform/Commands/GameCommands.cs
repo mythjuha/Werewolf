@@ -1,8 +1,8 @@
-﻿using DiscordPlatform.Factories;
+﻿using Werewolf.Discord.Factories;
 using NetCord.Services.ApplicationCommands;
-using Shared.Commands.GameCommands;
+using Werewolf.Commands.GameCommands;
 
-namespace DiscordPlatform.Commands
+namespace Werewolf.Discord.Commands
 {
     public class GameCommands : BaseCommandComponent
     {
@@ -19,7 +19,7 @@ namespace DiscordPlatform.Commands
         [SlashCommand("startchaos", "Creates a new chaos game")]
         public async Task CreateChaos()
         {
-            await this.ProccessResponse(new StartGameCommand() { GameMode = Shared.GameMode.Chaos });
+            await this.ProccessResponse(new StartGameCommand() { GameMode = GameMode.Chaos });
         }
 
         [SlashCommand("extend", "Extends the period before the game starts")]

@@ -1,8 +1,8 @@
-﻿using DiscordPlatform.Model;
-using Shared.Interfaces;
+﻿using Werewolf.Discord.Model;
+using Werewolf.Interfaces;
 using System.Text.Json;
 
-namespace DiscordPlatform.Factories
+namespace Werewolf.Discord.Factories
 {
     public class InteractionCallbackSourceFactory : ICallbackSourceFactory<InteractionCallbackSource>
     {

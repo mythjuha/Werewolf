@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace Database;
+namespace Werewolf.Database;
 
 [Table("KillMethod")]
 public partial class KillMethod

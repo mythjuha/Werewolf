@@ -1,19 +1,19 @@
-﻿using Database;
-using Database.Helpers;
-using Shared;
-using Shared.Commands.GameCommands;
-using Shared.Extensions;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Database.Helpers;
+using Werewolf;
+using Werewolf.Commands.GameCommands;
+using Werewolf.Extensions;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Telegram.Bot.Types;
-using Werewolf_Control.Extensions;
-using Werewolf_Control.Helpers;
-using Werewolf_Control.Models;
+using Werewolf.Control.Extensions;
+using Werewolf.Control.Helpers;
+using Werewolf.Control.Models;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     internal partial class Bot: 
         IGameCommandListener<StartGameCommand>,

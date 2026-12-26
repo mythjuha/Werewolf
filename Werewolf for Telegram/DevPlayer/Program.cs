@@ -1,9 +1,10 @@
-﻿using DevPlayerPlatform;
+﻿using Werewolf.Bot.Platform;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using NLog.Extensions.Logging;
+using static Werewolf.Bot.Platform.Hosting;
 
-namespace DevPlayer
+namespace Werewolf.Bot
 {
     class Program
     {
@@ -28,7 +29,7 @@ namespace DevPlayer
               })
                 .ConfigureServices((hostContext, services) =>
                 {
-                    services.UseDevPlayerPlatform(Hosting.DevPlatformSource.Bot);
+                    services.UseDevPlayerPlatform(DevPlatformSource.Bot);
                 });
 
             await builder.Build().RunAsync();

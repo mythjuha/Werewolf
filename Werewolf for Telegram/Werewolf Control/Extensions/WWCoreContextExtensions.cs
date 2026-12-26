@@ -1,9 +1,9 @@
-﻿using Database;
+﻿using Werewolf.Database;
 using System;
 using System.Linq;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace Werewolf_Control.Extensions
+namespace Werewolf.Control.Extensions
 {
     public static class WWCoreContextExtensions
     {

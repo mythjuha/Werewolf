@@ -1,8 +1,8 @@
 ﻿using NetCord.Services.ApplicationCommands;
-using Shared.Commands.DevCommands;
-using DiscordPlatform.Factories;
+using Werewolf.Commands.DevCommands;
+using Werewolf.Discord.Factories;
 
-namespace DiscordPlatform.Commands
+namespace Werewolf.Discord.Commands
 {
     [SlashCommand("developer", "Developer only commands")]
     public class DevCommands : BaseCommandComponent

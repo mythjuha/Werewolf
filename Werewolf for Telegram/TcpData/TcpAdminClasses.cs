@@ -1,4 +1,4 @@
-﻿using Shared;
+﻿using Werewolf;
 
 namespace TcpData
 {

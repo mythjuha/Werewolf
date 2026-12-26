@@ -1,18 +1,18 @@
-﻿using DevPlayerPlatform.Factories;
-using DevPlayerPlatform.TcpData;
+﻿using Werewolf.Bot.Platform.Factories;
+using Werewolf.Bot.Platform.TcpData;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Shared.Commands;
-using Shared.Helpers;
-using Shared.Hosting;
-using Shared.Interfaces;
+using Werewolf.Commands;
+using Werewolf.Helpers;
+using Werewolf.Hosting;
+using Werewolf.Interfaces;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
-using static Shared.Commands.SelectionActionRequest;
+using static Werewolf.Commands.SelectionActionRequest;
 
-namespace DevPlayerPlatform
+namespace Werewolf.Bot.Platform
 {
     public class Platform : WorkerService, IGamePlatform<IChannel, IMessage, BotUser, InteractionCallbackSource>
     {

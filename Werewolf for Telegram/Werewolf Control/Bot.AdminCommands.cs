@@ -1,16 +1,16 @@
-﻿using Database;
-using Shared;
-using Shared.Commands.AdminCommands;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf;
+using Werewolf.Commands.AdminCommands;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Telegram.Bot.Types.Enums;
-using Werewolf_Control.Helpers;
+using Werewolf.Control.Helpers;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     internal partial class Bot : IGameCommandListener<ToggleRoleCommand>, 
         IGameCommandListener<ValidateRolesCommand>,

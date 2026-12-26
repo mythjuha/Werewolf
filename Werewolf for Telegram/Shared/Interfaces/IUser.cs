@@ -1,8 +1,8 @@
-﻿using Shared.Commands;
+﻿using Werewolf.Commands;
 using System;
 using System.Text.Json.Serialization;
 
-namespace Shared.Interfaces
+namespace Werewolf.Interfaces
 {
     public interface IUser: IEquatable<IUser>, IEquatable<UserInfo>
     {

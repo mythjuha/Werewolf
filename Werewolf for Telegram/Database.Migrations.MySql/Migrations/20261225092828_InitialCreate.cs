@@ -4,7 +4,7 @@ using MySql.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
-namespace Database.Migrations.MySql.Migrations
+namespace Werewolf.Database.Migrations.MySql.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

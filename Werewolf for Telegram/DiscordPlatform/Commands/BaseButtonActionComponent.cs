@@ -1,13 +1,13 @@
-﻿using DiscordPlatform.Factories;
-using DiscordPlatform.Model;
+﻿using Werewolf.Discord.Factories;
+using Werewolf.Discord.Model;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NetCord.Rest;
 using NetCord.Services.ComponentInteractions;
-using Shared.Commands;
-using Shared.Interfaces;
+using Werewolf.Commands;
+using Werewolf.Interfaces;
 
-namespace DiscordPlatform.Commands
+namespace Werewolf.Discord.Commands
 {
     public class BaseButtonActionComponent : ComponentInteractionModule<ButtonInteractionContext>
     {

@@ -7,9 +7,9 @@
 //using TeleSharp.TL.Channels;
 //using TeleSharp.TL.Messages;
 //using TLSharp.Core;
-//using Werewolf_Control.Models;
+//using Werewolf.Control.Models;
 
-//namespace Werewolf_Control.Helpers
+//namespace Werewolf.Control.Helpers
 //{
 //    public static class CLI
 //    {

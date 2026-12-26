@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Database;
+using Werewolf.Database;
 using Microsoft.EntityFrameworkCore;
 
 namespace WerewolfWebsite.Core.Controllers;

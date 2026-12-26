@@ -1,7 +1,7 @@
 // ReSharper disable PossibleMultipleEnumeration warning
 #pragma warning disable 4014
 
-namespace Werewolf_Node.Enumerations
+namespace Werewolf.Node.Enumerations
 {
     internal enum VisitResult
     {

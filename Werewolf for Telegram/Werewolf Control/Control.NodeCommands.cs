@@ -1,11 +1,11 @@
-﻿using Shared.Commands.DevCommands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands.DevCommands;
+using Werewolf.Interfaces;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace Werewolf_Control
+namespace Werewolf.Control
 {
     partial class Control: IGameCommandListener<StartNodesCommand>
     {

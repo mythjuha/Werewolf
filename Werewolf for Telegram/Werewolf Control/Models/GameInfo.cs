@@ -5,14 +5,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Text.Json;
 using Telegram.Bot.Types;
-using Werewolf_Control.Helpers;
+using Werewolf.Control.Helpers;
 using System.Runtime.CompilerServices;
-using Shared;
+using Werewolf;
 using TcpData;
-using Shared.Interfaces;
-using Shared.Commands.DevCommands;
+using Werewolf.Interfaces;
+using Werewolf.Commands.DevCommands;
 
-namespace Werewolf_Control.Models
+namespace Werewolf.Control.Models
 {
     public static class GameInfoExtensions
     {

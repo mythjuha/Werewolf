@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-using Shared.Interfaces;
-using TelegramPlatform.Factories;
+using Werewolf.Interfaces;
+using Werewolf.Telegram.Factories;
 
-namespace TelegramPlatform
+namespace Werewolf.Telegram
 {
     public static class Hosting
     {

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
     static class Settings
     {

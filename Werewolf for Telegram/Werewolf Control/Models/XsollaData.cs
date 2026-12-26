@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Werewolf_Control.Models.Xsolla
+namespace Werewolf.Control.Models.Xsolla
 {
     public class XsollaData
     {

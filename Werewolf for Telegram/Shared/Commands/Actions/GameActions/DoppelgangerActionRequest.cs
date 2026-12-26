@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Shared.Commands.Actions.GameActions
+namespace Werewolf.Commands.Actions.GameActions
 {
     public class DoppelgangerActionRequest : SelectionActionRequest
     {

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Database
+namespace Werewolf.Database
 {
     public partial class AspNetUser
     {

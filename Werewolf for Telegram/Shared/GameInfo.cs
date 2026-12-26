@@ -1,9 +1,9 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace Shared
+namespace Werewolf
 {
     public class GameInfo
     {

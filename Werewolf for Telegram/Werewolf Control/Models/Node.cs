@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Logging;
-using Shared;
-using Shared.Commands;
-using Shared.Commands.DevCommands;
-using Shared.Commands.GameCommands;
-using Shared.Interfaces;
+using Werewolf;
+using Werewolf.Commands;
+using Werewolf.Commands.DevCommands;
+using Werewolf.Commands.GameCommands;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,10 +13,10 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using TcpData;
 using Telegram.Bot.Types;
-using Werewolf_Control.Extensions;
-using Werewolf_Control.Helpers;
+using Werewolf.Control.Extensions;
+using Werewolf.Control.Helpers;
 
-namespace Werewolf_Control.Models
+namespace Werewolf.Control.Models
 {
     public class Node
     {

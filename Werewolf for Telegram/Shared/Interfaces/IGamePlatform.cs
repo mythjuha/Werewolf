@@ -4,7 +4,7 @@ using System.IO;
 using System.Threading.Channels;
 using System.Threading.Tasks;
 
-namespace Shared.Interfaces
+namespace Werewolf.Interfaces
 {
     public interface IGamePlatform
     {

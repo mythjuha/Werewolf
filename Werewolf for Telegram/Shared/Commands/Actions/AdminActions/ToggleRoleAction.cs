@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Shared.Commands.Actions.AdminActions
+namespace Werewolf.Commands.Actions.AdminActions
 {
     public class ToggleRoleAction: CommandActionRequest
     {

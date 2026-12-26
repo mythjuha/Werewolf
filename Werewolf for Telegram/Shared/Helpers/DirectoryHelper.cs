@@ -2,7 +2,7 @@
 using System.IO;
 using System.Reflection;
 
-namespace Shared.Helpers
+namespace Werewolf.Helpers
 {
     public static class DirectoryHelper
     {

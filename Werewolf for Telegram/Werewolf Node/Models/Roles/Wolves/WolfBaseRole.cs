@@ -1,22 +1,22 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
-using static Shared.Commands.SelectionActionRequest;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
+using static Werewolf.Commands.SelectionActionRequest;
 
-namespace Werewolf_Node.Models.Roles.Wolves
+namespace Werewolf.Node.Models.Roles.Wolves
 {
     internal abstract class WolfBaseRole : PlayerRole
     {
-        internal override async Task SendNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             if (game.SilverSpread)
                 return; // No werewolf actions when silver was spread by the blacksmith
@@ -48,7 +48,7 @@ namespace Werewolf_Node.Models.Roles.Wolves
             currentPlayer.CurrentQuestion = new QuestionAsked(message, action);
         }
 
-        internal override async Task PerformNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             // Wolves act a group. Get all wolves and set their action to complete to make sure their action
             // only gets executed once

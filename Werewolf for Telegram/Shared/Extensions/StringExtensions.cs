@@ -1,8 +1,8 @@
-﻿using Shared.Enumerations;
+﻿using Werewolf.Enumerations;
 using System;
 using System.Linq;
 
-namespace Shared.Extensions
+namespace Werewolf.Extensions
 {
     public static class StringExtensions
     {

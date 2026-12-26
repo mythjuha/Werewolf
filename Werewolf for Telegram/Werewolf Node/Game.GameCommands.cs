@@ -4,17 +4,17 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using Shared;
-using Shared.Commands.GameCommands;
-using Shared.Enumerations;
-using Shared.Interfaces;
+using Werewolf;
+using Werewolf.Commands.GameCommands;
+using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 
-using Werewolf_Node.Extensions;
+using Werewolf.Node.Extensions;
 
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
-    internal partial class Werewolf
+    internal partial class Game
     {
         public async Task ExtendTime(ExtendCommandMessage callback) // IUser user, bool admin, int seconds)
         {

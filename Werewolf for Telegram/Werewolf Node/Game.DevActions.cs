@@ -1,11 +1,11 @@
-﻿using Shared;
-using Shared.Interfaces;
+﻿using Werewolf;
+using Werewolf.Interfaces;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
-    internal partial class Werewolf
+    internal partial class Game
     {
         /// <summary>
         /// Resets all player questions and choices so the game can go into the next round

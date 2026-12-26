@@ -1,9 +1,9 @@
-﻿using Shared.Helpers;
+﻿using Werewolf.Helpers;
 using System;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
-    internal partial class Werewolf
+    internal partial class Game
     {
         public void LoadLanguage(String language, Boolean randomVariant = false, String fallbackLanguage = null)
         {

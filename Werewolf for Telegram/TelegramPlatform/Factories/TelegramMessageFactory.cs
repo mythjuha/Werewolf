@@ -1,7 +1,7 @@
-﻿using Shared.Enumerations;
-using Shared.Interfaces;
+﻿using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 
-namespace TelegramPlatform.Factories
+namespace Werewolf.Telegram.Factories
 {
     public class TelegramMessageFactory : IMessageFactory<TelegramMessage>
     {

@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
-using Werewolf_Node.Models;
-using Shared.Interfaces;
-using Shared.Extensions;
-using Shared.Enumerations;
-using Werewolf_Node.Enumerations;
+using Werewolf.Node.Models;
+using Werewolf.Interfaces;
+using Werewolf.Extensions;
+using Werewolf.Enumerations;
+using Werewolf.Node.Enumerations;
 
-namespace Werewolf_Node.Helpers
+namespace Werewolf.Node.Helpers
 {
     public static class Extensions
     {

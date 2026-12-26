@@ -1,6 +1,6 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 
-namespace TelegramPlatform
+namespace Werewolf.Telegram
 {
     public class InteractionCallbackSource: ICallbackSource
     {

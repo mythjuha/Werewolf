@@ -1,7 +1,7 @@
-﻿using Shared.Enumerations;
+﻿using Werewolf.Enumerations;
 using System;
 
-namespace Shared.Interfaces
+namespace Werewolf.Interfaces
 {
     public interface IChannelFactory
     {

@@ -1,10 +1,10 @@
-﻿using Shared.Commands;
-using Shared.Enumerations;
+﻿using Werewolf.Commands;
+using Werewolf.Enumerations;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Shared.Interfaces
+namespace Werewolf.Interfaces
 {
     public interface IMessage
     {

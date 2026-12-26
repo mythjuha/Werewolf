@@ -12,7 +12,7 @@ using Telegram.Bot.Types.Payments;
 using Telegram.Bot.Types.ReplyMarkups;
 using System;
 
-namespace Werewolf_Control.Helpers;
+namespace Werewolf.Control.Helpers;
 
 internal static class TelegramBotClientExtensions
 {

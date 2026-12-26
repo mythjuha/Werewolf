@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Database.Migrations.MySql.Migrations
+namespace Werewolf.Database.Migrations.MySql.Migrations
 {
     /// <inheritdoc />
     public partial class LinkStatisticsToEntities : Migration

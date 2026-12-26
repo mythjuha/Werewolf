@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Shared.Commands.Actions.GameActions
+namespace Werewolf.Commands.Actions.GameActions
 {
     public class PacifistPeaceActionRequest : CommandActionRequest
     {

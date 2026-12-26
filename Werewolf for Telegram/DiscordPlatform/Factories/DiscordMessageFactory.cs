@@ -1,8 +1,8 @@
-﻿using DiscordPlatform.Model;
-using Shared.Enumerations;
-using Shared.Interfaces;
+﻿using Werewolf.Discord.Model;
+using Werewolf.Enumerations;
+using Werewolf.Interfaces;
 
-namespace DiscordPlatform.Factories
+namespace Werewolf.Discord.Factories
 {
     public class DiscordMessageFactory : IMessageFactory<DiscordMessage>
     {

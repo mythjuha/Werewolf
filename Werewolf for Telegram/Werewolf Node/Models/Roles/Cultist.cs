@@ -1,18 +1,18 @@
-﻿using Database;
-using Shared.Commands.Actions.GameActions.NightActions;
-using Shared.Enumerations;
-using Shared.Helpers;
-using Shared.Interfaces;
+﻿using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.NightActions;
+using Werewolf.Enumerations;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf_Node.Enumerations;
-using Werewolf_Node.Extensions;
-using Werewolf_Node.Helpers;
-using static Shared.Commands.SelectionActionRequest;
+using Werewolf.Node.Enumerations;
+using Werewolf.Node.Extensions;
+using Werewolf.Node.Helpers;
+using static Werewolf.Commands.SelectionActionRequest;
 
-namespace Werewolf_Node.Models.Roles
+namespace Werewolf.Node.Models.Roles
 {
     internal class Cultist : PlayerRole
     {
@@ -22,7 +22,7 @@ namespace Werewolf_Node.Models.Roles
         internal override DayActionOrder? DayActionOrder => null;
         internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Cult;
 
-        internal override async Task SendNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             playerList = playerList.Where(o => o != currentPlayer && !o.IsDead).ToList();
             var others = playerList.Where(o => o.PlayerRole == IRole.Cultist).ToList();
@@ -51,7 +51,7 @@ namespace Werewolf_Node.Models.Roles
             currentPlayer.CurrentQuestion = new QuestionAsked(message, action);
         }
 
-        internal override async Task PerformNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             var roleGroup = players.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).ToList();
             var voteGroup = roleGroup.Where(x => !x.Frozen).ToList();
@@ -282,7 +282,7 @@ namespace Werewolf_Node.Models.Roles
             }
         }
 
-        private async Task ConvertToCult(Werewolf game, IEnumerable<IPlayer> players, IPlayer target, IEnumerable<IPlayer> voteCult, Int32 chance = 100)
+        private async Task ConvertToCult(Game game, IEnumerable<IPlayer> players, IPlayer target, IEnumerable<IPlayer> voteCult, Int32 chance = 100)
         {
             var cultists = players.GetPlayersForRoles(new[] { IRole.Cultist });
 

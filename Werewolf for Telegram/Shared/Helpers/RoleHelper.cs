@@ -1,9 +1,9 @@
-﻿using Shared.Enumerations;
+﻿using Werewolf.Enumerations;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Shared.Helpers
+namespace Werewolf.Helpers
 {
     public class RoleHelper
     {

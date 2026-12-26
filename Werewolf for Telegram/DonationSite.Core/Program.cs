@@ -1,5 +1,5 @@
 
-using Database;
+using Werewolf.Database;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

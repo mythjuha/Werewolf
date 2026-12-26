@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace DevPlayerPlatform.Factories
+namespace Werewolf.Bot.Platform.Factories
 {
     public class BotUserFactory : IUserFactory<BotUser>
     {

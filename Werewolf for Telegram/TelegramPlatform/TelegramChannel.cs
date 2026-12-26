@@ -1,7 +1,7 @@
-﻿using Shared.Commands;
-using Shared.Interfaces;
+﻿using Werewolf.Commands;
+using Werewolf.Interfaces;
 
-namespace TelegramPlatform
+namespace Werewolf.Telegram
 {
     public class TelegramChannel: IChannel
     {

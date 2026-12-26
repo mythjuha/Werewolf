@@ -1,23 +1,23 @@
-using Database;
-using DevPlayerPlatform;
-using DiscordPlatform;
+using Werewolf.Database;
+using Werewolf.Bot.Platform;
+using Werewolf.Discord;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Shared.Helpers;
-using Shared.Interfaces;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using TelegramPlatform;
-using Werewolf_Node.Interfaces;
+using Werewolf.Telegram;
+using Werewolf.Node.Interfaces;
 using Microsoft.Extensions.Logging;
 using NLog.Extensions.Logging;
 
-namespace Werewolf_Node
+namespace Werewolf.Node
 {
     class Program
     {
@@ -56,7 +56,7 @@ namespace Werewolf_Node
                 }
             };
 
-            var defaultPlatform = args.ElementAtOrDefault(0) ?? DiscordPlatform.Platform.Name;
+            var defaultPlatform = args.ElementAtOrDefault(0) ?? Werewolf.Discord.Platform.Name;
 
             do
             {
@@ -118,7 +118,7 @@ namespace Werewolf_Node
                         }
                     }
 
-                    services.UseDevPlayerPlatform(DevPlayerPlatform.Hosting.DevPlatformSource.Node);
+                    services.UseDevPlayerPlatform(Werewolf.Bot.Platform.Hosting.DevPlatformSource.Node);
                     services.AddSingleton(sp => sp.GetRequiredKeyedService<IGamePlatform>(defaultPlatform));
 
                     services.AddInterfaceHandlers(typeof(INodeMessageHandler<>), Assembly.GetExecutingAssembly());

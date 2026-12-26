@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
-namespace Shared.Helpers
+namespace Werewolf.Helpers
 {
     public static class ReflectionHelper
     {

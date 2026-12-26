@@ -8,7 +8,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Database
+namespace Werewolf.Database
 {
     public enum AchievementsReworked
     {

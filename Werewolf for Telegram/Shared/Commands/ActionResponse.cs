@@ -1,8 +1,8 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 using System;
 using System.Text.Json.Serialization;
 
-namespace Shared.Commands
+namespace Werewolf.Commands
 {
     /// <summary>
     /// Represents a response to a <see cref="ActionRequest">Action Request</see>

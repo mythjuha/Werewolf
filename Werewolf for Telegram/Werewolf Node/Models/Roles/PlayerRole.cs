@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using Shared.Enumerations;
+using Werewolf.Enumerations;
 
-using Werewolf_Node.Enumerations;
+using Werewolf.Node.Enumerations;
 
-namespace Werewolf_Node.Models.Roles
+namespace Werewolf.Node.Models.Roles
 {
     /// <summary>
     /// Not in use yet, still working on this
@@ -21,42 +21,42 @@ namespace Werewolf_Node.Models.Roles
         internal abstract DayActionOrder? DayActionOrder { get; }
         internal abstract NightActionOrder? NightActionOrder { get; }
 
-        internal virtual Task SendFirstNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal virtual Task SendFirstNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             return Task.CompletedTask;
         }
 
-        internal virtual Task SendNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal virtual Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             return Task.CompletedTask;
         }
 
-        internal virtual Task NightInitialization(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal virtual Task NightInitialization(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             return Task.CompletedTask;
         }
 
-        internal virtual Task PerformNightAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal virtual Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             return Task.CompletedTask;
         }
 
-        internal virtual Task NightFinalization(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        internal virtual Task NightFinalization(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             return Task.CompletedTask;
         }
 
-        internal virtual Task SendFirstDayAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal virtual Task SendFirstDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             return Task.CompletedTask;
         }
 
-        internal virtual Task SendDayAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal virtual Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             return Task.CompletedTask;
         }
 
-        internal virtual Task PerformDayAction(Werewolf game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        internal virtual Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             return Task.CompletedTask;
         }

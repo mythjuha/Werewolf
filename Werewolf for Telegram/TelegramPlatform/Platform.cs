@@ -1,11 +1,13 @@
-﻿using Shared.Extensions;
-using Shared.Interfaces;
+﻿using Werewolf.Extensions;
+using Werewolf.Interfaces;
 using Telegram.Bot;
+using Telegram.Bot.Args;
 using Telegram.Bot.Requests;
-using TelegramPlatform.Extensions;
-using TelegramPlatform.Factories;
+using Telegram.Bot.Types;
+using Werewolf.Telegram.Extensions;
+using Werewolf.Telegram.Factories;
 
-namespace TelegramPlatform
+namespace Werewolf.Telegram
 {
     public class Platform : GamePlatform<TelegramChannel, TelegramMessage, TelegramUser, InteractionCallbackSource>
     {
@@ -52,7 +54,7 @@ namespace TelegramPlatform
 
         protected override async Task<IMessage> SendMessageToChannel(TelegramChannel channel, IMessage message)
         {
-            Telegram.Bot.Types.Message response;
+            Message response;
 
             if (message is TelegramMessage telegramMessage)
             {
@@ -133,7 +135,7 @@ namespace TelegramPlatform
             await this.TelegramBot.LeaveChat(channel.Id);
         }
 
-        private ValueTask Bot_OnMakingApiRequest(ITelegramBotClient botClient, Telegram.Bot.Args.ApiRequestEventArgs args, CancellationToken cancellationToken = default(CancellationToken))
+        private ValueTask Bot_OnMakingApiRequest(ITelegramBotClient botClient, ApiRequestEventArgs args, CancellationToken cancellationToken = default(CancellationToken))
         {
             var method = args.Request.MethodName.ToLower();
 

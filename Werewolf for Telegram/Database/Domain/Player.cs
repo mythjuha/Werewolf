@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace Database;
+namespace Werewolf.Database;
 
 [Table("Player")]
 public partial class Player //: IUser

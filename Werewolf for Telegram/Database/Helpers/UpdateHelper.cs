@@ -2,9 +2,9 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Caching.Memory;
-using Shared.Interfaces;
+using Werewolf.Interfaces;
 
-namespace Database.Helpers
+namespace Werewolf.Database.Helpers
 {
     public static class UpdateHelper
     {

@@ -1,6 +1,6 @@
-﻿using static DevPlayerPlatform.Hosting;
+﻿using static Werewolf.Bot.Platform.Hosting;
 
-namespace DevPlayerPlatform.Extensions
+namespace Werewolf.Bot.Platform.Extensions
 {
     public static class DevPlatformExtensions
     {

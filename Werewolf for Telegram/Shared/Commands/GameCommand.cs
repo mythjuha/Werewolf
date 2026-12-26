@@ -1,8 +1,8 @@
-﻿using Shared.Interfaces;
+﻿using Werewolf.Interfaces;
 using System;
 using System.Text.Json.Serialization;
 
-namespace Shared.Commands
+namespace Werewolf.Commands
 {
     /// <summary>
     /// Command or function call triggered by a user in the game platform

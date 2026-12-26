@@ -1,9 +1,9 @@
 ﻿using NetCord;
 using NetCord.Rest;
 using NetCord.Services.ApplicationCommands;
-using Shared.Enumerations;
+using Werewolf.Enumerations;
 
-namespace DiscordPlatform.Providers
+namespace Werewolf.Discord.Providers
 {
     internal class ToggleRoleProvider : IAutocompleteProvider<AutocompleteInteractionContext>
     {

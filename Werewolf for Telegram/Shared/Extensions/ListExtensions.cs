@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Security.Cryptography;
 
-namespace Shared.Extensions
+namespace Werewolf.Extensions
 {
     public static class ListExtensions
     {
