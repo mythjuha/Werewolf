@@ -1,67 +1,137 @@
 # Werewolf
 
-[![@werewolfbot MAU](https://tgbotmau.quoi.dev/api/bot/werewolfbot/mau/badge?style=flat "@werewolfbot MAU")](https://tgbotmau.quoi.dev/?bot=werewolfbot)
+This is the main repository for Werewolf, an online chat game originally
+built for Telegram and now being expanded to support multiple chat platforms,
+including Discord.
 
-This is the main repository for Werewolf, an online chat game originally built for Telegram and now supporting multiple chat platforms, including Discord.
+## Project Status
 
-## Architecture overview
+> [!WARNING]
+> **Werewolf is currently undergoing major redevelopment and is not yet
+> ready for production use or to replace existing servers.**
+>
+> The core framework has been modernised and Discord support has been
+> implemented. However, Telegram support has not yet been reimplemented,
+> and the websites and frontends still require significant work.
 
-- **WerewolfControl** connects to chat platforms and routes messages to one or more game nodes when needed.
-- **WerewolfNode** runs and administers games. Each node serves one platform, and may run multiple games concurrently—for example, in different Telegram group chats or Discord servers.
-- Telegram, Discord, and other chat integrations are called **platforms**. Keep platform-specific communication in the platform integrations and platform-independent game behavior in the shared game/node logic.
+### Modernisation and Progress
 
-For language file updates, please submit the XML file on Telegram to the [support chat](http://telegram.me/werewolfsupport) and ask for assistance.
+The project is being extensively refactored to improve maintainability,
+reduce code duplication, and support multiple chat platforms through a
+shared, platform-independent architecture.
 
-### Visual Studio Team Services Continuous Integration		
-![build status](https://parabola949.visualstudio.com/_apis/public/build/definitions/c0505bb4-b972-452b-88be-acdc00501797/2/badge)
+#### ✅ .NET 10 Upgrade
+
+- Upgraded the bot framework to .NET 10.
+- The upgraded bot framework is running successfully.
+- Modernised the application architecture using standard .NET components:
+  - Entity Framework Core (EF Core) for database access.
+  - `ILogger` for application logging.
+  - .NET Generic Host and hosting extensions.
+  - Dependency injection through `IServiceProvider`.
+
+#### ✅ Multi-Platform Architecture
+
+- Refactored the project to support multiple chat platforms through
+  a shared, platform-agnostic framework.
+- Separated platform-specific communication from shared game logic.
+- Implemented Discord integration.
+- Telegram integration has not yet been reimplemented.
+
+#### ✅ Code Cleanup and Consolidation
+
+- Consolidated duplicated functionality across projects into shared
+  components.
+- Reduced code duplication and improved separation of responsibilities.
+- Improved overall code organisation and maintainability.
+
+#### ✅ Control / Node Communication
+
+- Reworked communication between WerewolfControl and WerewolfNode.
+- Introduced reflection-based packet serialisation and deserialisation.
+- Reduced repetitive packet-handling logic, complex control flows,
+  and string-based comparisons.
+
+#### ✅ Game Logic and Role System
+
+- Reworked the day/night cycle architecture.
+- Refactored the role system to encapsulate role-specific behaviour
+  within dedicated classes.
+- Reduced string-based role comparisons and scattered conditional logic.
+- Improved extensibility and maintainability of game mechanics.
+
+#### ✅ Testing Support
+
+- Added a basic bot to simplify development and testing.
+
+### 🚧 Outstanding Work
+
+The following areas still require development or validation:
+
+- **Telegram integration:** Reimplement Telegram support using the new
+  platform-independent architecture.
+- **Websites and frontends:** Existing web components have not yet been
+  tested against the modernised framework and are expected to require
+  substantial additional work.
+- **Testing and stabilisation:** Further testing and validation are
+  required before the project can be considered production-ready.
+
+### Current Readiness
+
+| Component | Status |
+|-----------|--------|
+| .NET 10 framework upgrade | ✅ Completed |
+| Modern .NET hosting, logging and dependency injection | ✅ Implemented |
+| Shared multi-platform architecture | ✅ Implemented |
+| Discord integration | ✅ Implemented |
+| Telegram integration | ❌ Not yet implemented |
+| Code consolidation and cleanup | ✅ Completed |
+| Control / Node communication refactoring | ✅ Completed |
+| Day/night cycle and role system refactoring | ✅ Completed |
+| Basic testing bot | ✅ Implemented |
+| Websites and frontends | ⚠️ Untested / significant work remaining |
+| Production readiness | ❌ Not ready |
+
+## Architecture Overview
+
+Werewolf uses a distributed architecture that separates platform
+communication from game execution.
+
+- **WerewolfControl** connects to chat platforms and routes messages
+  to one or more game nodes when needed.
+
+- **WerewolfNode** runs and administers games. Each node serves one
+  platform and may run multiple games concurrently, for example,
+  across different Telegram group chats or Discord servers.
+
+- **Platform integrations** handle platform-specific communication.
+  Telegram, Discord, and other chat services are treated as independent
+  platforms, while game mechanics and shared functionality remain
+  platform-agnostic.
+
+This architecture allows new chat platforms to be supported without
+duplicating the underlying game logic.
 
 ## Requirements
-* .NET Framework 4.5.2
-* SQL Server (I am using 2014) / SQL Server 2016
-* Windows Server
 
-## Setup
+- .NET 10
+- Windows or Linux
+- Database:
+  - Microsoft SQL Server
+  - MySQL
+  - SQLite
 
-To set up werewolf on a private server, follow these steps:
+## Language Contributions
 
-1. Go to [BotFather](https://telegram.me/BotFather) and create a new bot.  Answer all of the questions it asks, and you will receive an API Token.
-   * On your server, open regedit, and go to `HKLM\SOFTWARE\`, create a new Key named `Werewolf` (HKLM - HKEY_LOCAL_MACHINE)
-   * In the new key create a new string value named `ProductionAPI`.  
-   * Paste your API token here.
-2. Grab the werewolf.sql file from this repository
-   * Open the file in notepad, notepad++, whatever you use
-   * Double check the path at the top of the file - update it if you are using a different SQL version
-   * Run the sql script.  This will create the `werewolf` database and all the tables / views / stored procs to go with it
-   * If you already have some admins (including yourself), add their TelegramID's to the `dbo.Admin` table
-		* In order to obtain your ID, headover to your bot in telegram and /Start. After that, toss a random text to it. Enter this URL to your browser (https://api.telegram.org/botYOURTELEGRAMBOTAPIKEY/getUpdates)
-3. Now it's time to compile the source code
-   * On your server, open regedit
-   * In the `Werewolf` key create a new string value named `BotConnectionString`.
-   * Paste the Connection String here.
-        * Connection String should be this (change the values) `metadata=res://*/WerewolfModel.csdl|res://*/WerewolfModel.ssdl|res://*/WerewolfModel.msl;provider=System.Data.SqlClient;provider connection string="data source=SERVERADDRESS;initial catalog=werewolf;user id=USERNAME;password=PASSWORD;MultipleActiveResultSets=True;App=EntityFramework"`
-			* If you are using Windows Authentication for your MSSQL Server, do take note that the password property will NO Longer be required. You're required to replace it(both user id and password) with "Trusted_Connection=True;" instead.
-      * .gitignore has marked this file, so it won't be committed. **However, when you create the setting, VS will copy it to the app.config - make sure to remove it if you plan on committing back to your fork**
-   * Create another new string value named BotanReleaseAPI. You can leave this blank if you don't want to track your usage using BotanIO.
-   * If you plan on running another instance of the bot as beta, add another two new string values named BotanBetaAPI and BetaAPI. Again, you can leave BotanBetaAPI empty if you want. Set BetaAPI to the token of your beta bot.
-   * In Visual Studio, open the solution.  Make sure you are set to `RELEASE` build.  You may want to go into `Werewolf_Control.Helpers.UpdateHelper.cs` and add your id to `internal static int[] Devs = { ... }`.  Also, double check the `Settings.cs` files in both `Werewolf Control/Helpers` and `Werewolf Node/Helpers`.
-   * Build the solution
-4. Server directories
-   * Pick any directory for your root directory
+For language file updates, please submit the XML file to the
+Telegram support chat and ask for assistance.
 
-   | Directory | Contents |
-   |-----------|---------:|
-   |`root\Instance Name\Control`|Control build|
-   |`root\Instance Name\Node 1`|Node build|
-   |`root\Instance Name\Node <#>`|Node updates can be added to a new Node folder.  Running `/replacenodes` in Telegram will tell the bot to automatically find the newest node (by build time) and run it|
-   |`root\Instance Name\Logs`|Logging directory|
-   |`root\Languages`|Language xml files - These files are shared by all instances of Werewolf|
+## Development Notice
 
-   * Note - Once all nodes are running the newest version (Node 2 directory), the next time you update nodes, you can put the new files in Node 1 and `/replacenodes`.  Again, the bot will always take whichever node it finds that is the newest, as long as the directory has `Node` in the name.  **do not name any other directory in the root folder anything with `Node` in it**
-5. Fire up the bot!
-6. If you try to start a game now, you will notice that the bot will just respond with an error. That is because you didn't update the gif ids yet. See the section below for instructions on how to do this.
+This project remains under active development.
 
+Although significant architectural improvements have been completed,
+functionality may still be incomplete, unstable, or subject to change.
 
-## GIF SUPPORT
-In order to use GIFs with the bot, you will need to "teach" the bot the new GIF IDs.  From Telegram, run `/learngif`, the bot will respond with `GIF learning = true`.  Now send it a GIF, and the bot will reply with an ID.  Send the bot all the GIFs you need.  In the Node project, go to Helpers > Settings.cs and find the GIF lists.  You'll need to remove all of the existing IDs and put in the IDs you just got from the bot.
-
-You can test these by running `/dumpgifs` (preferrably in Private Message!).  Make sure you check out DevCommands.cs, and look at the `DumpGifs()` method - most of it is commented out.  Uncomment what you need.
+**The current version should be considered a development version
+rather than a production-ready replacement for existing Werewolf servers.**
