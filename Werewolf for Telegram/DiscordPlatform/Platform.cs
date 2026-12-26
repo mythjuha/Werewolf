@@ -1,12 +1,13 @@
-﻿using System.Diagnostics;
-using System.Text.Json;
-
-using NetCord;
-using NetCord.Rest;
-
-using Shared.Interfaces;
+﻿using DiscordPlatform.Commands;
 using DiscordPlatform.Factories;
 using DiscordPlatform.Model;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using NetCord;
+using NetCord.Rest;
+using Shared.Interfaces;
+using System.Diagnostics;
+using System.Text.Json;
 
 namespace DiscordPlatform
 {
@@ -18,6 +19,9 @@ namespace DiscordPlatform
 
         public override String PlatformName => Name;
 
+        private IServiceProvider ServiceProvider { get; }
+        private ILogger Log { get; }
+
         public override IChannelFactory ChannelFactory { get; }
         public override IMessageFactory MessageFactory { get; }
         public override IUserFactory UserFactory { get; }
@@ -27,8 +31,11 @@ namespace DiscordPlatform
         public override IChannel? ErrorChannel { get; }
         public override IChannel? DebugChannel { get; }
 
-        public Platform(RestClient restClient, DiscordChannelFactory channelFactory, DiscordMessageFactory messageFactory, DiscordUserFactory userFactory, InteractionCallbackSourceFactory callbackSourceFactory)
+        public Platform(IServiceProvider serviceProvider, RestClient restClient, DiscordChannelFactory channelFactory, DiscordMessageFactory messageFactory, DiscordUserFactory userFactory, InteractionCallbackSourceFactory callbackSourceFactory)
         {
+            this.ServiceProvider = serviceProvider;
+            this.Log = serviceProvider.GetRequiredService<ILogger<Platform>>();
+
             this.ChannelFactory = channelFactory;
             this.MessageFactory = messageFactory;
             this.UserFactory = userFactory;
@@ -237,7 +244,7 @@ namespace DiscordPlatform
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                this.Log.LogError(ex, ex.Message);
             }
 
             if (success)

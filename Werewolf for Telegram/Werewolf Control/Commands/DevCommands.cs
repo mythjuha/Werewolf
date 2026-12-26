@@ -34,6 +34,7 @@ using Shared.Extensions;
 using Shared.Commands.AdminCommands;
 using System.Runtime.CompilerServices;
 using Shared.Helpers;
+using Microsoft.Extensions.Logging;
 
 #pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
 #pragma warning disable IDE0060 // Remove unused parameter
@@ -189,35 +190,7 @@ namespace Werewolf_Control
         public static void Update(Update update, string[] args)
         {
             if (update.Message.Date > DateTime.UtcNow.AddSeconds(-3))
-            {
-                if (!OperatingSystem.IsWindows())
-                {
-                    Send("The file-based updater is only supported on Windows.", update.Message.Chat.Id);
-                    return;
-                }
-
-                Process.Start(Path.Combine(StaticBot.RootDirectory, "Resources", "update.exe"), update.Message.Chat.Id.ToString());
-                StaticBot.Running = false;
-                Control.Running = false;
-                //Bot.Api.StopReceiving();
-                //Thread.Sleep(500);
-                using (var db = new WWCoreContext())
-                {
-                    var bot =
-#if DEBUG
-                        4;
-#elif BETA
-                        3;
-#elif RELEASE
-                        1;
-#elif RELEASE2
-                        2;
-#endif
-                    db.BotStatuses.Find(bot).BotStatus = "Updating";
-                    db.SaveChanges();
-                }
-                Environment.Exit(1);
-            }
+                Updater.RequestControlUpdate(update.Message.Chat.Id);
         }
 
         [Attributes.Command(Trigger = "broadcast", DevOnly = true)]
@@ -1544,7 +1517,7 @@ namespace Werewolf_Control
                 if (output.Contains("failed"))
                 {
                     msg += "\n<b>Failed to commit files. See control output for information</b>";
-                    Console.WriteLine(output);
+                    Control.Log.LogWarning(output);
                 }
                 else if (output.Contains("nothing to commit"))
                 {

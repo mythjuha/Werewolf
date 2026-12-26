@@ -1,7 +1,6 @@
 using Database;
 using DevPlayerPlatform;
 using DiscordPlatform;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -15,6 +14,8 @@ using System.Reflection;
 using System.Threading.Tasks;
 using TelegramPlatform;
 using Werewolf_Node.Interfaces;
+using Microsoft.Extensions.Logging;
+using NLog.Extensions.Logging;
 
 namespace Werewolf_Node
 {
@@ -74,6 +75,17 @@ namespace Werewolf_Node
                     config.AddJsonFile("appsettings.user.json", optional: false, reloadOnChange: true);
                     config.AddEnvironmentVariables();
                 })
+              .ConfigureLogging((context, logging) =>
+              {
+                  // Remove the default logging providers
+                  logging.ClearProviders();
+
+                  // Allow NLog to handle filtering
+                  logging.SetMinimumLevel(LogLevel.Trace);
+
+                  // Register NLog using appsettings.json
+                  logging.AddNLog(context.Configuration);
+              })
                 .ConfigureServices((hostContext, services) =>
                 {
                     var connectionString = hostContext.Configuration.GetConnectionString("BotConnectionString");

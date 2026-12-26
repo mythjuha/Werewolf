@@ -36,7 +36,7 @@ namespace Werewolf_Node
                 }
                 else
                 {
-                    game = new Werewolf(this.ServiceProvider, this.Platform, channel, user, callback.GameId, callback.GameMode);
+                    game = new Werewolf(this.ServiceProvider, this, this.Platform, channel, user, callback.GameId, callback.GameMode);
 
                     await game.Start();
 

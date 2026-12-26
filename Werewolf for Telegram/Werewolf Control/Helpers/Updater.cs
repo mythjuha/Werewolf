@@ -7,8 +7,11 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Database;
+using Microsoft.Extensions.Logging;
 using Microsoft.TeamFoundation.Build.WebApi;
 using Microsoft.VisualStudio.Services.Common;
+using Onova;
+using Onova.Services;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 
@@ -16,6 +19,14 @@ namespace Werewolf_Control.Helpers
 {
     public static class Updater
     {
+#if BETA
+        private const string ControlPackagePattern = "Werewolf Control Beta-v*.zip";
+#elif RELEASE2
+        private const string ControlPackagePattern = "Werewolf Control 2-v*.zip";
+#else
+        private const string ControlPackagePattern = "Werewolf Control-v*.zip";
+#endif
+
         private static BuildConfiguration[] Builds = new[]
         {
             new BuildConfiguration
@@ -77,96 +88,58 @@ namespace Werewolf_Control.Helpers
 
         public static void DoUpdate(CallbackQuery query)
         {
-            if (!OperatingSystem.IsWindows())
-            {
-                StaticBot.ReplyToCallback(query, "File-based updates are only supported on Windows.");
-                return;
-            }
+            _ = DoUpdateAsync(query);
+        }
 
-            var msg = query.Message.Text + "\n\nBeginning file moving...";
-            var updateType = query.Data.Split('|')[1];
+        private static async Task DoUpdateAsync(CallbackQuery query)
+        {
+            var msg = query.Message.Text + "\n\nBeginning update...";
             try
             {
+                if (!OperatingSystem.IsWindows())
+                {
+                    StaticBot.ReplyToCallback(query, "File-based updates are only supported on Windows.");
+                    return;
+                }
 
+                var updateType = query.Data.Split('|')[1];
                 StaticBot.ReplyToCallback(query, msg);
-                //directories
-                var uDir = "c:\\build\\";
-                var controlDir = uDir + "Werewolf Control\\bin\\";
-                var nodeDir = uDir + "Werewolf Node\\bin\\";
 
-                var botBaseDir = "c:\\BOT\\Werewolf 4.0 ";
-
-
-                //files
-                var baseFiles = new[]
+                if (updateType.Contains("node"))
                 {
-                    "Database.dll", "Database.pdb", "TcpFramework.dll", "TcpFramework.pdb", "Telegram.Bot.dll",
-                    "Telegram.Bot.xml", "Shared.dll", "Shared.pdb"
-                };
-                //control has different names for each bot
-                //node we will just copy the entire folder
+                    var nodeDir = "c:\\build\\Werewolf Node\\bin\\";
+                    var botBaseDir = "c:\\BOT\\Werewolf 4.0 ";
+                    var copied = false;
 
-                //stage the control files in the update folder
-                foreach (var b in Builds)
-                {
-                    if (!updateType.StartsWith(b.BuildName.ToLower())) continue;
-                    //update types can contain 'node', 'control', or 'both'
-                    if (!updateType.Contains("node")) //if nodes only, don't update control
+                    foreach (var build in Builds)
                     {
-                        foreach (
-                            var file in
-                                Directory.GetFiles(controlDir + b.BuildName)
-                                    .Where(
-                                        x =>
-                                            baseFiles.Contains(Path.GetFileName(x)) ||
-                                            Path.GetFileName(x).Contains(b.ControlExeName))
-                            )
+                        if (!updateType.StartsWith(build.BuildName.ToLower())) continue;
+
+                        foreach (var directory in Directory.GetDirectories(botBaseDir + build.BotDirSuffix, "*Node*"))
                         {
-                            var fName = Path.GetFileName(file);
-                            System.IO.File.Copy(file, botBaseDir + b.BotDirSuffix + "\\Control\\Update\\" + fName, true);
-                        }
-                        msg += $"\nCopied {b.BuildName} Control files";
-                        StaticBot.ReplyToCallback(query, msg);
-                    }
-
-                    if (!updateType.Contains("control")) //if control only, don't update nodes
-                    {
-                        //now find the oldest node folder
-
-                        var copied = false;
-
-                        foreach (
-                            var d in Directory.GetDirectories(botBaseDir + b.BotDirSuffix, "*Node*"))
-                        {
-                            //get the version of werewolf
-                            //copy the node files to it
-                            foreach (var file in Directory.GetFiles(nodeDir + b.BuildName))
+                            foreach (var file in Directory.GetFiles(nodeDir + build.BuildName))
                             {
-                                var fName = Path.GetFileName(file);
+                                var fileName = Path.GetFileName(file);
                                 copied = true;
+
                                 try
                                 {
-                                    System.IO.File.Copy(file, Path.Combine(d, fName), true);
+                                    File.Copy(file, Path.Combine(directory, fileName), true);
                                 }
                                 catch (Exception e)
                                 {
                                     if (e.Message.Contains("because it is being used by another process"))
-                                    //nodes in this folder are still active D:
                                     {
                                         copied = false;
                                         break;
                                     }
-                                    else
-                                    {
-                                        throw;
-                                    }
+                                    throw;
                                 }
-
                             }
 
                             if (copied)
                             {
-                                msg += $"\nCopied {b.BuildName} Node files to " + d.Substring(d.LastIndexOf("\\") + 1);
+                                msg += $"\nCopied {build.BuildName} Node files to " + directory.Substring(directory.LastIndexOf("\\") + 1);
                                 StaticBot.ReplyToCallback(query, msg);
                                 break;
                             }
@@ -175,19 +148,20 @@ namespace Werewolf_Control.Helpers
                         if (!copied)
                             throw new Exception("Unable to copy Node files to a directory.");
                     }
-
-
                 }
 
+                if (updateType.Contains("control"))
+                {
+                    await CheckAndApplyControlUpdateAsync(query.Message.Chat.Id, query, true);
+                    return;
+                }
 
-                //tell each bot to replace nodes
-
-                //tell each bot to update
-                msg += "\n\nCompleted Call, bots should now auto load updated files";
+                msg += "\n\nCompleted Node file staging.";
                 StaticBot.ReplyToCallback(query, msg);
             }
             catch (Exception e)
             {
+                Control.Log.LogError("Failed to stage an update.", e);
                 StaticBot.ReplyToCallback(query, msg + "\n" + e.Message);
             }
         }
@@ -242,102 +216,142 @@ namespace Werewolf_Control.Helpers
         {
             if (!OperatingSystem.IsWindows())
             {
-                Control.Log.Warn("Automatic file updates are only supported on Windows; the update monitor will not start.");
+                Control.Log.LogWarning("Automatic file updates are only supported on Windows; the update monitor will not start.");
                 return;
             }
 
-#if !DEBUG
-            try
-#endif
+            var baseDirectory = Path.Combine(StaticBot.RootDirectory, "..");
+            Version currentVersion = null;
+
+            while (true)
             {
-                var baseDirectory = Path.Combine(StaticBot.RootDirectory, ".."); //go up one directory
-                var updateDirectory = Path.Combine(StaticBot.RootDirectory, "Update");
-                while (StaticBot.Nodes.Count == 0)
-                    await Task.Delay(500);
-                var currentVersion = StaticBot.Nodes.Max(x => Version.Parse(x.Version));
-                var currentChoice = new NodeChoice();
-                while (true)
+                try
                 {
-                    //check nodes first
-                    foreach (var dir in Directory.GetDirectories(baseDirectory, "*Node*"))
+                    if (StaticBot.Nodes.Count > 0)
                     {
-                        //get the node exe in this directory
-                        var file = Directory.GetFiles(dir, "Werewolf Node.exe").First();
-                        Version fvi = Version.Parse(FileVersionInfo.GetVersionInfo(file).FileVersion);
-                        if (fvi > currentChoice.Version)
+                        if (currentVersion == null)
+                            currentVersion = StaticBot.Nodes.Max(x => Version.Parse(x.Version));
+
+                        var currentChoice = new NodeChoice();
+                        foreach (var directory in Directory.GetDirectories(baseDirectory, "*Node*"))
                         {
-                            currentChoice.Path = file;
-                            currentChoice.Version = fvi;
+                            var file = Directory.GetFiles(directory, "Werewolf Node.exe").FirstOrDefault();
+                            if (file == null)
+                                continue;
+
+                            var version = Version.Parse(FileVersionInfo.GetVersionInfo(file).FileVersion);
+                            if (version > currentChoice.Version)
+                            {
+                                currentChoice.Path = file;
+                                currentChoice.Version = version;
+                            }
+                        }
+
+                        if (currentChoice.Version > currentVersion)
+                        {
+                            currentVersion = currentChoice.Version;
+                            StaticBot.SendMessageToChannel(
+                                $"New node with version {currentVersion} found. Stopping old nodes.",
+                                -1001077134233);
+
+                            foreach (var node in StaticBot.Nodes)
+                                node.ShutDown();
+
+                            await Task.Delay(500);
+
+                            foreach (var node in StaticBot.Nodes)
+                                node.ShutDown();
                         }
                     }
-                    if (currentChoice.Version > currentVersion)
-                    {
 
-                        currentVersion = currentChoice.Version;
-                        //alert dev group
-                        StaticBot.SendMessageToChannel($"New node with version {currentVersion} found.  Stopping old nodes.", -1001077134233);
-                        //kill existing nodes
-                        foreach (var node in StaticBot.Nodes)
-                            node.ShutDown();
-
-                        await Task.Delay(500);
-
-                        foreach (var node in StaticBot.Nodes)
-                            node.ShutDown();
-                    }
-
-                    //now check for Control update
-                    if (Directory.GetFiles(updateDirectory).Count() > 1)
-                    {
-
-                        //update available
-                        //sleep 5 seconds to allow any nodes to connect and whatnot.
-                        await Task.Delay(5000);
-                        //await Bot.Send($"New control found.  Updating.", -1001077134233);
-                        //fire off the updater
-                        Process.Start(Path.Combine(StaticBot.RootDirectory, "Resources", "update.exe"), "-1001077134233");
-                        StaticBot.Running = false;
-                        Control.Running = false;
-                        //Bot.Api.StopReceiving();
-                        //Thread.Sleep(500);
-#pragma warning disable CS0219 // Variable is assigned but its value is never used
-                        using (var db = new WWCoreContext())
-                        {
-                            var bot =
-
-#if DEBUG
-                                4;
-#elif BETA
-                        3;
-#elif RELEASE
-                        1;
-#elif RELEASE2
-                        2;
-#endif
-
-#if !DEBUG
-                            var status = await db.BotStatus.FindAsync(bot);
-                            status.BotStatus = "Updating";
-                            await db.SaveChangesAsync();
-#endif
-                        }
-                        Environment.Exit(1);
-                    }
-#pragma warning restore CS0219 // Variable is assigned but its value is never used
-
-
-                    //check once every 5 seconds
-                    await Task.Delay(5000);
+                    await CheckAndApplyControlUpdateAsync(-1001077134233, null, false);
                 }
-                //now we have the most recent version, launch one
+                catch (Exception e)
+                {
+                    Control.Log.LogError("Error in update monitor.", e);
+                }
 
+                await Task.Delay(TimeSpan.FromSeconds(30));
             }
-#if !DEBUG
+        }
+
+        public static void RequestControlUpdate(long notificationChatId)
+        {
+            _ = CheckAndApplyControlUpdateAsync(notificationChatId, null, true);
+        }
+
+        private static async Task CheckAndApplyControlUpdateAsync(
+            long notificationChatId,
+            CallbackQuery callback,
+            bool notifyWhenUnavailable)
+        {
+            try
+            {
+                if (!OperatingSystem.IsWindows())
+                    throw new PlatformNotSupportedException("Onova updates are only supported on Windows.");
+
+                var updateDirectory = Path.Combine(StaticBot.RootDirectory, "Update");
+                using var manager = new UpdateManager(
+                    new LocalPackageResolver(updateDirectory, ControlPackagePattern),
+                    new ZipPackageExtractor());
+
+                var result = await manager.CheckForUpdatesAsync();
+                if (!result.CanUpdate)
+                {
+                    if (notifyWhenUnavailable)
+                    {
+                        var message = $"No newer Control package was found in {updateDirectory}. Expected a ZIP named {ControlPackagePattern.Replace("*", "<version>")}.";
+                        if (callback != null)
+                            StaticBot.ReplyToCallback(callback, message);
+                        else
+                            StaticBot.SendMessageToChannel(message, notificationChatId);
+                    }
+                    return;
+                }
+
+                var version = result.LastVersion;
+                if (callback != null)
+                    StaticBot.ReplyToCallback(callback, $"Preparing Control update {version}...");
+                else
+                    StaticBot.SendMessageToChannel($"Preparing Control update {version}...", notificationChatId);
+
+                await manager.PrepareUpdateAsync(version);
+
+//#if !DEBUG
+                int bot;
+#if BETA
+                bot = 3;
+#elif RELEASE2
+                bot = 2;
+#else
+                bot = 1;
+#endif
+                using (var db = new WWCoreContext())
+                {
+                    var status = await db.Bots.FindAsync(bot);
+
+                    if (status == null)
+                        throw new InvalidOperationException($"No bot status record exists for bot {bot}.");
+
+                    status.BotStatus = "Updating";
+                    await db.SaveChangesAsync();
+                }
+//#endif
+
+                manager.LaunchUpdater(version, true, notificationChatId.ToString());
+                StaticBot.Running = false;
+                Control.Running = false;
+                Environment.Exit(0);
+            }
             catch (Exception e)
             {
-                Bot.Send($"Error in update monitor: {e.Message}\n{e.StackTrace}", -1001077134233, parseMode: ParseMode.Html);
+                Control.Log.LogError("Control update check or application failed.", e);
+                var message = $"Control update failed: {e.Message}";
+                if (callback != null)
+                    StaticBot.ReplyToCallback(callback, message);
+                else if (notifyWhenUnavailable)
+                    StaticBot.SendMessageToChannel(message, notificationChatId);
             }
-#endif
         }
 
     }

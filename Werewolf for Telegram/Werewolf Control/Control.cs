@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Shared.Helpers;
 using Shared.Interfaces;
 using System;
@@ -22,7 +23,9 @@ namespace Werewolf_Control
 {
     partial class Control: IHostedService
     {
-        internal static IConfiguration Configuration { get; set; }
+        internal static IConfiguration Configuration { get; private set; }
+        internal static ILogger<Control> Log { get; private set; }
+
         public IServiceProvider ServiceProvider { get; }
         public TCP Tcp { get; set; }
         public Bot Bot { get; set; }
@@ -48,11 +51,11 @@ namespace Werewolf_Control
         internal static int? xsollaProjId = 0;
         internal static readonly HttpClient xsollaClient = new HttpClient();
         internal const string MasterLanguage = "English.xml";
-        internal static readonly log4net.ILog Log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public Control(IServiceProvider serviceProvider, IConfiguration configuration)
+        public Control(IServiceProvider serviceProvider, IConfiguration configuration, ILogger<Control> logger)
         {
             Configuration = configuration;
+            Log = logger;
             this.ServiceProvider = serviceProvider;
         }
 
@@ -266,7 +269,7 @@ namespace Werewolf_Control
                     //_writingInfo = false;
 
 
-#if !DEBUG
+//#if !DEBUG
                     //now, let's manage our nodes.
                     if (Nodes.All(x => x.Games.Count <= Settings.ShutDownNodesAt & !x.ShuttingDown) && Nodes.Count > 1)
                     {
@@ -274,26 +277,29 @@ namespace Werewolf_Control
                         Nodes.First().ShutDown();
                     }
 
-                    if (!MaintMode)
+                    if (!MaintenanceMode)
                     {
                         if (Nodes.Where(x => !x.ShuttingDown).All(x => x.Games.Count >= Settings.NewNodeThreshhold))
                         {
-                            NewNode();
+                            // all nodes are busy, let's start a new one
+                            this.StartNodes(1);
                             Thread.Sleep(5000); //give the node time to register
                         }
 
                         if (Nodes.All(x => x.ShuttingDown)) //replace nodes
                         {
-                            NewNode();
+                            // All nodes are shutting down, most likely because an update was detected. Start a new node to replace them.
+                            this.StartNodes(1);
                             Thread.Sleep(5000); //give the node time to register
                         }
                     }
-#endif
+//#endif
                 }
                 finally
                 {
                     //_writingInfo = false;
                 }
+
                 Thread.Sleep(1000);
             }
         }

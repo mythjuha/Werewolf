@@ -16,6 +16,9 @@ using System.Reflection;
 using System.Threading.Tasks;
 using TelegramPlatform;
 using Werewolf_Control.Helpers;
+using System.IO;
+using Microsoft.Extensions.Logging;
+using NLog.Extensions.Logging;
 
 namespace Werewolf_Control
 {
@@ -35,30 +38,30 @@ namespace Werewolf_Control
 
         static async Task Main(string[] args)
         {
-#if !DEBUG
-                    AppDomain.CurrentDomain.UnhandledException += (sender, eventArgs) =>
+            //#if !DEBUG
+            AppDomain.CurrentDomain.UnhandledException += (sender, eventArgs) =>
+            {
+                //drop the error to log file and exit
+                using (var sw = new StreamWriter(Path.Combine(DirectoryHelper.RootDirectory, "..", "Logs", "error.log"), true))
+                {
+                    var e = (eventArgs.ExceptionObject as Exception);
+                    sw.WriteLine("\n\nCONTROL: UNHANDLED EXCEPTION");
+                    sw.WriteLine(DateTime.UtcNow);
+                    do
                     {
-                        //drop the error to log file and exit
-                        using (var sw = new StreamWriter(Path.Combine(Bot.RootDirectory, "..", "Logs", "error.log"), true))
-                        {
-                            var e = (eventArgs.ExceptionObject as Exception);
-                            sw.WriteLine("\n\nCONTROL: UNHANDLED EXCEPTION");
-                            sw.WriteLine(DateTime.UtcNow);
-                            do
-                            {
-                            sw.WriteLine(e.Message);
-                                sw.WriteLine(e.StackTrace);
-                                sw.WriteLine("\nInner Exception:");
-                                e = e.InnerException;
-                            }
-                            while (e != null);
-                            sw.WriteLine("NULL");
-                        }
+                        sw.WriteLine(e.Message);
+                        sw.WriteLine(e.StackTrace);
+                        sw.WriteLine("\nInner Exception:");
+                        e = e.InnerException;
+                    }
+                    while (e != null);
+                    sw.WriteLine("NULL");
+                }
 
-                            if (eventArgs.IsTerminating)
-                                Environment.Exit(5);
-                    };
-#endif
+                if (eventArgs.IsTerminating)
+                    Environment.Exit(5);
+            };
+            //#endif
 
 
             //Make sure another instance isn't already running
@@ -82,6 +85,17 @@ namespace Werewolf_Control
                   config.AddJsonFile($"appsettings.{hostingContext.HostingEnvironment.EnvironmentName}.json", optional: true, reloadOnChange: true);
                   config.AddJsonFile("appsettings.user.json", optional: false, reloadOnChange: true);
                   config.AddEnvironmentVariables();
+              })
+              .ConfigureLogging((context, logging) =>
+              {
+                  // Remove the default logging providers
+                  logging.ClearProviders();
+
+                  // Allow NLog to handle filtering
+                  logging.SetMinimumLevel(LogLevel.Trace);
+
+                  // Register NLog using appsettings.json
+                  logging.AddNLog(context.Configuration);
               })
               .ConfigureServices((hostContext, services) =>
               {
@@ -153,5 +167,5 @@ namespace Werewolf_Control
             DiscordPlatform.Hosting.Initialize(host);
             await host.RunAsync();
         }
-    }    
+    }
 }

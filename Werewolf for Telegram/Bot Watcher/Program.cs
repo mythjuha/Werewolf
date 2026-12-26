@@ -36,7 +36,9 @@ namespace Bot_Watcher
                         Console.ForegroundColor = ConsoleColor.Gray;
                         continue;
                     }
+
                     Console.Clear();
+
                     //using a text file so it can be changed as needed
                     using (var sr = new StreamReader(RootDirectory + "\\processes.txt"))
                     {
@@ -47,6 +49,7 @@ namespace Bot_Watcher
                             var processPath = line.Replace(processName, "");
                             processName = processName.Replace(".exe", "");
                             Console.WriteLine(processName);
+
                             //var updating = false;
                             //foreach (var p in Process.GetProcessesByName("Update"))
                             //{

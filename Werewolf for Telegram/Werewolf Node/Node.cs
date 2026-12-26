@@ -22,6 +22,9 @@ using Message = TcpFramework.Message;
 
 using Werewolf_Node.Helpers;
 using Werewolf_Node.Interfaces;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using System.Runtime.CompilerServices;
 
 namespace Werewolf_Node
 {
@@ -40,13 +43,18 @@ namespace Werewolf_Node
         internal static Int32 DupGamesKilled = 0;
         internal static Int32 TotalPlayers = 0;
 
-        public IServiceProvider ServiceProvider { get; }
-        public IGamePlatform Platform { get; }
-        public Dictionary<String, Type> MessageTypes { get; }
+        private IServiceProvider ServiceProvider { get; }
+        private IConfiguration Configuration { get; }
+        private ILogger<Node> Log { get; }
+        private IGamePlatform Platform { get; }
+        private Dictionary<String, Type> MessageTypes { get; }
 
-        public Node(IServiceProvider serviceProvider)
+        public Node(IServiceProvider serviceProvider, IConfiguration configuration, ILogger<Node> log)
         {
             this.ServiceProvider = serviceProvider;
+            this.Configuration = configuration;
+            this.Log = log;
+
             this.Platform = this.ServiceProvider.GetRequiredService<IGamePlatform>();
             this.MessageTypes = ReflectionHelper.GetTypesImplementingAbstract<NodeCommandMessage>(typeof(NodeCommandMessage).Assembly).ToDictionary(o => o.Name, o => o);
 
@@ -119,8 +127,6 @@ namespace Werewolf_Node
 
                     if (jType != null && this.MessageTypes.ContainsKey(jType))
                     {
-                        Console.WriteLine(jType);
-
                         var callbackType = this.MessageTypes[jType];
                         var callback = (NodeCommandMessage)JsonSerializer.Deserialize(msg, callbackType);
 
@@ -195,7 +201,7 @@ namespace Werewolf_Node
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message + "\n" + msg);
+                    this.Log.LogWarning(e.Message + "\n" + msg);
 
                     try
                     {
@@ -215,7 +221,7 @@ namespace Werewolf_Node
             }
         }        
 
-        public static void RemoveGame(Werewolf werewolf)
+        public void RemoveGame(Werewolf werewolf)
         {
             try
             {
@@ -235,7 +241,7 @@ namespace Werewolf_Node
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error in RemoveGame: " + ex.Message);
+                this.Log.LogError(ex, $"Error in RemoveGame");
             }
         }
 
@@ -250,7 +256,7 @@ namespace Werewolf_Node
             {
                 try
                 {
-                    Client.Connect(Settings.ServerIP, Settings.Port);
+                    Client.Connect(this.Configuration["BotIp"], Convert.ToInt32(this.Configuration["BotNodeConnectionListenerPort"]));
                     var regInfo = new ClientRegistrationInfo { ClientId = Program.ClientId };
                     var json = JsonSerializer.Serialize(regInfo);
                     Client.WriteLine(json);
@@ -259,7 +265,8 @@ namespace Werewolf_Node
                 {
                     while (ex.InnerException != null)
                         ex = ex.InnerException;
-                    Console.WriteLine($"Error in reconnect: {ex.Message}\n{ex.StackTrace}\n");
+
+                    this.Log.LogError(ex, $"Error in reconnect");
                 }
 
                 Thread.Sleep(100);
@@ -342,7 +349,7 @@ namespace Werewolf_Node
                 while (e.InnerException != null)
                     e = e.InnerException;
 
-                Console.WriteLine($"Error in KeepAlive: {e.Message}\n{e.StackTrace}\n");
+                this.Log.LogError(e, $"Error in KeepAlive");
 
                 if (infoGathered) //only disconnect if tcp error
                 {

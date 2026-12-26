@@ -4,44 +4,34 @@ namespace DevPlayerPlatform.Extensions
 {
     public static class DevPlatformExtensions
     {
+        private static Int32 ControlPort = 51111;
+        private static Int32 NodePort = 51112;
+        private static Int32 BotPort = 51113;
+
         public static Int32 GetReceivePort(this DevPlatformSource platformSource)
         {
-            Int32 port;
-
             switch (platformSource)
             {
                 case DevPlatformSource.Control:
-                    port = 51111;
-                    break;
+                    return ControlPort;
                 case DevPlatformSource.Node:
-                    port = 51112;
-                    break;
+                    return NodePort;
                 default:
-                    port = 51113;
-                    break;
+                    return BotPort;
             }
-
-            return port;
         }
 
         public static Int32 GetDestinationPort(this DevPlatformSource platformSource)
         {
-            Int32 port;
-
             switch (platformSource)
             {
                 case DevPlatformSource.Control:
-                    port = 51113;
-                    break;
+                    return BotPort;
                 case DevPlatformSource.Node:
-                    port = 51113;
-                    break;
+                    return BotPort;
                 default:
-                    port = 51111;
-                    break;
+                    return ControlPort;
             }
-
-            return port;
         }
     }
 }

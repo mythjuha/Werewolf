@@ -4,23 +4,6 @@ namespace Werewolf_Node
 {
     static class Settings
     {
-#if DEBUG
-        public static string ServerIP = "127.0.0.1";
-#else
-        public static string ServerIP = "127.0.0.1";
-
-#endif
-#if DEBUG
-        public static int Port = 9049;
-#elif RELEASE
-        public static int Port = 9050;
-#elif RELEASE2
-        public static int Port = 9051;
-#elif BETA
-        public static int Port = 9052;
-#endif
-
-
 #if RELEASE2
         internal static List<string> VillagerDieImages = new List<string> { "BQADAwAD2QEAAnQXsQeU2FMN-2D3GgI", "BQADAwADggADdBexB1_X0udQaRs7Ag", "BQADBAADWAMAAt4cZAcXTtE-UCQXxAI" }; //1
         internal static List<string> WolfWin = new List<string> { "BQADAwADgQADdBexB5kx2CsSNDp2Ag", "BQADAwADgAADdBexBx7XahnW5XBsAg" };

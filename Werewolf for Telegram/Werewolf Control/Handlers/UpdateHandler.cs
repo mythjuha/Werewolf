@@ -1205,7 +1205,7 @@ namespace Werewolf_Control.Handler
                             else
                             {
                                 //update the status
-                                var bot = DB.BotStatuses.FirstOrDefault(x => x.BotName == choice);
+                                var bot = DB.Bots.FirstOrDefault(x => x.BotName == choice);
                                 if (bot != null)
                                 {
                                     bot.BotStatus = args[3];

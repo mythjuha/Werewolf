@@ -22,6 +22,7 @@ using Telegram.Bot.Exceptions;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
 using Shared;
+using Microsoft.Extensions.Logging;
 
 namespace Werewolf_Control.Helpers
 {
@@ -144,7 +145,7 @@ namespace Werewolf_Control.Helpers
 
             if (method.StartsWith("getUpdate"))
             {
-                Control.Log.Info("Getting updates");
+                Control.Log.LogInformation("Getting updates");
             }
 
             if (method.StartsWith("send") || method.StartsWith("edit"))
@@ -175,7 +176,7 @@ namespace Werewolf_Control.Helpers
                 try
                 {
                     //let's see if Telegram is responding slowly....
-                    Control.Log.Info("Starting a getUpdates request");
+                    Control.Log.LogInformation("Starting a getUpdates request");
                     sw.Start();
                     updates = await client.SendRequest(new GetUpdatesRequest
                     {
@@ -185,26 +186,26 @@ namespace Werewolf_Control.Helpers
                         AllowedUpdates = options.AllowedUpdates
                     }, cancellationToken).ConfigureAwait(false);
                     sw.Stop();
-                    Control.Log.Info($"Time to receive updates: {sw.ElapsedMilliseconds}ms");
+                    Control.Log.LogInformation($"Time to receive updates: {sw.ElapsedMilliseconds}ms");
                 }
                 catch (OperationCanceledException opException)
                 {
-                    Control.Log.Error("Error getting updates", opException);
+                    Control.Log.LogError("Error getting updates", opException);
                 }
                 catch (ApiRequestException apiException)
                 {
-                    Control.Log.Error("Error getting updates", apiException);
+                    Control.Log.LogError("Error getting updates", apiException);
                     OnReceiveError?.Invoke("receiver", apiException);
                 }
                 catch (Exception generalException)
                 {
-                    Control.Log.Error("Error getting updates", generalException);
+                    Control.Log.LogError("Error getting updates", generalException);
                     OnReceiveGeneralError?.Invoke("receiver", generalException);
                 }
 
                 try
                 {
-                    Control.Log.Info($"Received {updates.Length} updates, processing");
+                    Control.Log.LogInformation($"Received {updates.Length} updates, processing");
                     MessagesReceived += updates.Length;
                     new Task(() =>
                     {
@@ -218,7 +219,7 @@ namespace Werewolf_Control.Helpers
                 }
                 catch (Exception e)
                 {
-                    Control.Log.Error("Error getting updates", e);
+                    Control.Log.LogError("Error getting updates", e);
                     IsReceiving = false;
                     throw;
                 }

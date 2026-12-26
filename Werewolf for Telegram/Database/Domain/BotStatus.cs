@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Database;
 
 [Table("BotStatus", Schema = "db_owner")]
-public partial class BotStatu
+public partial class Bot
 {
     [Key]
     public int Id { get; set; }

@@ -426,81 +426,81 @@ namespace Shared.Helpers
             //            msg += $"File copied to bot 2\n";
             //            Bot.Api.EditMessageTextAsync(id, msgId, msg);
             //#endif
-#if !DEBUG
-            try
-            {
-                var gitPath = Path.Combine(@"C:\Werewolf Source\Werewolf\Werewolf for Telegram\Languages", Path.GetFileName(copyToPath));
-                File.Copy(newFilePath, gitPath, true);
-                System.IO.File.Delete(newFilePath);
-                msg += $"File copied to git directory\n";
-                if (Path.GetFileName(newFilePath) == Program.MasterLanguage)
-                {
-                    var p = new Process
-                    {
-                        StartInfo =
-                    {
-                        FileName = @"C:\Werewolf Source\Werewolf\Werewolf for Telegram\Languages\commit.bat",
-                        Arguments = $"\"Syncing langfiles from Telegram (English.xml update)\"",
-                        WorkingDirectory = @"C:\Werewolf Source\Werewolf\Werewolf for Telegram\Languages",
-                        UseShellExecute = false,
-                        RedirectStandardOutput = true,
-                        RedirectStandardError = true,
-                        CreateNoWindow = true
-                    }
-                    };
+//#if !DEBUG
+//            try
+//            {
+//                var gitPath = Path.Combine(@"C:\Werewolf Source\Werewolf\Werewolf for Telegram\Languages", Path.GetFileName(copyToPath));
+//                File.Copy(newFilePath, gitPath, true);
+//                System.IO.File.Delete(newFilePath);
+//                msg += $"File copied to git directory\n";
+//                if (Path.GetFileName(newFilePath) == Program.MasterLanguage)
+//                {
+//                    var p = new Process
+//                    {
+//                        StartInfo =
+//                    {
+//                        FileName = @"C:\Werewolf Source\Werewolf\Werewolf for Telegram\Languages\commit.bat",
+//                        Arguments = $"\"Syncing langfiles from Telegram (English.xml update)\"",
+//                        WorkingDirectory = @"C:\Werewolf Source\Werewolf\Werewolf for Telegram\Languages",
+//                        UseShellExecute = false,
+//                        RedirectStandardOutput = true,
+//                        RedirectStandardError = true,
+//                        CreateNoWindow = true
+//                    }
+//                    };
 
-                    p.Start();
-                    msg += "Started the committing process. Reading output from git...";
-                    Bot.Edit(id, msgId, msg).Wait();
+//                    p.Start();
+//                    msg += "Started the committing process. Reading output from git...";
+//                    Bot.Edit(id, msgId, msg).Wait();
 
-                    var output = "";
-                    while (!p.StandardOutput.EndOfStream)
-                        output += p.StandardOutput.ReadLine() + Environment.NewLine;
-                    while (!p.StandardError.EndOfStream)
-                        output += p.StandardError.ReadLine() + Environment.NewLine;
+//                    var output = "";
+//                    while (!p.StandardOutput.EndOfStream)
+//                        output += p.StandardOutput.ReadLine() + Environment.NewLine;
+//                    while (!p.StandardError.EndOfStream)
+//                        output += p.StandardError.ReadLine() + Environment.NewLine;
 
-                    msg += "\nValidating the output...";
-                    Bot.Edit(id, msgId, msg).Wait();
+//                    msg += "\nValidating the output...";
+//                    Bot.Edit(id, msgId, msg).Wait();
 
-                    //validate the output
-                    if (output.Contains("failed"))
-                    {
-                        msg += "\n<b>Failed</b> to commit files. See control output for information";
-                        //Console.WriteLine(output);
-                    }
-                    else if (output.Contains("nothing to commit"))
-                    {
-                        msg += "\nNothing to commit.";
-                    }
-                    else
-                    {
-                        //try to grab the commit
-                        var regex = new Regex("(\\[master .*])");
-                        var match = regex.Match(output);
-                        var commit = "";
-                        if (match.Success)
-                        {
-                            commit = match.Value.Replace("[master ", "").Replace("]", "");
-                        }
-                        msg += $"\n<b>Files committed successfully.</b> {(String.IsNullOrEmpty(commit) ? "" : $"<a href=\"https://github.com/GreyWolfDev/Werewolf/commit/" + commit + $"\">{commit}</a>")}";
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                var trace = e.StackTrace;
-                var error = e.Message;
-                do
-                {
-                    e = e.InnerException;
-                    if (e == null) break;
-                    error += "\n" + e.Message;
-                }
-                while (true);
+//                    //validate the output
+//                    if (output.Contains("failed"))
+//                    {
+//                        msg += "\n<b>Failed</b> to commit files. See control output for information";
+//                        //Console.WriteLine(output);
+//                    }
+//                    else if (output.Contains("nothing to commit"))
+//                    {
+//                        msg += "\nNothing to commit.";
+//                    }
+//                    else
+//                    {
+//                        //try to grab the commit
+//                        var regex = new Regex("(\\[master .*])");
+//                        var match = regex.Match(output);
+//                        var commit = "";
+//                        if (match.Success)
+//                        {
+//                            commit = match.Value.Replace("[master ", "").Replace("]", "");
+//                        }
+//                        msg += $"\n<b>Files committed successfully.</b> {(String.IsNullOrEmpty(commit) ? "" : $"<a href=\"https://github.com/GreyWolfDev/Werewolf/commit/" + commit + $"\">{commit}</a>")}";
+//                    }
+//                }
+//            }
+//            catch (Exception e)
+//            {
+//                var trace = e.StackTrace;
+//                var error = e.Message;
+//                do
+//                {
+//                    e = e.InnerException;
+//                    if (e == null) break;
+//                    error += "\n" + e.Message;
+//                }
+//                while (true);
 
-                Bot.Send("Error while trying to commit to git:\n" + error + "\n\n" + trace, id);
-            }
-#endif
+//                Bot.Send("Error while trying to commit to git:\n" + error + "\n\n" + trace, id);
+//            }
+//#endif
 
             //// TODO: Move code below somewhere into the control project
             //using (var db = new WWCoreContext())

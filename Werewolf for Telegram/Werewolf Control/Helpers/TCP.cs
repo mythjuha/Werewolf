@@ -13,19 +13,24 @@ using Werewolf_Control.Models;
 using TcpData;
 using Shared;
 using Shared.Helpers;
+using System.Configuration;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace Werewolf_Control.Helpers
 {
     internal class TCP
     {
-        public SimpleTcpServer Server { get; }
-        public SimpleTcpServer StatusServer { get; }
-
+        public IConfiguration Configuration { get; }
         public Bot Bot { get; }
         public Control Control { get; }
 
-        public TCP(Control control, Bot bot)
+        public SimpleTcpServer Server { get; }
+        public SimpleTcpServer StatusServer { get; }
+
+        public TCP(IConfiguration configuration, Control control, Bot bot)
         {
+            this.Configuration = configuration;
             this.Control = control;
             this.Bot = bot;
 
@@ -198,11 +203,11 @@ namespace Werewolf_Control.Helpers
                 try
                 {
                     if (!StatusServer.IsStarted)
-                        StatusServer.Start(IPAddress.Any, Settings.AdminPort);
+                        StatusServer.Start(IPAddress.Any, Convert.ToInt32(this.Configuration["AdminConnectionListenerPort"]));
 
                     //check server
                     if (!Server.IsStarted)
-                        Server.Start(IPAddress.Any, Settings.Port);
+                        Server.Start(IPAddress.Any, Convert.ToInt32(this.Configuration["NodeConnectionListenerPort"]));
 
                     for (var i = this.Bot.Nodes.Count - 1; i >= 0; i--)
                     {
@@ -281,7 +286,7 @@ namespace Werewolf_Control.Helpers
                                     this.Bot.Nodes.Add(n);
                                     this.Bot.NodeConnected(n);
                                     //n.Broadcast("Registered");
-                                    Control.Log.Info($"Client registered: {cri.ClientId}");
+                                    Control.Log.LogInformation("Client registered: {cri.ClientId}");
                                 }
                                 break;
                             case "NodeInfo":
@@ -323,18 +328,18 @@ namespace Werewolf_Control.Helpers
             }
             catch (Exception e)
             {
-                Control.Log.Error($"Error in message received: {e.Message}\n{message.MessageString}", e);
+                Control.Log.LogError($"Error in message received: {e.Message}\n{message.MessageString}", e);
             }
         }
 
         private void ServerOnClientDisconnected(object sender, ConnectedClient tcpClient)
         {
-            Control.Log.Info($"Client disconnected: {tcpClient.Client.Client.Handle}");
+            Control.Log.LogInformation($"Client disconnected: {tcpClient.Client.Client.Handle}");
         }
 
         private static void ServerOnClientConnected(object sender, ConnectedClient tcpClient)
         {
-            Control.Log.Info($"Client connected: {tcpClient.Client.Client.Handle} - {((IPEndPoint)tcpClient.Client.Client.RemoteEndPoint).Address}");
+            Control.Log.LogInformation($"Client connected: {tcpClient.Client.Client.Handle} - {((IPEndPoint)tcpClient.Client.Client.RemoteEndPoint).Address}");
         }
     }
 }

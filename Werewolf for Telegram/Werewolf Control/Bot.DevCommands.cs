@@ -85,7 +85,7 @@ namespace Werewolf_Control
                     var joinMessage = new JoinGameCommandMessage()
                     {
                         User = new() { PlatformName = p.PlatformName, PlatformId = p.PlatformId, Name = p.Name},
-                        Channel = new() { PlatformId = game.ChannelId, Name = game.ChannelName }
+                        Channel = new() { PlatformName = game.PlatformName, PlatformId = game.ChannelId, Name = game.ChannelName }
                     };
 
                     var json = JsonSerializer.Serialize(joinMessage);

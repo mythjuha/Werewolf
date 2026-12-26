@@ -59,7 +59,7 @@ public partial class WWCoreContext : DbContext
 
     public virtual DbSet<AspNetUserLogin> AspNetUserLogins { get; set; }
 
-    public virtual DbSet<BotStatu> BotStatuses { get; set; }
+    public virtual DbSet<Bot> Bots { get; set; }
 
     public virtual DbSet<ContestTerm> ContestTerms { get; set; }
 

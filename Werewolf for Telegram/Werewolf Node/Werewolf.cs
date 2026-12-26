@@ -26,6 +26,8 @@ using Werewolf_Node.Helpers;
 using Werewolf_Node.Models;
 using Azure.Identity;
 using Werewolf_Node.Models.Roles;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
 
 // ReSharper disable PossibleMultipleEnumeration warning
 #pragma warning disable 4014
@@ -35,7 +37,10 @@ namespace Werewolf_Node
     internal partial class Werewolf : IDisposable
     {
         #region Base game information
-        public IServiceProvider ServiceProvider { get; }
+        public Node Node { get; }
+
+        private IServiceProvider ServiceProvider { get; }
+        private ILogger Log { get; }
 
         /// <summary>
         /// Platform on which the game is played (Telegram, Discord, ...)
@@ -202,9 +207,12 @@ namespace Werewolf_Node
         /// <summary>
         /// Starts a new instance of a werewolf game
         /// </summary>
-        public Werewolf(IServiceProvider serviceProvider, IGamePlatform gamePlatform, IChannel channel, IUser user, Guid gameId, GameMode gameMode)
+        public Werewolf(IServiceProvider serviceProvider, Node node, IGamePlatform gamePlatform, IChannel channel, IUser user, Guid gameId, GameMode gameMode)
         {
             this.ServiceProvider = serviceProvider;
+            this.Log = serviceProvider.GetRequiredService<ILogger<Werewolf>>();
+
+            this.Node = node;
             this.Platform = gamePlatform;
             this.Channel = channel;
             this.User = user;
@@ -243,7 +251,7 @@ namespace Werewolf_Node
                     if (this.DbGroup == null)
                     {
                         this.MessageQueueing = false;
-                        Node.RemoveGame(this);
+                        this.Node.RemoveGame(this);
                         return;
                     }
 
@@ -383,12 +391,12 @@ namespace Werewolf_Node
 
                 await this.Platform.SendMessageToChannel(this.Channel, new GameMessage("Hmm.. something went wrong, please try starting the game again...\n" + ex.Message));
 
-#if DEBUG
-                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(ex.StackTrace));
-#else
-                await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, 
-                    new GameMessage(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}"));
-#endif
+//#if DEBUG
+//                await this.Platform.SendMessageToChannel(this.Channel, new GameMessage(ex.StackTrace));
+//#else
+//                await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, 
+//                    new GameMessage(Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}"));
+//#endif
                 Node.RemoveGame(this);
             }
         }
@@ -831,7 +839,7 @@ namespace Werewolf_Node
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Error in AddPlayer: {e.Message}");
+                this.Log.LogError(e, $"Error in AddPlayer");
             }
         }
 
@@ -892,7 +900,7 @@ namespace Werewolf_Node
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Error in RemovePlayer: {e.Message}");
+                this.Log.LogError(e, $"Error in RemovePlayer");
             }
         }
         #endregion
@@ -1594,9 +1602,9 @@ namespace Werewolf_Node
             //REDO
             //how many lovers do we have?
             var count = Players.Count(x => x.InLove);
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.WriteLine($"{count} Lovers found");
-            Console.ForegroundColor = ConsoleColor.Gray;
+            //Console.ForegroundColor = ConsoleColor.Magenta;
+            //Console.WriteLine($"{count} Lovers found");
+            //Console.ForegroundColor = ConsoleColor.Gray;
 
             if (count == 2)
                 return;
@@ -1635,9 +1643,9 @@ namespace Werewolf_Node
                         foreverAlone.LoverId = 0;
                     }
                 }
-                Console.ForegroundColor = ConsoleColor.Magenta;
-                Console.WriteLine($"Step 1: {Players.Count(x => x.InLove)} Lovers found");
-                Console.ForegroundColor = ConsoleColor.Gray;
+                //Console.ForegroundColor = ConsoleColor.Magenta;
+                //Console.WriteLine($"Step 1: {Players.Count(x => x.InLove)} Lovers found");
+                //Console.ForegroundColor = ConsoleColor.Gray;
             }
 
             if (count < 2)
@@ -1646,9 +1654,9 @@ namespace Werewolf_Node
                 var exist = Players.FirstOrDefault(x => x.InLove) ?? await AddLover();
                 await AddLover(exist);
 
-                Console.ForegroundColor = ConsoleColor.Magenta;
-                Console.WriteLine($"Step 2: {Players.Count(x => x.InLove)} Lovers found");
-                Console.ForegroundColor = ConsoleColor.Gray;
+                //Console.ForegroundColor = ConsoleColor.Magenta;
+                //Console.WriteLine($"Step 2: {Players.Count(x => x.InLove)} Lovers found");
+                //Console.ForegroundColor = ConsoleColor.Gray;
             }
             ////cupid stuffs
             //var lovers = Players.Where(x => x.InLove);
@@ -1700,9 +1708,9 @@ namespace Werewolf_Node
         {
             var loverId = await ChooseRandomPlayerId(existing);
             var lover = Players.FirstOrDefault(x => x.PlatformId == loverId);
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            Console.WriteLine($"AddLover: {lover?.Name} picked");
-            Console.ForegroundColor = ConsoleColor.Gray;
+            //Console.ForegroundColor = ConsoleColor.Magenta;
+            //Console.WriteLine($"AddLover: {lover?.Name} picked");
+            //Console.ForegroundColor = ConsoleColor.Gray;
             if (lover == null) return null;
             lover.InLove = true;
             lover.SpeedDating = true;
@@ -5520,9 +5528,10 @@ namespace Werewolf_Node
             }
             catch (Exception ex)
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine(ex.Message);
-                Console.ForegroundColor = ConsoleColor.Gray;
+                this.Log.LogError(ex, "Error selecting random player ID");
+                //Console.ForegroundColor = ConsoleColor.Red;
+                //Console.WriteLine(ex.Message);
+                //Console.ForegroundColor = ConsoleColor.Gray;
 
                 // Send("Unable to choose random player\n" + Program.Version.FileVersion + $"\nGroup: {ChatId} ({ChatGroup})\nLanguage: {DbGroup?.Language ?? "null"}\n{Program.ClientId}\n{ex.Message}\n{ex.StackTrace}", Program.ErrorGroup);
                 await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel,

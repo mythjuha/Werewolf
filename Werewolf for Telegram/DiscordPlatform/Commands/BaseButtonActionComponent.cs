@@ -1,6 +1,7 @@
 ﻿using DiscordPlatform.Factories;
 using DiscordPlatform.Model;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using NetCord.Rest;
 using NetCord.Services.ComponentInteractions;
 using Shared.Commands;
@@ -11,6 +12,8 @@ namespace DiscordPlatform.Commands
     public class BaseButtonActionComponent : ComponentInteractionModule<ButtonInteractionContext>
     {
         private IServiceProvider ServiceProvider { get; }
+        private ILogger Log { get; }
+
         private Platform Platform { get; }
         private DiscordUserFactory UserFactory { get; }
         protected DiscordChannelFactory ChannelFactory { get; }
@@ -18,6 +21,8 @@ namespace DiscordPlatform.Commands
         public BaseButtonActionComponent(IServiceProvider serviceProvider, Platform platform, DiscordChannelFactory channelFactory, DiscordUserFactory userFactory)
         {
             this.ServiceProvider = serviceProvider;
+            this.Log = serviceProvider.GetRequiredService<ILogger<BaseButtonActionComponent>>();
+
             this.Platform = platform;
             this.ChannelFactory = channelFactory;
             this.UserFactory = userFactory;
@@ -33,7 +38,7 @@ namespace DiscordPlatform.Commands
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex);
+                this.Log.LogError(ex, "Error occurred while sending interaction response.");
                 // Response could throw an error mainly when the program is halted because of a breakpoint during debugging
             }
 

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Shared;
 using Shared.Commands;
 using Shared.Commands.DevCommands;
@@ -109,7 +110,7 @@ namespace Werewolf_Control.Models
             catch (Exception e)
             {
                 if (catchError)
-                    Control.Log.Error($"------------\nError sending broadcast!\n{e.Message}\n{message}\n------------", e);
+                    Control.Log.LogError($"------------\nError sending broadcast!\n{e.Message}\n{message}\n------------", e);
                 else throw;
             }
         }
@@ -123,7 +124,7 @@ namespace Werewolf_Control.Models
             catch (Exception e)
             {
                 if (catchError)
-                    Control.Log.Error($"------------\nError sending broadcast!\n{e.Message}\n{message}\n------------", e);
+                    Control.Log.LogError($"------------\nError sending broadcast!\n{e.Message}\n{message}\n------------", e);
                 else throw;
             }
 

@@ -1,12 +1,13 @@
 ﻿using DevPlayerPlatform.Factories;
 using DevPlayerPlatform.TcpData;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Shared.Commands;
 using Shared.Helpers;
 using Shared.Hosting;
 using Shared.Interfaces;
 using System.Net;
 using System.Net.Sockets;
-using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using static Shared.Commands.SelectionActionRequest;
@@ -24,6 +25,7 @@ namespace DevPlayerPlatform
         public Int32 MessagesSent => 0;
 
         public IServiceProvider ServiceProvider { get; }
+        public ILogger<Platform> Log { get; }
         public IChannelFactory? ChannelFactory { get; }
         public IMessageFactory? MessageFactory { get; }
         public IUserFactory UserFactory { get; }
@@ -41,6 +43,8 @@ namespace DevPlayerPlatform
         public Platform(IServiceProvider serviceProvider, Int32 receivePort, Int32 destinationPort, BotUserFactory userFactory, InteractionCallbackSourceFactory callbackSourceFactory)
         {
             this.ServiceProvider = serviceProvider;
+            this.Log = serviceProvider.GetRequiredService<ILogger<Platform>>();
+
             this.UserFactory = userFactory;
             this.CallbackSourceFactory = callbackSourceFactory;
 
@@ -89,7 +93,7 @@ namespace DevPlayerPlatform
                 if (message?.User == null)
                     return;
 
-                Console.WriteLine($"{message.User.Name}: {message.Text}");
+                this.Log.LogInformation($"{message.User.Name}: {message.Text}");
 
                 if (message is TcpMessageRequest request)
                 {
@@ -213,7 +217,7 @@ namespace DevPlayerPlatform
         private async Task<Option?> SelectValue(SelectionActionRequest optionsActionRequest)
         {
             var options = optionsActionRequest.Options.ToArray();
-            Console.WriteLine($"Available options: {String.Join(", ", options.Select((o, i) => $"{i}: {o.Label} ({o.Value})"))}");
+            this.Log.LogInformation($"Available options: {String.Join(", ", options.Select((o, i) => $"{i}: {o.Label} ({o.Value})"))}");
 
             if (options.Length == 0)
                 return null;
