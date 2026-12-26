@@ -1,6 +1,6 @@
 # Werewolf
 
-This is the main repository for Werewolf, an online chat game originally
+This is a fork of Werewolf for Telegram, an online chat game originally
 built for Telegram and now being expanded to support multiple chat platforms,
 including Discord.
 
