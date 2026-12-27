@@ -669,13 +669,13 @@
    o err</string>
 	
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Parabéns, você é o Soldado! Seu objetivo é matar os Terroristas, a Nova Ordem, e qualquer outra ameaça! Todas as noites, você pode votar para matar alguém, então, use seu voto com sabedoria.</value>
   </string>
   <string key="AboutSeer">
     <value>Você é o Hacker! Logo após de ter descoberto uma brecha nos servidores do governo, todas as noites você pode o invadir para saber o papel de alguém, antes que o firewall te desconecte! Não se esqueça de se conectar a uma VPN antes.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Você é um terrorista! Devoto ao islamismo, seu objetivo é matar todos os que se recusam a se converter a sua religião.</value>
   </string>
   <string key="AboutHarlot">
@@ -690,7 +690,7 @@
   <string key="AboutTraitor">
     <value>Os terroristas te confiaram uma missão: deixar seu legado em pé! Caso todos os terroristas morram, você vai se transformar em um.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Você é o segurança! Pago pelo governo, todos os dias você pode escolher alguém para proteger. Mas cuidado, pois se você for proteger um terrorista, ele pode te matar!</value>
   </string>
   <string key="AboutDetective">
@@ -708,22 +708,22 @@
   <string key="AboutCult">
     <value>Você é um agente da Nova Ordem. Vocês são um grupo de protestantes, que acham que deveriam assumir o poder... (de uma forma bruta). Durante a noite, você poderá escolher alguém para converter à Nova ordem. Se todos os jogadores restantes ao final do jogo forem da Nova Ordem, ela vence!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>A Nova Ordem está infiltrada no exército tentando converter todo mundo, e você foi incumbido de proteger o exército.  Durante a noite você poderá escolher um jogador.  Se ele for da Nova Ordem, ele morre. Caso a Nova Ordem tente te converter, o membro mais recente morre. Você é o Agente de Controle.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Você é um Amigo Leal Escolha alguém para você se 'afeiçoar' - se ele morrer, você se transformará em terrorista, como forma de vingança.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é o Aprendiz de Hacker. Caso o Hacker morra, você tomará seu lugar como Hacker. Empolgante, não?</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você é o Representante do Hacker, você saberá quem é o verdadeiro hacker.</value>
   </string>
   <string key="AboutMason">
     <value>Você é um Cabo. Recebeu uma promoção recentemente, e agora luta em grupo. Caso outros cabos forem promovidos, você saberá quem são. Caso contrário, você é um cabo sozinho.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Você é um Substituto. Você é uma pessoa que pode assumir o papel de qualquer um, caso essa pessoa morra.
     </value>
@@ -738,7 +738,7 @@
       Você é o Mestre de Armas! Você tem um coldre em sua cintura com várias armas diferentes, uma para cada situação, e não desgruda dele. Se você morrer, pode escolher alguém para matar. E se os Terroristas te visitarem a noite, você não é alguém que aceitaria ir sozinho, mas no escuro, você não consegue escolher quem matar.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Você é o Louco. Após ver os efeitos da guerra, você enlouqueceu, e quer matar todos para que não haja mais uma guerra. Caso você tenha matado todos, você vencerá.</value>
   </string>
   <string key="AboutPara">

@@ -1,23 +1,21 @@
-﻿using Werewolf.Database;
-using Werewolf.Commands.Actions.GameActions.DayActions;
-using Werewolf.Enumerations;
-using Werewolf.Interfaces;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using Werewolf.Node.Enumerations;
+
+using Werewolf.Database;
+using Werewolf.Commands.Actions.GameActions.DayActions;
+using Werewolf.Interfaces;
+
 using Werewolf.Node.Extensions;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Blacksmith : PlayerRole
+    internal class BlacksmithGameRole : GameRole<Blacksmith>
     {
-        internal override IRole RoleValue => IRole.Blacksmith;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Blacksmith;
+        public override NightActionOrder? NightActionOrder => null;
 
-        internal override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Blacksmith;
-        internal override NightActionOrder? NightActionOrder => null;
-
-        internal override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (currentPlayer.HasUsedAbility)
                 return;
@@ -37,7 +35,7 @@ namespace Werewolf.Node.Models.Roles.Villagers
             currentPlayer.CurrentQuestion = new QuestionAsked(blacksmithMessage);
         }
 
-        internal override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (currentPlayer.IsDead)
                 return;

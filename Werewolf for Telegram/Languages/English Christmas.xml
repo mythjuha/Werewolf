@@ -899,13 +899,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>You are an Elf 👱👱‍♀️ (👱)! All you want to do is packing toys and make all the little children happy for christmas. Each day, you will have the chance to destroy a Snowman.</value>
   </string>
   <string key="AboutSeer">
     <value>You are Santa Claus 🎅🏻 (👳)! Ho Ho Ho! Your job is to make sure Christmas runs smoothly for all the little boys and girls. Each night you have the ability to find who is naughty or nice. Don't reveal yourself, because if the Snowmen find you, they will try to freeze you.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>You are an evil Snowman ☃️ (🐺)! You only have a short time to live before the end of winter but you plan to cause chaos before you melt away. Each night, you will pick a player to freeze to death. But watch out, if you try to freeze Frank Claus, your powers will be impaired. If you try to freeze Dasher, they will join Team Frost!</value>
   </string>
   <string key="AboutHarlot">
@@ -920,7 +920,7 @@
   <string key="AboutTraitor">
     <value>You are Miss Candy Cane 🍭 (🖕). Oh Santa's nasty little mistress! You are on Team Santa… for now. Santa has been naughty and hasn’t returned your calls. So you may just switch sides. If you live long enough for all the Snowmen to die, you will join Team Frost, ready to freeze whom you please.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are Jack Skellington, The Pumpkin King. You visit The North Pole every winter after Halloween to help out Santa. Each night, you choose a player to be protected from the evil Snowmen. Be careful because if you choose to protect a Snowman, there is a 50% chance you will be frozen.</value>
   </string>
   <string key="AboutDetective">
@@ -938,22 +938,22 @@
   <string key="AboutCult">
     <value>You are a Non-Believer 👻 (👤), and you don’t believe in Santa Claus!  *gasp* Your goal is to convert all other players (except Snowmen) into Non-Believers. If at the end of the game, all the living players are Non-Believers, you all win.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>You are the Spirit of Christmas 🎄 (💂) and your job is to find the Non-Believers who don’t believe in Santa Claus! If the Non-Believers try to convert you, their newest member will die. Each night you may pick a player to hunt and if they are Non-Believers, they will die.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>You are Blitzen 🐃 (👶), that crazy, silly reindeer. At the start of each game, you will pick someone to be your best friend. If they die, you will be so upset and seek your revenge on Team Frost.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>You are Santa's Little Helper 👲 (🙇). You work so hard for Santa. Since you are so loyal, if Santa dies, you will become the new Santa.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You are Mrs. Claus 🤶🏻 (👁). You are always behind the scene looking out for danger and baking the best cookies in the whole world. Since you are married to Santa, you can tell who Santa is. (the real one, not that silly Mall Santa)</value>
   </string>
   <string key="AboutMason">
     <value>You are a Gingerbread Man 🍞 (👷)! You spend all your days building gingerbread houses for your family and you are on Team Santa. If there are any others, you will know.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>You are the Prancer 🌟 (🎭)! You have a little extra Christmas magic in you. You have the ability to turn into other players. You can pick a player at the start of the game. If that player dies, you will become what they were.
     </value>
   </string>
@@ -964,7 +964,7 @@
     <value>You are The Nutcracker 💂 (🎯)! Normally you would be spending your time rehearsing for the ballet but there's craziness in the North Pole. If the Snowmen try to freeze you, you have the chance to take one of them down. If you die any other way, you will get a chance to shoot someone as you die.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Oh you are Krampus 👹 (🔪), here to punish all the children who misbehave. You are on your own team. Each night, you will be able to choose a player to kill. If the Snowmen try to freeze you they have a 20% chance to freeze you, if that doesn't happen, then you can kill one of them.</value>
   </string>
   <string key="AboutPara">

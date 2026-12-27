@@ -875,13 +875,13 @@
     <value>Si {0} ay namatay dahil sa hindi pagboto ng {1} beses sa loob ng 24 oras.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Simple lang ang role mo. Ang huminga at mabuhay. Kada araw may pagkakataon ka bumoto sino bibitayin. Yun lang.</value>
   </string>
   <string key="AboutSeer">
     <value>Ikaw si Madam Auring. Tuwing gabi, pwede ka pumili ng player na sisilipin para malaman ang role nila. Wag ipagsabi ang role me. Pag nalaman ng wolves na ikaw si Madam Auring pwede ka nilang kainin!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Enjoy ka lang. Araw-araw mo pwede paniwalain mga kasama mo na di ka werewolf. Pero pag gabi iba na ang usapan, pwede ka pumili ng isang player na kakainin! PERO: Pag ang lasenggero (drunk) ang nakain mo, malalasing ka din at magkaka-hang over kaya di ka makakakain sa sunod na gabi. Pag sinubukan mong kainin ang isinumpa (cursed), magiging wolf din siya gaya mo. Pag sinubukan mong kainin ang adik (Serial Killer) mayroon lamang 20% chance na mapatay siya. Pero party party parin wooh!</value>
   </string>
   <string key="AboutHarlot">
@@ -896,7 +896,7 @@
   <string key="AboutTraitor">
     <value>Traydor ka! Sa ngayon Tambay ka palang, pero pag namatay na lahat ng werewolf, magiging wolf ka. Pag sinilip ka ni Madam Auring, pwedeng masilip ka niya na wolf pwede ring hindi (Nice diba?)</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Ikaw ang Baranggay Tanod. Tuwing gabi, pwede ka pumili ng isang player na babantayan. PERO, kung ang napili mo ay wolf, may 50% chance na mapatay ka niya.</value>
   </string>
   <string key="AboutDetective">
@@ -916,24 +916,24 @@
   <string key="AboutCult">
    <value>Dahil Leader na Bibe ka, ang goal mo ay maisanib lahat ng players (maliban sa wolves) sa iyong Kulto ng Mahiwagang Bibe. Kapag ang natira sa dulo ng laro ay mga bibe, mananalo ang kulto.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>May Kulto sa baranggay na nangrerecruit! Tuwing gabi, pwede ka pumili ng player. Pag bibe na sila, mamamatay sila. Pag sinubukan kang irecruit sa kulto nila, mamamatay ang pinakabago nilang recruit.</value>
     <value>Kapag ikaw ay inatake ng kulto, ang bagong recruit nila ay mamamatay. Tuwing gabi, makakapili ka ng player na i-'hunt'- kapag kulto siya, mamamatay siya.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Sa simula ng laro, makakapili ka kung sino ang idol mo. Kapag namatay siya, ikaw ang magiging werewolf. Vote wisely.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Sa ngayon, isa kang tambay. Pero kapag namatay si Madam Auring, ikaw ang papalit sa kanya. Uy, gusto niya yan!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Ikaw ang Beholder, malalaman mo kung sino ang tunay na Madam Auring. Yun lang.</value>
     <value>Malalaman mo kung sino ang tunay na Madam Auring (yung totoo, hindi yung fool)</value>
   </string>
   <string key="AboutMason">
     <value>Madali lang ang trabaho ng isang mason - malalaman nila agad kung sino ang mga kasamahan nila. Kung wala, siya ay isang simpleng tambay. (Aww, loner!) </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Isa kang Transformer. Sabi sa kwento ay Ditto (sa pokemon) daw ang tatay mo, at iguana naman ang nanay mo kaya pwede ka mag transform sa kahit ano. Namana mo ang pinagsamang kapangyarihan ng dalawa. Pumili ka ng isang player. Kapag namatay siya, makukuha mo ang role niya.
       Note:\n1. Kung ang  napili mong player ay narecruit sa kulto, ang makukuha mo ay ang original nilang role. Kung Batang Hamog siya at naging Werewolf na, magiging wolf ka. Kung hindi, ang makukuha mo ay ang role ng idol niya.\n2. Hindi maaaring irecruit ng kulto ang Transformer (pero pwede kung nakapagpalit na ng role)\n3. Ang Transformer ay HINDI mananalo bukod kung nakapagtransform na. Kung pagtapos ng laro ay Transformer parin siya. Talo parin siya (bukod kapag lover).
@@ -957,7 +957,7 @@
       Kapag sinubukan kang irecruit ng kulto, may 50% chance silang magfail. Pagnag-fail sila may 50% chance ka na patayin ang isa sakanila!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Di ka naman gumagaling sa Rehab. Kalokohan. Nakatakas ka na at malaya ngayon kaya balik sa dating gawi, ang pumatay!. Ang Serial Killer ay solong player, sa sarili niyang team. Mananalo ka lang kapag ikaw nalang ang natitirang player na buhay (exception: lovers). Bilang Serial Killer, KAHIT SINO pwede mo patayin - wolves, hunters, gunners, guardian angel, kahit sino. Kapag sinubukan kang kainin ng wolves, mayroon lang silang 20% na chance para mapatay ka.</value>
   </string>
   <string key="AboutPara">

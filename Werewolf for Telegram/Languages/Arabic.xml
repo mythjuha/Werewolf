@@ -836,13 +836,13 @@ https://teespring.com/stores/werewolf-for-telegram</value>
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>دورك بسيط - حاول النجاة. كل يوم، سيكون لديك الفرصة لإعدام الذئب.</value>
   </string>
   <string key="AboutSeer">
     <value>أنت العراف 👳‍♂. كل ليلة، يمكنك إختيار لاعب، وتكشف دوره لنفسك. إعترف بدورك بحكمة: إذا كشفت أنك العراف، فستحاول الذئاب قتلك!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>أنت تحظى بالمرح! كل يوم، ستحاول خداع رفاقك اللاعبين. ومع ذلك، كل ليلة، ستتمكن من اختيار لاعب لقتله!\nملاحظة: إذا هاجمت الملعون، فسيصبح ذئبًا مثلك! هنيئًا للأصدقاء!\nإذا هاجمت السكير، فستصبح سكيرًا، ولن تستطيع القيام بالهجوم القادم حيث ستنسى بسبب سكرك! (في العادة، هذا يعني أنك لن تتمكن من الهجوم الليلة التالية، لكن إذا كان قد قُتل جرو الذئب والسكير كان اختيارك الأول، فلن تكون قادرًا على قتل اللاعب الثاني، وستظل قادرًا على الهجوم الليلة التالية.)</value>
   </string>
   <string key="AboutHarlot">
@@ -857,7 +857,7 @@ https://teespring.com/stores/werewolf-for-telegram</value>
   <string key="AboutTraitor">
     <value>أنت الخائن الوغد. إذا نجوت بما فيه الكفاية حتى تموت جميع الذئاب، فستصبح ذئبًا، مستعدًا لقتل رفاقك السابقين في الليل!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>أنت الملاك الحارس! كل ليلة، يمكنك إختيار حماية لاعب. مع ذلك كن حذرًا - إن اخترت حماية ذئب، فهناك احتمال بنسبة 50% أنك ستُقتل.</value>
   </string>
   <string key="AboutDetective">
@@ -875,22 +875,22 @@ https://teespring.com/stores/werewolf-for-telegram</value>
   <string key="AboutCult">
     <value>كـ طائفي، فهدفك تحويل بقية اللاعبين (ما عدا الذئاب) لطائفتك. في نهاية اللعبة، إذا كان جميع اللاعبين الأحياء طائفيين - فستفوز الطائفة</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>وظيفتك إصطياد الطائفة. إذا هاجمتك الطائفة، فسيموت أحدث عضوٍ فيهم. كل ليلة يمكنك اختيار لاعب لـ'تصطاده' - فإن كان طائفي، سيموت.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>في بداية اللعبة، ستختار أحدهم ليصبح 'قدوتك'. فإذا مات، ستصبح ذئبًا.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>حاليًا، أنت قرويٌ عادي. ومع ذلك، إذا مات العراف، فستصبح العراف الجديد</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>ستُخبَّر من هو العراف (الحقيقي، وليس الأحمق)</value>
   </string>
   <string key="AboutMason">
     <value>وظيفة البناء بسيطة - سيعلم تلقائيًا من هم البنائين الآخرين. ما عدا ذلك، إنه قرويٌ بسيط.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       إمتلك أسلافك القدرة على التحول لهيئة الآخرين... بينما أنت لا تمتلك قدراتهم الكاملة، لذا يمكنك إختيار لاعب في بداية اللعبة. فإذا مات ذلك اللاعب، ستصبح ما كان عليه.
       ملاحظة: إذا تحول ذلك اللاعب للطائفة، فستأخذ دوره الأصلي. جميع القواعد العادية تنطبق: إذا كان الطفل المسعور ومات قدوته، فستصبح ذئبًا. ما عدا ذلك، سترث قدوته.
@@ -910,7 +910,7 @@ https://teespring.com/stores/werewolf-for-telegram</value>
       إذا حاولت الطائفة تحويلك، فلديهم إحتمال بنسبة 50% للفشل. فإن فشلوا فلديك إحتمال بنسبة 50% لقتل أحدهم!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>مستشفى الأمراض العقلية ذاك كان سخيفًا على أي حال. يا للمهزلة. أنت حرٌ الآن بأي حال، عدت للعمل المعتاد - القتل! السفاح لاعبٌ منفرد، في فريقه الخاص. يمكنه الفوز فقط إن كان اللاعب الأخير الحي (بإستثناء: الأحباء). كـ السفاح، يمكنك قتل أي أحد - سواءًا كانوا ذئابًا أو صيادين أو مدفعيين أو ملائكةً حارسين أو أيًا كانوا. إذا حاولت الذئاب مهاجمتك، فستقتل أحدهم (عشوائيًا)، وستعيش.</value>
   </string>
   <string key="AboutPara">

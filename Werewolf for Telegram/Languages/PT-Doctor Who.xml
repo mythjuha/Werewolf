@@ -118,7 +118,7 @@
     <value>Parabéns, você é a Donna Nobble 😀! Você já foi a mulher mais importante do Universo, ma hoje está sem acesso as suas memórias. Se os vilões te atacarem, uma energia sairá de você e os atordoará, não conseguirão atacar ninguém na noite seguinte! Mais detalhes: /aboutDrunk</value>
   </string>
   <string key="RoleInfoGuardianAngel">
-    <value>Você é a Tardis ⚡️. E seu papel é proteger o Doutor e, consequentemente, o Universo. Durante a noite, você pode escolher alguém para salvar. Porém, você vai dar pane se escolher um dos inimigos! Mais detalhes: /aboutGA</value>
+    <value>Você é a Tardis ⚡️. E seu papel é proteger o Doutor e, consequentemente, o Universo. Durante a noite, você pode escolher alguém para salvar. Porém, você vai dar pane se escolher um dos inimigos! Mais detalhes: /AboutGuardianAngel</value>
   </string>
   <string key="RoleInfoGunner">
     <value>Bang bang, Sweet. 🔫 Você é a River Song. Você possui 2 balas, use-as para proteger o Universo. Durante o dia você pode atirar em alguém, mas todos ouvirão os tiros e saberão quem você é! Mais detalhes: /aboutGunner</value>
@@ -130,31 +130,31 @@
     <value>Você é o Valeyard 👷! Por enquanto, você é um cidadão da Terra, com a memória apagada, mas assim que todos os vilões estiverem mortos, você se recordará de tudo e se revelará como o Valeyard e se tranformará em Dalek. Se o batom sônico for apontado para você, você pode ou não ser identificado como um vilão! Saiba mais: /aboutTraitor</value>
   </string>
   <string key="RoleInfoWolf">
-    <value>VOCÊ É O DRAVOS! 🔪 Bom para você e péssimo para a terra! Durante a noite você pode escolher alguém para matar e vê-lo ser exterminado, sem piedade, com ajuda das suas criações, os temidos Daleks! Mais detalhes: /aboutWW</value>
+    <value>VOCÊ É O DRAVOS! 🔪 Bom para você e péssimo para a terra! Durante a noite você pode escolher alguém para matar e vê-lo ser exterminado, sem piedade, com ajuda das suas criações, os temidos Daleks! Mais detalhes: /AboutWolf</value>
   </string>
   <string key="RoleInfoSeer">
     <value>Você é Sarah Jane 🕵! Use o Sr. Smith e o K9 para cumprir o seu papel que é de ajudar o Universo na luta pela sobrevivência. Durante a noite, você pode escolher alguém para escanear com seu batom sônico, e ter seu papel revelado a você. Mais detalhes: /aboutSeer</value>
   </string>
   <string key="RoleInfoVillager">
-    <value>Você é Kate Stewart 🙋, seguindo o legado do seu pai, o Brigadeiro. A terra conta contigo, Osgood e todos da UNIT para protegê-la. Uma vez por dia você poderá​ votar em alguém para ser descoberto se é um dos vilões disfarçados ou não, contamos com você, use seu voto com sabedoria! Mais detalhes: /aboutVG</value>
+    <value>Você é Kate Stewart 🙋, seguindo o legado do seu pai, o Brigadeiro. A terra conta contigo, Osgood e todos da UNIT para protegê-la. Uma vez por dia você poderá​ votar em alguém para ser descoberto se é um dos vilões disfarçados ou não, contamos com você, use seu voto com sabedoria! Mais detalhes: /AboutVillager</value>
   </string>
   <string key="RoleInfoTanner">
     <value>Você é a Clara Oswald 🙋, e seu único objetivo é ir para o vórtice do tempo e apagar esta linha temporal. Se conseguir isso, você ganha o jogo e todo o resto perde! Mais detalhe: /aboutTanner</value>
   </string>
   <string key="RoleInfoWildChild">
-    <value>Você é Jenny, filha do Doutor 🙋! Escolha alguém para seguir, talvez ela te leve ao Doutor, mas quando ela morrer, sua nave cairá no Asilo dos Daleks, te convertendo em um deles. Saiba mais: /aboutWC</value>
+    <value>Você é Jenny, filha do Doutor 🙋! Escolha alguém para seguir, talvez ela te leve ao Doutor, mas quando ela morrer, sua nave cairá no Asilo dos Daleks, te convertendo em um deles. Saiba mais: /AboutWildChild</value>
   </string>
   <string key="RoleInfoBeholder">
-    <value>Você é a Barbara Wright 🙋 e contigo está o Ian! Você sabe quem realmente é amigo do doutor (e não um impostor), e por isso, é a pessoa mais confiável para ouvir os segredos de todos... Saiba mais: /aboutBH\n</value>
+    <value>Você é a Barbara Wright 🙋 e contigo está o Ian! Você sabe quem realmente é amigo do doutor (e não um impostor), e por isso, é a pessoa mais confiável para ouvir os segredos de todos... Saiba mais: /AboutBeholder\n</value>
   </string>
   <string key="RoleInfoApprenticeSeer">
-    <value>Você é a Rose 🍀, e com você está Martha, Amy, Bill e Jo. O Universo precisa de você, o Doutor precisa! Você não pode identificar os vilões. Ainda. Mas caso a Sarah Jane morra, ela enviará o batom sônico para vocês. Use-o e ajude a salvar o Universo! Mais detalhes: /aboutAppS</value>
+    <value>Você é a Rose 🍀, e com você está Martha, Amy, Bill e Jo. O Universo precisa de você, o Doutor precisa! Você não pode identificar os vilões. Ainda. Mas caso a Sarah Jane morra, ela enviará o batom sônico para vocês. Use-o e ajude a salvar o Universo! Mais detalhes: /AboutApprenticeSeer</value>
   </string>
   <string key="RoleInfoCultist">
     <value>Você é um Cyberman 👁! Durante a noite, você poderá escolher alguém para a conversão. Se todos os jogadores restantes ao final do jogo forem Cybermans, os Cybermans vence! Mais detelhes: /aboutCult</value>
   </string>
   <string key="RoleInfoCultistHunter">
-    <value>Você é a Romana 🕵, presidente de Gallifrey, e o Universo conta com você! Durante a noite você poderá escolher alguém para ver se é um Cyberman. Se ele for, morrerá. Se tentarem te converter, o convertido mais recente morre.  Mas cuidado: se você tentar interrogar um dos outros vilões quem morre é você! Mais detalhes: /aboutCH</value>
+    <value>Você é a Romana 🕵, presidente de Gallifrey, e o Universo conta com você! Durante a noite você poderá escolher alguém para ver se é um Cyberman. Se ele for, morrerá. Se tentarem te converter, o convertido mais recente morre.  Mas cuidado: se você tentar interrogar um dos outros vilões quem morre é você! Mais detalhes: /AboutCultistHunter</value>
   </string>
   <string key="LynchTime">
     <value>O dia acaba e todos se reúnem para decidir quem será lançado no vórtice temporal. Todo mundo tem {0} segundos para votar!
@@ -437,13 +437,13 @@
     <value>Você é Ohila, da Irmandade de Karn 🏹. Sempre gostou de criar poções de regeneração, da vida. Mas só te restaram duas poções do amor, exatamente o suficiente para formar um casal. Você pode escolher dois jogadores que irão se amar para toda eternidade. Se um deles morrer, o outro morrerá de tristeza. Mais detalhes: /aboutCupid</value>
   </string>
   <string key="RoleInfoDoppelganger">
-    <value>Você é Zygon 🎭. Você é um aliênigena que queria invadir a terra, mas aceitou fazer parte do programa da UNIT. Você pode assumir qualquer forma que quiser! Escolha uma pessoa, e quando ela morrer você assumirá seu papel no jogo. Mais detalhes: /aboutDG</value>
+    <value>Você é Zygon 🎭. Você é um aliênigena que queria invadir a terra, mas aceitou fazer parte do programa da UNIT. Você pode assumir qualquer forma que quiser! Escolha uma pessoa, e quando ela morrer você assumirá seu papel no jogo. Mais detalhes: /AboutDoppelGanger</value>
   </string>
   <string key="RoleInfoHunter">
     <value>Você é um Anjo Lamentador. Enquantos todos dormem, você fica de vigília, apenas observando. Poderia capturar qualquer um deles, mas não. Prefere esperar os Daleks ou o Mestre.  A energia temporal deles não tem igual. Com certeza ninguém nunca te pegará de surpresa. Quando você for atacado, poderá se vingar ou se defender. Pode transportá-lo pelo tempo e o cosumir a energia dele constantemente, matando-o, mas ao fazer isso também morrerá! Saiba mais: /aboutHunter</value>
   </string>
   <string key="RoleInfoSerialKiller">
-    <value>Você é o Mestre! 🔪 E você gosta de brincar com a vida das pessoas. Ao seu lado alguns Sontarans, estão trabalhando para você. Toda noite, você pode escolher uma pessoa para ser morto por diversão por eles. Saiba mais: /aboutSK</value>
+    <value>Você é o Mestre! 🔪 E você gosta de brincar com a vida das pessoas. Ao seu lado alguns Sontarans, estão trabalhando para você. Toda noite, você pode escolher uma pessoa para ser morto por diversão por eles. Saiba mais: /AboutSerialKiller</value>
   </string>
   <string key="CupidChosen">
     <value>Como o amor é lindo! A memória de {0} nunca deixará seu coração. Seu objetivo é que os dois sobrevivam. Se um de vocês morrer, o outro buscará a morte, pois a vida perderá o significado. Mais detalhes: /aboutCupid</value>
@@ -592,13 +592,13 @@
   <string key="IdleCount">
     <value>{0} não votou e morreu por isso {1} vezes nas últimas 24 horas.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Todos os papeis são moradores da cidade. mas você não é um morador comum, você é Kate Stewart, a grande filha do Brigadeiro. Você vota na hora de lançar no vórtice temporal do mesmo jeito que todos os outros papéis, mas não faz muitas ações além de seu voto. Além disso, eles não tem nenhum jeito de provar para os outros que você é um humano não violento. Seu objetivo mais importante é vencer o jogo do jeito mais puro possível: votando nas pessoas certas, não confiando nas erradas, e navegando todas as mentiras do jogo. Isso é, até que sejam mortos ou transformados em Cyberman.\n\nChances de conversão para a Cyberman 👥: 100%\n\nTime: Universo</value>
   </string>
   <string key="AboutSeer">
-    <value>Sarah Jane! Você tem uma habilidade muito especial: cada noite, podem escolher uma pessoa, apontar o batom sônico, e ver o papel dela. Isso é extremamente importante para o jogo. Você é vital para a vitória da Cidade.. Quando são mesmo você, e não Zygons impostores (/aboutFool).\n\nMas nem sempre seu batom sônico está certo! Ao ver o papel do Valeyard você tem 50% de chance de vê-lo como Dalek  e 50% de chance de vê-lo como da UNIT 👱. Ou seja, se alguém disser que é SJ e viu Fulano como Valeyard, é mentira! Lembre-se também de que papéis podem mudar. A pessoa que era Jenny na última noite já pode ter virado Dalek ao cair no Asilo dos Daleks! Além disso, o batom sônico não sabem de que tipo um Dalek é. Tanto o Dravos  quanto os Daleks ⚡️ são vistos apenas como Dravos. \n\nÀs vezes, um jogo pode ter um SJ e um Barbara Wright 👁 (/aboutBH). Nesse caso, Barbara saberá quem é SJ assim que o jogo começar! Uma boa Barbara manda mensagem privada para a dona do Batom Sonico na hora, assegurando-o de que não é Zygon. Um ótima Barbara serve como porta-voz da SJ! Ao invés de arriscar a vida de um SJ revelando sua localização para toda a cidade, a Barbara pode revelar seu próprio papel e, a cada manhã, dizer à Cidade o que SJ viu na noite passada.\n\nChances de conversão para a Cyberman 👥: 40%\n\nTime: Universo</value>
+    <value>Sarah Jane! Você tem uma habilidade muito especial: cada noite, podem escolher uma pessoa, apontar o batom sônico, e ver o papel dela. Isso é extremamente importante para o jogo. Você é vital para a vitória da Cidade.. Quando são mesmo você, e não Zygons impostores (/aboutFool).\n\nMas nem sempre seu batom sônico está certo! Ao ver o papel do Valeyard você tem 50% de chance de vê-lo como Dalek  e 50% de chance de vê-lo como da UNIT 👱. Ou seja, se alguém disser que é SJ e viu Fulano como Valeyard, é mentira! Lembre-se também de que papéis podem mudar. A pessoa que era Jenny na última noite já pode ter virado Dalek ao cair no Asilo dos Daleks! Além disso, o batom sônico não sabem de que tipo um Dalek é. Tanto o Dravos  quanto os Daleks ⚡️ são vistos apenas como Dravos. \n\nÀs vezes, um jogo pode ter um SJ e um Barbara Wright 👁 (/AboutBeholder). Nesse caso, Barbara saberá quem é SJ assim que o jogo começar! Uma boa Barbara manda mensagem privada para a dona do Batom Sonico na hora, assegurando-o de que não é Zygon. Um ótima Barbara serve como porta-voz da SJ! Ao invés de arriscar a vida de um SJ revelando sua localização para toda a cidade, a Barbara pode revelar seu próprio papel e, a cada manhã, dizer à Cidade o que SJ viu na noite passada.\n\nChances de conversão para a Cyberman 👥: 40%\n\nTime: Universo</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>De noite, todos os Daleks do grupo votam para decidir quem será a próxima vítima. Se der empate, uma das opções vai ser aleatoriamente escolhida pelo bot. Mas cuidado, nem todos os papéis devem ser atacados!\n\nQuando os Daleks atacarem...\n
 - Donna Nobble usará sua capacidade adormecida, e não poderão atacar a próxima vítima.\n
 - Uma pessoa sendo protegida por uma TARDIS, ninguém vai morrer.\n
@@ -624,7 +624,7 @@ A notícia boa é que, se houver um Dalek Supremo ⚡️ (/aboutAlphaWolf) na su
   <string key="AboutTraitor">
     <value>O Valeyard está adormecido sem sua memória, assim que o útlimo Dalek morre ele se recorda de quem é e assume a liderança com Dravos, se fazendo um hibrido Dalek, tão Dalek quanto os outros, até pior. Enqaunto os Daleks viverem ele é só um morador. Se um Sarah Jane tentar ver o papel dele pelo batom terá 50% de chance de vê-lo como Habitante da Cidade 👱 e 50% de chance de vê-lo como Dalek.\n\nChances de conversão para a Cyberman 👥: 100%\n\nTime: Universo</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>A TARDIS é a maior protetora da cidade. Toda noite, a TARDIS pode escolher a casa de uma pessoa para proteger. Se a casa for atacada, a TARDIS vai buscar a Paternoster Gang, que o defende, e ninguém envolvido morre. Infelizmente, a TARDIS não pode salvar alguém que visitou a casa de um Dalek 🐺 ou do Mestre 🔪... E pior ainda: se um Dalek ou o Mestre atacar a TARDIS ela entra em protocolo de segurança e desaparece até o inicio de outra partida. Se a TARDIS tentar proteger a casa de um Dalek, ele tem 50% de chance de ser morto. O engraçado é que, se não morrer, a TARDIS pode salvar a vida de um Dalek que foi atacado pelo Metsre ou Sontarans! Se o Dalek tentar proteger a casa do Mestre, ele morrerá.\n\nChances de ser capturada e transformada em uma máquina controlada por Cybermans 👥: 60%, apenas se não estiver protegendo ninguém, semproteção\n\nTime: Cyberman</value>
   </string>
   <string key="AboutDetective">
@@ -656,22 +656,22 @@ Dalek Supremo ⚡️\n
 Dalek Culto de Skaro🐶\n\n
 Todos os outros papéis (👷🍺👁🔫🖕🙇👶🃏🏹👺🎖👑🤕👱) têm 100% de chance de serem convertidos.\n\nTime: Própria</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Sempre que um jogo tive Cyberman 👥, também terá um Romana. Seu objetivo é matar todos os Cybermnas, e, para isso, o Agente visita uma pessoa por noite para interrogar. Se a pessoa for um Cyberman, ela morre. Se a pessoa for Mestre 🔪, a Romana morre. Surpreendentemente, se a pessoa for Dalek, ninguém morre. Já se os Cyberman tentar converter Romana, o Integrante mais novo morre.\n\nRomana visita pessoas depois dos Daleks e mestres visitarem, mas antes dos Cybermans converter alguém. Isso significa que, se A Romana visitar uma pessoa no mesmo dia que os Cybermans tentar convertê-la, a pessoa não morre, mas pode ter sido convertida.\n\nChances de conversão para aCyberman 👥: 0%, e o Integrante mais novo morre.\n\nTime: universo</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Essa é Jenny, filh ado Doutor, ela pega sua nave e viaja pelo espaço a procura de seu pai. Ela escolhe alguém para seguir e ver se ele a leva até o Doutor. Caso este que siga morra, ela se perde e cairá no Asilo dos Daleks e se tornará um deles.\n\nChances de conversão para a Cyberman 👥: 100%\n\nTime: cidade</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Rose e suas amigas que a acoompanham ainda não tem tecnologia para descobrir o papel de alguém. Apenas depois de Sarah Jane, morrer, Rose, recebe o batom sônico e começa a usar para ver os papéis das pessoas. Quando Rose recebe o batom, um Confidente, a Barbara, 👁 (se houver) é notificado com seu nome e o novo cargo.\n\nChances de conversão para a Cyberman: 👥: 100%\n\nTime: Universo</value>
   </string>
-  <string key="AboutBH">
-    <value>Barbara Wright 👁 sabe quem é (e se há) Sarah Jane (/aboutSeer) no jogo, recebendo uma mensagem no começo do jogo e outra no caso de um o batom sonico ser enviado para outro 🙇 (/aboutAppSeer). Confidentes não sabem quem é Zygon 🃏 (/aboutFool), apenas quem está com o batom.\n\nConfidentes têm um papel crucial na cidade, o de falar com o dono do batom para assegurá-lo de que ele não é Zygon. Um bom Confidente também ouve todas as leituras do batom, e as compartilha para a cidade como porta-voz. Assim, a cidade fica sabendo dos papéis das pessoas sem colocar a vida do dono do batom em risco.\n\nChances de conversão para a Cyberman: 👥: 100%\n\nTime: cidade</value>
+  <string key="AboutBeholder">
+    <value>Barbara Wright 👁 sabe quem é (e se há) Sarah Jane (/aboutSeer) no jogo, recebendo uma mensagem no começo do jogo e outra no caso de um o batom sonico ser enviado para outro 🙇 (/AboutApprenticeSeereer). Confidentes não sabem quem é Zygon 🃏 (/aboutFool), apenas quem está com o batom.\n\nConfidentes têm um papel crucial na cidade, o de falar com o dono do batom para assegurá-lo de que ele não é Zygon. Um bom Confidente também ouve todas as leituras do batom, e as compartilha para a cidade como porta-voz. Assim, a cidade fica sabendo dos papéis das pessoas sem colocar a vida do dono do batom em risco.\n\nChances de conversão para a Cyberman: 👥: 100%\n\nTime: cidade</value>
   </string>
   <string key="AboutMason">
     <value>Um agente da TORCHWOOD sozinho é a mesma coisa que um Habitante da cidade 👱, mas, se houver mais de um agente no jogo, eles são cruciais para a vitória da cidade. Isso porque agentes da TORCHWOOD sabem quem são os outros agentes... E sabem quando um deles deixa de ser mebro. Se um dos agente for convertido para a Cyberman 👥, ou virar Dalek, os outros agentes recebem uma mensagem os avisando, e, como jogam pela cidade, têm a responsabilidade de contar a todos qual deles mudou de time. Por causa disso,  agentes são as pessoas mais confiáveis do jogo. Quando a cidade tem agentes habilidosos, sua vitória é quase certa.\n\nChances de conversão para a Cyberman 👥: 100%, mas os outros agentes serão avisados.\n\nTime: cidade</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>O objetivo de um Zygon 🎭 é se transformar em alguém. No começo do jogo, um Zygon pode escolher uma pessoa para ser seu exemplo. Quando ela morrer, o Zygon se transforma no papel dela!\n\nNormalmente, um zygon se transforma no papel original de uma pessoa, ou seja, a infecção de um Dalek Supremo ⚡️ ou a conversão para a Cyberman 👥 não influenciam na hora de um Zygon se transformar. A exceção é que, se o papel original for Jenny ou Valeyard, e a pessoa tiver se transformado em Dalek (mesmo se for por um Supremo), o Zygon também se transformará em Dalek. Além disso, se o papel original da pessoa forda Rose, e ela não tiver sido transformada em Cyberman, um Zygon pega o papel que ela tinha na hora da morte (ou seja, Rose, Sarah Jane ou Cyberman).\n\nChances de conversão para a Cyberman 👥: 0% (se ainda não tiver se transformado)\n\nTime: Neutro. Um Zygon ganha se tiver se transformado, e perde se morreu sem se transformar.</value>
   </string>
   <string key="AboutCupid">
@@ -682,7 +682,7 @@ Um Casal ❤️ continua com seus papéis originais, mas o amor muda tudo. Se um
   <string key="AboutHunter">
     <value>Uma AnjoLamentador passa a noite de vigília, e não vai ser pega desprevenida por qualquer um. Além de poder se defender de Daleks e Cybermans, uma Anjo pode vingar a própria morte sugando a energia temporal de alguém. Quando morrer por qualquer motivo que não seja o ataque de um Dalek, uma Anjo tem a opção de escolher uma pessoa dentre todos os jogadores vivos para sugar até a morte, e assim levar junto consigo.\n\nQuando uma Anjo Lamentador for atacada por um único Dalek, tem 30% de chance de matar o Dalek e, assim, sobreviver. Já quando for atacada por mais de um Dalek, o Anjo com certeza morrerá, mas terá a chance de levar um dos Dalek consigo. Se forem dois Daleks, a chance é de 50%; se forem três, 70%; se forem 4, 90%; e, se forem mais do que quatro, um dos Daleks com certeza morrerá. Se a Anjo morrer por causa do ataque de um Dalek, ela não poderá escolher uma pessoa para matar. Ao invés disso, o bot escolhe um dos Daleks para morrer.\n\nSe um Integrante do grupo de Cybermans tentar converter uma Anjo, tem uma chance de 25% dela estar de mau humor e matar o mesmo.\n\nChances de conversão para a Cyberman 👥: 50%\n\nTime: Universo</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Mestre é a pessoa mais perigosa da cidade. Seu único objetivo é matar todos da cidade por meio de seus aliados, o sSontarans,, e, depois de escolher uma vítima, o único jeito dela sobreviver é sendo protegida por uma TARDIS. Não tem ninguém que o Mestre não consiga pegar de surpresa, e ninguém que consiga se esconder pra se salvar. Além disso, se alguém fizer a tolice de visitar a casa dele, a pessoa morrerá. A única exceção é quando um grupo todo de Daleks ataca o Mestre. Nesse caso, os Daleks tem 20% de chance de pegar o Mestre desprevenido e vencer a luta. Perigoso como um Mestre é, ao menos ele não tem aliados, e, como todo mundo, pode ser morto durante o dia.\n\nChances de conversão para a Cyberman 👥: 0% e mata o Integrante mais novo.\n\nTime: Mestre</value>
   </string>
   <string key="AboutPara">
@@ -970,10 +970,10 @@ Atual: {0}</value>
     <value>Jamie McCrimmon obteve conhecimentos cientificos com o passar do tempo que são úteis para a cidade na batalha contra alienigenas, especialmente para a UNIT  eTORCHWOOD. Um dos exemplos é a criação de um campo de Pulso Eltromagnético ao redor da cidade que afasta as tecnologias dos Daleks, mas imune as atualizações dos Cybemans, de atacarem por uma noite... É claro que, ao espalhar o pó de prata de dia, todos os cidade vão perceber o altruísmo de proteger a cidade ao invés de apenas a sua casa, e saberão quem é  o Jamie.\n\nChances de conversão para a Cyberman 👥: 75%\n\nTime: universo</value>
   </string>
   <string key="AboutAlphaWolf">
-    <value>Um Dalek Supremo ⚡️ é um tipo especial de Dalek (/aboutWW). Além de agir como qualquer outro, quando há um Supremo no time, cada ataque bem sucedido terá uma chance de 20% de resultar na conversão da vítima, ao invés de sua morte. Se a vítima for convertida por um Supremo, ela sobreviverá mais um dia... E, na noite seguinte, se transformará em Dalek. Se o ataque não for bem sucedido (seja pela presença da TRADIS, seja por autodefesa), a pessoa não tem chance nenhuma de se transformar em Dalek.\n\nAssim como Dalek do Culto (/aboutWolfCub), um Dalek Supremo será visto por Sarah ou Zygon impostor apenas como "Dalek". Apenas o Doutor verá o papel real de um dalek Supremo.\n\nChances de conversão para a Cyber 👥: 0%, não estará em casa, e se estiver mata o Integrante mais novo.\n\nTime: Dalek</value>
+    <value>Um Dalek Supremo ⚡️ é um tipo especial de Dalek (/AboutWolf). Além de agir como qualquer outro, quando há um Supremo no time, cada ataque bem sucedido terá uma chance de 20% de resultar na conversão da vítima, ao invés de sua morte. Se a vítima for convertida por um Supremo, ela sobreviverá mais um dia... E, na noite seguinte, se transformará em Dalek. Se o ataque não for bem sucedido (seja pela presença da TRADIS, seja por autodefesa), a pessoa não tem chance nenhuma de se transformar em Dalek.\n\nAssim como Dalek do Culto (/aboutWolfCub), um Dalek Supremo será visto por Sarah ou Zygon impostor apenas como "Dalek". Apenas o Doutor verá o papel real de um dalek Supremo.\n\nChances de conversão para a Cyber 👥: 0%, não estará em casa, e se estiver mata o Integrante mais novo.\n\nTime: Dalek</value>
   </string>
   <string key="AboutWolfCub">
-    <value>Os Daleks do Culto de Skaro são Daleks 🐺 (/aboutWW) como todos os outros... Tirando que, por ser poderosos, é o membro mais bem quisto e mimado entre os Daleks. Se morrer, o resto dos daleks (se houver) vai poder atacar duas vezes na noite seguinte, para vingar sua morte.\n\nAssim como Daleks Supremos ⚡️ (/aboutAlphaWolf), um Dalek do Culto serão visto por Sarah ou Zygon impostor apenas como "Dalek". Apenas o Doutor verá o papel real de um Dalek do Culto de Skaro.\n\nChances de conversão para a Cyberman 👥: 0%, não estará em casa, e se estiver mata o Integrante mais novo.\n\nTime: Daleks</value>
+    <value>Os Daleks do Culto de Skaro são Daleks 🐺 (/AboutWolf) como todos os outros... Tirando que, por ser poderosos, é o membro mais bem quisto e mimado entre os Daleks. Se morrer, o resto dos daleks (se houver) vai poder atacar duas vezes na noite seguinte, para vingar sua morte.\n\nAssim como Daleks Supremos ⚡️ (/aboutAlphaWolf), um Dalek do Culto serão visto por Sarah ou Zygon impostor apenas como "Dalek". Apenas o Doutor verá o papel real de um Dalek do Culto de Skaro.\n\nChances de conversão para a Cyberman 👥: 0%, não estará em casa, e se estiver mata o Integrante mais novo.\n\nTime: Daleks</value>
   </string>
   <string key="DGTransformToAlpha">
     <value>{0} morreu, e você foi convertido em uma variante de Dalek Supremo. Seus companheiros (se houver) são: {1}</value>

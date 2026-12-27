@@ -817,13 +817,13 @@
     <value>Pamain {0} alah AFK sabanyak {1} kali dalam 24 jam.
 	"Kalau pai tampak pungguang, jikok babaliak tampak muko.". Jan AFK sanak! </value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tugas Villager atau Masyarakaik biaso ko cuma mancakua di sawah, kanai fitnah, yo bantuak tu lah iduik sagan mati dak amuah. </value>
   </string>
   <string key="AboutSeer">
     <value>Seer ko urang sakti nan bisa manarawang role pamain lain. Alah tu se nyo, panek edit aa. </value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Tugas serigala ko mungkin alah jaleh dek sanak. Inyo bad role nan tugasnyo mamakan panduduak desa. </value>
   </string>
   <string key="AboutHarlot">
@@ -838,7 +838,7 @@
   <string key="AboutTraitor">
     <value> Kalau mati sado serigala haa si pengkhianat atau traitor ko lah nan akan manjelma jadi serigala lai. </value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Tugas Guardian Angel atau Malaikek Panjago ko malindungi pamain pilihannyo supayo dak dimakan dek serigala. Tapi kok talinduangi serigala dek inyo, 50% kemungkinan inyo mati. </value>
   </string>
   <string key="AboutDetective">
@@ -856,22 +856,22 @@
   <string key="AboutCult">
     <value>Cultist tibo nyo sampah masyarakai nan meresahkan. Panyebar aliran sasek. Inyo manang kalau berhasil maajak sado warga untuak sasek. </value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Haa iko nyo pambasmi aliran sasek nan manyebar dikalangan warga. Pamburu Cultist lah tibo nyo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value> Kalau si Wild Child ko harus mamiliah induak samang nyo supayo inyo dak labil. Tapi kalau mati induak samangnyo mako jadi serigalah lah wek e. </value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value> Tibonyo si AppSeer ko murid si Seer, kalau si Seer mati inyo diangkek manggantian si Seer nan mati tu. </value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value> Beholder ko inyo tau sia seer nan asli. </value>
   </string>
   <string key="AboutMason">
     <value> Mason ko samo jo warga biaso. Tapi inyo tau kawan-kawannyo nan sasamo Mason. </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value> Doppelganger ko inyo mamiliah urang nan akan digantian role nyo kalau urangnyo alah mati.
     </value>
   </string>
@@ -884,7 +884,7 @@
     <value>Hunter ko baok sanjata taruih ko. Sia se nan pai ka rumah dak ado hujan dak ado patuih dibunuahnyo sajo. Kalau dihasut dek Cultist 50% kamungkinan gagal.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Sabananyo iko role nan paliang jahek. Diam-diam pambunuah paliang sadis.</value>
   </string>
   <string key="AboutPara">

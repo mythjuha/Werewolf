@@ -684,13 +684,13 @@
     <value>Il giocatore {0} è stato ucciso per non aver votato {1} volte nelle ultime 24 ore.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Il tuo ruolo è semplice: sopravvivere. Ogni giorno, avrai l'occasione di linciare i servitori di Dio! Vota con attenzione!</value>
   </string>
   <string key="AboutSeer">
     <value>Sei Joseph Joestar. Ogni notte, potrai scegliere un giocatore e conoscere il loro ruolo. Svelati saggiamente: se dici di essere Joseph, i servitori di Dio proveranno ad ucciderti!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Ogni notte, potrai decidere di uccidere qualcuno e di giorno dovrai confondere gli altri e non farti linciare! Se almeno la metà dei giocatori in partita sono serivtori di Dio, la partita finisce e vincete.</value>
   </string>
   <string key="AboutHarlot">
@@ -705,7 +705,7 @@
   <string key="AboutTraitor">
     <value>Sei un bastardo traditore. Se riesci a sopravvivere a lungo e riuscire a uccidere tutti i servitori di dio, ti trasformerai in uno di loro, pronto a uccidere i vecchi alleati di notte! Nota: Finchè non ti trasformi, il tuo team è con gli avventurieri.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei Johnny Joestar! Ogni notte, potrai proteggere un giocatore. Stai attento alle tue scelte perchè se scegliessi un servitore di dio, avrai il 50% di probabilità che se ne accorga e ti uccida. Se scegliessi Kira, ti farà esplodere senza darti tempo di reagire(100% probabilità)</value>
   </string>
   <string key="AboutDetective">
@@ -723,22 +723,22 @@
   <string key="AboutCult">
     <value>Come Vampiro ribelle il tuo obiettivo è convertire tutti gli altri giocatori. Al tuo culto. Se a fine partita, tutti i giocatori sono Vampiri, vincete.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Il tuo lavoro è estirpare i vampiri ribelli. Se ti visitano, ucciderai il loro ultimo membro e saprai quanti ne sono rimasti. Ogni notte potrai visitare un giocatore: Se sono vampiri, li ucciderai. Sennò tornerai a casa, come se nulla fosse successo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Sei un avventuriero infame, per ora stai con i crusaders, m non appena una persona a tua scelta morirà tu diventerai un servo di Dio.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Sei Noriaki Kakyoin, nel caso Joseph morisse, erediterai il suo stand.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Ti verrà detto chi è il Joseph (quello vero, non il falso). Se morisse e Yellow Temperance o Kakyoin prendessero il suo posto, ti verrà detto.</value>
   </string>
   <string key="AboutMason">
     <value>Il ruolo dei Fratelli D' Arby è semplice: sanno chi sono gli altri fratelli dato che partecipano a delle riunioni segrete del villaggio. Se sono da soli, sono semplici avventurieri.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Sei Yellow Temperance. Puoi scegliere un giocatore a inizio partita, quando lui  muore erediti il suo stand, le sue sembianze e tutto il resto.</value>
   </string>
   <string key="AboutCupid">
@@ -747,7 +747,7 @@
   <string key="AboutHunter">
     <value>Un tipo calmo, con l' unica ossessione per i suoi capelli. Quando gli altri ti visitano, potrebbero trovarsi morti, visto che diventi furioso quando insultano i tuo amati capelli.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Kira Yoshikage è un giocatore solitario, in cerca di una vita calma. Può vincere solo se è l'ultimo giocatore vivo.</value>
   </string>
   <string key="AboutPara">

@@ -1040,7 +1040,7 @@ Die anderen Mitglieder sind: {1}</value>
     <value>{0}'s Pokémon hat entschieden, dass sein Trainer nicht gut genug für es sei, da er {1} mal in den letzten 24 Stunden nicht abgestimmt hat, und verschwindet daher in die Wildnis.
         </value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Du besitzt bloß ein Karpador 👱. Deine Aufgabe ist einfach, versuche unauffällig zu bleiben und nicht von Team Rocket angegriffen zu werden, da du jegliche Kämpfe in die du verwickelst wirst verlierst. Jeden Tag hast du die Chance, das Pokémon eines Trainers in die Wildnis zu entlassen.
         </value>
   </string>
@@ -1048,7 +1048,7 @@ Die anderen Mitglieder sind: {1}</value>
     <value>Du besitzt ein Simsala 👳. Dieses beherrscht die Attacke Gesichte. Jede Nacht kannst du einen Trainer auswählen, auf dessen Pokémon du die Attacke anwendest. Simsala erkennt dann die Identität dieses Pokémons. Aber Achtung; gehe weise mit deinem Wissen um. Dank der starken Attacke von Simsala bist du natürlich ein interessantes Angriffsziel und ein besiegtes Pokémon nutzt niemandem etwas.
         </value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Du bist ein Mitglied von Team Rocket 🐺. Du willst über die Erde regieren und deinen eigenen Staat kreiern. Liebe und Wahrheit verurteilst du, mehr und mehr Macht, das willst du. Dein Ziel ist es also, Team Rocket an die Macht zu bringen. Du gewinnst das Spiel, wenn mindestens die Hälfte des Dorfes zu Team Rocket gehört (und kein Pokémonmeister oder Turtok mehr zugegen ist).
 Gemeinsam mit den anderen Mitgliedern deines Teams stattet ihr jede Nacht einem anderen Trainer einen Besuch ab und attackiert dessen Pokémon. Da jedes Mitglied von eurem Oberhaupt persönlich ausgebildet worden ist, wisst ihr alles, was es über Typen Vor- und Nachteile zu wissen gibt.  Dementsprechend habt ihr für fast jedes Angriffsziel eine sehr effektive Attacke zur Hand und gewinnt fast jeden Kampf.
 Lediglich das Dragoran des Pokémon-Meisters und in 25% der Fälle das Lektrobal können dir was anhaben. Falls du ein Smettbo angreifst, wird es Schlafpuder gegen dich einsetzen, weshalb du die nächste Nacht verschläfst und niemanden angreifen kannst. Findest du  das Rettan und greifst es an, so wird es sich  entwickeln und du  gewinnst ein neues Mitglied für euer Team. Ein Hoch auf neue Freunde!
@@ -1072,7 +1072,7 @@ Wenn Team Rocket jedoch beschliesst, dich in der Nacht anzugreifen, wird sich de
 Doch sobald das gesamte Team Rocket besiegt wurde ist deine Zeit gekommen und du fängst an, Team Rocket wieder aufzubauen und in seinem Namen weiterzukämpfen.
         </value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Du besitzt ein Pantimos 👼. Aufgrund seines aussergewöhnnlichen Erscheinungsbildes und seiner wortkargen Art wird es oft missverstanden. Wer Pantimos deshalb meidet ohne es zu kennen tut ihm allerdings Unrecht. Selbstlos wie es ist, verwendet es seine Spezialattacke Lichtschild ausschliesslich dafür, um andere Pokémon vor Team Rocket und Dragoran zu beschützen.
 Jede Nacht kannst du einen Trainer wählen, dessen Pokémon von Pantimos beschützt werden soll. Sollte Team Rocket oder Dragoran in der gleichen Nacht dieses Pokémon angreifen wollen, so werden sie an Pantimos Lichtschild scheitern und beide Pokémon werden unbeschadet aus dem Kampf fliehen können. Da Pantimos sich auf den Schutz des anderen Pokémons konzentriert, kann es sich selbst jedoch nicht verteidigen, falls es angegriffen wird. 
 Bedenke also wem du vertraust, denn wenn du versuchst Dragoran zu beschützen, so wird es dich besiegen und wenn du versuchst ein Pokémon von Team Rocket zu beschützen, so entkommst du einem  Kampf nur mit einer Chance von 50%.
@@ -1101,21 +1101,21 @@ Erst wenn alle Pokémon, die euch noch Konkurrenz machen könnten (Team Rocket, 
 Gewisse Trainer haben jedoch einen starken Willen und lieben ihr Pokémon zu sehr, weshalb sie den Beitritt in den B.L.O.N.D. ablehnen. Während diese dich lediglich ignorieren, werden andere Trainer dich auch angreifen, wenn du versuchst sie zu überreden (Dragoran, Mew, Lektrobal 25%).
         </value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Du besitzt ein Mew 💂. Dieses mächtige und friedliebende Pokémon möchte die Ordnung in der Pokémonwelt wiederherstellen und die unnatürlichen Klone von Mewtu beseitigen. Es hat dich aufgrund deiner Gutmütigkeit dafür ausgesucht, ihm zu helfen. Da die Mewtus aus seiner DNA geklont worden sind, kann es mit Hilfe seiner psychokinetischen Fähigkeiten erkennen, ob sich in einem Haus ein geklontes Mewtu aufhält.
 Jede Nacht könnt ihr also einen Trainer besuchen, um zu überprüfen, ob er ein Mewtu besitzt. Sollte dies der Fall sein, greift ihr an und Mew wird mit seiner großen Willensstärke den Sieg über Mewtu davontragen. Falls Mew allerdings Dragoran überprüft, so wird es von ihm angegriffen und besiegt werden.
         </value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Du besitzt ein Gengar 👶. Dieses verspielte Geist-Pokémon hat meist nur Unsinn im Kopf und möchte den ganzen Tag spielen. Deswegen hat es auch einen Lieblingsspielkameraden. Falls sein Freund allerdings aus dem Spiel scheidet, so wird Gengar depressiv und möchte nichts mehr unternehmen. Aus Frust schließt du dich dann Team Rocket an.
         </value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Du besitzt ein Kadabra 🙇. Obwohl dieses bereits sehr stark ist, hat es sich noch nicht in ein Simsala entwickelt. Das liegt zu einem Großteil daran, dass es bereits ein Simsala im Dorf gibt und deswegen die Kräfte deinen Kadabras noch nicht benötigt werden.
 Sollte das Simsala aber ausgetauscht (Trainer tritt B.L.O.N.D. bei) oder besiegt werden, so seht ihr eure Zeit gekommen und dein Kadabra entwickelt sich zu einem Simsala und führt dessen Bestimmung weiter.
         </value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Du besitzt ein Abra 👁. Dieses relativ schwache Pokémon hat nur eine Fähigkeit. Mithilfe dieser Fähigkeit kann es immer spüren ob es aktuell ein Simsala im Dorf gibt und welcher Trainer dieses kontrolliert.
         </value>
   </string>
@@ -1123,7 +1123,7 @@ Sollte das Simsala aber ausgetauscht (Trainer tritt B.L.O.N.D. bei) oder besiegt
     <value>Du besitzt ein sehr süßes Pokémon 👷. Da du alle süßen Pokémon liebst und sehen möchtest, hast du dich mit anderen Trainern, die ebenfalls süße Pokémon besitzen zusammengeschlossen und einen FanClub gegründet. Da ihr tägliche Clubtreffen abhaltet kennt ihr euch untereinander sehr gut. Deswegen bekommst du es auch mit, wenn plötzlich ein Mitglied mit einem anderen Pokémon auftaucht.
         </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Du besitzt ein Ditto 🎭. Da Ditto selbst keine Attacken beherrscht, musst du zu Beginn des Spiels einen Mitspieler wählen, dessen Pokémon dein Ditto kopieren soll sobald derjenige aus dem Spiel ausscheidet. Auch wenn du von diesem kaugummiartig aussehenden Pokémon erstmal enttäuscht sein magst, bedenke, dass es die einzige Möglichkeit ist, eine einzigartige Rolle ein zweites Mal ins Spiel zu bringen und du so unerwartete Wendungen erzielen kannst.
 Da Ditto allerdings auf die perfekte Imitation spezialisiert ist, kannst du nicht gewinnen solange es seine Fähigkeit nicht eingesetzt hat.
         </value>
@@ -1137,7 +1137,7 @@ Da Ditto allerdings auf die perfekte Imitation spezialisiert ist, kannst du nich
 Notiz: Die Chance einen Angriff von Team Rocket zu überleben liegt bei 30% falls es nur ein Mitglied hat. Für jedes weitere Mitglied steigt die Chance um 20%. Falls ein Mitglied der Angreifer nicht besiegt wird, so besiegt dieses dich. Falls dich B.L.O.N.D. versucht zu überzeugen ein Mewtu zu nehmen, so gelingt dies nur zu 50% und falls du widerstehst so kannst du zu 50% einen der Mitglieder besiegen.
         </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Du bist der Pokémon Champion 🔪. Da du diese Stelle und deinen Ruf behalten willst, ist es dein Ziel alle andere Trainer mit deinem mächtigen Dragoran zu besiegen. Zudem gehörst du keinem Team an, da du auf keine Hilfe angewiesen bist.
 Falls dich Team Rocket angreift, können sie den Überraschungseffekt ausnutzen und dich mit einer Chance von 20% besiegen. Falls du überlebst, besiegst du einen von ihnen. Alle weiteren nächtlichen Besucher räumst du mit großer Genauigkeit aus dem Weg.
         </value>

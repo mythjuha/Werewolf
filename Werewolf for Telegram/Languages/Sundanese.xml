@@ -952,13 +952,13 @@ Teu lila {0} ngaluarkeun pesona🔪 terus ngagajleng nubles si {1}.
   <!--If you are translating werewolf in a non-standard mode (eg. Mafia, Pok�mon and similar) please put the role and the emoji in front of the string.-->
     <value>{0} geus dikaluarkeun tina game kusabab geus {1} kali teu milih dina waktu 24 jam terakhir. Euweuh waktu tong milu join kehed!</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Warga Desa 👱 peran anu paling euweuh gawe dina game ieu, tugas maneh ngan saukur milih saha nu rek di tuduh, sesana mah jadi parab pasukan wanita ular jeung ajag, jadi korban fitnah, diajak asup aliran sesat, tarimakeun weh wa.</value>
   </string>
   <string key="AboutSeer">
     <value>Dukun Sakti 🙇 Maneh jadi jelema nu bisa melongan peran batur, unggal peuting maneh bisa milih 1 pemaen nu rek di pelong ku maneh.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Wilujeng seubeuh! Unggal peuting, maneh bisa bebas milih pemaen nu rek dipaehan. Note:lamun maneh maehan Tukang Mabok, maneh bakal milu mabok, terus peuting isukna maneh moal bisa ngahakan korban! Lamun maneh nyerang Cursed, manehna bakal jadi Ajag siga maneh! Nambahan euy!</value>
   </string>
   <string key="AboutHarlot">
@@ -974,7 +974,7 @@ Unggal peuting maneh bakal milih imah jalma nu bakal maneh ajakan Jaran Goyang. 
   <string key="AboutTraitor">
     <value>Maneh pengkhianat. mun kabeh pasukan ajag geus paeh, maneh masih hirup, maneh bakal berubah jadi Ajag.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Malaikat Pelindung👼. Unggal peuting anjeun kudu ngalindungi 1 pemaen pilihan anjeun. Tapi mun anjeun milih jang ngalindungi penjahat, 50 persen kemungkinan anjeun bakal maot.</value>
   </string>
   <string key="AboutDetective">
@@ -992,22 +992,22 @@ Unggal peuting maneh bakal milih imah jalma nu bakal maneh ajakan Jaran Goyang. 
   <string key="AboutCult">
     <value>Kultus👤, anggota sekte sesat. Ajak warga desa gabung unggal peuting, lamun kabeh Ajag paeh terus kabeh geus warga desa jadi anggota maneh, maneh meunang!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Pemburu Kultus💂! Caritana aya aliran sesat di desa maneh. Tugas maneh nyaeta ngaburu kabeh kultus, lamun salah sahiji ti maranehna ngajak maneh gabung, maneh bisa ngabela diri terus maehan anggota Kultus nu pang anyarna 💂</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Budak Labil👶, ABG Labil nu butuh belaian jeung panutan hirup. Pilih pemaen jang jadi tokoh idola maneh, mun panutan maneh paeh, maneh bakal berubah jadi Ajag.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Murid Dukun Sakti🙇. Mun Dukun Sakti nu asli maot, tugas maneh nyaeta ngagantikeunna</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Maneh jadi Budak Indigo👁, ukur maneh nu nyaho saha Dukun nu asli.</value>
   </string>
   <string key="AboutMason">
     <value>Tukang Batu 👷. Maneh saukur warga biasa, tapi maneh bisa nyaho saha wae balad Mason maneh.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Tukang maling 🎭. Poe mimiti, maneh kudu milih saha nu rek dipaling. Mun pemaen nu ku maneh di pilih geus paeh, maneh bakal otomatis berubah sarua jiga pemaen nu kumaneh dipilih.\nSalila maneh keneh jadi Tukang Maling, kultus moal pernah bisa ngarekrut maneh! Hiji deui, mun nepi game rengse maneh teu berubah jadi role lain maneh eleh.</value>
   </string>
   <string key="AboutCupid">
@@ -1021,7 +1021,7 @@ Mun hiji ajagna, Maneh 30% kemungkinanna bakal ngabunuh ajag (hirup).
 Nus sejen, (2 Ajag = 50%, 3 = 70%, saterasna). 
 Mun kultus nyobaan ngahasut maneh, manehna boga 50% bakal gagal. Mun maneh na gagal, 50% maneh bakal ngabunuh manehna.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Maneh jadi Maniak🔪. Caritana maneh teh psikopat nu karek bijil ti RSJ, tujuan maneh nyaeta nyieun terror jang maehan batur. Unggal peuting, maneh neangan koleksi organ awak jelema paeh jang pajangan</value>
   </string>
   <string key="AboutPara">

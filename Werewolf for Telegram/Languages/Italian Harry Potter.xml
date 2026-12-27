@@ -989,7 +989,7 @@ Se il Professore di Divinazione o Fiorenzo ti dovessero guardare, puoi o meno es
 <!--If you are translating werewolf in a non-standard mode (eg. Mafia, Pokémon and similar) please put the role and the emoji in front of the string.
 For example in Mafia, AboutMason would be:
 Caporegime 👷\nYou are a caporegime blah blah -->
-<string key="AboutVG">
+<string key="AboutVillager">
 <value>Sei un semplice studente, condannato a trascorrere le sue giornate a studiare ad Hogwarts in attesa di essere ucciso dai Mangiamorte, i tuoi nemici. Una volta al giorno puoi votare per inviare qualcuno ad Azkaban, usa saggiamente il tuo voto.</value>
 </string>
 
@@ -997,7 +997,7 @@ Caporegime 👷\nYou are a caporegime blah blah -->
 <value>Tu sei il Professore di Divinazione, il chiaroveggente, il tuo ruolo è guidare Hogwarts nella crociata contro i Mangiamorte. Durante la notte, puoi scegliere qualcuno da vedere e avere le loro vite rivelate. </value>
 </string>
 
-<string key="AboutWw">
+<string key="AboutWolf">
 <value>SEI UN MANGIAMORTE!! Grande! Durante la notte puoi scegliere un mago da torturare e uccidere, insieme ai tuoi compagni, i Mangiamorte.</value>
 </string>
 
@@ -1018,7 +1018,7 @@ Caporegime 👷\nYou are a caporegime blah blah -->
 Se il Professore di Divinazione o Fiorenzo ti guarda, puoi o meno essere identificato come Mangiamorte..</value>
 </string>
 
-<string key="AboutGA">
+<string key="AboutGuardianAngel">
 <value> Tu sei Lily Potter, il difensore di Hogwarts. Ogni notte, puoi scegliere un mago da proteggere. Tuttavia, se scegli un Mangiamorte, c'è una probabilità del 50% di morire.</value>
 </string>
 
@@ -1042,19 +1042,19 @@ Se il Professore di Divinazione o Fiorenzo ti guarda, puoi o meno essere identif
 <value> Sei uno dei Dissennatori. Durante la notte, puoi scegliere qualcuno da baciare fino alla morte e sostituirlo con un Dissennatore. Se tutti i giocatori rimasti alla fine del gioco vengono rimpiazzati dai Dissennatori, l’anno finirà!</value>
 </string>
 
-<string key="AboutCH">
+<string key="AboutCultistHunter">
 <value>I Dissennatori sono a Hogwarts e cercano di inalare tutta la felicità e diffondere paura e tristezza, e tu, Remus Lupin, devi difendere la scuola! Durante la notte puoi usare l'incantesimo patronus per investigare su un mago. Se lui / lei è un Dissennatore, lui / lei morirà. Se i Dissennatori ti attaccano, il Dissennatore più debole morirà.</value>
 </string>
 
-<string key="AboutWC">
+<string key="AboutWildChild">
 <value>Tu sei Mirtilla Malcontenta! Non hai amici e ti annoi molto, scegli un mago da seguire, se morirà ti unirai ai Mangiamorte.</value>
 </string>
 
-<string key="AboutAppS">
+<string key="AboutApprenticeSeer">
 <value>Sei Fiorenzo, l'apprendista di Divinazione e un combattente di Hogwarts. Se il Professore di Divinazione muore, prenderai la sfera di cristallo e sarai il nuovo Professore di Divinazione.</value>
 </string>
 
-<string key="AboutBH">
+<string key="AboutBeholder">
 <value>Tu sei Ron Weasley, saprai chi è il (vero) professore di Divinazione - questa è la tua unica funzione. Usa questo per aiutare a salvare Hogwarts!</value>
 </string>
 
@@ -1062,7 +1062,7 @@ Se il Professore di Divinazione o Fiorenzo ti guarda, puoi o meno essere identif
 <value>Sei un membro dell'Armata di Silente, una società segreta di maghi che si sono uniti per aiutare Hogwarts contro gli attacchi dei Mangiamorte. Se ci sono altri dell'esercito, saprai il loro nome</value>
 </string>
 
-<string key="AboutDG">
+<string key="AboutDoppelGanger">
 <value>Tu sei Ninfadora Tonks. Un metamorphmagus, capace di modificare il proprio aspetto senza l'uso di magie o pozioni. Scegli un mago e quando morirà assumerai il suo ruolo ad Hogwarts.</value>
 </string>
 
@@ -1074,7 +1074,7 @@ Se il Professore di Divinazione o Fiorenzo ti guarda, puoi o meno essere identif
 <value>Sei Harry Potter! La sua bacchetta è il suo amante e lui è con lei tutto il tempo, anche mentre dormi. Se muori, puoi scegliere un mago da uccidere. Se i Mangiamorte ti visitano di notte hai la possibilità di ucciderne uno, ma nel caso ce ne fossero altri, verresti accerchiato ed ucciso comunque.</value>
 </string>
 
-<string key="AboutSK">
+<string key="AboutSerialKiller">
 <value>Il serial killer è un giocatore solitario, nel suo proprio team. Può vincere solo se è l'ultimo giocatore vivo (eccezione: amanti). Come serial killer, puoi uccidere CHIUNQUE: Lupi, cacciatori, artiglieri, angeli, qualunque cosa. Se I lupi provano ad attaccarti, ne ucciderai uno di loro (random) e sopravviverai.</value>
 </string>
 

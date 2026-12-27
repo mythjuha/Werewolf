@@ -182,7 +182,7 @@ namespace StatsRotation
                 using (var db = new WWCoreContext())
                 {
                     //first, check that we should even run stats on this group
-                    var grp = db.Groups.FirstOrDefault(x => x.GroupId == groupid);
+                    var grp = db.Groups.FirstOrDefault(x => x.PlatformId == groupid);
                     if (grp == null) //that's a problem..
                         return;
 

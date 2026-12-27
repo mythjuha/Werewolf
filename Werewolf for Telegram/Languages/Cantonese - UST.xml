@@ -937,13 +937,13 @@
     <value>喺現實嘅過去廿四個鐘，【{0}】因為有兩個Sem冇交Evaluation Form而令ARRO Quit咗佢U {1} 次。</value>
   </string>
   <!--New strings 07/07/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>【學渣 👱】學渣陣營\n咩能力都冇。淨係可以喺Sem尾嘅時候交Evaluation Form。</value>
   </string>
   <string key="AboutSeer">
     <value>【Chief組爸 👨‍🎤】學渣陣營\n逢考試週：可以打聽一個人嘅身份。</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>【學霸 👨‍🏫】學霸陣營\n逢考試週：全陣營可以擾一個人敵令佢Quit U。\n注意：\n1）只有 20% 機會可以令Killer Quit U，否則佢會反令你地其中一位被Quit U。</value>
   </string>
   <string key="AboutHarlot">
@@ -958,7 +958,7 @@
   <string key="AboutTraitor">
     <value>【二五仔 🖕】學渣陣營\n被動：如果所有學霸都被Quit U而你未Quit，你就會變做學霸。</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>【Petergao 💏】學渣陣營\n逢考試週：可以畀pastpaper一個人令佢嗰個Sem不被Quit U。注意：\n1）去咗學霸到畀pastpaper，你有 50% 機率會被Quit U；\n2）去咗Killer到畀pastpaper，你一定會被Quit U。</value>
   </string>
   <string key="AboutDetective">
@@ -976,22 +976,22 @@
   <string key="AboutCult">
     <value>【MECH痴線佬 🕺】MECH陣營\n逢考試週：成班MECH痴線佬可以拉一個人去發癲（除咗學霸、Killer、孖生兄弟、M嘢王同FFF），但係啲人如果唔喺hall就唔會俾你搵到。變咗MECH痴線佬嘅人會失去原來嘅身份。輔導員／Killer會令你Quit U。\n一定會變MECH痴線佬：Roommate、學渣、宿舍酒鬼、跟組exco、組爸媽、邊緣人、花生友、Freerider、學生會會長、Sources王、舍監、二五仔、純情小毒L、Asshole、偽．學．霸、五毛、CHEM LAB導師\n其他人發癲機率︰\n30% ：校長、煙鏟\n40% ：chief組爸、名校仔、宿舍導師\n50% ：TA、社交大亨\n60% ：大西北難民、Petergao、學務長\n70% ：house exco、Hell雞\n75% ：USTSpace\n80% ：佛系青年\n如果你拉唔到TA發癲，佢有 50% 機會會令你Quit U。最後如果冇晒學霸同Killer，而且全科大都變晒MECH痴線佬，咁你就贏啦。</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>【輔導員 🤗】學渣陣營\n逢考試週：去一個人嘅宿舍房間，如果佢係MECH痴線佬，你就會用愛感化佢令佢Quit U。如果MECH痴線佬嚟咗搵你，佢地其中一位成員會畀你感化而Quit U。</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>【純情小毒L 👶】學渣陣營\n只限首個考試週：揀一位「暗戀對象」。如果佢Quit咗U，你就即刻做學霸。佢一日未死，你就一日都仲喺學生陣營。</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>【組爸媽 🏳】學渣陣營\n被動：如果chief組爸Quit咗U或者發咗癲，你會承繼chief組爸之位。</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>【跟組exco 👁】學渣陣營\n跟學渣一樣，不過你會知道邊一個係真．chief組爸。（唔計邊緣人）。</value>
   </string>
   <string key="AboutMason">
     <value>【Roommate （室友） 🔑】學渣陣營\n跟學渣一樣，不過你會知道邊個係同你一齊住同一間房。</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>【孖生兄弟 👬】未入任何陣營\n只限首個考試週：可以揀一位兄弟，若然佢Quit U，你就會執佢張Student ID繼續大學生活。如果孖生兄弟喺遊戲結束嗰陣仲未有Student ID，就會輸（除非你嘅另一半贏咗）。</value>
   </string>
   <string key="AboutCupid">
@@ -1000,7 +1000,7 @@
   <string key="AboutHunter">
     <value>【TA （教學助理） 👨‍🎓】學渣陣營\n你Quit U前有機會拉多一個人陪你Quit U。如果學霸嚟搵你，你有機會去Report返佢地行為不檢，令佢地Quit U。不過就冇得揀要邊個走。如果得一個學霸，有 30% 機會反令佢Quit U而你乜事都冇。每多一個學霸會多 20% （兩個：50%；三個： 70%，如此類推）。如果有多過一個學霸，就算你令到學霸Quit U，你都會俾人E死。如果MECH痴線佬嚟拉你發癲，佢地有 50% 機會拉唔到你，而你就再會有 50% 機會令佢地其中一個Quit U。當你同Killer成為科大最後兩個人嗰陣，就會一齊輸。\n注：TA係Teaching Assistant。</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>【Killer 🔪】獨身一人\n逢考試週：你可以令一個人Quit U，科大要得返你，你先會贏。就算佢唔喺房，你可以簡單地肥佢份考試卷而令佢Quit U。如果學霸嚟搵你嘅話，你有 20% 機會俾佢地令你 Quit U ，另外 80% 機會掉返轉令佢地其中一位 Quit U 。</value>
   </string>
   <string key="AboutPara">

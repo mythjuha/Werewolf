@@ -812,13 +812,13 @@
     <value>Speler {0} vergat te stemmen en is daarom vermoord. Dit gebeurde al {1} keer in de afgelopen 24 uur.</value>
   </string>
   <!-- Abouts -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Je bent een Burger 👱! Je rol is eenvoudig - probeer om te overleven! Iedere dag mag jij een iemand kiezen om te lynchen.</value>
   </string>
   <string key="AboutSeer">
     <value>Je bent de Ziener 👳! Je mag tijdens de nacht een andere speler bekijken, zonder dat die het doorheeft. Je weet dan wat zijn/haar rol is.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>weerwolf 🐺 zijn is leuk! Tijdens de nacht mag je een van je medespelers opeten (koekje erbij?). Maar tijdens de dag moet je je van je beste kant laten zien om niet gelyncht te worden! Let op: Als je de Dronkenman 🍻 opeet kan je door je kater de volgende nacht niemand aanvallen. Als je de Vervloekte 😾 opeet, wordt ie ook een weerwolf 🐺.</value>
   </string>
   <string key="AboutHarlot">
@@ -833,7 +833,7 @@
   <string key="AboutTraitor">
     <value>Jij bent een Verrader 🖕! Jij bent eigenlijk een Burger 👱, maar als de laatste wolf dood gaat, zou je wel de kans aanpakken om ook eens mensenvlees te proeven. Je wordt dan een Wolf 🐺! Let op: De Ziener 👳 heeft een 50% kans om je als een weerwolf 🐺 te zien als je dit nog niet bent.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Jij bent de Beschermengel 👼. Elke nacht kan jij je Godgegeven krachten gebruiken om een ander speler te beveiligen. Maar let op - als je een Wolf 🐺 probeert te beschermen is er 50% kans dat jij sterft. Als je de Seriemoordenaar 🔪 beschermt ga jij sowieso dood. Niet doen dus!</value>
   </string>
   <string key="AboutDetective">
@@ -851,22 +851,22 @@
   <string key="AboutCult">
     <value>Je doel is het om iedereen - behalve de wolven 🐺, de Seriemoordenaar 🔪 en de Sektejager 💂 - tot je Sekte te bekeren. Als dat lukt winnen jullie! (Spelers die bekeerd worden verliezen hun oorspronkelijke rol).</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Sektes zijn de reden voor al kwaad in deze wereld. Daarom jaag je op hen! Iedere nacht kan jij iemand bezoeken. Wanneer je een Sektelid 👤 vindt, doodt je hem. Als de Sekteleden proberen om jou te bekeren, doodt je hun nieuwste lid.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Het Wilde Kind 👶 heeft een persoon in zijn leven, die heel belangrijk voor hem is. Als dit rolmodel sterft, wordt het kind in zijn woede een weerwolf 🐺!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value> Jij bent maar een Burger 👱, maar als je leraar, de Ziener, sterft wordt jij de nieuwe Ziener 👳!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>De Aanschouwer 👁 weet meteen wie de Ziener 👳 is.</value>
   </string>
   <string key="AboutMason">
     <value>Vrijmetselaars kennen elkaar, maar anders zijn ze gewone Burgers.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       De dood van een medespeler is voor de Dubbelganger 🎭 juist het begin van het spel. Hij neemt dan namelijk de rol van zijn rolmodel over.
       Als Dubbelganger 🎭 moet je - behalve als jij een van de Geliefden ❤️ bent - van rol veranderen om te winnen!
@@ -884,7 +884,7 @@
       Tijdens de nacht ligt zijn wapen onder zijn kussen, hij heeft de kans om een weerwolf 🐺 te doden, als de roedel naar zijn huis komt!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Het gekkenhuis uit en de wijde wereld in! Nu moet je nog even lekker de rest van het dorp afmaken om te winnen. Je wint alleen als je de laatste overlevende speler bent, maar je kan iedereen doden, en de wolven kunnen je niet opeten. </value>
   </string>
   <string key="AboutPara">

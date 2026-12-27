@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
 
 namespace Werewolf.Database;
 
@@ -15,7 +13,16 @@ public partial class Group
     [Required]
     public string Name { get; set; }
 
-    public long GroupId { get; set; }
+    /// <summary>
+    ///  The name of the platform the group belongs too
+    /// </summary>
+    [StringLength(20)]
+    public string Platform { get; set; }
+
+    /// <summary>
+    /// The platform ID of the group
+    /// </summary>
+    public long PlatformId { get; set; }
 
     public bool? Preferred { get; set; }
 
@@ -87,5 +94,8 @@ public partial class Group
 
     [InverseProperty(nameof(GroupStat.Group))]
     public virtual ICollection<GroupStat> GroupStats { get; set; } = new List<GroupStat>();
+
+    [InverseProperty(nameof(Player.NotifyGroups))]
+    public virtual ICollection<Player> NotifyPlayers { get; set; } = new List<Player>();
 }
 

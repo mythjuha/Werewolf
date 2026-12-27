@@ -950,13 +950,13 @@
   -->
     <value>{0} has been fired for not voting {1} times in the past 24 hours.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>You are the Line Cook. Your job is only to try to survive in the kitchen.</value>
   </string>
   <string key="AboutSeer">
     <value>You are the Executive Chef 🥖(👳). To ensure your staff are performing at the highest standards, you can supervise any staff of your choice every day in secret (e.g. tasting the dishes they make), after which you will also learn their role.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>You are the Talent Poacher, working for the competitor's restaurant. You will act like a normal chef and infiltrate the restaurant. Each day, you can invite a staff into the back-alley and persuade them to join the competitor's restaurant. \nIf you invite the low-paid Kitchen Porter, they will agree and even become a Talent Poacher like you. \nIf you invite the Sommelier, you will take their keys afterwards to access the wine cellar and get yourselves drunk and unable to come to work the next day.</value>
   </string>
   <string key="AboutHarlot">
@@ -971,7 +971,7 @@
   <string key="AboutTraitor">
     <value>You are the Valet Attendant. You stand outside the restaurant and help customers to park their cars. Because you are the only one who is physically outside the restaurant, when all Talent Poachers are removed from the restaurant, the competitor will approach you and give you the chance to become a Talent Poacher for them, to which you would agree to due to the high pay they offer!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are the Safety Supervisor ⚠️(👼). You enforce kitchen safety rules to prevent deadly accidents. Each day, you can supervise one of the Chefs from afar. If you see them about to do something dangerous, you would drag them out to the back-alley and give them a talking. Be careful though - if you supervised a spy or dangerous chef, you could be the one getting into danger!</value>
   </string>
   <string key="AboutDetective">
@@ -989,22 +989,22 @@
   <string key="AboutCult">
     <value>You are a Vegan Chef. Your goal is to convert every staff in the restaurant to become a vegan like you. You win when everyone becomes vegan.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>You are the Butcher Chef. You are worried about the spreading of veganism in the kitchen because your job will be at risk. Every day, you can check someone's lunchbox to see if they are vegan. If you find a vegan lunchbox, you will sneak in a piece of meat. They will be so angry when they find out that their lunch has meat, that they resign immediately.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>You are a Commis Chef and you can pick a staff to be your mentor when the restaurant first opens. If that staff leaves the restaurant, you will be very disappointed and turn to work for the competitor as one of their Talent Poachers.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>You are the Sous Chef, second in command in the kitchen. Since you work closely with the Executive Chef (who you don't know actually...), you will take their role when they leave the kitchen.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You are the Sauce Chef and you work closely with the Executive Chef to plan menus. You always know who the Executive Chef is.</value>
   </string>
   <string key="AboutMason">
     <value>You are a Sashimi Chef. You are like any other chef, except you prefer to speak Japanese with the other Sashimi Chefs. Therefore you will know each other very well.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>You are the Management Trainee. When the restaurant first opens, you can choose a staff whose job you will replace if they leave the restaurant. Vegan Chefs cannot persuade you to try their lunchbox because you are so busy that you never really eat... (banksad)</value>
   </string>
   <string key="AboutCupid">
@@ -1016,7 +1016,7 @@
       Note: For one Talent Poacher, there is a 30% chance they are evicted. For each additional Talent Poacher, add 20%. Where they are multiple Talent Poachers, although you may evict one of them, you will also be more likely to resign yourself. For Vegan Chefs, they have a 50% chance to inspiring you to embrace veganism and a 50% chance that you would lash out to them for supporting such a cause.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>You are the Vengeful Customer ☠️(🔪).  You came back to take revenge by disguising yourself as a chef and triggering allergic reactions for one staff per day. Surely they will learn to never leave a customer unattended again! MUAHAHAHA</value>
   </string>
   <string key="AboutPara">

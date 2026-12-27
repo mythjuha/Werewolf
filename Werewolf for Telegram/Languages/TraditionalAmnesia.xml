@@ -710,13 +710,13 @@ Traditional Chinese Translated by @meowmeoww, @Cojad.
     <value>過去24小時內, 玩家 {0} 因為 {1} 次不行駛投票的權利而遭天譴了. </value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>你的腳色很簡單, 努力活下去, 不犯蠢的選出狼人處死他.</value>
   </string>
   <string key="AboutSeer">
     <value>你每天晚上可以透過水晶球看見一個人的真實身分, 小心你的身分, 如果你暴露了, 狼人會嘗試去殺你.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>你可開心了! 每天你要欺騙其他玩家證明你的清白, 每晚你可以去殺死其中一個其他玩家, 但是如果你殺了酒鬼, 你下一晚會醉到無法出去殺人, 如果你咬了受詛咒的人, 那他將會變成你狼群中的新成員.</value>
   </string>
   <string key="AboutHarlot">
@@ -731,7 +731,7 @@ Traditional Chinese Translated by @meowmeoww, @Cojad.
   <string key="AboutTraitor">
     <value>你這個牆頭草, 如果你能活到所有的狼都死掉, 你將會成為全新的一隻狼人, 並準備對你的前隊友展開獵殺.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>你是保護人的天使, 每天晚上你可以選擇一個玩家守護他. 小心! 如果守護一個狼人你有50%機率被他給吃了.\nPS. 不要透漏你的身分, 因為守護完回家睡覺時(你畢竟是人)還是會被狼人吃掉的.</value>
   </string>
   <string key="AboutDetective">
@@ -749,22 +749,22 @@ Traditional Chinese Translated by @meowmeoww, @Cojad.
   <string key="AboutCult">
     <value>身為一個邪教崇拜者, 你的目標是把除了狼人以外的玩家都轉為邪教分子, 如果最後所有活著的玩家都是邪教徒, 那你就贏了.\nPS. 小心! 不是所有的狼人以外的腳色你都能轉換的喔.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>你的職責就是獵殺所有的邪教徒, 如果有教徒試圖轉化你, 那麼邪教徒的最新成員會死亡, 每天晚上你可以選擇一個玩家來獵殺, 只要他是邪教徒, 他就會被你所殺死.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>在遊戲開始的時候, 你可以選一個玩家作為你的"偶像". 如果你的偶像死亡, 你將變身為狼人!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>你暫時只是一個普通村民, 但如果先知死了, 你將繼承你師父的宿業成為最新的先知.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>旁觀者清, 你一開始就知道誰才是真正的先知, 而不是假的先知.</value>
   </string>
   <string key="AboutMason">
     <value>磚瓦工其實跟村民沒甚麼兩樣, 不過他知道誰跟他是一樣的辛苦的磚瓦工.除此之外你就是村民\nPS.當你的磚瓦工朋友沒來每天的會議, 你會知道他再也不是你的同伴了!</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>傳說你的祖先是魔形女能夠輕易模仿任何一個人外表及能力, 你繼承了一部分的力量, 選擇一位玩家, 如果玩家死了你將繼承他的能力.
 注意: 如果該玩家變成邪教徒, 你將會繼承他原本的腳色. 其他規則也適用: 如果他是孤兒, 他的偶像死了, 那你也會變成狼人; 不然你會繼承他的偶像.
 邪教徒無法轉換模仿者(除非模仿者已經轉換成別的腳色了). 另外模仿者除非已轉換, 不然不能贏. 如果遊戲結束模仿者還活著就代表輸了(例外: 如果模仿者是情侶)</value>
@@ -779,7 +779,7 @@ Traditional Chinese Translated by @meowmeoww, @Cojad.
     <value>一個板機狂熱且高復仇心的玩家. 身為一個獵人. 你總是遠離人群. 但是當別人來探往你, 他們可能發現因為你的偏執疑心而死於你的槍口下. 如果狼群攻擊你, 你有機會殺死其中一隻狼. 不然你有機會在你死之前射殺一個人.
 注意: 當一隻狼攻擊時. 你有30%機會殺死狼,並活下來. 每增加一個狼增加20%殺死狼的機率(2狼=50%, 3狼=70%). 但是因為多對一的關係, 雖然你或許可以殺死其中一隻狼, 但是你依然會被數量優勢給殺死.
 如果邪教徒試圖受洗你, 他們會有50%機會失敗, 當他失敗時, 你有50%機會殺死一位邪教徒.</value>  </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>精神病收容所根本就是笑話般愚蠢的地方. 你自由了, 回到你心愛的本業了 - 殺人!
 (連續)殺人魔是一個孤單的玩家, 自已一隊. 除非他是最後活著的唯一人, 才會贏 (例外: 戀人) 身為一個殺人魔, 你可以殺死"任何人" - 狼/獵人/槍手/守護天使...任何人. 如果狼群試圖攻擊你, 你將會隨機殺死其中一隻狼, 並且活下來.</value>
   </string>

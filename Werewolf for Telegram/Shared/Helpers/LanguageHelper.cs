@@ -628,6 +628,9 @@ namespace Werewolf.Helpers
 
         public static String GetLocaleString(String key, String language, params Object[] args)
         {
+            if (language == null)
+                language = DefaultLanguage;
+
             if (Languages.ContainsKey(language))
                 return GetLocaleString(key, Languages[language], null, args);
 

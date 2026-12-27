@@ -974,14 +974,14 @@
     For example in Mafia, AboutMason would be:
     Caporegime 👷\nYou are a caporegime blah blah
     -->
-    <string key="AboutVG">
+    <string key="AboutVillager">
         <value>Your role is simple - hunt. Each day, you will have a chance to hunt down someone.
         </value>
     </string>
     <string key="AboutSeer">
         <value>You are the Plain Doll. In this role, each night, you may choose a player, and have their role revealed to you. Admit to your role wisely: If you reveal you are the Doll, the beasts will try to kill you!</value>
     </string>
-    <string key="AboutWw">
+    <string key="AboutWolf">
         <value>You get to have fun! Each day, you will attempt to decieve your fellow players.
             However, each night, you will get to pick a player to kill! Note:if you attack Adella,
             you will become locked into the church, and will be unable to attack the next night as
@@ -1005,7 +1005,7 @@
         <value>You are a traitorous bastard Father Gascogne is. If you survive long enough for all the beasts to die, you will become a werewolf blood-starved beast, ready to kill your former teammates in the night!
         </value>
     </string>
-    <string key="AboutGA">
+    <string key="AboutGuardianAngel">
         <value>You are the Good Hunter! Each night, you may choose a player to watch over and aid. Be careful however - if you choose to watch over a beast, there is a 50% chance you will be killed.
         </value>
     </string>
@@ -1029,26 +1029,26 @@
         <value>As a corrupted hunter, it is your goal to corrupt all other players (except beasts) to your covenant. If at the end of the game, all living players are corrupted - the covenant wins!
         </value>
     </string>
-    <string key="AboutCH">
+    <string key="AboutCultistHunter">
         <value>You are Eileen, the Crow! Your job is to hunt down the corrupted hunters! If the hunters tries to corrupt you, their newest member will die. Each night you may pick a player to hunt - if they are from the covenant, they will die.
         </value>
     </string>
-    <string key="AboutWC">
+    <string key="AboutWildChild">
         <value>At the beginning of the game, you will choose someone to be your Close Friend. If they die, you become a beast and seek revenge!
         </value>
     </string>
-    <string key="AboutAppS">
+    <string key="AboutApprenticeSeer">
         <value>For now, you are just a recent-made Doll, disgiuised as a normal hunter. However, if the Doll dies, you will become the new Plain Doll!
         </value>
     </string>
-    <string key="AboutBH">
+    <string key="AboutBeholder">
         <value>Since you make the dolls, you know who the real one is.</value>
     </string>
     <string key="AboutMason">
         <value>A messenger's job is simple - they automatically know who the other messengers are. You should help the hunters!
         </value>
     </string>
-    <string key="AboutDG">
+    <string key="AboutDoppelGanger">
         <value>
             Your ancestors had the ability to metamorph into others... while you don't have their full abilities, you can pick a player at the start of the game. If that player dies, you will become what they were.
             \nNote: If the player was corrupted, you will take on their original role. All other normal rules apply: If they were Vengeful Hunter and their role model died, you will become a beast. Otherwise, you will inherit their role model.
@@ -1065,7 +1065,7 @@
             You are Gherman, the First Hunter. As the First Hunter, you try to keep to yourself. However, when others come to visit you, they may find themselves dead, as you are crazy to join the hunt. If the beasts attack you, you have a chance to take one of them with you. Otherwise, if you die, you will get a chance to decapitate someone as you die.\nNote: For beast attacks, the chance starts at 30%. If there is one beast, the hunter has a 30% chance to kill the beast (and survive). For each additional beast, add 20% (2 beasts = 50%, 3 = 70%, etc). However - if there are multiple beasts, while you may kill one of them, you will still be outnumbered and killed.\nIf the covenant of corrupteds tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
         </value>
     </string>
-    <string key="AboutSK">
+    <string key="AboutSerialKiller">
         <value>You are Iosefka. Actually, you're the EVIL Iosefka. Each night, you can chose a player to experiment on, killing them in the process. You can experiment on ANYONE. I mean, A N Y O N E. KILL THEM ALL!\nNOTE: If the beasts try to attack you, you will kill one of them (random), and live.
         </value>
     </string>

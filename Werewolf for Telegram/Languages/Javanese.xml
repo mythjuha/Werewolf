@@ -831,13 +831,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-    <string key="AboutVG">
+    <string key="AboutVillager">
 	<value>Lakonmu gur gampang - berusaha kanggo tetep urip. Pendak dino, kowe bakal duwe kesempatan nggo nuduh Serigala.</value>
   </string>
   <string key="AboutSeer">
     <value>Selaku Seer, pendak bengi kowe milih salah siji pemain kanggo diterawang kanggo ngerteni wujud asline. Ngati-ati karo role iki: Yen kowe ngaku awakmu iku Seer, Serigala bakal mangan kowe sesuk bengine!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Iki bakal mbungahi! Pendak dino, wong sing entuk dadi Serigala kudu nyoba ngapusi sing liyane nek Serigalane ki warga biasa. Nanging, pendak bengi, Serigala iso mateni pemain liane! Ngati-ngati yo: nek Serigala mangan Cah Mabukan, Serigalane bakalan mabuk, tur ra iso golek mangsa nang mbengi ngarepe nggo ngilangke perasaan mabuk'e! (kadar alkohol'e de'e nganti 120%, mbok pikir) Nek Serigala nyerang Cursed, de'e bakalan dadi serigala pisan, HOKYA!</value>
   </string>
   <string key="AboutHarlot">
@@ -852,7 +852,7 @@
   <string key="AboutTraitor">
     <value>Pengkhianat ki jane tim warga. Nek Pengkhianat ki bertahan nganti Serigalane mati kabeh, Pengkhianat'e bakalan dadi Serigala. Setelah ganti tim ngono pemain sing dadi Pengkhianat iso mateni sing mau ngirim-ngirimi PM termasuk mbribikanne (nek mbribikanne dolan pisan). </value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Guardian Angel iki tim warga. Pendak mbengi, kowe iso milih nggo njogo pemain sing liane. Sing dadi Guardian Angel ki kudu ati-ati milih wong nggo dijogo. Soal'e, nek njogo Serigala mengko Guardian Angel'e iso modyar -- persentase modyar'e 50%, akeh banget kan? Tapi nek kowe njogo SK, persentase modyar'e malah dadi 100%.</value>
   </string>
   <string key="AboutDetective">
@@ -870,22 +870,22 @@
   <string key="AboutCult">
     <value>Cultist iki tim dhewe. Selaku Cultist, tujuan'e pemain kuwi ngubah pikiran pemain sing liyane ben melu kelompok Cultist. Cara dolanmu ngono, tujuanmu yo ngubah pemain liyane (kecuali Serigala yo) mlebu kelompokmu. Nek pemainne kabeh wes dadi Cultist, Cultist menang.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Cultist Hunter iki tim warga, gaweane berburu Cultist. Nek Cultist nekani omahe CH, anggotane sing paling anyar bakalan modyar. Pendhak mbengi, CH iki iso milih pemain nggo mbok cek -- nek de'e Cultist, de'e modyar.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Wild Child iki jane tim warga. Nang awal permainan, Wild Child bakalan milih pemain liyane selaku panutan. Nek panutane kuwi modyar, sing dadi Wild Child bakalan dadi Serigala tur pindah tim.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Murid Seer iki tim warga sing koyo warga biasa, ra ndhuwe kekuatan opo-opo. Nanging, nek Seer'e modyar, Murid Seer bakalan dadi Seer anyaran. Nek Seer'e keno rekrut Cultist, Murid Seer ra bakal iso malih dadi Seer.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Beholder iki tim warga sing diandani sopo Seer'e (Seer sing tenanan, dudu sing Fool).</value>
   </string>
   <string key="AboutMason">
     <value>Mason iki tim warga. Dudu freemason yo, ngko dikiro antek wahyudi. Nek misale ono anggota Mason liyane, Mason bakal reti sopo wae kancane soale mason pendak esuk ngadakke srawungan. Nek ono kancane sing ora mangkat srawungan, ngko bot'e bakal ngandani mason liyane.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Doppelgänger ki jane ndhuwe tim dhewe. Nang mbengi pertama pemain'e bakalan iso milih sopo sing meh tiru peranne. Nek pemain sing ditiru mati, DG bakalan malih peran tur melu tim'e kuwi. Nek DG ora milih, mengko bot bakalan milih acak.
       Elingo: Nek pemain'e kuwi malah dadi Cultist, DG bakalan malih dadi peran asline. Aturan sing liyane tetep: nek pemain sing ditiru kuwi WC tur panutan'e modyar, DG bakalan dadi Serigala. Nek ora, DG bakal ngewarisi panutan'e kuwi.
@@ -905,7 +905,7 @@
       Yen Cultist nyobo convert Hunter, 50% Hunter iso gagal direkrut tur terkadang koe iso mateni salah 1 Cultist sing nyobo ngrekrut koe!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Serial Killer iki ndhuwe tim'e dhewe. Serial Killer iki menange nek de'e dadi pemain terakhir sing urip, kecuali nek de'e dadi Lover. Serial Killer iki gaweane mateni wong utowo serigala saben mbengi. Nek Serial Killer kui diserang serigala ono kemungkinan 50% serial killer bakal modyar.</value>
   </string>
   <string key="AboutPara">

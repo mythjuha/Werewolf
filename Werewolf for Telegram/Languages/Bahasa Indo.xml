@@ -882,13 +882,13 @@
     <!-- 1 - idle count -->
     <value>Pemain {0} telah AFK selama {1} kali dalam 24 jam. Jangan coba-coba untuk afk (--,). </value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tugas Warga Desa (villager) sangat sederhana, mencangkul dan bercocok tanam setiap hari untuk bertahan bertahan hidup. Jangan kebanyakan makan micin, ikuti petunjuk dengan baik. Oke? (￣^￣)7 </value>
   </string>
   <string key="AboutSeer">
     <value>Penerawang (Seer) dapat memilih dan mengetahui peran pemain lain setiap malam. Gunakan peran ini baik-baik dan bijak. Jangan sampai ketahuan, atau kamu akan mati! ┒('o'┒)  </value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Berpesta setiap malam adalah tugas Serigala! Makan semua warga sampai tak tersisa! Hati-hati dengan pemabuk, dia akan membuatmu pusing seharian. Makan Cursed secepatnya, karena dia akan bergabung menjadi serigala! （￣ー￣） </value>
   </string>
   <string key="AboutHarlot">
@@ -903,7 +903,7 @@
   <string key="AboutTraitor">
     <value>Tugas Pengkhianat adalah bertahan hidup di antara warga sampai seluruh serigala mati. Setelah itu, kamu menjadi serigala. </value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Guardian Angel bertugas untuk melindungi salah satu pemain. Jika melindungi serigala, 50% kemungkinan akan mati. (´̩ε `̩ ) Sedih. </value>
   </string>
   <string key="AboutDetective">
@@ -921,22 +921,22 @@
   <string key="AboutCult">
     <value>Hidup Pemuja Kerang Kutil Ajaib (Cultist)! Hasut warga agar pengikutmu bertambah banyak, maka kamu menang! </value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Pemuja Kerang Kutil Ajaib sangat sudah menyebar. Tugas Cultist Hunter berburu dan membunuh mereka satu per satu. Jika ada Cultist datang padamu, dia pasti mati.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Di awal permainan, pilih panutan hidupmu. Ketika Panutanmu mati, kamu akan jadi serigala. </value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Awalnya, kamu hanya murid dari seer. Tapi, setelah seer mati, kamu akan menggantikan tugasnya. </value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Beholder yang mengetahui siapakah seer asli dan bukan fool. Gunakan informasi ini baik-baik. </value>
   </string>
   <string key="AboutMason">
     <value>Mason adalah warga yang sederhana. Mereka memiliki kebiasaan berkumpul dan saling berbagi informasi. Mason mengetahui siapa mason lainnya dan bekerja dengan baik. </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Doppelganger akan memilih pemain lain dan ketika pemain tersebut mati, dia akan menjadi peran tersebut. Cultist tidak dapat menhasut Doppelganger. Jika peran yang dipilih adalah Wild Child dan panutannya sudah mati, kamu akan menjadi serigala.</value>
   </string>
   <string key="AboutCupid">
@@ -945,7 +945,7 @@
   <string key="AboutHunter">
     <value>Hunter memiliki keinginan untuk membalas dendam sangat tinggi. Pemain yang datang ke rumahmu, tak segan kamu bunuh. Jika warga menggantungmu, kamu dapat membunuh satu orang lagi sebelum mati. Setelah serigala menyerangmu, kamu dapat membunuh 1 serigala saat itu juga. Cultist yang berusaha datang untuk menghasutmu memiliki kemungkinan 50% gagal. </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Serial Killer adalah Pembunuh kelas kakap. Keluar dari penjara tak membuatnya bertobat. Bunuh siapaun yang kamu mau, maka kamu akan menang.</value>
   </string>
   <string key="AboutPara">

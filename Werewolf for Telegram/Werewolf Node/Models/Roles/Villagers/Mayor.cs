@@ -1,23 +1,18 @@
-﻿using Werewolf.Database;
-using Werewolf.Commands.Actions.GameActions;
-using Werewolf.Enumerations;
+﻿using Werewolf.Commands.Actions.GameActions;
 using Werewolf.Interfaces;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Mayor : PlayerRole
+    internal class MayorGameRole : GameRole<Mayor>
     {
-        internal override IRole RoleValue => IRole.Mayor;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => null;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => null;
-
-        internal override async Task SendFirstDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task SendFirstDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             var mayorMessage = await currentPlayer.Platform.SendMessageToUser(currentPlayer.User, new GameMessage(game.GetLocaleString("AskMayor"))
             {

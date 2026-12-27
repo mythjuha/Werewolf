@@ -26,7 +26,7 @@ public sealed class StatsController(WWCoreContext database, IConfiguration confi
             return View();
         }
 
-        var group = await database.Groups.AsNoTracking().FirstOrDefaultAsync(x => x.GroupId == id, cancellationToken);
+        var group = await database.Groups.AsNoTracking().FirstOrDefaultAsync(x => x.PlatformId == id, cancellationToken);
         ViewData["Title"] = group?.Name ?? "Invalid Group Id";
         ViewData["Description"] = $"Werewolf for Telegram. Stats for {ViewData["Title"]}";
         ViewData["Id"] = id;

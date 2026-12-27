@@ -437,7 +437,7 @@ namespace Werewolf.Control
         {
             return new Group
             {
-                GroupId = channel.Id,
+                PlatformId = channel.Id,
                 Name = channel.Name,
                 Language = "English",
                 BotInGroup = true,

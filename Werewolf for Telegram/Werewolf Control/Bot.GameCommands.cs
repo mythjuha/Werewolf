@@ -1,17 +1,19 @@
-﻿using Werewolf.Database;
-using Werewolf.Database.Helpers;
-using Werewolf;
-using Werewolf.Commands.GameCommands;
-using Werewolf.Extensions;
-using Werewolf.Helpers;
-using Werewolf.Interfaces;
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.ReplyMarkups;
+using Werewolf;
+using Werewolf.Commands;
+using Werewolf.Commands.GameCommands;
 using Werewolf.Control.Extensions;
 using Werewolf.Control.Helpers;
 using Werewolf.Control.Models;
+using Werewolf.Database;
+using Werewolf.Database.Helpers;
+using Werewolf.Extensions;
+using Werewolf.Helpers;
+using Werewolf.Interfaces;
 
 namespace Werewolf.Control
 {
@@ -22,7 +24,8 @@ namespace Werewolf.Control
         IGameCommandListener<ForceStartCommand>,
         IGameCommandListener<ExtendCommand>,
         IGameCommandListener<FleeCommand>,
-        IGameCommandListener<PlayerListRequestCommand>
+        IGameCommandListener<PlayerListRequestCommand>,
+        IGameCommandListener<NotifyNextGameCommand>
     {
 		public async Task ProcessCommand(StartGameCommand command, IGamePlatform platform)
 		{
@@ -47,14 +50,7 @@ namespace Werewolf.Control
 
             using (var db = new WWCoreContext())
             {
-                grp = db.Groups.FirstOrDefault(x => x.GroupId == command.Channel.Id);
-
-                if (grp == null)
-                {
-                    grp = MakeDefaultGroup(command.Channel, "StartGame");
-                    db.Groups.Add(grp);
-                }
-
+                grp = db.GetChannelGroup(command.Channel, true, "StartGame");
                 grp.Name = command.Channel.Name;
                 grp.BotInGroup = true;
 
@@ -88,53 +84,48 @@ namespace Werewolf.Control
                 }
                 */
                 db.SaveChanges();
-            }
 
-            //check nodes to see if player is in a game
-            var game = GetPlayerGame(command.User);
+                //check nodes to see if player is in a game
+                var game = GetPlayerGame(command.User);
 
-            if (game != null) // && game.GroupId != channel.Id)
-            {
-                //player is already in a game, and alive, ignore the start game request
-                await platform.SendMessageToChannel(command.Channel, new GameMessage(LanguageHelper.GetLocaleString("AlreadyInGame", grp?.Language ?? "English", game.ChannelName.ToBold()))
+                if (game != null) // && game.GroupId != channel.Id)
                 {
-                    ReplySource = command.Source
-                });
+                    //player is already in a game, and alive, ignore the start game request
+                    await platform.SendMessageToChannel(command.Channel, new GameMessage(LanguageHelper.GetLocaleString("AlreadyInGame", grp?.Language ?? "English", game.ChannelName.ToBold()))
+                    {
+                        ReplySource = command.Source
+                    });
 
-                return;
-            }
+                    return;
+                }
 
-            // Check for an existing game in the channel
-            game = GetChannelGame(command.Channel);
+                // Check for an existing game in the channel
+                game = GetChannelGame(command.Channel);
 
-            if (game != null)
-            {
-                // Already an active game in the current channel, show the join button instead
-                var buttonRequestCommand = new JoinButtonRequestCommand()
+                if (game != null)
                 {
-                    Channel = command.Channel,
-                    Platform = command.Platform,
-                    User = command.User,
-                    Source = command.Source
-                };
+                    // Already an active game in the current channel, show the join button instead
+                    var buttonRequestCommand = new JoinButtonRequestCommand()
+                    {
+                        Channel = command.Channel,
+                        Platform = command.Platform,
+                        User = command.User,
+                        Source = command.Source
+                    };
 
-                await this.ProcessActionResponse(buttonRequestCommand, buttonRequestCommand.GetMessage());
+                    await this.ProcessActionResponse(buttonRequestCommand, buttonRequestCommand.GetMessage());
 
-                return;
-            }
+                    return;
+                }
 
-            //no game found, start one
-            var node = this.GetBestAvailableNode();
+                //no game found, start one
+                var node = this.GetBestAvailableNode();
 
-            if (node != null)
-            {
-                node.StartGame(command, platform); //, channel, createdBy, gameMode, callback, source);
-
-                //notify waiting players
-                using (var db = new WWCoreContext())
+                if (node != null)
                 {
-                    var notify = db.NotifyGames.Where(x => x.GroupId == command.Channel.Id).ToList();
+                    node.StartGame(command, platform); //, channel, createdBy, gameMode, callback, source);
 
+                    //notify waiting players
                     var groupName = command.Channel.Name.ToBold();
 
                     /*
@@ -145,26 +136,26 @@ namespace Werewolf.Control
                         groupName = $"<a href=\"{grp.GroupLink}\">{update.Message.Chat.Title}</a>";
                     */
 
-                    foreach (var n in notify)
+                    await db.Entry(grp).Collection(o => o.NotifyPlayers).LoadAsync();
+
+                    foreach (var p in grp.NotifyPlayers.ToList())
                     {
-                        if (n.UserId != command.User.PlatformId)
-                        {
-                            await platform.SendMessageToUser(platform.UserFactory.GetUser(n.UserId, null), new GameMessage(LanguageHelper.GetLocaleString("NotifyNewGame", grp.Language, groupName)));
-                            await Task.Delay(500);
-                        }
+                        await platform.SendMessageToUser(platform.UserFactory.GetUser(p.PlatformId, null), new GameMessage(LanguageHelper.GetLocaleString("NotifyNewGame", grp.Language, groupName)));
+                        await Task.Delay(500);
                     }
 
-                    //just to be sure...
-                    //db.Database.ExecuteSqlCommand($"DELETE FROM NotifyGame WHERE GroupId = {update.Message.Chat.Id}");
-                    //db.SaveChanges();
+                    // We'll clear on actual start, not on creation, so that if the game fails to start, they can still be notified of the next game
+                    //grp.NotifyPlayers.Clear(); // Clear the list after notifying all players
+
+                    db.SaveChanges();
                 }
-            }
-            else
-            {
-                await platform.SendMessageToUser(command.User, new GameMessage(LanguageHelper.GetLocaleString("NoNodes", grp.Language))
+                else
                 {
-                    ReplySource = command.Source
-                });
+                    await platform.SendMessageToUser(command.User, new GameMessage(LanguageHelper.GetLocaleString("NoNodes", grp.Language))
+                    {
+                        ReplySource = command.Source
+                    });
+                }
             }
         }
 
@@ -174,7 +165,7 @@ namespace Werewolf.Control
             //{
             using (var db = new WWCoreContext())
             {
-                var p = db.GetPlayer(command.User.PlatformId, platform);
+                var p = db.GetPlayer(command.User);
 
                 if (p == null)
                 {
@@ -182,7 +173,7 @@ namespace Werewolf.Control
                     {
                         UserName = command.User.Name,
                         Name = command.User.Name, // (usr.FirstName + " " + usr.LastName).Trim(), // TODO: What about the differences between username, name, firstname, lastname, displayname, etc ... ?
-                        PlatformName = platform.PlatformName,
+                        Platform = platform.PlatformName,
                         PlatformId = command.User.PlatformId,
                         Language = "English"
                     };
@@ -381,7 +372,7 @@ namespace Werewolf.Control
 
             using (var db = new WWCoreContext())
             {
-                var grp = db.GetChannelGroup(command.Channel.Id, platform);
+                var grp = db.GetChannelGroup(command.Channel);
 
                 if (!isadmin && (!grp.HasFlag(GroupConfig.AllowExtend) || command.Seconds < 0))
                 {
@@ -445,6 +436,99 @@ namespace Werewolf.Control
         public Task ProcessCommand(PlayerListRequestCommand command, IGamePlatform platform)
         {
             return this.ProcessActionResponse(command, command.GetMessage());
+        }
+
+        public async Task ProcessCommand(NotifyNextGameCommand command, IGamePlatform platform)
+        {
+            using (var db = new WWCoreContext())
+            {
+                var grp = db.GetChannelGroup(command.Channel);
+                var player = db.GetPlayer(command.User);
+
+                if (grp == null)
+                {
+                    await command.User.Platform.SendMessageToUser(command.User, new GameMessage(LanguageHelper.GetLocaleString("GroupNotFound", player.Language))
+                    {
+                        ReplySource = command.Source
+                    });
+
+                    return;
+                }
+
+                grp.Name = command.Channel.Name;
+                grp.BotInGroup = true;
+
+                if (grp.CreatedBy == "BAN")
+                {
+                    // Channel/Server is banned from using the bot. Leave it.
+                    await platform.LeaveChannel(command.Channel);
+                    return;
+                }
+
+                if (command.Cancel)
+                {
+                    grp.NotifyPlayers.Remove(player);
+                    db.SaveChanges();
+
+                    await command.User.Platform.SendMessageToUser(command.User, new GameMessage(LanguageHelper.GetLocaleString("DeletedFromWaitList", player.Language, grp.Name.ToBold()))
+                    {
+                        ReplySource = command.Source
+                    });
+
+                    return;
+                }
+
+                //check nodes to see if player is in a game
+                var game = GetChannelGame(command.Channel);
+
+                if (game != null && game.Users.Contains(command.User.PlatformId))
+                {
+                    //player is already in a game, and alive
+                    await command.User.Platform.SendMessageToUser(command.User, new GameMessage(LanguageHelper.GetLocaleString("AlreadyInGame"))
+                    {
+                        ReplySource = command.Source
+                    });
+
+                    return;
+                }
+
+                var stopNotifyButton = new NotifyNextGameAction(LanguageHelper.GetLocaleString("Cancel", grp.Language), "❌")
+                {
+                    Parameters = [command.Channel.Id, "cancel"]
+                };
+
+                await db.Entry(player).Collection(o => o.NotifyGroups).LoadAsync();
+
+                if (player.NotifyGroups.Contains(grp))
+                {
+                    await command.User.Platform.SendMessageToUser(command.User, new GameMessage(LanguageHelper.GetLocaleString("AlreadyOnWaitList", grp.Language, grp.Name.ToBold()))
+                    {
+                        ReplySource = command.Source,
+                        Actions = [stopNotifyButton]
+                    });
+
+                    return;
+
+                    //Send(GetLocaleString("AlreadyOnWaitList", grp.Language, grp.Name.ToBold()),
+                    //    update.Message.From.Id, customMenu: button);
+                }
+
+                player.NotifyGroups.Add(grp);
+
+                //db.ExecuteSql(
+                //    $"INSERT INTO NotifyGame VALUES ({update.Message.From.Id}, {id})");
+                db.SaveChanges();
+                //Send(GetLocaleString("AddedToWaitList", grp.Language, grp.Name.ToBold()),
+                //    update.Message.From.Id, customMenu: button);
+
+                await command.User.Platform.SendMessageToUser(command.User, new GameMessage(LanguageHelper.GetLocaleString("AddedToWaitList", grp.Language, grp.Name.ToBold()))
+                {
+                    ReplySource = command.Source,
+                    Actions = [stopNotifyButton]
+                });
+
+                return;
+            }
         }
     }
 }

@@ -827,13 +827,13 @@
 -->
     <value>خب {0} دو بازیه که هیچ نظری نداده، الان برای بار {1} توی 24 ساعت گذشته این اتفاق میوفته</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>تو یه بازیکن معمولی فوتبال هستی (👱) تلاش میکنی تا کارت رو حفظ کنی.</value>
   </string>
   <string key="AboutSeer">
     <value>تو یه خبرنگار هستی (👳) هدف اصلی تو پیدا کردن افرادیه که باعث خرابکاری میشن.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>تو یه خاطی هستی (🐺) تنها راه بردنت اینه که همه رو از بازی خارج کنی، البته با وحشی کاری نداشته باش چون اون زندت نمیزاره.</value>
   </string>
   <string key="AboutHarlot">
@@ -848,7 +848,7 @@
   <string key="AboutTraitor">
     <value>تو یه بازنده هستی (🖕)اول سعی میکنی بازی رو اروم پیش ببری چون خیالت از خاطی ها حمعه، اما اگه همه خاطی ها از بین برن تو کارشون رو ادامه میدی.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>تو یه دروازه بانی (👼) تو میتونی هر بازی از یک نفر پشتیبانی کنی اما اگه اون خاطی باشه به احتما (50%) خودت مصدوم میشی.</value>
   </string>
   <string key="AboutDetective">
@@ -866,22 +866,22 @@
   <string key="AboutCult">
     <value>تو یه تماشاگر افراطی هستی (👤) دوس داری جو بازی بهم بریزه و هیچکس آرامش نداشته باشه</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>تو یه پلیس هستی (💂) تلاش میکنی تا ورزشگاه رو از تماشاگر های افراطی پاک کنی چون بازیکنان باید آرامش داشته باشند.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>تو دوست با وفا هستی (👶) تو با دوستت توی یک باشگاه بازی میکنید، اگر اتفاق بدی برای دوستت بیوفته تو ناراحت میشی و به بازی ناعادلانه روی میاری.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>تو خبرنگار جایگزین هستی (🙇)تا وقتی که خبرنگار داره کارش رو انجام میده تو نمیتونی دخالتی کنی اما تا اون بمیره تو جایگزینش میشی و نقشش رو به دست میگیری.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>تو فیلمبردار هستی (👁) تو همیشه با خبرنگار هستی پس خبرنگار کاردرست رو میشناسی</value>
   </string>
   <string key="AboutMason">
     <value>تو مدافع هستی (👷) کار تو مثل بقیه بازیکنان بردن بازیه، اما این به هماهنگی بین مدافعا نیازمنده پس تو باید با اونها در ارتباط باشی.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>تو یه ولگرد هستی (🎭) اطراف ورزشگاه میگردی تا بتونی یه کار برای خودت جور کنی، اول بازی یه نفر رو انتخاب میکنی تا اگه اون کارش رو ول کرد تو جایگزینش بشی.</value>
   </string>
   <string key="AboutCupid">
@@ -890,7 +890,7 @@
   <string key="AboutHunter">
     <value>تو یه مهاجم هستی (🎯) تو سریع و زرنگی، تلاش میکنی از خودت دفاع کنی.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>تو یه وحشی هستی (🔪) تیم مورد علاقه تو جواز ورود به این مسابقات رو پیدا نکرده برای همین تو شروع کردی به انتقام گرفتن و هرکسی میاد جلوت رو میزنی داغون میکنی.</value>
   </string>
   <string key="AboutPara">

@@ -784,13 +784,13 @@ Scegli il primo sfortunato. (Puoi anche essere tu... Se vuoi affezionarti a un p
     <string key="IdleCount">
     <value>Il giocatore {0} è stato condannato a morte per non aver votato {1} volte nelle ultime 24 ore.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Sei un semplice Guerriero terrestre 👨‍🌾, ma puoi comunque cercare di portare onore al tuo Clan e al tuo Comandante, giustiziando chi minaccia loro e la Coalizione... e forse, FORSE, col tuo eroismo sarai degno di entrare nel bunker e ti salverai dal Praimfaya.</value>
   </string>
   <string key="AboutSeer">
     <value>Sei Lexa 👳‍♂️, una dei Terrestri più importanti. Grazie alla saggezza della Fiamma e dei vecchi Comandanti, ogni notte puoi controllare qualcuno e scoprire la verità su di lui. (N.B.: crederai di essere Heda anche se sei Clarke 🃏... che dire, quella Fiamma ha proprio lasciato il segno). Se ti scrive Titus, saprai di essere il vero Heda.\nGustus🖕: Lo si può vedere come Chippato🐺 o come Guerriero👱 (50% e 50%) (E non troverai mai A.L.I.E.🐺🌝, perché non hai preso il chip)</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Sei un Chippato (🐺)! Che importa della guerra, del Conclave, del Praimfaya o di tutto il resto? L'obiettivo è uno solo: salvare l'umanità da morte e sofferenza! Ogni notte, con le buone o con le cattive potrai scegliere di far unire qualcuno alla Città della Luce, ma di giorno dovrai depistare i Terrestri per non farti de-chippare... o linciare! Buona fortuna! \n Nota: Se vai da Jasper, dovrai rimanere fermo un turno per riprenderti dalla sbronza! Se vai da Luna, diventerà un Chippato come te!</value>
   </string>
   <string key="AboutHarlot">
@@ -805,7 +805,7 @@ Scegli il primo sfortunato. (Puoi anche essere tu... Se vuoi affezionarti a un p
   <string key="AboutTraitor">
     <value>Sei Gustus (🖕🏻)! Per ora sei un semplice Guerriero terrestre che non crede in alleanze dannose, ma nel momento in cui non rimarranno più Chippati, ti convincerai che A.L.I.E. aveva ragione e diventerai un Chippato a tua volta. Nel caso in cui Lexa (👳‍♀) ti controllasse, potresti essere identificato sia come semplice Guerriero che come Chippato! Si sa, è difficile scovare i traditori... Ma attento a non farti scoprire: saresti legato a un palo e torturato dagli altri, fino a essere trapassato e ucciso con una spada. Sai com'è, jus drein jus daun.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei Lincoln (👼🏾) e ogni notte proteggi qualcuno dai chippati e/o Blodreina (🔪), la tua ex impazzita. Se proteggi un chippato, hai solo il 50% di possibilità di sopravvivere, mentre se proteggi Blodreina morirai sicuramente... sai, la storia si ripete.</value>
   </string>
   <string key="AboutDetective">
@@ -823,24 +823,24 @@ Scegli il primo sfortunato. (Puoi anche essere tu... Se vuoi affezionarti a un p
   <string key="AboutCult">
     <value>Sei un Prime (👤). Il tuo obiettivo è convertire tutti i giocatori in Prime, impiantando i Mind Drive così da ricomporre la tua famigliola felice e ristabilire il controllo di Sanctum. Se tra linciaggi, de-chippamenti ed eclissi tutta la popolazione rimasta viva ha ormai il Mind Drive in testa, voi Prime avete vinto. \n Probabilità di trasformare in Prime i seguenti ruoli: \n Priya (sosia): 0% Finchè rimane Priya, è impossibile da trasformare in Prime, perché conosce tutto di voi \n Lexa (veggente) 40% Il Comandante è il più difficile da trasformare, a causa della saggezza dei comandanti nella Fiamma \n Lincoln (angelo) 60% Nota: Se protegge qualcuno, non lo troverai in casa \n Maledetto 60% \n Echo (investigatore) 70% \n Ontari (prostituta) 70% Come Lincoln, se non è casa, non potrete trasformarla in Prime \n Diyoza (cacciatore) 50% Avrai il 50% di trasformare Diyoza in un Prime. Se fallite, c'è il 50% che vi spari.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Sei Gabriel 💂‍♂️. DEATH IS LIFE! Odi a morte i Prime che osano cercare l'immortalità come se fossero dèi.
 La tua missione è eliminare il folle culto di cui sei involontario artefice.
 Di notte puoi visitare chiunque tu voglia e se scopri che ha il Mind Drive, lo elimini. Se non è un Prime, lo lascerai vivere. Se i Prime provano a farti tornare nel loro sistema teocratico, l'ultimo che si era reincarnato morirà e ti verrà detto quanti ne sono rimasti.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Sei Charlotte (👶)! Povera piccola creatura turbata, hai bisogno di trovare qualcuno a cui mostrare i tuoi demoni! Ma se il tizio che hai scelto come supporto psicologico morirà, il dolore ti farà accettare il chip di A.L.I.E., e così entrerai nella Città della Luce (basta sofferenza!)</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Sei Aiden 🙇‍♂️. Questo significa che in questo delirio è ancora viva Lexa 👳‍♂️, il Comandante. Nel caso lei morisse o divenisse una Prime 👤, tu vincerai il Conclave e diverrai il prossimo Heda.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Sei Titus, il Custode della Fiamma (👁), la spalla destra del Comandante e sua guida spirituale. Tu, e soltanto tu, sai chi è il vero Comandante, Lexa, a cui devi fedeltà eterna. Prova a proteggere la sua identità nel suo difficile compito, e cerca di farla sopravvivere fino a fine guerra! Se Lexa muore e Priya (Sosia) oppure Aiden (l'Apprendista Veggente) prendono il suo posto, ti verrà detto. Una buona tattica è fingersi Comandante e rivelare i ruoli al posto suo.</value>
   </string>
   <string key="AboutMason">
     <value>Sei un Criminale della Eligius IV (👷). Stanchi di fare i minatori su asteroidi del cazzo, vi siete ammutinati per tornare sulla Terra. Ora, in questo mondo completamente distrutto, l'unica certezza sono i tuoi vecchi compagni criminali (sempre che ne sia rimasto in vita qualcuno...)</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Sei Priya (🎭). La leggenda di Sanctum narra che tu sia in grado di reincarnarti nel corpo di altre persone, ma per farlo devi trovare un corpo 😈. 
 Tutto ciò che devi fare è scegliere il malcapitat... ehm il fortunato e fare in modo che muoia! A quel punto ti sostituirai a lui. Se entro fine partita non ci sarai riuscita, perderai (eccezione: amante). 
 Sii positiva, in fondo l'hai già fatto con Delilah e chissà quanti altri...
@@ -855,7 +855,7 @@ Nota: gli amanti sanno chi è l'altro, ma non sanno il loro ruolo. Se gli amanti
     <value>Sei Diyoza (🎯), criminale addomesticata ma che non rinuncia alla sua indole vendicativa. Hai preso possesso dell'Eligius IV, ma da quando ti sei scongelata dall'ibernazione non riesci a dormire bene, e tantomeno a separarti dalla tua pistola!
 Venderai cara la pelle, ma se muori puoi portare qualcun altro nella tomba. Se vieni uccisa dai Chippati, c'è la probabilità che tu riesca ad ucciderne uno per vendicarti, ma nel caso ce ne fossero altri, verresti accerchiata ed uccisa comunque. Maledetti bastardi.\nNota: Per gli attacchi dei Chippati (lupi), la probabilità inizia al 30%. Se c'è un Chippato, Diyoza ha il 30% di probabilità di ucciderlo (e sopravvivere. Per ogni Chippato in più, la probabilità aumenta del 20% (2 Chippati= 50%, 3= 70%). Cionostante - se ci sono molti Chippati, mentre potresti ucciderne uno, verrai lo stesso accerchiata e uccisa. \nSe i Prime (satanisti) provano a offrirti un Mind Drive, hanno il 50% di probabilità di fallire. Se falliscono, hai il 50% di probabilità di ucciderne uno!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Sei Blodreina (🔪). Fuggita di recente dal Bunker (nostalgia del pavimento?), il tuo obiettivo è di far morire tutti coloro che non fanno parte del Wonkru. Ogni notte, puoi aggiungere il corpo di un nemico morto nella Fossa al menù del tuo Clan di Cannibali. Se qualcuno ti sfida, lo ucciderai, però i Chippati hanno comunque il 20% di probabilità in più di ucciderti se ti attaccano. Sai, non sentono il dolore, a differenza tua. Puoi vincere solo se sei l'ultimo giocatore vivo (eccezione: amanti). Come Blodreina, puoi uccidere CHIUNQUE: Chippati, Diyoza, Bellamy, Lincoln, qualunque cosa. Se i Chippati provano ad attaccarti, ne ucciderai uno di loro (random) e sopravviverai.</value>
   </string>
   <string key="AboutPara">

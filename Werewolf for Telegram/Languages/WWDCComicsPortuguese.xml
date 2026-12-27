@@ -686,13 +686,13 @@
     <value>O jogador {0} não votou e foi morto por isso {1} vezes nas últimas 24 horas.</value>
 	</string>
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Você é um simples Cidadão de Gotham, condenado a passar seus dias vendendo seus produtos em sua loja, pronto para ser morto pela Liga das Sombras, seus inimigos. Uma vez por dia você pode votar em alguém pra mandar para a prisão, use seu voto com sabedoria!</value>
   </string>
   <string key="AboutSeer">
     <value>Você é a Oraculo, seu papel é guiar Gotham na briga contra a Liga das Sombras.  Durante a noite, você escolherá alguém para consultar nas cartas, e ter seu papel revelado a você. Se revele com cautela, porque a Liga esta louca para matar você!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Você é um membro da Liga das Sombras. Durante a noite você pode escolher alguém para matar, junto com seu time.</value>
   </string>
   <string key="AboutHarlot">
@@ -707,7 +707,7 @@
   <string key="AboutTraitor">
     <value>Você é o Duas Caras! Por enquanto, você comete seus crimes apenas por hobby, e se a Gotham ganhar, você também ganha, mas assim que todos da Liga das Sombras morrerem, você se transformará em um membro da Liga.  Se a Oraculo ver você, você pode ou não ser identificado(a) por ela como um membro.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Você é o Flash, e seu papel é proteger os cidadãos de Gotham. Durante a noite, você pode escolher um(a) jogador(a) para proteger. Porém, se você escolher um membro da Liga das Sombras, pode acontecer o pior.</value>
   </string>
   <string key="AboutDetective">
@@ -725,22 +725,22 @@
   <string key="AboutCult">
     <value>Você é um Lanterna Amarelo.  Durante a noite, você poderá escolher alguém para converter ao seu grupo. Se todos os jogadores restantes ao final do jogo forem do seu grupo, vocês vencem!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Os Lanternas Amarelos estam em Gotham tentando converter todo mundo, e você, o Hal Jordan deve defender Gotham!  Durante a noite você poderá escolher alguém para inquirir.  Se ele(a) for dos Lanternas Amarelos, ele(a) morre.  Caso eles tentem te converter, o membro mais recente morre.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Você é a Arlequina! Escolha alguém para você se 'afeiçoar' - se ele(a) morrer, você se transformará em um membro da Liga das Sombras.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é o Jovem Prodigio, e joga por Gotham. Caso a Oraculo morra, você tomará seu lugar como Oraculo.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você é o Alfred, você saberá quem é a verdadeira Oraculo (e não o Charada). Use isso para ajudar seu time, Gotham!</value>
   </string>
   <string key="AboutMason">
     <value>Você é um Titã, e participa de um grupo de heróis aprendizes.  Se houver outros Titãs, você saberá quem são.  Caso contrário, você será um simples cidadão.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Você é o Clayface. Você é feito de barro e pode assumir qualquer forma que quiser! Escolha um jogador, quando ele morrer você assumirá o papel dele no jogo.
     </value>
@@ -755,7 +755,7 @@
       Você é o Arqueiro Verde! Sempre com seu Arco e Flecha, está pronto para fazer justiça para Gotham! Se você morrer, pode escolher alguém para matar. E se a liga das sombras te visitar a noite, você não é alguém que aceitaria ir sozinho, mas no escuro, você não consegue escolher quem matar.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Você é o Deathstroke. Seu time é você mesmo e os outros heróis e vilões são apenas meros amadores para você. Toda noite você pode escolher um jogador para matar e adicionar para sua coleção de corpos.</value>
   </string>
   <string key="AboutPara">

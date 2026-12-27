@@ -433,10 +433,10 @@
   <string key="Lost">
     <value>— Проиграл(а) 👎</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Горожанин. Простой игрок, работающий на богатого дядю и искренне ненавидящий мафию.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Мафиози. Член мафиозной семьи, поставившей себе цель взять город под контроль.</value>
   </string>
   <string key="AboutDrunk">
@@ -451,7 +451,7 @@
   <string key="AboutHarlot">
     <value>Куртизанка. Наивная душа, ищущая свою единственную половинку среди городских жителей.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Куратор. Знает, кто настоящий комиссар в городе.</value>
   </string>
   <string key="AboutGunner">
@@ -460,22 +460,22 @@
   <string key="AboutTraitor">
     <value>Близкий тебе человек связан с семьёй мафии. Если его убьют — ты выйдешь на тропу мести.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Доктор. Просто доктор. Может вылечить любую рану, но помочь самому себе не в состоянии.</value>
   </string>
   <string key="AboutDetective">
     <value>Частный детектив. Горожанин, который ежедневно в дневное время может устроить слежку за любым из игроков, но есть 40% шанс, что мафия тоже узнает о его существовании.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Сержант. Подающий надежды сотрудник полиции. Займёт место комиссара после его ухода.</value>
   </string>
   <string key="AboutCult">
     <value>Хотите поговорить о ёжиках? Нет, вы хотите поговорить о ёжиках! И сейчас вам расскажут обо всех достоинствах ёжиков! У всех должны быть ёжики! Хочешь себе ёжика? — Спроси у меня, где его взять.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Задрал спам о ёжиках! Пора звать ОБЭП по их головы!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Внебрачный сын мафиози; живёт с наставником. Если наставника убьют, то вернётся к отцу и станет мафиози.</value>
   </string>
   <string key="AboutFool">
@@ -484,7 +484,7 @@
   <string key="AboutMason">
     <value>Акционер. Обычный горожанин. Посещает собрания акционеров, потому знает всех других держателей акций.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Актёр. Цель его существования — прожить жизнь за другого человека. Если ему не удастся это сделать — он проиграет.</value>
   </string>
   <string key="AboutCupid">
@@ -493,7 +493,7 @@
   <string key="AboutHunter">
     <value>Параноик. Всегда ходит с пушкой. И постарается убить обидчика, если звёзды сложатся благосклонно.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Маньяк. Кровь. Кишки. ФА-А-АРШ!!!1! Все должны быть мертвы!</value>
   </string>
   <string key="AboutTanner">

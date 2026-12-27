@@ -70,7 +70,7 @@ namespace Werewolf.Control
 
             using (var db = new WWCoreContext())
             {
-                var players = db.Players.Where(o => o.PlatformName == botPlatform.PlatformName).ToList();
+                var players = db.Players.Where(o => o.Platform == botPlatform.PlatformName).ToList();
 
                 if (command.BotCount != null)
                     players = players.Take(Math.Min(command.BotCount.Value, players.Count)).ToList();
@@ -84,7 +84,7 @@ namespace Werewolf.Control
                 {
                     var joinMessage = new JoinGameCommandMessage()
                     {
-                        User = new() { PlatformName = p.PlatformName, PlatformId = p.PlatformId, Name = p.Name},
+                        User = new() { PlatformName = p.Platform, PlatformId = p.PlatformId, Name = p.Name},
                         Channel = new() { PlatformName = game.PlatformName, PlatformId = game.ChannelId, Name = game.ChannelName }
                     };
 

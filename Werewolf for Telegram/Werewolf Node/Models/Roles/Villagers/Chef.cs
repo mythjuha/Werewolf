@@ -7,21 +7,18 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Chef : PlayerRole
+    internal class ChefGameRole : GameRole<Chef>
     {
-        internal override IRole RoleValue => IRole.Chef;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Chef;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Chef;
 
-        internal override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Chef;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Chef;
-
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             // we determine the current chef here, so even if thief steals, this chef Finalization action takes place correctly
 
@@ -38,7 +35,7 @@ namespace Werewolf.Node.Models.Roles.Villagers
                                   || (players.Where(o => !o.IsDead && RoleHelper.WolfRoles.Contains(o.PlayerRole)).Contains(nightData.ChefTarget) && nightData.WolfChoices.Any(x => x != 0 && x != 1)));
         }
 
-        internal override async Task NightFinalization(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task NightFinalization(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.Frozen)
                 return;
@@ -88,12 +85,12 @@ namespace Werewolf.Node.Models.Roles.Villagers
                 await game.AddAchievement(currentPlayer, AchievementsReworked.DefinitelyDead);
         }
 
-        internal override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             await this.SendBasicQuestion<ChefActionRequest>(game, currentPlayer, players, "AskChef");
         }
 
-        internal override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice <= 0)
                 return;

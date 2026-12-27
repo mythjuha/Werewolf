@@ -2464,13 +2464,13 @@
   -->
     <value>خب {0}احتمالا زیر آفتاب خاکستر شد! طی 24 ساعته گذشته {1} بار به خاطر رای ندادن سوزونده شده</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>نقش شما بسیار ساده هست!باید پرواز کنی،عن بخوری واسه خودت بچرخی!کلا کارایی که مگسا میکنن</value>
   </string>
   <string key="AboutSeer">
     <value>تو طالع بین هستی!هرشب میتونیب فهمی کی کدوم هیولایه ولی مواظب باش نقشت لو نره چون آدما میسوزننت</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>تو آدمی! هرروز میتونی سراغ تابوت یه هیولا بری و بسوزونیش فقط مواظب باش که نفرین شده و قاتل نباشه که دخلت اومده!در ضمن به هیچ وجه خر شرک رو نخور</value>
   </string>
   <string key="AboutHarlot">
@@ -2485,7 +2485,7 @@
   <string key="AboutTraitor">
     <value>تو عروس فرانکشتاینی!اگه همه آدما بمیرن برای تولید مثل تو میری پیششون!و تبدیل به یکی از اونا میشی</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value> تو فرزند دراکولایی و هر شب میتونی جون یه نفر رو نجات بدی ولی اگه آدم باشه 50% ممکنه سوزونده بشی</value>
   </string>
   <string key="AboutDetective">
@@ -2503,23 +2503,23 @@
   <string key="AboutCult">
     <value>تو خون آشامی، هر شب یه نفرو تبدیل میکنی اگه همه بازیکنای زنده، خون آشام بشن تو میبری</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>تو گرگینه ای‌،و باید با خون آشام ها مبارزه کنی‌. هر شب میتونی یکیو چک کنی و ببینی که آیا خون آشام هست یا نه، 
 اگرآدم هارو چک کنی نمیتونی بفهمی که آدمه یا هیولا و زنده می مونی، اما اگر قاتل رو چک کنی میکشتت، و اگر خون آشام بیاد که تو رو به گروهش دعوت کنه جدید ترین عضوشون رو میکشی</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>تو زامبی هستی. یه نفرو به عنوان هدف انتخاب کن، اگه بمیره مغزشو پیدا میکنی و میخوری،اونوقت تو هم آدم میشی </value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>تو شاگرد طالع بین هستی یعنی اگه طالع بین اصلی بمیره تو طالع بین میشی</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>تو موکلی!بهت میگن کی طالع بین واقعیه</value>
   </string>
   <string key="AboutMason">
     <value>تو اسکلتی!بقیه اسکلت های داخل بازیو میشناسی</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>تو بی پدری!یکی به عنوان پدر انتخاب میکنی اگه مرد تو جانشینش میشی و قدرتاش بهت منتقل میشه</value>
   </string>
   <string key="AboutCupid">
@@ -2528,7 +2528,7 @@
   <string key="AboutHunter">
     <value>تو مومیایی!میتونی با نفرینت دیگران رو بکشی موقع مرگ هم میتونی یکیو نفرین کنی</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>تو کشیشی!قدرتت در به صلیب کشیدن بقیه و قربانی کردنشونه</value>
   </string>
   <string key="AboutPara">

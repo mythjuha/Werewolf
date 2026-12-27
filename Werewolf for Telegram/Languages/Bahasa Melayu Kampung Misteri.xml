@@ -834,13 +834,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>watak anda mudah, cuba untuk hidup dan singkirkan makhluk halus daripada kampung ini.</value>
   </string>
   <string key="AboutSeer">
     <value>Anda merupakan seorang wartawan. Pada setiap malam anda boleh memilih pemain lain untuk melihat watak mereka. Gunakan watak ini dengan bijak!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Berseronoklah anda kerana anda merupakan Orang Minyak. Setiap malam anda mencari mangsa bersama rakan-rakan anda.</value>
   </string>
   <string key="AboutHarlot">
@@ -855,7 +855,7 @@
   <string key="AboutTraitor">
     <value>Anda adalah Si Kitol. Anda seorang yang tidak suka pada penduduk Kampung Misteri. Anda akan berubah menjadi Orang Minyak jika merasakan Kampung Misteri terlalu aman.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Anda adalah Pak Guard yang sangat berpengalaman berkaitan Kampung Misteri. Anda akan menyelamatkan seorang penduduk kampung. Walaupun begitu, jika anda menjaga Orang Minyak, kemungkinan anda mati sebanyak 50%.</value>
   </string>
   <string key="AboutDetective">
@@ -873,22 +873,22 @@
   <string key="AboutCult">
     <value>Sebagai Budak Raver/Hipster, anda akan menghasut setiap penduduk Kampung Misteri untuk menjadi ahli Hipster/Raver.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Anda merupakan Otai yang bengis, tidak suka pada budak-budak nak up. Anda akan menghumban kumpulan Raver/Hipster ke dalam perigi misteri.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Sebagai Saka sesat, anda akan memilih tuan anda awal permainan. Jika pilihan anda hilang, anda menjadi Orang Minyak</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Buat masa sekarang, anda merupakan Orang Kampung biasa. Jika Wartawan menghilang, anda mengambil watak sebagai Wartawan.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Anda sebagai Anonymous mengetahui siapa Wartawan sebenar.</value>
   </string>
   <string key="AboutMason">
     <value>Ahli RELA mengenali sesama mereka. Selain itu, anda akan menganggap orang lain sebagai Orang Kampung yang biasa.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Sebagai Hantu Raya, anda akan memilih untuk menjadi seorang daripada pemain. Jika pemain itu hilang, watak anda bertukar seperti orang tersebut. 
 	  Nota: Jika dipanggil untuk menyertai Raver/Hipster, anda tidak layan sehingga anda mendapatkan watak baru anda. Jika pilihan anda adalah Saka dan tuannya sudah hilang, maka anda bertukar menjadi Orang Minyak. Selain itu, anda akan mewarisi tuan yang sama.
@@ -907,7 +907,7 @@
       If the cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Anda adalah Pontianak yang ingin membalas dendam terhadap penduduk Kampung Misteri. Setiap malam anda memilih seorang penduduk kampung untuk dibunuh tanpa dikesan. Anda akan menang jika semua penduduk kampung telah tiada(Kecuali ada kekasih). Jika orang minyak menyerang anda, mereka akan mati dibunuh.</value>
   </string>
   <string key="AboutPara">

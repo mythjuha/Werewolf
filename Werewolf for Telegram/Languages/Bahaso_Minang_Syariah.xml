@@ -864,13 +864,13 @@
     <!-- 1 - idle count -->
     <value>Pamain {0} harus ditewaskan karano indak vote {1} kali dalam 24 jam.	Jan cubo-cubo afk yo Antum kece-kece :*. </value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Masyarakaik nagari biaso, karajo sahari-hari baladang, basawah, bataranak. Siang kanai fitnah, malam kanai terror.</value>
   </string>
   <string key="AboutSeer">
     <value>Dukun nan bisa manerawang role pamain lain, ciek urang samalam bisa diramal dek dukun ko nyo.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Serigala jadi-jadian nan mamakan masyarakaik lamah nan ndak badayo pado malam hari.</value>
   </string>
   <string key="AboutHarlot">
@@ -885,7 +885,7 @@
   <string key="AboutTraitor">
     <value>Pangkianaik, kalau nyo masih iduik, nyo barubah jadi serigala kalau sado serigala alah mati.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Tugas Guardian Angel ko malinduangi surang urang nan dipiliahnyo satiok malam, tapi kalau urang nan dipiliahnyo Serigala, 49,999% kemungkinan inyo mati. </value>
   </string>
   <string key="AboutDetective">
@@ -903,22 +903,22 @@
   <string key="AboutCult">
     <value>Cultist si pamuja urang bunian, paanuik aliran sasek. Tiok malam maumbuak surang urang pakai martabak untuak saaliran jo inyo. Manang kalau sado alah pamain nan masih iduik jadi pangikuik alirannyo.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Cultist Hunter, sutaik pambantai aliran sasek di nagari nan sabananyo damai. Tiok malam mamiliah surang urang untuak di ruqyah.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Whild Child, bocah lia nan masih labil. Di awal pamainan nyo harus mamiliah surang induak samang. Kalau induak samang nyo mati, nyo manggilo, siap tu barubah jadi serigala.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Apprentice Seer, murik dukun nan ka manggantian dukun kalau lah tibo ajalnyo.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Beholder, urang nan tau sia Seer nan asli.</value>
   </string>
   <string key="AboutMason">
     <value>Mason ko warga biaso nan tau sia-sia konco-konco masonnyo.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Doppleganger, manduplikat role urang nan nyo piliah di awal pamainan kalau urang nan nyo piliah tu alah mati.
     </value>
   </string>
@@ -931,7 +931,7 @@
     <value>Hunter ko pamberang, sia se nan manggaduahnyo ka rumah, dibantai se ma. Cultist 49,999% gagal maumbuak deknyo.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Serial Killer ko nan paliang berbahenol (berbahaya), Nyo diam-diam anyuik surang se, maanyuiikan maksudnyo. Nyo mutilasi korban e, siap tu nyo agiah tando kalau itu karajo inyo untuak manerror nagari. Ko peran nan ganas ko, ba.a kok ndak Serial Killer se judul pamainan ko ?</value>
   </string>
   <string key="AboutPara">

@@ -1,13 +1,14 @@
-﻿using Werewolf.Discord.Commands;
-using Werewolf.Discord.Factories;
-using Werewolf.Discord.Model;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NetCord;
 using NetCord.Rest;
-using Werewolf.Interfaces;
 using System.Diagnostics;
 using System.Text.Json;
+using Werewolf.Commands;
+using Werewolf.Discord.Commands;
+using Werewolf.Discord.Factories;
+using Werewolf.Discord.Model;
+using Werewolf.Interfaces;
 
 namespace Werewolf.Discord
 {
@@ -70,7 +71,7 @@ namespace Werewolf.Discord
             var response = await this.DiscordClient.SendMessageAsync(channel.DiscordId, new MessageProperties()
             {
                 Content = message.Text,
-                Components = Helpers.Actions.BuildMessageCommands(message.Actions)
+                Components = Helpers.Actions.BuildMessageCommands(message.Actions, out IEnumerable<CommandActionRequest>? unsentCommandActions)
             });
 
             if (response != null)
@@ -99,7 +100,7 @@ namespace Werewolf.Discord
                 user.DMChannel = await user.User.GetDMChannelAsync();
             }
 
-            var components = Helpers.Actions.BuildMessageCommands(message.Actions);
+            var components = Helpers.Actions.BuildMessageCommands(message.Actions, out IEnumerable<CommandActionRequest>? unsentCommandActions);
 
             try
             {
@@ -116,6 +117,19 @@ namespace Werewolf.Discord
                 {
                     platformMessage.Id = Convert.ToInt64(response.Id);
                     platformMessage.Message = response;
+                }
+
+                while (unsentCommandActions != null && unsentCommandActions.Any())
+                {
+                    components = Helpers.Actions.BuildCommandActions(unsentCommandActions, out unsentCommandActions);
+
+                    await this.DiscordClient.SendMessageAsync(
+                        user.DMChannel.Id,
+                        new MessageProperties()
+                            {
+                                Components = components
+                            }
+                        );
                 }
 
                 return platformMessage;
@@ -136,7 +150,7 @@ namespace Werewolf.Discord
 
             await message.Message.ModifyAsync(options => {
                 options.Content = message.Text;
-                options.Components = Helpers.Actions.BuildMessageCommands(message.Actions);
+                options.Components = Helpers.Actions.BuildMessageCommands(message.Actions, out IEnumerable<CommandActionRequest>? unsentCommandActions);
             });
 
             return message;
@@ -149,7 +163,7 @@ namespace Werewolf.Discord
 
             await message.Message.ModifyAsync(options => {
                 options.Content = message.Text;
-                options.Components = Helpers.Actions.BuildMessageCommands(message.Actions);
+                options.Components = Helpers.Actions.BuildMessageCommands(message.Actions, out IEnumerable<CommandActionRequest>? unsentCommandActions);
             });
 
             return message;
@@ -204,7 +218,7 @@ namespace Werewolf.Discord
                         new()
                         {
                             Content = message.Text,
-                            Components = Helpers.Actions.BuildMessageCommands(message.Actions)
+                            Components = Helpers.Actions.BuildMessageCommands(message.Actions, out IEnumerable<CommandActionRequest>? unsentCommandActions)
                         });
 
                     success = true;
@@ -215,7 +229,7 @@ namespace Werewolf.Discord
                      new()
                      {
                          Content = message.Text,
-                         Components = Helpers.Actions.BuildMessageCommands(message.Actions)
+                         Components = Helpers.Actions.BuildMessageCommands(message.Actions, out IEnumerable<CommandActionRequest>? unsentCommandActions)
                      });
 
                     success = true;
@@ -229,7 +243,7 @@ namespace Werewolf.Discord
                         {
 
                             o.Content = message.Text;
-                            o.Components = Helpers.Actions.BuildMessageCommands(message.Actions);
+                            o.Components = Helpers.Actions.BuildMessageCommands(message.Actions, out IEnumerable<CommandActionRequest>? unsentCommandActions);
                         }
                     );
 

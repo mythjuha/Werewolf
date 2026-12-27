@@ -1,6 +1,5 @@
 ﻿using NetCord;
 using NetCord.Services.ComponentInteractions;
-using Werewolf.Commands.Actions.AdminActions;
 using Werewolf.Commands.AdminCommands;
 using Werewolf.Discord.Factories;
 

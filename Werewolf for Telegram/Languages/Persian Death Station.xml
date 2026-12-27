@@ -838,13 +838,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>تو مسافری هر شب شرکت کن رای بده تا شاید بتونی کاری کنی</value>
   </string>
   <string key="AboutSeer">
     <value>قبلا وایفای هک می کردی ! اما الان میتونی هرشب بفهمی کی چیکارس!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>تو الان خلافکاری شبا میری سر کوپه ها و میزنی یکی از مسافرارو میکشی </value>
   </string>
   <string key="AboutHarlot">
@@ -859,7 +859,7 @@
   <string key="AboutTraitor">
     <value>تو مفسدی اگ همه خلافکارا بمیرن بخاظر اینکه نمیتونی قطارو بدون دزدی تصور کنی خلافکار میشی!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>تو بادیگاردی باید هر شب از یکی تو قطار حفاظت کتی اگه از خلافکارا حفاظت کتی 50%احتمال داره بکشنت</value>
   </string>
   <string key="AboutDetective">
@@ -877,22 +877,22 @@
   <string key="AboutCult">
     <value>به عنوان رییس شورشی ها ماموری کسایی که تو قطارنو شورشی کنی تا همع مثل تو یک دست شن و برنده شین.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
        <value >تو شکارچی هستی‌، کار تو محافظت از روستایی هاست و باید با فرقه مبارزه کنی‌. هر شب میتونی کوپه یک نفر بری و ببینی که آیا شورشی هست یا نه، ا تا اگه شورشی بود دخلشو بیاری.اگه کوپه یه خلافکار بری نمیفهمی که خلافکاره یایه شهروند سادست ولی اگه بری کوپه بمب گذار اون تورو میفرسته اون دنیا البته اگه شورشی ها به اشتباه بیان کوپه تو و بخوان تورو هم به یک شورشی تبدیل کنن جدید ترین عوضشون رو اسیرمیکنی ومیکشی.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>عاشق پیشه یکیو به انتخاب خودش عاشقش میشه اما اگ عشقش بمیره میره خلافکار میشه</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>تو هکر بازداشتی هستی و تو یک کوپه زندانی هستی اگ  هکر اصلیو بکشن تو وظیفه اونو به عهده میگیری</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>به شما گفته میشه هکر کیه(پیشگوی واقعی نه احمق)</value>
   </string>
   <string key="AboutMason">
     <value>شما مثل یک شهروند  معمولی هستی فقط بقیه ی دانشجو هارو میشناسی</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       شما این قابلیت رو دارین که به جسم دیگران نفوذ کنید!
 در ابتدای بازی یک نفر رو انتخاب میکنید و وقتی که آن شخص مرد نقش اون رو به عهده میگیرید اگر یک شورشی  را انتخاب کرده بودید بعد از مرگش نقش اصلی آون رو میگیرید
@@ -910,7 +910,7 @@
 اگه تعداد خلافکارا یکی باشه 30 درصد احتمالش هست که خلافکارو بکشی و زنده بمونید و به ازای هر یه خلافکار بیشتر 20 درصد بیشتر احتمال داره که بتونی یه خلافکارو بکشی ولی دیگه خودت زنده نمیمونی!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value> بمب گذار آزاده تا هرکاری که میخواد بکنه! بمب گذار همه رو میکشه و فقط وقتی میبره که همه بجز خودش بمیره(استثناء: اگه عاشق شده باشه عشقش هم زنده باشه دوتاشون میبرند) اگه خلافکارا بهش حمله کنند یکیشون میکشه و خودش زنده میمونه فقط با اسناپر و اعدام میمیره</value>
   </string>
   <string key="AboutPara">

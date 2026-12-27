@@ -856,13 +856,13 @@
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
     <value>A diva {0} esqueceu voto em churrasco por isso amargou no pop {1} vezes nas últimas 24 horas.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Você é uma simples Katy Perry, condenada a passar seus dias esperando mijos do Dr. Luke, frustrar os fãs e esperas ser flopado pelas sedentas, suas inimigas. Uma vez por dia você pode votar em alguém pra mandar pra fora da Billboard, use seu voto com sabedoria!</value>
   </string>
   <string key="AboutSeer">
     <value>Você é a Rihanna, seu papel é guiar a Billboard na empreitada contra as sedentas.  Durante a noite, você pode escolher alguém para 'ver', e ter seu papel revelado a você. Se revele com cautela, porque as rivais estão loucas pra fracassar você!!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>VOCÊ É A LILY ALLEN!! Bom pra você! Durante a noite você pode escolher alguém para fracassar, junto com seu time, as sedentas.</value>
   </string>
   <string key="AboutHarlot">
@@ -877,7 +877,7 @@
   <string key="AboutTraitor">
     <value> Traíííííra!! Você é o Zayn! Por enquanto, você é uma Katy Perry, mas assim que todos as sedentas estiverem mortas, você se transformará na Lily Allen.  Se a Rihanna vir você, você pode ou não ser identificado(a) por ela como uma sedenta.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value> Você é o Christina Aguilera, e seu papel é proteger a Billboard. Durante a noite, você pode escolher uma cantora para gritar pra espantar as sedentas. Porém, se você escolher uma sedenta, pode acontecer o pior. </value>
   </string>
   <string key="AboutDetective">
@@ -895,22 +895,22 @@
   <string key="AboutCult">
     <value>Você é a Cut-Throat. Durante a noite, você poderá escolher alguém para converter ao Squad de Taylor Swift e participar de Bad Blood. Se todos as divas restantes ao final do show forem do Squad, vocês vencem!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value> O Squad de Taylor Swift está na Billboard tentando converter todo mundo, e você, o Kanye West, deve proteger o mundo pop!  Durante a noite você poderá escolher alguém para escrever um diss.  Se ele(a) for do Squad, ele(a) morre.  Caso o Squad tente te converter, o membro mais recente morre.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value> Você é o Justin Bieber! Escolha alguém para você se 'afeiçoar' - se ele(a) morrer, você se transformará em um sedento na Billboard.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é a Tinashe, aprendiz de Rihanna e vive na Billboard.  Caso a Rihanna fracasse, você tomará seu lugar como ícone.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value> Você é a Sia, você saberá quem é a verdadeira Rihanna (e não o Mark Ronson). Use isso para ajudar seu time, a Billboard! </value>
   </string>
   <string key="AboutMason">
     <value>Você é a Selena Gomez, e participa de uma sociedade secreta que tenta ganhar seguidores no Instagram.  Se houver outras como você, você saberá quem são.  Caso contrário, você será uma simples katy perry.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Você é a Iggy Azalea. A Lenda diz que seus ancestrais eram metamorfos, e podiam copiar qualquer diva que quisessem! Escolha um jogador e quando o mesmo morrer, você plagiará suas músicas se tornando ele na Bilboard.
     </value>
   </string>
@@ -922,7 +922,7 @@
     <value>Você é a Shakira! Seu #1 é o sua arma e você está com ele o tempo todo, até dorme com ele! Se você morrer, pode escolher alguém para flopar. E se as sedentas te visitarem a noite, você não é alguém que fracassaria sozinha, mas no escuro, você não consegue escolher quem flopar.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Você é a Beyoncé. Seu time é você mesmo e as outras divas não são mais que seus brinquedinhos. Toda noite você pode escolher alguma diva para assassinar e adicionar para sua coleção de corpos. Você quer, Jay-Z?</value>
   </string>
   <string key="AboutPara">

@@ -1,25 +1,25 @@
-﻿using Werewolf.Database;
-using Werewolf.Enumerations;
-using Werewolf.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
+using Werewolf.Database;
+using Werewolf.Enumerations;
+using Werewolf.Interfaces;
+using Werewolf.Models.Roles.Villagers;
+
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Barkeeper : PlayerRole
+    internal class BarkeeperGameRole : GameRole<Barkeeper>
     {
-        internal override IRole RoleValue => IRole.Barkeep;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Barkeep;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Barkeep;
-
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.Frozen)
                 return;

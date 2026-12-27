@@ -823,13 +823,13 @@ Ad ogni modo con te è meglio fare attenzione: sei pur sempre un Drago!</value>
 <!-- 1 - idle count -->
     <value>Il giocatore {0} è stato ucciso per non aver votato {1} volte nelle ultime 24 ore.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Essendo soltanto un Essere Umano, non hai molto da fare... pensa a sopravvivere!</value>
   </string>
   <string key="AboutSeer">
     <value>Il Vecchio Mago è un tipo un po' strampalato ma dalle ampie vedute: grazie al suo potere può scoprire e rivelare il ruolo degli altri giocatori. Sii cauto: se riveli il tuo ruolo, le creature oscure potrebbero prenderti di mira e... ucciderti!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Brutto, odia il sapone e mangia i bambini (e non solo!)... Sì, è proprio un Orco! Di giorno cerca di sembrare innocente e di confondere le idee, mentre di notte... sceglie un giocatore da uccidere! \nNB: Se attacca l'Alieno, diventerà anch'esso un Orco! \nSe attacca il Fauno, la notte successiva non potrà attaccare! \nBuon divertimento!</value>
   </string>
   <string key="AboutHarlot">
@@ -844,7 +844,7 @@ Ad ogni modo con te è meglio fare attenzione: sei pur sempre un Drago!</value>
   <string key="AboutTraitor">
     <value>Gli Elfi, si sa, amano le armi... e l'Elfo guerriero non è da meno! Per lui avere qualcosa da combattere è fondamentale. Perciò, se tutti i cattivi in partita muoiono, l'Elfo guerriero diventa un Orco per continuare a combattere! \NB: se il Vecchio Mago ti scruta, potrebbe vedere sia un Elfo guerriero che un Orco (50% di probabilità)!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>L'Angelo è una creatura maestosa e luminosa, in parte soprannaturale. La sua natura è talmente buona e generosa che, ogni notte, può scegliere un giocatore da proteggere in caso di attacco. Dovrà scegliere il giocatore con attenzione: se sceglie un malvagio, ha il 50% di possibilità di morire!</value>
   </string>
   <string key="AboutDetective">
@@ -862,22 +862,22 @@ Ad ogni modo con te è meglio fare attenzione: sei pur sempre un Drago!</value>
   <string key="AboutCult">
     <value>Il Vampiro è una creatura della notte, immortale e dai canini affilati. Odia l'aglio e si nutre di sangue, il suo obiettivo è quello di invadere e fare sua la Foresta Incantata! Per farlo, avrà bisogno di un esercito. Ogni notte potrà scegliere un giocatore da mordere e trasformare in Vampiro. Se a fine partita tutti i giocatori sopravvissuti sono Vampiri... vincono!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Il Cacciatore di Vampiri è un essere umano nato e cresciuto nella Foresta Incantata. Munito di ghirlanda d'aglio e paletto, ogni notte avrà l'opportunità di scovare i Vampiri e ucciderne uno. Se i Vampiri lo attaccano, l'ultimo di essi che è stato trasformato, morirà! </value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Una Ninfa è una bellissima creatura dei boschi che vive in armonia con la natura. La Giovane Ninfa, in particolare, è molto curiosa ma anche molto irascibile. A inizio partita avrà l'occasione di scegliere un giocatore come modello di vita. Se il giocatore scelto dovesse morire, la giovane Ninfa si arrabbierà così tanto da diventare un Orco e passare dalla parte dei cattivi!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>L'Apprendista Mago è un giovanotto che sta imparando tutti i segreti sulla magia. A inizio partita non avrà alcun potere ma, se il Vecchio Mago dovesse morire, l'Apprendista Mago prenderà il suo posto.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Il Gufo Parlante è la spalla destra del Vecchio Mago, saprà sempre la sua vera identità e lo aiuterà a proteggere il suo ruolo e sopravvivere fino ala fine!</value>
   </string>
   <string key="AboutMason">
     <value>Gli Gnomi sono creature piccole e dalla lunga barba bianca. Nonostante la stazza, sono grandi lavoratori e il loro popolo è molto unito. Non hanno abilità particolari o poteri magici, però assieme possono formare un team. Uno Gnomo, infatti, saprà sempre se in partita ci sono altri Gnomi come lui... L'unione fa la forza!</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Lo Spirito dell'Acqua è una creatura soprannaturale dall'aspetto simile a quello umano. Come l'acqua, l'elemento che comanda e che gli appartiene, ha la capacità di assumere qualsiasi forma. A inizio partita dovrà scegliere un giocatore e ne assumerà il ruolo quando il giocatore scelto morirà.
       /nNB: Se il giocatore scelto è stato trasformato in Vampiro, prenderà il ruolo iniziale. Tutte le altre regole normali si applicano: se eredita il ruolo di giovane Ninfa e il suo modello è morto, lo Spirito dell'Acqua diventa un Orco; altrimenti, eredita il suo modello.\nI Vampiri non possono convertire lo Spirito dell'Acqua (ma possono farlo quando eredita un ruolo) e - lo Spirito dell'Acqua NON può vincere a meno che non si trasforma. Se a fine partita non si è ancora trasformato, perde (eccezione: amanti).</value>
   </string>
@@ -890,7 +890,7 @@ Ad ogni modo con te è meglio fare attenzione: sei pur sempre un Drago!</value>
     <value>Il Drago è una creatura antica, forte, solitaria e irascibile... I suoi getti di fuoco sono molto pericolosi! Se qualcuno visita il Drago, potrebbe morire! Se le creature oscure lo attaccano, c'è una probabilità che una di esse venga uccisa.
       Nota: per gli attacchi da parte di Orchi &amp; co, ha la probabilità di ucciderne uno. Se c'è solo un cattivo, il Drago ha il 30% di probabilità di ucciderlo (e sopravvivere). Per ogni cattivo in più, la probabilità aumenta del 20% (2 Orchi= 50%, 3= 70%). Ciononostante - se ci sono molte creature oscure, anche se il Drago potrebbe ucciderne una, verrà lo stesso accerchiato e ucciso.	\nSe i Vampiri provano a convertire il Drago, hanno il 50% di probabilità di fallire. Se falliscono, il Drago ha il 50% di probabilità di ucciderne uno!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Il Basilisco è una rara creatura solitaria, un serpente enorme portatore di morte. Ciò che lo rende veramente pericoloso è il suo sguardo: chiunque guardi negli occhi un Basilisco, morirà. Il Basilisco vincerà quando sarà l'unico rimasto in vita (eccezione: amanti). Il suo sguardo non ha eccezioni: può uccidere CHIUNQUE! Se un gruppo di perfide creature lo attacca, una di esse verrà uccisa.</value>
   </string>
   <string key="AboutPara">

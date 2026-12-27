@@ -701,13 +701,13 @@
 		<value>{0} foi reiniciado por isso {1} vezes nas últimas 24 horas.</value>
 	</string>
 	<!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-	<string key="AboutVG">
+	<string key="AboutVillager">
 		<value>Burgamons 👱 podem ser crianças, adultos ou idosos. Sua única função é votar, próximo a noite, em quem será reiniciado.</value>
 	</string>
 	<string key="AboutSeer">
 		<value>Wisemon 👳 tem o papel de guiar a vila contra os digimaus.  Durante a noite, você poderá escolher alguém para 'estudar', para descobrir o papel dela.</value>
 	</string>
-	<string key="AboutWw">
+	<string key="AboutWolf">
 		<value>VOCÊ É WEREGARURUMON 🐺!! Você é um Digimau! Durante a noite você poderá escolher alguém para devorar e capturar os dados.</value>
 	</string>
 	<string key="AboutHarlot">
@@ -722,7 +722,7 @@
 	<string key="AboutTraitor">
 		<value>Traíííííra!! Ogremon 🖕 é um morador que não cumpre nunca com a sua palavra, e seu único desejo é destruir a vila. Assim que todos os Weregarurumons estiverem mortos, ele irá digievoluir secretamente para a Weregarurumon, sem necessariamente precisar da Engrenagem Negra.  Se Wisemon estuda-lo, ele poderá ser ou não identificado como um Weregarurumon.</value>
 	</string>
-	<string key="AboutGA">
+	<string key="AboutGuardianAngel">
 		<value>HolyAngemon 👼 sente o dever de proteger a Vila. Durante a noite, ele poderá escolher um digimon para proteger.  Porém, se escolher um Weregarurumon, o pior pode acontecer.</value>
 	</string>
 	<string key="AboutDetective">
@@ -740,22 +740,22 @@
 	<string key="AboutCult">
 		<value>Myotismon jogou a Semente das Trevas em todos os digimons. Quando ele ativa a Semente, o digimon se torna Escravo de Myotismon 👤.  Durante a noite, o Escravo poderá escolher algum digimon para ter a sua Semente ativada.   Se todos os digimons restantes ao final do jogo forem Escravos das Trevas, Myotismon triunfará!</value>
 	</string>
-	<string key="AboutCH">
+	<string key="AboutCultistHunter">
 		<value>Knightmon 💂 sabe que os Escravos de Myotismon estão na Vila para ativar a Semente das Trevas impregnada nos digimons, para assim escravizar mais digimons.  Durante a noite, Knightmon poderá escolher alguém para purificar.  Se ele purificar um Escravo, o Escravo morre.  Caso o Escravo tente ativar a Semente das Trevas em Knightmon, o Escravo mais recente morre.</value>
 	</string>
-	<string key="AboutWC">
+	<string key="AboutWildChild">
 		<value>Gabumon 👶 é apenas um digimon da fase infantil. E precisa de alguém para se tornar o grande exemplo de sua vida, e ele irá escolher um digimon para se afeiçoar. Se o digimon escolhido morrer, uma enorme fúria incrontrolável o dominará, será infectado pelos digimaus, e consequentemente digievoluirá para Weregarurumon.</value>
 	</string>
-	<string key="AboutAppS">
+	<string key="AboutApprenticeSeer">
 		<value>Wizardmon 🙇 joga pela Vila, e é aprendiz de Wisemon.  Se o seu mestre morrer, ele digievoluirá para Wisemon, e tomará o seu lugar.</value>
 	</string>
-	<string key="AboutBH">
+	<string key="AboutBeholder">
 		<value>Renamon 👁 tem uma incrível habilidade de percepção! E graças a isso, ela saberá quem é o verdadeira Wisemon (e não o trouxa do Vadamon). Use isso para ajudar seu time, a Vila!</value>
 	</string>
 	<string key="AboutMason">
 		<value>A Tripulação de Olegmon 👷, é a sociedade secreta de piratas da Vila.  Se houver outros tripulantes, quem jogar com esse papel, saberá quem são.</value>
 	</string>
-	<string key="AboutDG">
+	<string key="AboutDoppelGanger">
 		<value>Metamormon 🎭 pode assumir a forma de qualquer digimon no jogo! Escolha um digimon, quando ele morrer você assumirá o papel dele no jogo.</value>
 	</string>
 	<string key="AboutCupid">
@@ -765,7 +765,7 @@
 		<value>Beelzebumon 🎯 é um digimon demônio solitário. Suas Pistolas Gêmeas estão sempre com ele! Se ele morrer, poderá escolher um digimon para matar. E se os Weregarumons o visitarem a noite, ele não será um alvo fácil, mas no escuro, ele será incapaz de escolher quem matar.
     </value>
 	</string>
-	<string key="AboutSK">
+	<string key="AboutSerialKiller">
 		<value>Piedmon 🔪 é um frio digimon psicopata. Ele não tem companheiros no seu time, é apenas ele. Toda noite ele poderá escolher um digimon para matar, e aumentar o seu número de mortos.</value>
 	</string>
 	<string key="AboutPara">

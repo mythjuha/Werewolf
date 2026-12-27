@@ -781,13 +781,13 @@ Best played with secret lynch and no role reveal after death. -->
     <value> {0} 喺過去廿四小時，因為連續兩晚冇投票，被我隊左 {1} 次。</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>廢村系列～村民\n廢村中嘅廢村，只有黃昏投票嘅時候有制可以撳。</value>
   </string>
   <string key="AboutSeer">
     <value>晚晚系列～先知\n每晚都可以查一個人嘅身份。</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>晚晚系列～狼人\n每晚都可以食一個人，食到最後，生還者入面有一半係狼就贏。不過如果你地揀中左去食連環殺手，你地就得20%機會殺倒佢，另外有80%機會連殺會反殺其中一隻狼會死。</value>
   </string>
   <string key="AboutHarlot">
@@ -802,7 +802,7 @@ Best played with secret lynch and no role reveal after death. -->
   <string key="AboutTraitor">
     <value>等運系列～叛徒\n如果所有狼人死晒都未死，會變成狼人！</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>晚晚系列～守護天使\n每晚都可以保護一個人，狼同連殺都唔會殺到佢。但係如果你守錯狼人，你就有 50% 機率會死；守護連環殺手死梗。</value>
   </string>
   <string key="AboutDetective">
@@ -820,22 +820,22 @@ Best played with secret lynch and no role reveal after death. -->
   <string key="AboutCult">
     <value>晚晚系列～邪教魔徒\n每晚都可以拉人入教（除左狼人），但係啲人唔係屋企就入唔到教。被入會既人會失去原來既身份。分身唔會入教；邪教殺手／連環殺手，會殺你。共濟、酒鬼、旁觀、槍手、叛徒、學徒先知、野仔、白痴仔、邱比特、皮匠必入教。其他人入教機率︰先知 40%，獵人 50%，被詛 60%，守天 60%，偵探 70%，妓女 70%。如果獵人拒絕咗你，佢有 50% 會殺你。如果最後無晒狼同連殺，而且全村人都信晒教，咁就贏。</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>晚晚系列～驅魔人\n每晚都可以去人地屋企做家訪，發現邪教魔徒就會殺。如果邪教教徒招驅魔人入教，驅魔人會殺佢地其中一個。</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>一晚系列～野仔\n喺第一晚可以揀一個短命種。如果短命種死咗，野仔就變狼。短命種未死，就跟村民贏。</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>等運系列～學徒先知\n開始嗰陣係一個普通村民，先知死左或者入左邪教之後就會頂左佢個位。</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>廢村系列～旁觀者\n同廢村一樣冇制撳，不過會知道邊個係真正嘅先知。</value>
   </string>
   <string key="AboutMason">
     <value>廢村系列～共濟會員\n同廢村一樣冇制撳，不過會知道所有共濟會員。</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       一晚系列～分身\n喺第一晚可以揀一個目標，若然佢死咗，你就會變身做佢。如果目標係入左教嘅共濟，你會變做廢共而唔係邪教魔徒。分身入唔到邪教，要變左身先得。如果分身喺遊戲結束時仲未變到身，就會輸（除非佢嘅戀人贏咗）。
     </value>
@@ -850,7 +850,7 @@ Best played with secret lynch and no role reveal after death. -->
       等運系列～獵人\n臨死之前可以拉多一個人陪葬。如果係被狼嚟搵你，你有機會反殺佢地，不過就冇得揀對住邊個開槍。得一隻狼嘅話，有 30% 反殺隻狼（並存活）。每多一隻狼多 20% （兩狼 50%；三狼 70%）。如果有複數嘅狼，就算你反殺到你都有機會死。如果邪教魔徒過嚟傳福音，佢地有 50% 機率傳教失敗。若然傳教失敗，獵人有 50% 機率去殺佢地。當和連殺作為唯二生存者時，無人會贏。
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>晚晚系列～連環殺手\n每晚都可以偷兩粒腎，殺晒所有人先會贏（除非戀人）。無論你想殺嘅人喺唔喺屋企，你都會有方法搵倒佢地再殺左佢。如果狼人黎左你屋企想殺你，你有20%機會俾佢地食左，另外有80%機會反殺佢地共中一隻。</value>
   </string>
   <string key="AboutPara">

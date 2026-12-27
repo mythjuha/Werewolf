@@ -73,7 +73,7 @@ namespace Werewolf.Control
             //make sure the group is in the database
             using (var db = new WWCoreContext())
             {
-                var grp = db.Groups.FirstOrDefault(x => x.GroupId == id);
+                var grp = db.Groups.FirstOrDefault(x => x.PlatformId == id);
                 if (grp == null)
                 {
                     grp = MakeDefaultGroup(id, update.Message.Chat.Title, "config");
@@ -263,7 +263,7 @@ namespace Werewolf.Control
         {
             using (var db = new WWCoreContext())
             {
-                var grp = db.Groups.FirstOrDefault(x => x.GroupId == u.Message.Chat.Id) ??
+                var grp = db.Groups.FirstOrDefault(x => x.PlatformId == u.Message.Chat.Id) ??
                           MakeDefaultGroup(u.Message.Chat.Id, u.Message.Chat.Title, "setlink");
                 grp.GroupLink = null;
                 db.SaveChanges();
@@ -300,7 +300,7 @@ namespace Werewolf.Control
             }
             using (var db = new WWCoreContext())
             {
-                var grp = db.Groups.FirstOrDefault(x => x.GroupId == update.Message.Chat.Id) ??
+                var grp = db.Groups.FirstOrDefault(x => x.PlatformId == update.Message.Chat.Id) ??
                           MakeDefaultGroup(update.Message.Chat.Id, update.Message.Chat.Title, "setlink");
                 grp.GroupLink = link;
                 db.SaveChanges();

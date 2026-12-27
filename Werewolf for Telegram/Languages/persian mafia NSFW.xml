@@ -683,13 +683,13 @@
     <value>از اونجایی که {0} به مدت {1} روز جق نزد بگا رفت, باشد که جق بزنید.</value>
   </string>
 <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>تو یه روستایی جقی هستی که فقط جق میزنه و به درد داگی هم نمی خوری</value>
   </string>
   <string key="AboutSeer">
     <value>تو پیشگو هستی. هر شب یه نفرو ازم بپرس تا بگم نقشش چیه</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>تو الان یه گرگه جقی هستی! هر شب یه نفرو بخور</value>
   </string>
   <string key="AboutHarlot">
@@ -704,7 +704,7 @@
   <string key="AboutTraitor">
     <value>خایه مال جقی دیوث, اگه بتونی اینقدر زنده بمونی که همه گرگا بگا برن تو گرگ میشی</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>تو فرشته نگهبان سکسی هستی, هرشب می تونی بری از یکی محافظت کنی, اگه گرگ باشه شاید شق کنه و بگات بده</value>
   </string>
   <string key="AboutDetective">
@@ -722,22 +722,22 @@
   <string key="AboutCult">
     <value>یه فرقه گرا, تو باید همه بازیکنای زنده رو به فرقه ات بیاری تا برنده بشی</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>تو شکارچی هستی کارت اینه که فرقه گرا هارو بگا بدی هر شب می تونی یه نفر رو شکار کنی</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>اول بازی یه جقی رو به عنوان الگوی جقت انتخاب می کنی اگه اون بمیره تو گرگ میشی</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>الان یک روستایی هستی که جق می زنه ولی اگه پیشگو بگیره تو جاشو می گیری</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>تو می تونی بفهمی پیشگوی واقعی کی هست</value>
   </string>
   <string key="AboutMason">
     <value>بنا همون روستایی هست ولی اگه بنای دیگه هم باشه می فهمه</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>یه همزاد یکی رو انتخاب می کنی اگه اون بمیره تو نقشش رو میگیری</value>
   </string>
   <string key="AboutCupid">
@@ -746,7 +746,7 @@
   <string key="AboutHunter">
     <value>کلانتر روستایی که همه مردمش جقی هستن, اگه بمیری می تونی یکی دیگه رو هم بکشی ولی اگه گرگ باشه شانست کمه</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>قاتلی که جقیه, تو باید همه کسایی که زنده هستن رو بکشی و کون اونا رو به کلکسونت اضافه کنی, اگه با یه گرگ بمونی برنده می شی</value>
   </string>
   <string key="AboutPara">

@@ -829,13 +829,13 @@ Avete {0} secondi per votare!
     <value>Il giocatore {0} è stato ucciso per non aver votato {1} volte nelle ultime 24 ore. A Natale non si dorme!</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Sei un Elfo 🧝! Tutto ciò che vuoi per natale è impacchettare i regali e rendere felici i bambini. Ogni giorno avrai la possibilità di bruciare un Pupazzo di Neve.</value>
   </string>
   <string key="AboutSeer">
     <value>Sei Babbo Natale 🎅🏻 (👳)! Ho Ho Ho! Il tuo compito è assicurarti che tutto fili liscio il giorno di Natale. Ogni notte avrai potrai scoprire se un giocatore è stato cattivo o meno, e il suo ruolo.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Sei un malvagio Pupazzo di Neve ☃️ (🐺)! Hai una vita molto breve durante l'inverno, ma sei determinato a distruggere il natale prima di scioglierti. Ogni notte sceglierai un giocatore da congelare a morte. Ma attento, se cerchi di congelare il Cioccolatiere ti scotterai e rimarrai fermo per una notte. Se cerchi di congelare Fulmine, si unirà alla tua squadra!</value>
   </string>
   <string key="AboutHarlot">
@@ -850,7 +850,7 @@ Avete {0} secondi per votare!
   <string key="AboutTraitor">
     <value>Sei la Signorina Candy Cane 🍭 (🖕), l'amante di Babbo Natale! Sei dalla sua parte... per ora. Ultimamente ti senti trascurata da Babbo Natale, che pensa solo alle festa imminente, per questo se tutti i Pupazzi di Neve dovessero morire e lui non si fosse ancora fatto vivo, deciderai di cambiare schieramento e trasformarti in Pupazzo per rovinargli la festa!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei l'Angioletto 👼. Ogni notte scegli un giocatore da proteggere dai pupazzi di neve e e da Krampus. Se scegli di proteggere un pupazzo di neve o Krampus, al 50% ti congeleranno a morte!.</value>
   </string>
   <string key="AboutDetective">
@@ -868,22 +868,22 @@ Avete {0} secondi per votare!
   <string key="AboutCult">
     <value>Sei un Non-Credente 👻 (👤), pertanto non credi alla magia del Natale e Babbo Natale! Il tuo obiettivo è convertire tutti gli altri giocatori in Non-Credenti, tranne i Pupazzi di Neve. Se alla fine della partita tutti i giocatori sono Non-Credenti, vincete.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Sei lo Spirito del Natale 🎄 (💂) e il tuo lavoro e trovare i Non-Credenti 👻 (👤). Se cercano di rovinarti il Natale convertendoti, il loro membro più recente morirà. Ogni notte sceglierai un giocatore da controllare, e se sono Non-Credenti, li ucciderai!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Sei Donato 🦌💥 (👶), la renna biricchina! All'inizio del gioco sceglierai un giocatore, e se dovesse morire impazzirai e ti trasformerai in un Pupazzo di Neve!.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Sei l'Aiutante di Babbo Natale 🙇. Lavori a stretto contatto con lui e, se dovesse morire, prenderai il suo posto.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Sei Mamma Natale 🤶🏻 (👁). Conosci l'identità di tuo marito, Babbo Natale, e il tuo compito è aiutarlo!.</value>
   </string>
   <string key="AboutMason">
     <value>sei un Omino di Marzapane 🍪 (👷). Cucinati nello stesso forno, conosci gli altri Omini di Marzapane.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Sei Donnola 🦌🎭 (🎭)! Hai un pizzico di magia in te, che ti farà trasformare in un altro giocatore. Scegli un giocatore all'inizio della partita, se questo muore prenderai il suo posto!</value>
   </string>
   <string key="AboutCupid">
@@ -892,7 +892,7 @@ Avete {0} secondi per votare!
   <string key="AboutHunter">
     <value>Sei lo Schiaccianoci 💂 (🎯)! Normalmente passeresti il tuo tempo alle prove del balletto, ma i tempi che corrono al Polo Nord non te lo permettono. Se i Pupazzi di Neve cercano di congelarti, avrai la possibilità di sparare ad uno di loro. Se muori in un altro modo, avrai la possibilità di scegliere a chi sparare.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Sei Krampus 👹 (🔪), pronto a punire gli elfi che si comportano male. Ogni notte sceglierai qualcuno da uccidere. Se i Pupazzi di Neve cercheranno di congelarti, scioglierai uno di loro e vivrai.</value>
   </string>
   <string key="AboutPara">

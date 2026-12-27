@@ -1,23 +1,20 @@
-﻿using Werewolf.Commands;
-using Werewolf.Commands.Actions.GameActions.NightActions;
-using Werewolf.Enumerations;
-using Werewolf.Helpers;
-using Werewolf.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using Werewolf.Node.Helpers;
+
+using Werewolf.Commands;
+using Werewolf.Interfaces;
 using Werewolf.Node.Models;
 using Werewolf.Node.Models.Roles;
+
 using static Werewolf.Commands.SelectionActionRequest;
 
 namespace Werewolf.Node.Extensions
 {
-    internal static class PlayerRoleExtensions
+    internal static class GameRoleExtensions
     {
-        internal static async Task SendBasicQuestion<T>(this PlayerRole role, Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList, String messageKey, Boolean allowSkip = true, Boolean removeSelf = true, Boolean aliveOnly = true) where T : SelectionActionRequest, new()
+        internal static async Task SendBasicQuestion<T>(this IGameRole role, Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList, String messageKey, Boolean allowSkip = true, Boolean removeSelf = true, Boolean aliveOnly = true) where T : SelectionActionRequest, new()
         {
             var action = new T()
             {

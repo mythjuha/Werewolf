@@ -708,13 +708,13 @@
    o err</string>
 	
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Você é um simples cidadão de Coruscant, vivendo no meio da disputa travada entre a República e os Separatistas. Você não tem poderes, mas pode participar dos julgamentos, votando em quem você considera suspeito.</value>
   </string>
   <string key="AboutSeer">
     <value>Você é a unidade R2! Durante a batalha, você se infiltra em naves e bases para obter acesso a registros e gravações a fim de descobrir os inimigos. Tome cuidado para não ser visto pelos Sith!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Você é um Lord Sith! Sua missão é derrubar o Conselho Jedi, anular a Velha República e os Separatistas!</value>
   </string>
   <string key="AboutHarlot">
@@ -729,7 +729,7 @@
   <string key="AboutTraitor">
     <value>Os Sith te entregaram um amuleto obscuro. Ele será ativado se houver um desequilibrio no Lado Sombrio e te transformará em um Sith!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>WWWWARRRRRGH! Você é um Wookiee, e como prova de lealdade ao Mestre Yoda você protegerá os membros da República. Tome cuidado para não proteger algum Sith, pois o Lado Sombrio permanece nas sombras do Senado...</value>
   </string>
   <string key="AboutDetective">
@@ -747,22 +747,22 @@
   <string key="AboutCult">
     <value>Você é um membro dos Jedi "Renegados". Sensitivos à Força, frequentemente ex-Jedi, que optaram por negar o lado luminoso da Força e seguir o lado sombrio, vocês acreditam que os Jedi desequilibram a Força. Entre as batalhas, você poderá escolher alguém para converter aos Renegados. Se todos os jogadores restantes ao final do jogo forem Jedi Negros, eles vencem!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>O Lado Sombrio está infiltrado na República atraindo assim cada vez mais pessoas, e você foi incumbido de proteger o Lado Luminoso.  Após a batalha você poderá escolher um(a) jogador(a).  Se ele(a) for um Jedi Sombrio, ele(a) morre.  Caso o Lado Sombrio tente te converter, o membro mais recente morre. Você é o Jedi Inquisidor.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Você é um Padawan Rebelde! Escolha o seu Mestre - se ele(a) morrer, você será tomado pelo Ódio e se transformará em um Lord Sith, como forma de vingança.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é a unidade R2 Reserva. Caso o dróide seja destruído, você tomará seu lugar como R2. PIPIPI WAAAAAAAAAAAAAAAAA</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você é o Engenheiro de Dróides, você saberá qual unidade R2 está 100% funcional.</value>
   </string>
   <string key="AboutMason">
     <value>Você é um Senador da República. Burocrata, ouve logo falar de outros Senadores com os mesmos interesses. Caso entre um você saberá. Caso contrário, você é o único com desejo de parar esta guerra.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Os Kaminoanos receberam ordens de clonar membros de Coruscant em caso de o pior acontecer. Você pode escolher se tornar o clone de um dos membros, e, quando morrer, você assumirá seu papel na Capital da República.</value>
   </string>
   <string key="AboutCupid">
@@ -771,7 +771,7 @@
   <string key="AboutHunter">
     <value>Você é o Jedi Furtivo! Caso os Sith te ataquem, há uma chance de você pegá-los de surpresa, ou você pode levar um membro da Capital para a cova antes de morrer.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Você é o Caçador de Recompensas. Criado como um clone por Jango Fett, você não possui lados nesta guerra a não ser o seu BOLSO. Escolha com cautela as suas vítimas e não se esqueça de recolher a recompensa mais tarde.</value>
   </string>
   <string key="AboutPara">

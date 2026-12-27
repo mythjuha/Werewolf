@@ -835,13 +835,13 @@
     <value>El jugador {0} ha sido echado de la ciudad por no colaborar con su voto {1} veces en las últimas 24 horas.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>¡Eres un Mafioso (Aldeano) 👱! Un simple miembro de la familia que sólo recibe órdenes de los altos mandos. ¡Hazlo lo mejor que puedas para proteger al Padrino de los polis!</value>
   </string>
   <string key="AboutSeer">
     <value>Eres el Experto en Tortura (Vidente) 👳. Tu trabajo es "extraer información" sobre la verdadera lealtad de un ciudadano, sin que lo sepan, por supuesto. Cuidado con admitir tu trabajo, eres un objetivo de alto valor para la Policía.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Eres un Oficial de Policía (Lobo) 🐺. Juras deshacerte de la mafia en tu vecindad, un delincuente de cada vez. Cada noche puedes decidir detener a alguien, y tratar de que no te exilien los mafiosos.
 	Recuerda: El Mafioso Arrependido se rendirá y se unirá a tus filas si lo visitas.
 	Si resulta que le disparas a la pareja del Político/a corrupto/a, vas a estar de escolta en el funeral y no podrás realizar redadas esa noche.</value>
@@ -858,7 +858,7 @@
   <string key="AboutTraitor">
     <value>Eres un Topo (Traidor) 🖕. Pasas desapercibido para esconder tu lealtad, pero si tus compañeros policías están muertos o han desaparecido, ¡Te asegurarás de acabar el trabajo!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Eres el Gorila (Angel Guardian) 👼. Cada noche, puedes proteger la casa de un ciudadano. Pero si escoges proteger la casa de un poli, hay un 50% de probabilidades de que seas arrestado.</value>
   </string>
   <string key="AboutDetective">
@@ -876,22 +876,22 @@
   <string key="AboutCult">
     <value>¡Bienvenido a la Iglesia de la Contentología (Cultista) 👤! Sólo deseas que todo el mundo, mafiosos o no, se calmen y adoren a tu deidad. ¡Ahora ve a convertir a esa pobre y triste gente!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Eres un Inspector de Hacienda (Cazador de Cultistas) 💂. Te han informado de que la Iglesia de la Contentología está evadiendo impuestos. ¡Ve a arrestar a esos siniestros miembros religiosos!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Eres el Idealista (Niño Salvaje) 👶. Nunca pierdes la esperanza en la naturaleza humana, aunque muera tu progenitor. De hecho, si eso pasa, ¡te unirás a las fuerzas de la policía para erradicar el mal!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Eres el Sádico (Aprendiz de vidente) 🙇. Nunca "extraes información" por ti mismo, pero si el experto no aparece por ningún lado, ¡te contratarán a ti para hacer su trabajo!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Eres el Consejero (Observador) 👁, la mano derecha del Padrino. Das empleo a un "consejero personal" para "extraer información". ¡El experto en tortura!. No serás notificado sobre quien es La Cotilla, pero sí cuando el Sádico sea ascendido a experto en tortura.</value>
   </string>
   <string key="AboutMason">
     <value>Eres un Capo (Mason) 👷, ¡Capitán de la Mafia! Sois los únicos que aparecéis en las reuniones mafiosas, así que os conocéis todos.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
 	Eres un Impostor (Doppelgänger) 🎭. Empezaste como carterista, te diste cuenta de que puedes convencer a la ciudad de que eres la persona que aparece en cualquiera de los DNI que tienes. Por supuesto, solo podrás usar el DNI cuando el dueño no esté en la ciudad.
 	Nota: Si el jugador fue convertido por la Iglesia de la Contentología, tomarás su rol original. Todas las otras reglas normales se aplican: Si el jugador era Idealista y su progenitor desaparece, te convertirás en Policía. De lo contrario, heredarás su progenitor.
@@ -911,7 +911,7 @@
     Si la Iglesia de la Contentología trata de convertirte, tienen un 50% de probabilidades de fallar. Si fallan, ¡tienes un 50% de probabilidades de llevarte a uno de ellos!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Eres el Secuestrador (Asesino en serie) 🔪. Secuestras gente sin pedir rescate, haces esto todas las noches sólo para echarte unas risillas. Los arrojas a tu mazmorra cada noche, ¡y es posible que puedas abrir tu propio museo algún día! Sólo puedes ganar si eres el último jugador (excepción: cónyuges). Como Secuestrador, puedes secuestrar a CUALQUIERA - Mafia, Policía, Gorila, Pastor, lo que sea. Si la Policía realiza una redada en tu casa, secuestarás a uno de ellos y sobrevivirás.</value>
   </string>
   <string key="AboutPara">

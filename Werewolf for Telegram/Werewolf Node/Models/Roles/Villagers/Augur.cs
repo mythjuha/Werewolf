@@ -1,25 +1,23 @@
-﻿using Werewolf.Database;
-using Werewolf.Enumerations;
-using Werewolf.Extensions;
-using Werewolf.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf.Node.Enumerations;
+
+using Werewolf.Enumerations;
+using Werewolf.Extensions;
+using Werewolf.Interfaces;
+
 using Werewolf.Node.Extensions;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Augur : PlayerRole
+    internal class AugurGameRole : GameRole<Augur>
     {
-        internal override IRole RoleValue => IRole.Augur;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Augur;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Augur;
-
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Frozen)
                 return;

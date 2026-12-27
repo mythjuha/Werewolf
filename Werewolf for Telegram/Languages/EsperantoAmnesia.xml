@@ -681,7 +681,7 @@
     <value>Dum la lastaj 24 horoj, {0} {1}-foje mortis pro nevoĉado.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>👱 VILAĜANO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Li ne havas specialajn kapablojn. Li simple devas voĉi por linĉi malbonulojn (kaj muĝi kun bovinoj).
   </value>
   </string>
@@ -689,7 +689,7 @@
     <value>👳 DIVENISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Ĉiunokte li divenas la rolon de elektita ludanto.\n\n• Rimarko: La fiulon li vidas kiel lupon, aŭ vilaĝanon, je 50% probablo.\n• Strategiaj konsiloj: Ne diru facile vian rolon: se malbonuloj malkovras ĝin, ili verŝajne volos mortigi vin por ne esti malkovritaj de vi!
   </value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>🐺 LUPO (Lupa teamo)\n\n• Celo: Lupoj devas esti duono de la supervivantoj.\n• Priskribo: Ĉiunokte ili elektas kune, per voĉo, unu ludanton kaj iras ĉe li por mangi lin.\n\n• Rimarko: En ĥaosaj partioj, lupoj neniam estas pli ol 1/6 de la ludantoj.\n• Rimarkindaj okazoj:\n  - Se ili elektas la ebriulon, ili ebriiĝas kaj ne povos ataki je la sekva nokto.\n  - Se ili elektas la malbeniton, li iĝas lupo.\n  - Se ili elektas la maldeculon, ili manĝas lin nur se la maldeculo restis hejme. Tamen, se ili elektas la saman ludanton ol la maldeculo, ili manĝas ambaŭ.\n  - Se ili elektas ĉasiston, li certe mortos, sed ankaŭ havos probablon mortigi unu lupon (hazarde). Tiu probablo estas 30% + (20% × nombro de lupoj).\n  - Se ili elektas murdiston, ili manĝas lin nur je 50% probablo. Aliokaze, la murdisto murdas unu el ili (hazarde).
   </value>
   </string>
@@ -705,7 +705,7 @@
   <string key="AboutTraitor">
     <value>🖕 FIULO (Vilaĝa/Lupa teamo)\n\n• Celo:\n  - Kiam li estas vilaĝano: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n  - Kiam li estas lupo: Lupoj devas esti duono de la supervivantoj.\n• Priskribo: Komence de la partio, li estas normala vilaĝano. Tamen, kiam ĉiuj lupoj mortas, li iĝas lupo.\n\n• Rimarko: La divenisto vidas lian rolon kiel vilaĝano aŭ lupo je 50% probablo.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>👼 GARDANĜELO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Ĉiunokte povas elekti ludanton por gardi de lupoj kaj murdisto.\n\n• Rimarkindaj okazoj:\n  - Se li elektas lupon, li estas mortigita je 50% probablo.\n  - Se li elektas murdiston, li certe mortas.</value>
   </string>
   <string key="AboutDetective">
@@ -723,22 +723,22 @@
   <string key="AboutCult">
     <value>👤 SEKTANO (Sekta teamo)\n\n• Celo: Sektanigi ĉiujn vivantajn ludantojn.\n• Priskribo: Ĉiunokte sektanoj elektas kune, per voĉo, unu ludanton kaj iras ĉe li por sektanigi lin.\n\n• Rimarkindaj okazoj:\n  - Se ili elektas la sektoĉasiston, aŭ la murdiston, li mortigos la lastan aniĝinton.\n  - Se ili elektas la ĉasiston, kaj ne sukcesas sektanigi lin, li mortigos la lastan aniĝinton je 50% probablo.\n  - Se ili elektas masoniston, la aliaj masonistoj ekscios lian sektaniĝon.\n- Probabloj de aniĝo al sekto:\n     Divenisto: 40%\n     Malbenito: 60%\n     Maldeculo: 70% (nur se restas hejme)\n     Gardanĝelo: 60% (nur se restas hejme)\n     Detektivo: 70%\n     Ĉasisto: 50%\n     Nesektanigeblaj roloj: Lupo (ne estas hejme), Sektoĉasisto (vd. supren), Doppelgänger, Murdisto (vd. supren).\n     Ĉiuj ceteraj certe aniĝas al sekto: Vilaĝano, Ebriulo, Observanto, Pafisto, Fiulo, Divenista ĉeflernanto, Kolera infano, Frenezulo, Masonisto, Kupido.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>💂 SEKTOĈASISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Ĉiunokte, li elektas ludanton kaj mortigas lin se li estas sektano.\n\n• Rimarkindaj okazoj:\n  - Se sektano provas sektanigi lin, li mortigos lin.\n  - Se li iras ĉe murdisto, li estas murdata.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>👶 KOLERA INFANO (Vilaĝa/Lupa teamo)\n\n• Celo:\n  - Kiel vilaĝano: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n  - Kiel lupo: Lupoj devas esti duono de la supervivantoj.\n• Priskribo: Komence de la partio, li elektas sian modelon, kaj unue estas normala vilaĝano. Se lia modelo mortos, li koleriĝos kaj iĝos lupo.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>🙇 DIVENISTA ĈEFLERNANTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Komence de la partio, li estas normala vilaĝano. Kiam la divenisto mortas, li iĝos nova divenisto.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>👁 OBSERVANTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Komence de la partio, li estas sciigata pri kiu estas la divenisto (vera, kaj ne frenezula). Krom tio, li estas normala vilaĝano.\n\n• Rimarko: Observanto ankaŭ ekscios kiam la divenista ĉeflernanto, aŭ la Doppelgänger, iĝos divenisto.\n• Strategiaj konsiloj: Ĉar verŝajne divenisto ne diros sian rolon, kaj ne parolos pri liaj divenoj (alikaze malbonuloj volus mortigi lin), estus bone se vi parolus kun li private, kaj dirus al aliuloj publike kion li diris al vi, sen diri lian nomon.</value>
   </string>
   <string key="AboutMason">
     <value>👷 MASONISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Komence de la partio, li estas sciigata pri kiuj estas la aliaj masonistoj (povas esti ĝis 3 masonistoj entute).\n\n• Rimarko: Se masonisto iĝos sektano, ĉiuj aliaj masonistoj ekscios.\n• Strategiaj konsiloj: Masonistoj multe utilas ĉar ili povas senkulpigi sin reciproke, kaj pravigas unu la alian.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>🎭 DOPPELGÄNGER (Neŭtrala teamo)\n\n• Celo: Aliformiĝi en alian rolon kaj venki per sia nova rolo.\n• Priskribo: Komence de la partio, li elektas ludanton. Kiam tiu mortos, li prenos lian rolon. Doppelgänger ne povas venki se li ne aliformiĝas.</value>
   </string>
   <string key="AboutCupid">
@@ -747,7 +747,7 @@
   <string key="AboutHunter">
     <value>🎯 ĈASISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Kiam li mortas, li elektas ludanton por pafi.\n\n• Rimarkindaj okazoj:\n  - Se lupoj manĝas lin, li ne povas elekti, sed li mortigos unu (hazardan) lupon je iu probablo. Tiu probablo estas 30% + 20% × (nombro de lupoj - 1).  Alivorte: 1 lupo -> 30%; 2 lupoj -> 50%, 3 lupoj -> 70%, 4 lupoj -> 90%, 5+ lupoj -> 100%.\n  - Se sektanoj ne sukcesas konverti lin, li havos 50% probablo mortigi la lastan aniĝinton al sekto.\n  - Se li kaj murdisto estas la lastaj supervivantoj... mojosaj aferoj okazas :)</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>🔪 MURDISTO (Murdista teamo)\n\n• Celo: Mortigi ĉiujn aliajn ludantojn.\n• Priskribo: Ĉiunokte li povas elekti ludanton (ian ajn) por murdi. Plie, li murdas ĉiun, kiu vizitas lin.\n\n• Rimarkindaj okazoj:\n  - Se li kaj ĉasisto estas la lastaj supervivantoj... mojosaj aferoj okazas :)</value>
   </string>
   <string key="AboutPara">

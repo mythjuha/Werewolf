@@ -838,14 +838,14 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>تو یه شهروند ریوردیلی👱 هستی تنها کاری که میتونی بکنه اینه که از دور هرج و مرجو نگاه کنی و رای بدی!</value>
   </string>
   <string key="AboutSeer">
     <value>بتی کوپر👳
  یه دختر دبیرستانی باهوش کنجکاو که با نقشه های هوشمندانه به اطلاعات مهمی دست پیدا میکنه و از اونها استفاده میکنه تا سعی کنه ریوردیل رو در امن و امان نگهداره اما ممکن بعضی وقتا نقشه هاش جواب ندن و گول بخوره.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>تو گارگویل هستی و به پادشاه خدمت میکنی هرشب میتونی یه نفرو قربانی کنی .</value>
   </string>
   <string key="AboutHarlot">
@@ -860,7 +860,7 @@
   <string key="AboutTraitor">
     <value>گلادیس جونز🖕 زنی که بعد از این که همه‌گارگویل ها پراکنده میشن میاد و رهبریشون رو به دست میگیره .!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>آرچی اندروز  پسری که سعی داره از همه دوستاش محافظت کنه و هرشب با چوب دستیش اطراف خونه یکی پرسه میزنه تا ازش در مقابل هرخطری مراقبت کنه.</value>
   </string>
   <string key="AboutDetective">
@@ -878,22 +878,22 @@
   <string key="AboutCult">
     <value>اعضای مزرعه 👤 عضو فرقه ای با مراسمات مذهبی خاص هستند که هرشب میتونند یک نفرو به مزرعه دعوت بدن تا وارد فرقشون بشه.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
        <value >تو چارلز هستی مامور فدرال که دنبال دستگیری اهالی مزرعه و خلافکارانش هستی هرروز به یک خونه میری و اگر از اهالی مزرعه بود دستگیرش میکنی..</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>تو ریکی 👶 هستی یه پسر بچه بی خانمان شرور که برای صعود در بازی‌ گریفین اند گارگویل باید یکیو قربانی کنی تا به یه گارگویل واقعی تبدیل بشی.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>ورونیکا لاج🙇 دوست صمیمی بتی که باهم دیگه نقشه هایی رو عملی میکنن تا به حقیقت پی ببرن اما یک روز بتی کنار میره و ورونیکا باید جاشو بگیره و تنهایی کار کنه!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>تو الیس کوپر مادر بتی هستی و من بهت میگم که بتی کیه!</value>
   </string>
   <string key="AboutMason">
     <value>تو یک افعی هستی مثل یه شهروند عادی میمونی اما جنوب شهر زندگی میکنی بخاطر همین بقیه افعی هارو میشناسی</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value> تو فنگز هستی یه نفرو انتخاب میکنی تا بعد از مردنش جایگزینش بشی و به گروهش ملحق شی.
   !</value>
   </string>
@@ -904,7 +904,7 @@
   <string key="AboutHunter">
     <value>تو کلانتر ریوردیل هستی وقتی اعدام بشی میتونی انتخاب کنی به یه نفر تیر بزنی اما اگر گارگویل ها بخوان بهت حمله کنن تو بدون این که چهرشونو ببینی به یکیشون تیر میزنی.! </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>بلک هود 🔪: هل کوپر که خوی قاتل بودن و تاریکی تو وجودشه طبق نصیحت مادرش در کودکی حالا دست به کار شده تا هروطور که شده ریوردیل رو از گناهان پاکسازی کنه و به همین دلیل هرشب به یه نفر حمله میکنه و میکشتش.</value>
   </string>
   <string key="AboutPara">

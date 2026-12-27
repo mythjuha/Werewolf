@@ -134,7 +134,7 @@
     <value>你係醉酒佬🍻 /aboutDrrunk</value>
   </string>
   <string key="RoleInfoGuardianAngel">
-    <value>你係守天👼 /aboutGA</value>
+    <value>你係守天👼 /AboutGuardianAngel</value>
   </string>
   <string key="RoleInfoGunner">
     <value>你係槍手🔫 /aboutGunner</value>
@@ -146,31 +146,31 @@
     <value>你係叛徒🖕 /aboutTraitor</value>
   </string>
   <string key="RoleInfoWolf">
-    <value>你係狼🐺 /aboutWW</value>
+    <value>你係狼🐺 /AboutWolf</value>
   </string>
   <string key="RoleInfoSeer" >
     <value>你係先知👳 /aboutSeer /aboutFool</value>
   </string>
   <string key="RoleInfoVillager" >
-    <value>你係廢村👱 /aboutVG</value>
+    <value>你係廢村👱 /AboutVillager</value>
   </string>
   <string key="RoleInfoTanner" >
     <value>你係皮匠👺 /aboutTanner</value>
   </string>
   <string key="RoleInfoWildChild" >
-    <value>你係野仔👶 /aboutWC</value>
+    <value>你係野仔👶 /AboutWildChild</value>
   </string>
   <string key="RoleInfoBeholder" >
-    <value>你係旁觀👁 /aboutBH</value>
+    <value>你係旁觀👁 /AboutBeholder</value>
   </string>
   <string key="RoleInfoApprenticeSeer" >
-    <value>你係學徒先知🙇 /aboutAppS</value>
+    <value>你係學徒先知🙇 /AboutApprenticeSeer</value>
   </string>
   <string key="RoleInfoCultist" >
     <value>你係邪教👤 /aboutCult</value>
   </string>
   <string key="RoleInfoCultistHunter" >
-    <value>你係邪殺💂 /aboutCH</value>
+    <value>你係邪殺💂 /AboutCultistHunter</value>
   </string>
   <string key="LynchTime" >
     <value>投票 {0}秒
@@ -469,13 +469,13 @@
     <value>你係丘比特🏹 /aboutCupid</value>
   </string>
   <string key="RoleInfoDoppelganger">
-    <value>你係分身🎭 /aboutDG</value>
+    <value>你係分身🎭 /AboutDoppelGanger</value>
   </string>
   <string key="RoleInfoHunter">
     <value>你係獵人🎯 /aboutHunter</value>
   </string>
   <string key="RoleInfoSerialKiller">
-    <value>你係連殺🔪 /aboutSK</value>
+    <value>你係連殺🔪 /AboutSerialKiller</value>
   </string>
   <string key="CupidChosen">
     <value>你同 {0} 係情侶</value>
@@ -630,13 +630,13 @@
     <value>{0} 24小時無投票{1}次</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>【廢村】\n等死</value>
   </string>
   <string key="AboutSeer">
     <value>【先知】\n每晚查一個人身份</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>【狼人】\n每晚揀一個人食\n生還者入面有一半係狼就贏\n食連殺 20%殺倒佢 80%連殺會反殺</value>
   </string>
   <string key="AboutHarlot">
@@ -651,7 +651,7 @@
   <string key="AboutTraitor">
     <value>【叛徒】\n狼死晒 你變狼</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>【守天】\n每晚守一個人 令到狼同連殺都殺唔到佢\n守狼 50%會死\n守連殺 100%會死</value>
   </string>
   <string key="AboutDetective">
@@ -669,22 +669,22 @@
   <string key="AboutCult">
     <value>【邪教會員】\n每晚拉一個人（除左狼同分身）\n啲人如果唔喺屋企就唔會俾你拉入教\n入左教既人會失去原來既身份\n邪教殺手／連環殺手會殺左你\n入教機率\n40% 先知\n50% 獵人 拉唔倒獵人 佢有 50% 殺左你\n60% 被詛咒 守天\n70% 偵探 妓女 100% 廢共 醉酒佬 旁觀者 槍手 叛徒 學徒先知 野仔 白痴仔 邱比特 皮匠\n最後無晒狼同連殺而且全村人都入晒教就贏</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>【邪殺】每晚去人地屋企做家訪 發現邪教會員就會殺\n邪教拉你 你會殺左佢地最後入會既會員。</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>【野仔】第一晚揀一個人做替死鬼 替死鬼死咗 你變狼</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>【學徒先知】先知死左或者入左教之後 你變先知</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>【旁觀者】你會知邊個係真先知</value>
   </string>
   <string key="AboutMason">
     <value>【廢共】你會知邊個都係廢共</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>【分身】第一晚揀一個目標 佢死咗 你變佢個身份\n分身唔會俾人拉入邪教 要變左身先得\n分身喺遊戲結束時仲未變到身 就會輸</value>
   </string>
   <string key="AboutCupid">
@@ -693,7 +693,7 @@
   <string key="AboutHunter">
     <value>【獵人】臨死之前拉一個人陪葬\n狼食你 你有機會反殺其中一個 一隻狼30% 兩隻狼 50% 三隻狼 70% 如此類推 如果狼多過一個 就算你反殺到 你都有機會死\n邪教拉你 50%拉唔倒你入會 再有 50%殺佢地其中一個\n當你同連殺兩個最後生存 就會一齊死</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>【連環殺手】每晚都可以去殺一個 殺晒所有人先會贏\n無論你想殺嘅人喺唔喺屋企都會殺到佢\n狼想殺你 20%俾佢地食左 另外 80%反殺佢地共中一隻</value>
   </string>
   <string key="AboutPara">

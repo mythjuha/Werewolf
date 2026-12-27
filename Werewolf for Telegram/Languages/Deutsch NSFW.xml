@@ -813,13 +813,13 @@
   <string key="IdleCount">
     <value>Spieler {0} wurde getötet, da er {1} mal keine Spieler in den letzten 24h umgebracht hat.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Deine Rolle ist einfach: Versuche zu überleben. Jeden Tag hast du die Chance, den Werwolf zu hängen.</value>
   </string>
   <string key="AboutSeer">
     <value>Du bist der Seher. In dieser Rolle kannst du jede Nacht einen Spieler aussuchen und wirst daraufhin deren Rolle sehen können. Behandle deine Identität weise: Wenn du zugibst, dass du der Seher bist, werden dich die Werwölfe versuchen zu töten!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Du kannst Spaß haben! Jeden Tag wirst du versuchen deine Mitspieler zu täuschen, aber jede Nacht kannst du dir einen Spieler aussuchen den du töten willst! Hinweis: Falls du den Betrunkenen angreifst, wirst du selber betrunken und kannst die nächste Nacht wegen deines Katers nicht angreifen! Falls du den Verfluchten angreifst, werden sie wie du auch zu einem Werwolf! Hurra, Freunde!</value>
   </string>
   <string key="AboutHarlot">
@@ -834,7 +834,7 @@
   <string key="AboutTraitor">
     <value>Du bist ein verräterischer Bastard. Wenn du lange genug überlebst bis alle Wölfe sterben, wirst du selber einer, bereit deine ehemaligen Teamkameraden nachts zu töten!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Du bist der Schutzengel! 👼 Jede Nacht darfst du einen Spieler beschützen. Sei aber vorsichtig - falls du einen Werwolf aussuchst, gibt es eine 50%ige Chance dass du stirbst.</value>
   </string>
   <string key="AboutDetective">
@@ -852,22 +852,22 @@
   <string key="AboutCult">
     <value>Als Kultist 👤 ist es dein Ziel, alle anderen Spieler (ausgenommen Wölfe) zu deinem Kult zu konvertieren. Wenn am Ende des Spiels jeder Kultist ist, gewinnt der Kult.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Deine Aufgabe ist es, den Kult 👤 zu jagen. Falls dieser dich attackiert, wird das neueste Mitglied von ihnen sterben. Jede Nacht darfst du einen Spieler 'jagen' - wenn sie ein Kultist sind, sterben sie.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Am Anfang des Spiels suchst du dir ein 'Vorbild' aus. Wenn dieses stirbt, wirst du zum Werwolf.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Im Moment bist du ein normaler Dorfbewohner. Wenn aber der Seher stirbt, wirst du der neue Seher.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Dir wird gesagt wer der Seher ist (der echte, nicht der Narr)</value>
   </string>
   <string key="AboutMason">
     <value>Die Aufgabe des Freimaurers ist einfach - sie wissen automatisch wer die anderen Freimaurer sind. Ansonsten sind sie einfache Dorfbewohner.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Deine Vorfahren konnten sich frei in andere Formen verwandeln... während du zwar nicht ihre vollen Fähigkeiten hast, kannst du dir am Anfang des Spiels einen Spieler aussuchen. Falls dieser Spieler stirbt, wirst du zu dem was er vorher war.
       Hinweis: Falls der Spieler zum Kult konvertiert wurde, wirst du zu seiner ursprüngliche Rolle. Alle anderen Regeln gelten: Falls er das Wilde Kind war und sein Vorbild starb, wirst du zum Werwolf. Ansonsten wirst du seinen Vorgänger übernehmen.
@@ -887,7 +887,7 @@
       Wenn der Kult versucht dich zu konvertieren haben sie eine 50%ige Chance, das zu schaffen. Falls sie das nicht tun, hast du eine 50%ige Chance einen von ihnen umzubringen!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Dieses Irrenhaus war eh dumm. Was ein Scherz. Egal, du bist jetzt frei, zurück zu deiner Arbeit - Morden! Der Serienmörder 🔪 ist ein einsamer Spieler, allein in seinem Team. Er kann nur gewinnen wenn er jeden umbringt (Ausnahme: Die Liebenden). Als Serienmörder kann er JEDEN umbringen - Wölfe, Schützen, Jäger, Schutzengel, wen auch immer er will. Falls die Wölfe versuchen dich anzugreifen, tötest du einen von ihnen (zufällig) und überlebst.</value>
   </string>
   <string key="AboutPara">

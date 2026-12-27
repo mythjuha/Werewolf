@@ -34,11 +34,11 @@ namespace Werewolf.Node.Models
             set
             {
                 //_playerRole = value;
-                this.Role = PlayerRoleFactory.Create(value);
+                this.Role = GameRoleFactory.Create(value);
             }
         }
 
-        internal PlayerRole Role { get; set; }
+        internal IGameRole Role { get; set; }
 
         public Team Team => this.Role.Team;
 

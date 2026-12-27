@@ -703,13 +703,13 @@
     <value> {0} 在最近24小时的游戏中因为没有投票已经被处决了{1}次。</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>你不过是普通村民，靠耕田自给自足度日的普通人。每天有一次机会通过投票处决一个人（有可能是狼人）。</value>
   </string>
   <string key="AboutSeer">
     <value>你是先知。每当夜深人静时，你就可以预知其中一个玩家的身份。除非你希望被狼人杀掉，不要暴露你的身份！</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>你是狼人！每晚你都可以大开杀戒！不过如果你咬到了酒鬼，你会因为醉酒而在下回合无法行动。如果你咬到了被诅咒的人，他也会变成狼人，准备好欢迎你的新队友吧！</value>
   </string>
   <string key="AboutHarlot">
@@ -724,7 +724,7 @@
   <string key="AboutTraitor">
     <value>你是叛徒。此刻你还是村民，如果所有狼人都死了，你就会成为狼人。转而向你曾经的队友展开屠杀！不过作为叛徒，先知也有可能会把你当成真的狼人。</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>你是守护天使。每当夜幕降临，你可以保护一名玩家免受生命威胁。但是，如果你保护了狼人，你有一半的几率会死。</value>
   </string>
   <string key="AboutDetective">
@@ -742,23 +742,23 @@
   <string key="AboutCult">
     <value>你是邪教徒。你可以在晚上施洗一名玩家（除了狼人），让他们成为你的一员。如果所有玩家都失掉了原来的身份受洗成邪教徒，邪教徒就赢了。</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>作为邪教捕手，你的任务是每晚捕捉一名玩家，如果刚好是邪教徒，他就会死。如果有人想施洗你，最新加入的那位邪教徒就会死于非命。</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>你是孤儿。可以选择一名玩家当你的偶像。但如果你的偶像死亡，你会变成狼人。</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>你是先知学徒，一旦真正的先知死亡，你就会继承他们的使命，不过在这之前你还是个学徒（普通人）。</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>你是旁观者，你知道谁是真正的先知（不是冒牌先知，真的）。除此之外，你就是个普通人。</value>
   </string>
   <string key="AboutMason">
     <value>你是共济会会员。如有其他共济会会员同伴，你也会知道他们是谁。除此之外你就跟普通村民一样。不过如果同伴没来参加聚会，你就会知道他的身份变了，极有可能被洗成了邪教徒。
 </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       你是替身。据传你的祖先是变形女，可以任意变形，而你继承了一部分的能力。选择一名玩家，当该玩家死后，你将接替他们的角色。
       如果你选择的角色在受洗成邪教徒后死亡，你会接替他原有的角色。如果选的是是孤儿，他和偶像死了，你会变成狼人。如果孤儿死了，但他的偶像没死，你会继承孤儿的身份和他的偶像；你在变身前不会被洗成邪教徒，但变身后可以被洗。如果到最后都没有变形，那你就输了（除了你和另外一人是情侣）。
@@ -776,7 +776,7 @@
       狼人去你家的时候你杀他们的几率按游戏里的狼人数目而定：一只狼=30%，两只狼=50%，三只狼=70%，如此类推。（但是如果你遇上不止一只狼，你有机会杀死其中一只，却会因为不敌群狼而死。如果邪教徒来传教，他们有50%失败。一旦他们失败，你就有50%机会杀死他们中的一个。
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>
       你是变态杀人狂。最近刚从精神病院逃出来，想要杀死全镇的人。你可以杀任何人，就算狼人来杀你，你也会活着杀死其中一个。唯一的胜出方法是成为最后一个存活的玩家。（和某人成为情侣并取胜以外）</value>
   </string>

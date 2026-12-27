@@ -242,13 +242,13 @@ Deprecated strings (only there so your file will pass through validation with no
       For example in Mafia, AboutMason would be:
       Caporegime 👷\nYou are a caporegime blah blah
       -->
-	<string key="AboutVG">
+	<string key="AboutVillager">
 		<value>masyarakat negeri biasa, kerja sehari-hari berladang, bersawah, menternak. Siang kena fitnah, malam kena serang, banyakkan berdoa lah ya.</value>
 	</string>
 	<string key="AboutSeer">
 		<value>Peramal yang boleh meramal role Pemain lain, tapi sorang satu untuk satu malam.</value>
 	</string>
-	<string key="AboutWw">
+	<string key="AboutWolf">
 		<value>Serigala jadi-jadian yang makan orang lemah lagi tidak berdaya di malam hari.</value>
 	</string>
 	<string key="AboutHarlot">
@@ -263,7 +263,7 @@ Deprecated strings (only there so your file will pass through validation with no
 	<string key="AboutTraitor">
 		<value>Pengkhianat, kalau dia masih hidup, dia akan berubah menjadi serigala apabila semua serigala telah mati.</value>
 	</string>
-	<string key="AboutGA">
+	<string key="AboutGuardianAngel">
 		<value>Tugas sebagai pegawai JPAM (Guardian Angel) ialah melindungi orang yang dipiliahnya di setiap malam, tapi kalau orang yang dipiliahnya Serigala, 49,999% kemungkinan dia akan mati. </value>
 	</string>
 	<string key="AboutDetective">
@@ -281,22 +281,22 @@ Deprecated strings (only there so your file will pass through validation with no
 	<string key="AboutCult">
 		<value>Ahli Syiah (Cultist) si pengamal ajaran menyimpang. Tiap malam cuba menghasut seseorang dengan rasuah martabak untuk bersamanya. Menang kalau semua masyrakat yang tinggal telah jadi ahli Syiah.</value>
 	</string>
-	<string key="AboutCH">
+	<string key="AboutCultistHunter">
 		<value>JAIS (Cultist Hunter), Pemburu ahli syiah, menjaga keamanan dan memastikan akidah masyarakat negeri tidk menyimpang. Tiap malam memilih seorang untuk diburu dn diperiksa bagi menghapuskan syiah dari berleluasa.</value>
 	</string>
-	<string key="AboutWC">
+	<string key="AboutWildChild">
 		<value>Bro Hijau-HULK(Wild Child), budak liar yang tidak matang. Di awal permainan dia harus memilih seorang untuk dijadikan idola. Kalau idola tersebut mati, dia menggila, dan berubah menjadi serigala.</value>
 	</string>
-	<string key="AboutAppS">
+	<string key="AboutApprenticeSeer">
 		<value>Murid Peramal (Apprentice Seer), murid peramal yang akan menggantikan peramal sedia ada kalau telah tiba ajalnya.</value>
 	</string>
-	<string key="AboutBH">
+	<string key="AboutBeholder">
 		<value>Pemegang Amanah (Beholder), orang yang tahu siapa Seer sebenar dan mampu membezakan Fool serta Seer.</value>
 	</string>
 	<string key="AboutMason">
 		<value>Buruh hanya warga biasa, tetapi kelebihannya dia tahu siapa rakan-rakan buruh yang bersamanya.</value>
 	</string>
-	<string key="AboutDG">
+	<string key="AboutDoppelGanger">
 		<value>Si Peniru (Doppleganger), menduplikat/meniru role orang yang dia pilih di awal permainan setelah orang yang di pilih tu telah mati, jika tidak dia akan kekal menjadi dopple tanpa bertukar, dan jika tak bertukar dia tidak akn berpihak pada mana-mana pihak dan membuatkan dia kalah begitu sahaja.
         </value>
 	</string>
@@ -309,7 +309,7 @@ Deprecated strings (only there so your file will pass through validation with no
 		<value>Pemburu, siapa yang cari pasal dirumahnya, memang akan kena belasah takpun ditembaknya sekalipun dia sedang tidur. Ahli syiah 49,999% gagal menghasut/menariknya, tetapi boleh jadi berjaya juga.
         </value>
 	</string>
-	<string key="AboutSK">
+	<string key="AboutSerialKiller">
 		<value>Pembunuh Bersiri yang paling berbahaya, dia diam-diam hidup sendirian.. Kerjanya menyeksa mangsa, lepas tu letak tanda membuktikan itu hasil kerjanya dan menakutkan masyarakat negeri.</value>
 	</string>
 	<string key="AboutMayor">

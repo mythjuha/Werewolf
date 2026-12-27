@@ -721,13 +721,13 @@
     <value>喺過去廿四個鐘，【{0}】 因為連續兩晚都無投票而俾KP撕左 {1} 次。</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>【渣渣村民】你係成個TRPG團裡面無角色無能力，淨係可以嘴炮，喺黃昏投票嘅時候撳個制投票。</value>
   </string>
   <string key="AboutSeer">
     <value>【超遊者】得閒就會偷睇MOD，超遊兼懶RP。每晚都可以查一個人嘅身份。</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>【BOSS】佢地每晚都可以揀一個人黎殺，殺到最後，生還者入面有一半係BOSS就贏。不過如果你地揀中左去殺紅色大人，你地就得20%機會殺到佢，另外有80%機會比紅色大人反殺。</value>
   </string>
   <string key="AboutHarlot">
@@ -742,7 +742,7 @@
   <string key="AboutTraitor">
     <value>【主角嗰朋友】如果所有BOSS死晒而你都未撕卡，你就會變做BOSS！</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>【聖騎士】每晚你都可以保護一個人，令到BOSS同紅色大人都殺唔到佢。但係如果你去左守護BOSS，你就有 50% 機率會死；去左守護紅色大人就必死無疑！</value>
   </string>
   <string key="AboutDetective">
@@ -760,22 +760,22 @@
   <string key="AboutCult">
     <value>【狂信徒】成個教會每晚可以揀一個人拉佢入教（除左BOSS同忍者），但係啲人如果唔喺屋企就唔會俾你拉入教。入左教既人會失去原來既身份。逢魔人／紅色大人會殺左你。神子、喵喵、規則控、男主角、超遊者朋友、書籍卿、int30、Fiasco一定會俾你拉入教。其他人入教機率︰超遊者 40%，San值近0 60%，聖騎士 60%，COC調查員 70%，666淫魔 70%。如果你拉唔倒Z入教，佢有 50% 會殺左你。最後最果無晒BOSS同紅色大人，而且全村人都入晒教，咁你就贏喇。</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>【逢魔人】每晚都可以去人地屋企做家訪，發現狂信徒就會殺左佢。如果狂信徒黎左拉你入教，你會殺左佢地其中一個會員。</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>【書籍卿】你係魔導書大戰既書籍卿！你知道斷章寄宿係邊個人身上，只要佢死左，你就可以回收斷章，變做BOSS啦。但你一日未回收斷章，你一日都係村民既陣營。</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>【超遊者朋友】超遊者撕左或者入左狂信徒之後你就上位變超遊者喇。</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>【規則控】都係一個平凡既村民，唔同嘅係你會知道邊一個係真超遊者。</value>
   </string>
   <string key="AboutMason">
     <value>【神子】都係一堆平凡未覺醒既村民，唔同嘅係你會知重有邊個係神子。</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>【忍者】喺第一晚可以揀一個目標，若然佢撕咗，你就會變左做佢個身份。如果目標係入左教嘅神子，你會變做神子而唔係狂信徒。忍者唔會俾人拉入狂信徒，要變左身先得。如果忍者喺團結束時仲未變到身，就會輸（除非你嘅人偶贏咗）。</value>
   </string>
   <string key="AboutCupid">
@@ -786,7 +786,7 @@
     <value>【B級電影既男主角】喺臨死之前可以拉一個人陪葬。如果係BOSS嚟殺你，你有機會反殺BOSS嘅其中一個，不過就冇得揀對住邊個開槍。如果得一個BOSS嘅話，有 30% 反殺個BOSS（並一定存活）。每多一個BOSS多 20% （兩BOSS 50%；三BOSS 70%）。如果有多過一個BOSS，就算你反殺到你都有機會撕卡。如果狂信徒黎拉你入會，佢地有 50% 機率拉唔倒你入會，而你就再會有 50% 機率去殺佢地其中一個。當你同紅色大人成為最後兩個生存者果時，就會一齊輸。
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>【紅色大人】每晚都可以去殺一個人，殺晒所有人先會贏（除非係人偶）。無論你想殺嘅人喺唔喺屋企，你都會有方法搵倒佢地再殺左佢。如果BOSS黎左你屋企想殺你，你有20%機會俾佢地殺左，另外有80%機會反殺佢地共中一隻個。</value>
   </string>
   <string key="AboutPara">

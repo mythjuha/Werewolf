@@ -54,7 +54,7 @@ namespace Werewolf.Database.Helpers
         {
             using (var db = new WWCoreContext())
             {
-                var dbUser = db.Players.FirstOrDefault(o => o.PlatformId == user.PlatformId && o.PlatformName == user.PlatformName);
+                var dbUser = db.Players.FirstOrDefault(o => o.PlatformId == user.PlatformId && o.Platform == user.PlatformName);
 
                 if (dbUser == null)
                     return false;

@@ -79,7 +79,7 @@ namespace Werewolf.Control
             {
                 using (var db = new WWCoreContext())
                 {
-                    var g = db.Groups.FirstOrDefault(x => x.GroupId == groupid);
+                    var g = db.Groups.FirstOrDefault(x => x.PlatformId == groupid);
                     if (g != null)
                     {
                         g.CreatedBy = "BAN";
@@ -564,8 +564,8 @@ namespace Werewolf.Control
             {
                 StaticBot.SendMessageToChannel("Please hold, searching....", update.Message.Chat.Id);
 
-                var groups = db.Groups.Where(x => x.Preferred != false && x.GroupLink != null && x.GroupId != ControlSettings.MainChatId && x.GroupId != ControlSettings.VeteranChatId)
-                    .Select(x => new PossibleGroup() { GroupId = x.GroupId, GroupLink = x.GroupLink, MemberCount = x.MemberCount ?? 0, Name = x.Name }).ToList();
+                var groups = db.Groups.Where(x => x.Preferred != false && x.GroupLink != null && x.PlatformId != ControlSettings.MainChatId && x.PlatformId != ControlSettings.VeteranChatId)
+                    .Select(x => new PossibleGroup() { GroupId = x.PlatformId, GroupLink = x.GroupLink, MemberCount = x.MemberCount ?? 0, Name = x.Name }).ToList();
 
                 var ofcSpells = new[] { "official", "offciail", "official", "oficial", "offical" };
                 var wuffSpells = new[] { "wolf", "wuff", "wulf", "lupus" };
@@ -619,7 +619,7 @@ namespace Werewolf.Control
                 Name = g.Name.Unidecode().ToLower();
                 OriginalName = g.Name;
                 GroupLink = g.GroupLink;
-                GroupId = g.GroupId;
+                GroupId = g.PlatformId;
                 MemberCount = g.MemberCount ?? 0;
             }
 
@@ -1231,7 +1231,7 @@ namespace Werewolf.Control
             Database.Group grp;
             using (var db = new WWCoreContext())
                 grp = GetGroup(args[1], db);
-            var grpid = grp?.GroupId ?? (long)0;
+            var grpid = grp?.PlatformId ?? (long)0;
             var grpname = grp?.Name ?? "";
 
 
@@ -1280,18 +1280,18 @@ namespace Werewolf.Control
                 //get the languages which they played, make a menu out of it
                 var rankings = db.GroupRanking.Where(x => x.GroupId == grp.Id && !x.Language.EndsWith("BaseAllVariants")).ToList();
                 var menu = rankings.Select(x => new[] {
-                    InlineKeyboardButton.WithCallbackData(x.Language, $"pf|{grp.GroupId}|{x.Language}|i"),
-                    InlineKeyboardButton.WithCallbackData(x.Show == false ? "☑️" : "✅", $"pf|{grp.GroupId}|{x.Language}|t")
+                    InlineKeyboardButton.WithCallbackData(x.Language, $"pf|{grp.PlatformId}|{x.Language}|i"),
+                    InlineKeyboardButton.WithCallbackData(x.Show == false ? "☑️" : "✅", $"pf|{grp.PlatformId}|{x.Language}|t")
                 }).ToList();
                 //add a button at the beginning and at the end
                 menu.Insert(0, new[] {
-                    InlineKeyboardButton.WithCallbackData("Global", $"pf|{grp.GroupId}|null|i"),
-                    InlineKeyboardButton.WithCallbackData(grp.Preferred == false ? "☑️" : "✅", $"pf|{grp.GroupId}|null|t")
+                    InlineKeyboardButton.WithCallbackData("Global", $"pf|{grp.PlatformId}|null|i"),
+                    InlineKeyboardButton.WithCallbackData(grp.Preferred == false ? "☑️" : "✅", $"pf|{grp.PlatformId}|null|t")
                 });
                 menu.Add(new[] { InlineKeyboardButton.WithCallbackData("Done", "done") });
                 //send everything
                 Send(
-                    $"{grp.GroupId} | " + (grp.GroupLink == null ? grp.Name : $" <a href=\"{grp.GroupLink}\">{grp.Name}</a>") +
+                    $"{grp.PlatformId} | " + (grp.GroupLink == null ? grp.Name : $" <a href=\"{grp.GroupLink}\">{grp.Name}</a>") +
                     "\n\nSelect the languages under which the group is allowed to appear in grouplist.\nNote that the first option, if disabled, overrides all the others.",
                     update.Message.Chat.Id, customMenu: new InlineKeyboardMarkup(menu.ToArray())
                 );

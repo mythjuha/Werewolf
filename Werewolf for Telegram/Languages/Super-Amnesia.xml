@@ -705,13 +705,13 @@
     <value>{0}\n{1}</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>⁣</value>
   </string>
   <string key="AboutSeer">
     <value>⁣</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>⁣</value>
   </string>
   <string key="AboutHarlot">
@@ -726,7 +726,7 @@
   <string key="AboutTraitor">
     <value>⁣</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>⁣</value>
   </string>
   <string key="AboutDetective">
@@ -744,22 +744,22 @@
   <string key="AboutCult">
     <value>⁣</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>⁣</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>⁣</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>⁣</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>⁣</value>
   </string>
   <string key="AboutMason">
     <value>⁣</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>⁣</value>
   </string>
   <string key="AboutCupid">
@@ -768,7 +768,7 @@
   <string key="AboutHunter">
     <value>⁣</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>⁣</value>
   </string>
   <string key="AboutPara">

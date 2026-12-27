@@ -710,13 +710,13 @@
     <value>Pemain {0} telah dilenyapkan dari kota ini karena tidak memilih sebanyak {1} dalam waktu 24 jam.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Kamu adalah Anggota Mafia (Villager) 👱! Fondasi terbesar dari keluarga ini. Dengan tanggung jawab sebesar itu pantaslah kamu untuk berbahagia, meskipun kamu tidak dapat berbuat apa - apa.</value>
   </string>
   <string key="AboutSeer">
     <value>Kamu adalah Penyiksa (Seer) 👳. Tugasmu adalah untuk mencari tahu siapa mereka sebenarnya dan kepada siapa mereka menaruh kesetiaan mereka, tanpa sepengetahuan mereka tentunya</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Kamu adalah Pak Polisi (Werewolf) 🐺. Kamu bertekad untuk menyingkirkan mereka yang menyebut dirinya Mafia. Setiap malam kamu dapat memilih untuk menangkap seseorang.\nJangan lupa: Mafia Insyaf (Cursed) akan menyerah dan bergabung dengan kesatuanmu ketika kamu menyergap rumahnya.\nKalau kamu menangkap si Koruptor, kamu harus mengurus berkas-berkas dokumen penangkapan pada malam berikutnya.</value>
   </string>
   <string key="AboutHarlot">
@@ -731,7 +731,7 @@
   <string key="AboutTraitor">
     <value>Kamu adalah Reserse (Traitor) 🖕. Kamu menyamar dan membaur di tengah jaringan Mafia, menunggu kesempatan yang baik untuk menghianati mereka. Kesempatan itu akan datang ketika seluruh polisi telah tiada!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Kamu adalah Penjaga Gerbang (Guardian Angel) 👼. Setiap malam kamu dapat mengunci dan menjaga rumah orang dari marabahaya. Namun jika kamu memilih untuk menjaga gerbang rumah milik anggota polisi, maka ada kemungkinan 50% mereka marah dan kemudian menangkapmu karena mereka merasa mereka bisa menjaga gerbang mereka sendiri!.</value>
   </string>
   <string key="AboutDetective">
@@ -749,22 +749,22 @@
   <string key="AboutCult">
     <value>Selamat datang di Persekutuan Hedon (Cultist) 👤! Kamu ingin semua orang bersenang-senang, tidak peduli mereka adalah mafia atau bukan, semua harus bersenang-senang. Pergilah dan jadikanlah semua orang senang!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Kamu adalah Petugas Pajak (Cultist Hunter) 💂. Kamu mendapati bahwa para anggota di Persekutuan Hedon itu sering telat membayar pajak. Tangkaplah dan bawa mereka ke kantor pajak</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Kamu adalah "seorang" Idealis (Wild Child) 👶. Kamu memiliki nilai yang kamu junjung tinggi, hasil didikan oleh orang yang mengasuhmu dari kecil. Maka ketika para warga mengusir pengasuhmu, semangat keadilan bangkit dalam dirimu dan mendorong kamu untuk mengangkat senjata dan lencana untuk bergabung dengan kesatuan polisi!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Kamu adalah Pemilik Rumah Jagal (Apprentice Seer) 🙇. Bukan tugasmu untuk "mencari tahu", tetapi jika diperlukan, maka kamu akan menggantikan tugas sang Penyiksa!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Kamu adalah Consigliere (Beholder) 👁, tangan kanan dari GodFather. Kamu mempekerjakan seorang "asisten pribadi" untuk "mencari tahu". Orang itu adalah Penyiksa! Jikalau ada Penyiksa baru yang menggantikan penyiksa lama, kamu akan diberi "tahu".</value>
   </string>
   <string key="AboutMason">
     <value>Kamu adalah sang Caporegime 👷, kepala regu mafia! Kamu dan para capo lainnya selalu mengadakan rapat setiap malam!</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Kamu adalah Calo KTP (Doppelgänger) 🎭. Dimulai dengan membuatkan KTP bagi warga Fairview, kamu menyadari kalau kamu dapat menggunakan identitas mereka ketika mereka tidak berada di kota ini. \nIngat: Jikalau pemain tersebut bergabung dengan Persekutuan Hedon (Cult), kamu akan mengambil peran awal mereka. Aturan biasa lainnya berlaku: Jika mereka merupakan "seorang" Idealis (Wild Child) dan pengasuh mereka menghilang, kamu akan bergabung dengan anggota Polisi. Selain itu, kamu akan mewarisi pengasuh mereka. \nPersekutuan Hedon tidak dapat mengajak Calo KTP kedalam persekutuan mereka (kecuali Calo KTP sudah berganti peran). Selain itu, Calo KTP tidak dapat menang kecuali sudah berganti peran. Jika pada akhir permainan, masih tetap berupa Calo KTP, maka Calo KTP itu akan kalah (dengan perkecualian: dua sejoli (lover))
     </value>
@@ -779,7 +779,7 @@
       Kamu adalah si Kontraktor (Hunter) 🎯. Kamu yang membangun seluruh Fairview, kamu tahu seluk beluk kota ini. Para polisi akan kesusahan ketika mereka mencoba menyerbu rumahmu yang penuh jebakan dan perangkap. Jika kamu dipaksa untuk pergi dari kota ini, rumah seseorang akan celaka. \nIngat: Ketika penyergapan polisi, kesempatan mereka terkena perangkat dimulai dari 30%. Jika terdapat satu polisi, si Kontraktor (hunter) mempunyai 30% kemungkinan untuk menghentikan si Polisi (dan selamat). Untuk setiap tambahan polisi,tambah 20% kemungkinan (2 polisi = 50%, 3 = 70%, dst). Namun, ketika terdapat beberapa anggot polisi, meskipun kamu dapat menjebak satu polisi diantara mereka, kamu akan tetap kalah jumlah dan ditahan. \nJika Persekutuan Hedon mencoba mengajakmu bergabung, mereka memiliki 50% kemungkinan untuk gagal. Jika mereka gagal, kamu memiliki 50% kemungkinan untuk menjebak satu dari mereka!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Kamu adalah si Tukang Ciduk (Serial Killer) 🔪. Kamu merasa kota ini harus dibersihkan dari segala pengotor, baik itu mafia, polisi atau persekutuan yang ga jelas. Setiap malam kamu menciduk orang dari rumahnya, menghilangkan kabar mereka dari kota ini! Kamu hanya bisa menang kalau kamu adalah orang terakhir yang berada di kota (perkecualian: Dua Sejoli (Lovers)). Sebagai si Tukang Ciduk (Serial Killer), kamu dapat menyiduk SIAPA SAJA - Mafia (Villager), Polisi (Werewolf) , Penjaga Gerbang (GuardianAngel), Penghulu (Cupid), apapun siapapun. Jika polisi menyergap rumahmu, kamu akan menyiduk salah satu dari mereka (acak), sementara kamu aman dirumah.</value>
   </string>
   <string key="AboutPara">

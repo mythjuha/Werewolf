@@ -11,18 +11,16 @@ using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
 using static Werewolf.Commands.SelectionActionRequest;
+using Werewolf.Models.Roles;
 
 namespace Werewolf.Node.Models.Roles
 {
-    internal class Arsonist : PlayerRole
+    internal class ArsonistGameRole : GameRole<Arsonist>
     {
-        internal override IRole RoleValue => IRole.Arsonist;
-        internal override Team Team { get; set; } = Team.Arsonist;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Arsonist;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Arsonist;
-
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             players = players.Where(o => o != currentPlayer && !o.IsDead).ToList();
             var targets = players.Where(o => !o.Doused).ToList();
@@ -58,7 +56,7 @@ namespace Werewolf.Node.Models.Roles
             currentPlayer.CurrentQuestion = new QuestionAsked(message, action);
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice == 0 || currentPlayer.Choice == -1)
                 return;

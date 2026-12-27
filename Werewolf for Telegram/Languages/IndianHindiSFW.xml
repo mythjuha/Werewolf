@@ -830,13 +830,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime ??\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tumhara kaam aasaan hai - zinda rehne ki koshish karo. Har din, tumhe bhediye ko maarne ka mauka milega.</value>
   </string>
   <string key="AboutSeer">
     <value>Tum paigambar (Seer) ho. Is role me, har raat, tum ek khiladi ka chayan kar sakte ho, aur uska role tumhe pata lag jayega. Apne role ka sahi istemaal karna: Agar tumne bataya ke tum paigambar ho, Bhediye tumhe khaana chahenge!</value>
   </string>
- <string key="AboutWw">
+ <string key="AboutWolf">
     <value>Tumhari mauj hai! Pratyek din, aap apne saathee khilaadiyon ko dhokha dene ka prayaas karenge. Haalaanki, pratyek raat, aapko maarne ke liye ek khilaadi ko chunna hoga!\nNote: Yadi aap shaapit par hamla karte hain, to ve aapke jaise bhediya ban jayenge! Hurre doston!\n Yadi aap bevde par hamla karte hain, to aap khud nashe mein honge, aur agla hamla karne mein asamarth honge kyunki aap apne hangover me so rahe honge! (aamataur par, iska matlab hai ki aap agli raat par hamla nahi kar sakte hain, lekin agar bhediye ka baccha maara gaya tha aur bevda tumhaaree pehli pasand tha, toh aap doosre khilaadee ko maarne mein saksham nahin honge, aur phir bhi aap agli raat hamla karne mein saksham honge.) </value>
   </string>
   <string key="AboutHarlot">
@@ -851,7 +851,7 @@
   <string key="AboutTraitor">
     <value>Tum ek dhokebaaz ho. Yadi aap sabhi bhediyon ke marne tak jeevit rahte hain, to aap ek bhi ek bhediye ban jayenge, jo raat mein apne poorv team ke saathee ko maarne ke liye taiyaar honge!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Tum Sanrakshak Devdoot ho! Pratyek raat, aap ek khilaadi ko bachaane ke liye chun sakte hain. Haalaanki saavdhaan rahiye - yadi aap ek bhediya ko bachane ke liye chunte hain, to 50% mauka hai, ki aapko maar diya jayega.</value>
   </string>
   <string key="AboutDetective">
@@ -869,22 +869,22 @@
   <string key="AboutCult">
     <value>Ek Panthavaadee(CULT) ke roop mein, aapka lakshya hai baaki sabhi khilaadiyon(bhediye ko chhodkar) ko apne panth  mein badalane ka. yadi khel ke ant mein, sabhi jeevit khilaadi panthavaadee hain - panth jeet jaata hai</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Tumhara kaam Panthavaadee(CULT) ko maarna hai. Yadi panth aap par hamla karta hai, to unka naveenatam sadasya mar jayega. Har raat aap shikaar ke liye ek khilaadi ko chun sakte hain - agar woh ek panthavaadee hain, to woh mar jayenge.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Khel ke shuruaat mein, aap kisi ko apne role modle ke roop mein chun lenge. yadi ve mar jaate hain, to aap ek bhediya ban jayenge.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Abhi ke liye, aap ek saamaanya gav wale hain haalaanki, agar Paigambar(Seer) mar jaata hai, to aap naye Paigambar(Seer) ban jayenge</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Aapko bataya jayega ki Paigambar(Seer) kaun hai (vaastavik, bevkoof nahi)</value>
   </string>
   <string key="AboutMason">
     <value>Ek mazdoor ka kaam saral hai - woh jaante hain ki dusre saathi mazdoor kaun hain anyatha, woh ek saadhaaran gav wale hain.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Aapke poorvajon ke paas doosron ke roop me badlaav karne ki kshamata thi ... jabki aapke paas unki poori kshamta nahi hai, toh aap khel ke shuroo hone par ek khilaadi chun sakte hain. Agar woh khilaadi mar jaata hai, toh aap woh ban jayenge.
       Note: Yadi khilaadi ko panth mein parivartit kiya gaya tha, to aap unka mool bhoomika mein aa jayenge. Baaki sabhi saamaanya niyam laagoo hote hain: Yadi wo jangli baccha tha aur unke role modle ki mrityu ho gayi, to aap ek bhediya ban jayenge. Anyatha, aap unke role model ban jayenge.
@@ -904,7 +904,7 @@
       Yadi panth aapko parivartit karne ki koshish karte hain, to unke paas viphal hone ka 50% mauka hota hai. Yadi woh asaphal ho jaate hain, to unme se ek ko maarne ke liye aapke paas 50% mauka hai!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Woh pagalkhana vaise bhi murkh tha. Kya mazaak hai. Aap ab svatantra hain, vaapas saamaanya roop mein vyaapaar karne ke liye - HATYA! Khooni ek akela khilaadi hai, apni team par. Wo keval tab jeet sakte hain jab wo antim khilaadi jeevit hain (exception: lovers). Khooni ke roop mein, tum kisi ko bhi maar sakte ho - bhediye, shikari, bandook wale, sanrakshak doot. Agar bhediye tum par hamla karte hain toh, tum kisi ek ko maar doge (random), aur jeevit rahoge.</value>
   </string>
   <string key="AboutPara">

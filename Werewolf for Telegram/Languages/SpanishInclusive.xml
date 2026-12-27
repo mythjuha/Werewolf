@@ -826,13 +826,13 @@
     <value>Le jugadore {0} ha sido asesinade por no votar {1} veces en las últimas 24 horas.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tu rol es simple: intenta sobrevivir. Cada día tendrás la oportunidad de linchar a loe lobes.</value>
   </string>
   <string key="AboutSeer">
     <value>Eres le vidente. En este rol, cada noche, deberás elegir a un jugadore y se revelará su rol. Saca a la luz tu rol con cuidado: Si revelas que eres le vidente, ¡les lobes intentarán matarte!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>¡Te vas a divertir! Cada día, podrás engañar a los demás jugadoris. Y por las noches, ¡elegirás a un jugador que matar! Nota: Si atacas a le borrache, te intoxicarás y no podrás atacar la siguiente noche, ¡ya que estarás durmiendo la mona! Si atacas a le maldito, ¡se convertirá en lobo, ¡como tú! ¡Hurra, amiges!</value>
   </string>
   <string key="AboutHarlot">
@@ -847,7 +847,7 @@
   <string key="AboutTraitor">
     <value>Eres un asquerose traidore. Si sobrevives lo suficiente, cuando les lobes hayan muerto, te convertirás en uno, ¡listo para matar a tus antiguos aliados cada noche!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>¡Eres le ángel de la guarda! Cada noche, elegirás une jugadore para proteger. Ten cuidado si eliges proteger a une lobe, tienes un 50% de probabilidades de morir.</value>
   </string>
   <string key="AboutDetective">
@@ -865,24 +865,24 @@
   <string key="AboutCult">
     <value>Como cultista, tu objetivo es convertir a todes les demás jugadoris (excepto a les lobes) a tu culto. Si al final de la partida todes les jugadoris vives son cultistas, el culto gana.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Tu trabajo es acabar con el Culto. Si une cultiste te ataca, su miembro más reciente morirá. Cada noche escogerás a que jugadore vas a «cazar»; si es cultista, morirá.</value>
-  </string><string key="AboutCH">
+  </string><string key="AboutCultistHunter">
     <value>Tu trabajo es acabar con el Culto. Si une cultista te ataca, su miembro más reciente morirá. Cada noche escogerás a que jugadore vas a «cazar»; si es cultista, morirá.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Al principio del juego, elegirás a alguien para ser tu «modelo a seguir». Si le matan, te convertirás en lobe.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Por ahora eres une aldeane corriente. Pero, si muere le vidente, te convertirás en le nueve vidente.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Se te comunicará quien es le vidente (le de verdad, no le necie).</value>
   </string>
   <string key="AboutMason">
     <value>El trabajo de les masonis es simple: se conocen entre ellos y se coordinan con los aldeanos. Por lo demás, son simples aldeanes.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Tus ancestros tenían la habilidad de transformarse en otres. Aunque no tengas las mismas habilidades, puedes escoger a alguien al principio de la partida. Si ese jugadore muere, tomarás su rol.
       Nota: Si le jugadore se convierte al Culto, obtendrás su rol original. Para les demás se aplicarán las reglas normales: si era le niñe salvaje y su modele a seguir está muerte, te convertirás en lobe. Si no, heredarás su modelo a seguir.
@@ -903,7 +903,7 @@
       Si les cultistas intentan convertirte, tienen un 50% de probabilidad de fallar. Si fallan, ¡tú tendrás un 50% de probabilidad de matar a une!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>El manicomio era una idiotez. Menudo chiste. Pero ahora eres libre, y puedes volver a hacer lo que más te gusta: ¡matar! Le asesine en serie conforma su propio equipo individual. Ganará si es le últime jugadore en pie (excepción: amantes). Como asesine en serie, podrás matar a CUALQUIERA: lobe, cazadore, justiciere, ángel de la guarda, etc., quien sea. Si les lobes te atacan, matarás a uno de ellos (aleatorio) y sobrevivirás.</value>
   </string>
   <string key="AboutPara">

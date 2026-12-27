@@ -831,7 +831,7 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tumhara kaam asaan hai - zinda rehne ki koshis karo. Har din, tumhe bhediye ko maarne ka mauka milega.</value>
   </string>
   <string key="AboutSeer">

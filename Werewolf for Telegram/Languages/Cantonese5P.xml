@@ -727,13 +727,13 @@
 		<value>【{0}】响過去廿四小時,,因為連續兩曰刀吾撚投票,,被莪隊左 {1} 次.</value>
 	</string>
 	<!--New strings 7th of July-->
-	<string key="AboutVG">
+	<string key="AboutVillager">
 		<value>廢村,,只有黃昏投票既時候可以撳制鳩投.</value>
 	</string>
 	<string key="AboutSeer">
 		<value>先G每晚刀可以查一个人既身亻分.</value>
 	</string>
-	<string key="AboutWw">
+	<string key="AboutWolf">
 		<value>犭良每晚刀可以食一个人,,食到最後,,生還者入面有一半系犭良就巧kai針^_^.不過如果尒地揀中左去食剎仁空手,,尒地就得20%機會杀殳倒佢,,另外有80%機會連杀殳會反杀殳其中一隻犭良會歹匕.</value>
 	</string>
 	<string key="AboutHarlot">
@@ -748,7 +748,7 @@
 	<string key="AboutTraitor">
 		<value>如果所有犭良歹匕晒,,叛徒刀未歹匕,,會變成犭良．.*]]</value>
 	</string>
-	<string key="AboutGA">
+	<string key="AboutGuardianAngel">
 		<value>守護天使每晚刀可以亻呆言蒦一个人,,犭良同連杀殳刀吾會杀殳到受亻呆言蒦既人.但系如果尒守錯犭良,,尒就有 50% 機率會歹匕；守護剎仁空手歹匕梗.</value>
 	</string>
 	<string key="AboutDetective">
@@ -766,22 +766,22 @@
 	<string key="AboutCult">
 		<value>牙⻖教魔徒每晚刀可以拉人入教（除左犭良）,,但系dd人吾系屋企就入吾到教.被入會既人會失去原來既身亻分.分身吾會入教；牙⻖教杀殳手／剎仁空手,,會杀殳尒.共囝、酒鬼、旁觀、槍手、叛徒、學徒先G、里予囝、白痴囝、邱比特、sIu皮必入教.其他人入教機率︰先G 40%,,獵人 50%,,被詛 60%,,守天 60%,,偵探 70%,,妓女 70%.如果獵人拒絕左尒,,佢有 50% 會杀殳尒.如果最後無晒犭良同連杀殳,,而且全村人刀信晒教,,咁就巧kai針^_^.</value>
 	</string>
-	<string key="AboutCH">
+	<string key="AboutCultistHunter">
 		<value>驅魔人每晚刀可以去人地屋企做家訪,,發現牙⻖教魔徒就會杀殳.如果牙⻖教教徒招驅魔人入教,,驅魔人會杀殳佢地其中一个.</value>
 	</string>
-	<string key="AboutWC">
+	<string key="AboutWildChild">
 		<value>里予囝响第一晚可以揀一个短命禾重.如果短命禾重歹匕左,,里予囝就變犭良.短命禾重未歹匕,,就跟村man贏.</value>
 	</string>
-	<string key="AboutAppS">
+	<string key="AboutApprenticeSeer">
 		<value>學徒先G,,先G歹匕左或者入左牙⻖教之後就會頂左佢個位.</value>
 	</string>
-	<string key="AboutBH">
+	<string key="AboutBeholder">
 		<value>旁觀者同廢村一樣,,不過會知道冰個系真正既先G.</value>
 	</string>
 	<string key="AboutMason">
 		<value>共囝會員同廢村一樣,,不過會知道所有共囝會員.</value>
 	</string>
-	<string key="AboutDG">
+	<string key="AboutDoppelGanger">
 		<value>
 			分身响第一晚可以揀一个目標,,若然佢歹匕左,,尒就會變身做佢.如果目標系入左教既共囝,,尒會變做廢共而吾系牙⻖教魔徒.分身入吾到牙⻖教,,要變左身先得.如果分身响遊戲結束時仲未變到身,,就會輸（除非佢既戀人winwin^_^）.
 		</value>
@@ -796,7 +796,7 @@
 			獵人响臨歹匕之前可以拉多一个人陪葬.如果系被犭良離搵尒,,尒有機會反杀殳佢地,,不過就矛得揀對住冰個開槍.得一隻犭良既話,,有 30% 反杀殳隻犭良（並存活）.每多一隻犭良多 20% （兩犭良 50%；三犭良 70%）.如果有複數既犭良,,就算尒反杀殳到尒刀有機會歹匕.如果牙⻖教魔徒過離傳福音,,佢地有 50% 機率傳教失敗.若然傳教失敗,,獵人有 50% 機率去杀殳佢地.當和連杀殳作為唯二生存者時,,無人會贏.
 		</value>
 	</string>
-	<string key="AboutSK">
+	<string key="AboutSerialKiller">
 		<value>剎仁空手每晚刀可以偷兩粒腎,,杀殳晒所有人先會贏（除非戀人）.無論尒想杀殳既人响吾响屋企,,尒刀會有方法搵倒佢地再杀殳左佢.如果犭良離左尒屋企想杀殳尒,,尒有20%機會俾佢地食左,,另外有80%機會反杀殳佢地共中一隻.</value>
 	</string>
 	<string key="AboutPara">

@@ -889,7 +889,7 @@ role and the emoji in front of the string.
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->a
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>You’re a Regular Human.\n \n(Villager) 👱! You exist only to be the victims of random Kaijin and Shadowmoon attacks or as a plot device. Enjoy your (mostly) meaningless existence!</value>
   </string>
   <string key="AboutSeer">
@@ -897,7 +897,7 @@ role and the emoji in front of the string.
 
 (Seer) 👳. To curry favour with you, cast members engage in deeper conversations that you’d like, but you gain valuable info that you can reveal, but that makes you a prime target for Kaijin and Shadowmoon.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>You’re a Kaijin\n \n (Werewolf) 
 
 🐺.\nThe main agents of Shocker, Kaijin wreak havoc on everyone and drive the plot..\nBut you’re not invincible - your only hope is to take out as many cast members as possible.. And hopefully conquer the world in the name of Shocker!</value>
@@ -916,7 +916,7 @@ role and the emoji in front of the string.
   <string key="AboutTraitor">
     <value>You hold dreams of being the strongest - you’re Kamen Rider Baron\n \nI (Traitor) 🖕. When nobody else can challenge your strength, you assume the identity of a Kaijin to assert your dominance on the world. Strength is everything! The Cafe Owner may identify you as a potential enemy, so beware!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are Kamen Rider Fourze (Guardian Angel) 👼. Each commercial break, you give a cast member moral support with the power of friendship to withstand another assault from Shocker. However, if you try befriending Shadowmoon, there is a 50% chance they will take you out for the hell of it.\n \n</value>
   </string>
   <string key="AboutDetective">
@@ -934,18 +934,18 @@ role and the emoji in front of the string.
   <string key="AboutCult">
     <value>EEEEEEEEE!\n \nGimp suits and masks are your thing, you’re a Shocker Grunt (Cultist) 👤! Time to spread the good word of Shocker!.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Shocker incidents have been on the rise, and it’s time to take up the Engine Blade.\n \nAs Kamen Rider Accel (Cult Hunter) 💂, you arrest Shocker Grunts as and when you encounter them. HEN… SHIN!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Are humans friends or food?\n \nYou’re Kamen Rider Chalice (Wild Child) 👶.  You live as a Regular Human, but once you witness the death of the humans you’ve made friends with, you vow vengeance on humanity and embrace your Kaijin nature.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>One coffee coming right up, Owner!\n 
 
 \nAs the Assistant Cafe Owner (Apprentice Seer) 🙇, you’re poised to take over the Cafe should the Cafe Owner go missing - but hey, who would wanna get rid of the old man, right?</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Earning minimum wage? Check. Dead-end job? Check..\n \nAs the Part-Time Cafe Worker, (Beholder) 👁 , you know who the real Cafe Owner is, but care little beyond that.</value>
   </string>
   <string key="AboutMason">
@@ -953,7 +953,7 @@ role and the emoji in front of the string.
 
 You band together with the rest of the Riotroopers (if there are, they will be stated) and attempt not to die, keeping a low profile.  </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Keep your species alive!\n \nYou’re the Roimude (Doppelgänger) 🎭. You have learnt to imitate someone to blend in, and hopefully remain undiscovered.\nNote: If 
 
 the original cast member becomes a Shocker Grunt, they will take on their original role. All other normal rules 
@@ -991,7 +991,7 @@ etc). However - if there are multiple Kaijins, the Kaijins will select one of th
 the fall guy, and you will still be overwhelmed. \nIf a Shocker Grunt tries to recruit you, he has a 50% chance to fail. If they fail, you have a 50% chance to eliminate him.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>You’ve been modified heavily by Shocker in a gross imitation of a warrior of justice.. And you’re VERY unhappy about it. \n \nThe one and 
 
 only Shadowmoon (serial killer) 🔪 used to be human! Since gaining cyborg status, Shadowmoon has 

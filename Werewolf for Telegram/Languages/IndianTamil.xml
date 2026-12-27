@@ -831,13 +831,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>உங்களுடைய வேலை எளிதானது - உயிருடன் இருக்க முயற்ச்சி செய்யவேண்டும். ஒவ்வொரு நாளும் , மக்களுடன் vote செய்து தாக்க வாய்ப்புகிடைக்கும்.</value>
   </string>
   <string key="AboutSeer">
     <value>நீங்கள் தான் Seer. ஒவ்வொரு இரவும் , நீங்கள் ஒரு நபரை தேர்ந்தெடுத்து, அவர்களுடைய role ஐ கண்டுபிடித்து சொல்லலாம். உங்களுடைய role வெளியே தெரியாமல் பார்த்துகொள்ளவும்: நீங்க seer என்பது வெளியே தெரிந்தால், wolf உங்களை கொல்ல முயற்சிக்கும்!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>உங்களுக்கு சூப்பர் ஆன role கிடைத்துள்ளது! ஒவ்வொரு இரவும், உங்கள் wolf குழுவுடன் பேசி , ஒரு நபரை தேர்ந்தெடுத்து கொல்லலாம்!\nNote: நீங்கள் ஒரு cursedயை கடித்தால் , அவர் wolf ஆக மாறிவிடுவார்! Hooray friends!\n நீங்கள் drunkயை கடித்தால், நீங்களும் குடித்தது போல் மாறிவிடுவீர்கள், இதனால் அடுத்த இரவு வேட்டைக்கு செல்ல முடியாது! Hangover தான்(Usually, this means you can't attack the following night, but if the Wolf Cub was killed and the Drunk was your first choice, you won't be able to kill the second player, and you will still be able to attack the following night.) </value>
   </string>
   <string key="AboutHarlot">
@@ -852,7 +852,7 @@
   <string key="AboutTraitor">
     <value>நீங்கள் ஒரு traitor. நீங்கள் அனைத்து wolfகளும் இறக்கும் வரை உயிருடன் இருந்தார், நீங்கள் ஒரு wolf ஆக மாறிவிடுவீர்கள், உங்கள் village ஐ அழிக்க தயாராக இருங்கள்!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>நீங்கள் ஒரு Guardian Angel! ஒவ்வொரு இரவும் நீங்கள் ஒரு நபரை பாதுகாக்க வேண்டும். எப்படி இருந்தாலும் பாதுகாப்பாக இருங்கள் - நீங்கள் ஒரு wolf ஐ பாதுகாக்க நேரினால், நீங்கள் கொலைசெய்யப்பட 50% வாய்ப்பு உள்ளது.</value>
   </string>
   <string key="AboutDetective">
@@ -870,22 +870,22 @@
   <string key="AboutCult">
     <value>நீங்கள் ஒரு cultist, உங்களுடைய குறிக்கோள் அனைவரையும் cult ஆக மாற்றுவதாக இருக்கும் (except wolves மற்றும் serial killer). உயிரோடு இருக்கும் அனைவரும் cult ஆக இருந்தால் மட்டுமே - cult வெற்றிபெறும்</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>ஒரு cult hunter உடைய வேலை Cultகளை கொல்வது. cult உங்களை மாற்ற நினைத்தால், அவர்களில் புதிதாக இணைந்தவர் இறந்துவிடுவார். ஒவ்வொரு இரவும் ஒரு நபரை தேர்ந்தெடுத்து , cult ஆக இருந்தால் கொல்லலாம்.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>நீங்கள் தொடக்கத்தில் ஒருவரை 'role model' ஆக தேர்ந்தெடுக்க வேண்டும். அவர் இறந்த பிறகு , நீங்கள் ஒரு wolf ஆக மாறிவிடுவீர்கள்.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>இப்போது நீங்க ஒரு villager தான். எப்போது seer இறக்கிறாரோ அப்போது நீங்கள் seer ஆக பதவி பெறுவீர்கள்</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>நீங்கள் தான் seer யார் என்று சொல்லவேண்டும் (the real one, not the fool)</value>
   </string>
   <string key="AboutMason">
     <value>mason ஒன்றுக்கு மேல் இருந்தால் நீங்கள் தான் கிராமத்தை வழிநடத்த வேண்டும். ஒரே ஒரு mason ஆக இருந்தால் நீங்கள் ஒரு villager தான்.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       நீங்கள் யாராக மாற விரும்புகிறீர்களோ அந்த நபரை தேர்ந்தெடுக்க வேண்டும். அவர் இறந்ததும் அந்த நபரின் தொடக்க role யை பெற்றுவிடுவீர்கள்
       Note: If the player was converted to cult, you will take on their original role. All other normal rules apply: If they were Wild Child and their role model died, you will become a wolf. Otherwise, you will inherit their role model.
@@ -905,7 +905,7 @@
       If the cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>நீங்கள் ஒரு serial killer ஆக இருந்தால். இது தான் ரொம்ப பவர் ஆன role, ஒவ்வொரு இரவும் மற்றவர்களை கொண்று சேகரிப்பது தான் வேலை. உங்களை wolf கூட்டம் கொல்ல நேரிட்டால் நீங்கள் ஒரு wolf யை கொல்லுவீர்கள்.</value>
   </string>
   <string key="AboutPara">

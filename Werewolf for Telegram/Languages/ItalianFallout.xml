@@ -819,13 +819,13 @@ variant="Fallout"/>
     <value>Il giocatore {0} è stato ucciso per non aver votato {1} volte nelle ultime 24 ore.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Il tuo ruolo è semplice: sopravvivere. Ogni giorno, avrai l'occasione di giustiziare! Vota con attenzione!</value>
   </string>
   <string key="AboutSeer">
     <value>Sei il Gunner Spia. Ogni notte, potrai scegliere un giocatore e conoscere il loro ruolo. Svelati saggiamente: Se dici di essere il Gunner Spia, i Supermutanti proveranno a mangiarti! Nota: Potresti non essere Gunner Spia ma Gunner Malato, che vede ruoli casuali (anche veri) ma in partita. Se ti scrive il Gunner Capo, saprai di essere il vero Gunner Spia.\nPredone🖕: Lo si può scrutare come Supermutante🐺 o come Sopravvissuto👱 (50% e 50%)</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Ogni notte, potrai decidere di mangiare qualcuno e di giorno dovrai confondere gli altri e non farti linciare! Se almeno la metà dei giocatori in partita sono supermutanti, la partita finisce e vincete. \n Nota: Se attacchi l'ubriaco, dovrai rimanere fermo un turno per riprenderti dalla sbronza! Se attacchi Virgil, si unirà a te!</value>
   </string>
   <string key="AboutHarlot">
@@ -840,7 +840,7 @@ variant="Fallout"/>
   <string key="AboutTraitor">
     <value>Sei un predone. Se riesci a sopravvivere a lungo e riuscire a uccidere tutti i supermutanti, vorrai vendicarli, pronto a uccidere i vecchi alleati sopravvissuti di notte! Nota: Finché non ti trasformi, il tuo team è con i sopravvissuti. Ti conviene quindi cercare di uccidere i supermutanti. Se il Gunner Spia ti scrutasse, Potrebbe identificarti sia come Supermutante🐺, sia come Sopravvissuto👱.(50% e 50%)</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei il Protectron! Ogni notte, potrai proteggere un giocatore. Stai attento alle tue scelte però, se scegliessi un supermutante, avrai il 50% di probabilità di essere ucciso. Se scegliessi il Deathclaw, verrai ucciso alle spalle senza accorgertene).</value>
   </string>
   <string key="AboutDetective">
@@ -858,22 +858,22 @@ variant="Fallout"/>
   <string key="AboutCult">
     <value>Come Sintetico, il tuo obiettivo è rimpiazzare tutti gli altri giocatori (tranne i supermutanti). Se a fine partita, tutti i giocatori sono Sintetici, Vincono. \n Probabilità di rimpiazzare i seguenti ruoli: \n Ladro di eredità: 0% Finchè rimane ladro, è impossibile da rimpiazzare \n Gunner Spia 40% Il Gunner Spia è il più difficile da rimpiazzare \n Protectron 60% Nota: Se protegge qualcuno, non lo troverai in casa \n Virgil 60% \n Nick Valentine 70% \n Figlio Dell'Atomo70% Come il Protectron, se non è casa, non potrete rimpiazzarlo \n Guardia 50% Avrai il 50% di rimpiazzare la Guardia. Se fallite, c'è il 50% che vi spari.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Il tuo lavoro è estirpare i Sintetici. Se ti visitano, ucciderai il loro ultimo membro e saprai quanti ne sono rimasti. Ogni notte potrai visitare un giocatore: Se sono sintetici, li ucciderai. Sennò, tornerai a casa, come se nulla fosse successo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Come Scudiero, Alla prima notte, maledirai un giocatore. Se morisse, ti trasformerai in un supermutante. Nota: finché non ti trasformi, vincerai con i sopravvissuti, nel caso tutti i supermutanti morissero.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Per ora, sei un normale sopravvissuto. Nel caso il Gunner Spia morisse, ti trasformerai nel suo sostituto. Nota: se sei in partita c'è sicuramente un vero "Gunner Spia".</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Ti verrà detto chi è il Gunner Spia (quello vero, non il Malato). Se morisse e il Ladro oppure la Recluta prendessero il suo posto, ti verrà detto. Una buona tattica è fingersi gunner spia e rivelare i ruoli al posto suo.</value>
   </string>
   <string key="AboutMason">
     <value>Il ruolo degli Scribi è semplice: sanno chi sono gli altri Scibi dato che sono nella stessa confraternita. Se sono da soli, sono semplici sopravvissuti.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Puoi scegliere un giocatore a inizio partita, erediti il suo ruolo \n Nota: Se il giocatore viene rimpiazzato dai sintetici, prenderai il suo ruolo originale. Tutte le altre regole normali si applicano: se erano scudieri e il loro maledetto è morto, diventerai un supermutante. Altrimenti erediterai il loro maledetto.\nI sintetici non possono convertire il Ladro (ma possono dopo che il ladro cambia ruolo) E il ladro NON può vincere a meno di non essersi trasformato. Se a fine partita, il ladro non si è trasformato, perde (eccezione: amante).</value>
   </string>
   <string key="AboutCupid">
@@ -882,7 +882,7 @@ variant="Fallout"/>
   <string key="AboutHunter">
     <value>Un tipo vendicativo, col grilletto facile. Quando gli altri ti visitano, potrebbero trovarsi morti, visto che la paranoia ti possiede. \nSe I supermutanti ti attaccano, hai una chance di ucciderne uno. Altrimenti, avrai la chance di sparare a qualcuno alla tua morte.\nNota: Per gli attacchi dei supermutanti, la probabilità inizia al 30%. Se c'è un supermutante, la guardia ha il 30% di probabilità di ucciderlo (e sopravvivere. Per ogni supermutante in più, la probabilità aumenta del 20% (2 supermutanti= 50%, 3= 70%). Cionostante se ci sono molti supermutanti, mentre potresti ucciderne uno, verrai lo stesso accerchiato e ucciso.	\nSe I sintetici provano a rimpiazzarti, hanno il 50% di probabilità di fallire. Se falliscono, hai il 50% di probabilità di ucciderne uno!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Il Deathclaw è un giocatore solitario, nel suo proprio team. Può vincere solo se è l'ultimo giocatore vivo (eccezione: amanti). Come deathclaw, puoi uccidere CHIUNQUE: supermutanti, guardie, mercanti, protectron, qualunque cosa. Se I supermutanti provano ad attaccarti, ne ucciderai uno (random) e sopravviverai.</value>
   </string>
   <string key="AboutPara">

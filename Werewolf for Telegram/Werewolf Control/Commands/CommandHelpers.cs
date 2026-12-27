@@ -218,7 +218,7 @@ namespace Werewolf.Control
         {
             return new Group
             {
-                GroupId = groupid,
+                PlatformId = groupid,
                 Name = name,
                 Language = "English",
                 BotInGroup = true,
@@ -248,16 +248,6 @@ namespace Werewolf.Control
                 customMenu: new InlineKeyboardMarkup(new[] {button}));
         }
 
-        private static Node GetPlayerNode(long id)
-        {
-            return StaticBot.Nodes.ToList().FirstOrDefault(n => n.Games.Any(g => g.Users.Contains(id)));
-        }
-
-        private static GameInfo GetGroupNodeAndGame(long id)
-        {
-            return StaticBot.Nodes.ToList().SelectMany(o => o.Games).FirstOrDefault(g => g.ChannelId == id);
-        }
-
         /// <summary>
         /// Gets the language for the group, defaulting to English
         /// </summary>
@@ -268,7 +258,7 @@ namespace Werewolf.Control
             using (var db = new WWCoreContext())
             {
                 Player p = null;
-                var grp = db.Groups.FirstOrDefault(x => x.GroupId == id);
+                var grp = db.Groups.FirstOrDefault(x => x.PlatformId == id);
                 if (grp == null)
                     p = db.Players.FirstOrDefault(x => x.PlatformId == id);
                 if (p != null && String.IsNullOrEmpty(p.Language))
@@ -278,37 +268,6 @@ namespace Werewolf.Control
                 }
                 return grp?.Language ?? p?.Language ?? "English";
             }
-        }
-
-        /// <summary>
-        /// Get language for a player
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        public static string GetLanguage(int id)
-        {
-            using (var db = new WWCoreContext())
-            {
-                var p = db.Players.FirstOrDefault(x => x.PlatformId == id);
-                if (String.IsNullOrEmpty(p?.Language) && p != null)
-                {
-                    p.Language = "English";
-                    db.SaveChanges();
-                }
-                return p?.Language ?? "English";
-            }
-        }
-
-        public static string GetLanguageName(string baseName)
-        {
-            var files = Directory.GetFiles(StaticBot.LanguageDirectory);
-            XDocument doc;
-            var file = files.First(x => Path.GetFileNameWithoutExtension(x) == baseName);
-            {
-                doc = XDocument.Load(file);
-            }
-            var langNode = doc.Descendants("language").First();
-            return $"{langNode.Attribute("base").Value}"; // - {langNode.Attribute("variant").Value}
         }
 
         internal static string GetAbout(Update update, string[] args)
@@ -409,7 +368,7 @@ namespace Werewolf.Control
             //try with id
             long id = 0;
             if (long.TryParse(str, out id))
-                return db.Groups.FirstOrDefault(x => x.GroupId == id);
+                return db.Groups.FirstOrDefault(x => x.PlatformId == id);
             //try with username
             if (str.StartsWith("@"))
                 return db.Groups.FirstOrDefault(x => x.UserName == str.Substring(1));

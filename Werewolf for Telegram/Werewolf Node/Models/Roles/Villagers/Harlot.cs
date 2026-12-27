@@ -10,23 +10,21 @@ using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Harlot : PlayerRole
+    internal class HarlotGameRole : GameRole<Harlot>
     {
-        internal override IRole RoleValue => IRole.Harlot;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Harlot;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Harlot;
-
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             await this.SendBasicQuestion<HarlotVisitActionRequest>(game, currentPlayer, playerList, "AskVisit");
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Frozen || currentPlayer.Choice <= 0)
                 return;

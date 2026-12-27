@@ -6,9 +6,9 @@ using Werewolf.Commands.Actions.GameActions;
 
 namespace Werewolf.Discord.Commands.Actions
 {
-    public class OtherCommandActionsComponent : BaseButtonActionComponent
+    public class OtherGameCommandActionsComponent : BaseButtonActionComponent
     {
-        public OtherCommandActionsComponent(IServiceProvider serviceProvider, Platform platform, DiscordChannelFactory channelFactory, DiscordUserFactory userFactory) : base(serviceProvider, platform, channelFactory, userFactory)
+        public OtherGameCommandActionsComponent(IServiceProvider serviceProvider, Platform platform, DiscordChannelFactory channelFactory, DiscordUserFactory userFactory) : base(serviceProvider, platform, channelFactory, userFactory)
         {
         }
 
@@ -33,9 +33,9 @@ namespace Werewolf.Discord.Commands.Actions
         }
     }
 
-    public class OtherActionsComponent : BaseOptionsComponent
+    public class OtherGameActionsComponent : BaseOptionsComponent
     {
-        public OtherActionsComponent(IServiceProvider serviceProvider, Platform platform, DiscordChannelFactory channelFactory, DiscordUserFactory userFactory) : base(serviceProvider, platform, channelFactory, userFactory)
+        public OtherGameActionsComponent(IServiceProvider serviceProvider, Platform platform, DiscordChannelFactory channelFactory, DiscordUserFactory userFactory) : base(serviceProvider, platform, channelFactory, userFactory)
         {
         }
 

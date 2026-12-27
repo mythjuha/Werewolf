@@ -849,7 +849,7 @@ Trốn thoát viện tâm thần, kẻ giết người điên loạn lại bắt
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Your role is simple - try to survive. Each day, you will have a chance to lynch the werewolf.</value>
   </string>
   <string key="AboutSeer">
@@ -857,7 +857,7 @@ Trốn thoát viện tâm thần, kẻ giết người điên loạn lại bắt
 You are the Seer. In this role, each night, you may choose a player, and have their role revealed to you. Admit to your role wisely: If you reveal you are the seer, the wolves will try to kill you!
 Bạn là tiên tri, mỗi đêm bạn có thể chọn 1 người chơi để biết chức năng của họ là gì. Hãy dùng chức năng một cách khôn ngoan, nếu bạn lộ ra sói sẽ tìm cách giết bạn.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>WEREWOLF/ Sói
 You get to have fun! Each day, you will attempt to deceive your fellow players. However, each night, you will get to pick a player to kill! Note: If you attack the drunk, you yourself will become drunk, and will be unable to attack the next night as you sleep off your hangover! If you attack the cursed, they will become a wolf like yourself! Hooray friends!
 Ban ngày cố tỏ ra là dân làng hiền lành, buổi tối đến sói đi săn và chọn 1 người chơi để giết. Nếu sói tấn công kẻ say rượu thì sói sẽ bị say và không thể tấn công đêm tiếp theo. Nếu sói tấn công kẻ bị Nguyền rủa thì kẻ bị nguyền sẽ hóa sói. Yayyy.</value>
@@ -880,7 +880,7 @@ You are a traitorous bastard. If you survive long enough for all the wolves to d
 
 Kẻ phản bội hiểm độc, nếu kẻ phản bội sống đủ lâu tới khi toàn bộ sói chết đi, hắn sẽ trở thành sói, quay lại săn lùng chính đồng loại của mình.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>GUARDIAN ANGEL/ thiên thần hộ vệ
 You are the Guardian Angel! Each night, you may choose a player to watch over. Be careful however - if you choose to watch over a wolf, there is a 50% chance you will be killed, and if you watch over the serial killer, you will be killed.
 
@@ -910,23 +910,23 @@ Tưởng rằng mình là Tiên Tri.... Khi Ngáo Đá soi ai, thì thay vì ch�
 As a cultist, it is your goal to convert all other players (except wolves and serial killer) to your cult. If at the end of the game, all living players are cultist - the cult wins
 Là một thành viên của Giáo Phái MIMOSA, mục tiêu của bạn là biến đổi tất cả thành viên khác thành môn đồ của giáo phái của bạn( trừ sói và kẻ giết người hàng loạt). Nếu tất cả người chơi còn sống là thành viên của giáo phái thì giáo phái thắng.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>CULTIST HUNTER/ Thợ Săn giáo phái
 Your job is to hunt the Cult. If the cult attacks you, their newest member will die. Each night you may pick a player to 'hunt' - if they are a cultist, they will die.
 Chức năng của bạn là săn lùng và tiêu diệt giáo phái. Nếu giáo phái tấn công hoặc cố chuyển đổi bạn, thành viên mới nhất của giáo phái sẽ chết. Mỗi đêm bạn được quyền chọn săn 1 người chơi-nếu người đó là môn đồ của giáo phái thì bạn sẽ giết chết họ.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>WILD CHILD/ Đứa trẻ hoang dã
 At the beginning of the game, you will choose someone to be your 'role model'. If they die, you become a werewolf.
 
 Vào đầu game bạn chọn 1 người làm “thần tượng” của bạn, nếu thần tượng của bạn chết thì bạn hóa thành sói.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>APPRENTICE SEER/ Tiên Tri Tập Sự
 For now, you are a normal villager. However, if the seer dies, you will become the new seer.
 Bạn là Tiên Tri Tập Sự, nếu Tiên Tri chết bạn sẽ trở thành Tiên Tri nhưng bình thường bạn chỉ là dân làng bình thường.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>BEHOLDER/ Người chứng kiến
 As the Beholder, your role is simple - you will always know who the Seer is.
 Là Người Chứng Kiến  ,khả năng của bạn đó là bạn sẽ luôn biết được nhà Tiên Tri là ai (Tiên Tri Auth chứ ko phải Thằng Ngáo).</value>
@@ -936,7 +936,7 @@ Là Người Chứng Kiến  ,khả năng của bạn đó là bạn sẽ luôn 
 The Masons are a simple role - they know who each other are. If one of the masons is converted by the cult, the other masons will know.
 Thợ xây sẽ biết thợ xây khác là ai, nếu 1 thợ xây bị giáo phái thu phục thì những thợ xây còn lại sẽ biết điều đó.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       DOPPELGÄNGER/ kẻ biến hình
 Your ancestors had the ability to metamorph into others... while you don't have their full abilities, you can pick a player at the start of the game. If that player dies, you will become what they were. Note: If the player was converted to cult, you will take on their original role. All other normal rules apply: If they were Wild Child and their role model died, you will become a wolf. Otherwise, you will inherit their role model. The cult cannot convert the Doppelgänger (but can after the doppelgänger switches roles). Also - the Doppelgänger can NOT win unless they have transformed. If at the end of the game, the Doppelgänger is still the same, they lose (exception: lover)
@@ -954,7 +954,7 @@ Vị Thần của tình yêu, moaz. Vào đầu game bạn sẽ chọn ra 2 ngư
 A trigger happy, vindictive player. As the hunter, you try to keep to yourself. However, when others come to visit you, they may find themselves dead, as your paranoia takes hold and you shoot. If the wolves attack you, you have a chance to take one of them with you. Otherwise, if you die, you will get a chance to shoot someone as you die. Note: For wolf attacks, the chance starts at 30%. If there is one wolf, the hunter has a 30% chance to kill the wolf (and survive). For each additional wolf, add 20% (2 wolves = 50%, 3 = 70%, etc). However - if there are multiple wolves, while you may kill one of them, you will still be outnumbered and killed. If the cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
 Một thợ săn dày dặn và hoang tưởng. Bạn giữ kín vai trò của mình. Nếu người chơi khác ghé thăm bạn thì họ có thể bị bắn chết, bởi vì bạn bị hoang tưởng và bắn họ. Nếu sói tấn công bạn thì bạn có khả năng sẽ kéo được 1 con sói chết cùng (30%).Nếu chỉ có 1 sói tấn công thì bạn có 30 % giết sói và sống sót . Với mỗi con sói trong bầy tấn công bạn thì bạn có thêm 20 % kéo được 1 sói chết cùng (2 sói là 50%, 3 sói là 70%) nhưng khi có nhiều hơn 1 sói tấn công bạn chắc chắn sẽ chết. Khi giáo phái cố chiêu mộ bạn, họ chỉ có 50% khả năng thành công- nếu họ thất bại thì bạn có 50% giết 1 môn đồ của giáo phái.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>SERIAL KILLER/ Kẻ sát nhân
 That asylum was silly anyways. What a joke. You are free now however, back to business as usual - killing! The serial killer is a lone player, on their own team. They can win only if they are the last player alive (exception: lovers). As the serial killer, you can kill ANYONE - wolves, hunters, gunners, guardian angels, whatever. If the wolves try to attack you, there is a 20% chance that you get eaten, but in 80% of cases you will kill one of them (random), and live.
 

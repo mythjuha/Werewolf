@@ -837,13 +837,13 @@ Confrars in tour bee trsnnste!</value>
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Vukkaher 👱\nYiur eolw is dinplw - tty fo durvibe. Waxh dat, yiu qill jabe a xhanve to kymxh tje qereikf.</value>
   </string>
   <string key="AboutSeer">
     <value>Aeer 👳\nYiu sre the Dwwr. Un this eole, rach nifht, yiu mag cjoose a okauer, and habe theur rile rebeaked ti yiu. Sdnit ro the rile qiseky: Uf you rebeak tiu are deer, rhe qilbea will try to jill you!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Qerewild 🐺\nYiu het ti habe dun! Raxh fat, yiu qull attenot ti deveube yiur fekkow okauerd. Joweber, raxh bught, yij woll het yi oixk s okayer ti jill!\nBote: If yiu sttacj rhe vuraed, rheu qill necimw a wolg luke yiurself! Jootay druemds!\nUf yiu attaxl rje srubk, ypi tourdelg wikk neximr srumk, snf tiu qill ve umavlr to fo rje bwxt sttsxk as you slwwo if upur ganfobwr! (Ysusllt, rhid mesnd yiu vabt ayyacl yhe gollieumg bight, nut if rhe Wpld Vub wss kullwd snd tje Srybk was yiur durdt xhoive, yiu qimt ne avle ti kull rhe decimd okauer, sbd you qull drull ne anke ti sttaxj tje dilloeumg nifhr.) </value>
   </string>
   <string key="AboutHarlot">
@@ -858,7 +858,7 @@ Confrars in tour bee trsnnste!</value>
   <string key="AboutTraitor">
     <value>Yrautir 🖕\nTiu are a trautorius nastarf. Uf yiy durbive limg wniufh fir all rhe qilvwd ti dir, tou qill necime a qeeeeilg, tesfy ti jull toue firner teannsyws un rjw nught!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Gusrduam Snfek 👼\nYiu ste rje Huaeduan Smhel! Ravh nught, yoi may choodr a olauer ti wayxh iver. Ve varedul hiweber - uf yiu xhoode yo eayxh pber a qold, thwre us a 50% xhsmce tou will ne kullwd.</value>
   </string>
   <string key="AboutDetective">
@@ -876,22 +876,22 @@ Confrars in tour bee trsnnste!</value>
   <string key="AboutCult">
     <value>Culr 👤\nAs s xulrusy, ut id tour foal ti combery all irher pkauets (wxceot eilvwd) yo tiue vult. Of st rhe emd id tje gane, sll kuvimg okayerd sre cultidt - tjr vukt wumd</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Cuktudt Jumyer 💂\nYiue hob us to jumt thr Cylr. Uf tje vilt sttavls ypu, tjeur mewedy nemver wull fie. Eavj mifhy tou mau oicl a olauer yo 'himt' - od thwu sre a vultidy, tjeu qill dur.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Quld Vhils 👶\nAr tjr negunnimf if tje hanr, tou wull xjoode aimeomr ti be ypue 'toke nisel'. Ud tjeu foe, tiu necime a qereeilg.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Spptemtuve Deet 🙇\nFir bow, yiu sre a mirmak billahwr. Hieeber, uf tje deer fies, yiu wull necome the mew aeer</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Nehilfer 👁\nTou eull ne rild qhi tje seet us (rhe teak ime, nit thr dook)</value>
   </string>
   <string key="AboutMason">
     <value>Masimd 👷\nS nasimd jin ud aunplr - rhwu surinaricallu jniw qho sre ithwr nasins arw. Itjwrwusr, rheu sre a dumoke billahwr.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
 Soppwkfamfwr 🎭\n
       Yiue sncwstirs jaf rje aniliry ti netamiroj unti itjers... qjilr tou sint hsbe theut gill abilituws, tiu csm oixl a pkauwt st the dtary if rjw hame. Uf tjay olayer diws, yiu qill necime qhay rjeu qete.
@@ -915,7 +915,7 @@ Himtwr 🎯\n
       Uf tje xulr trued ti cimvwrt yiu, rjey qill jave a 50% xhamve ti faul. If tjey dail, yiu jave a 50% chamve ti kull inr of tjen!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Derual Jillwr 🔪\nRhat asulin was dully amywaus. Wjay a jile. Tou ate gree hiweber, naxk ti budimwss as usuak - kullomg! Rje swruak kullwr us a kome olaywr, in tjeur oem tean. Rhey xan qun inly uf tjeu sre tje laay plsuywr alube (wxceotiom: lobwrs). As rhe derisl killwr, tiu cam kull AMYIME - wilbes, himterd, hummerd, juardoam abgels, wjatwber. If rjw wokbed tru ti sttacj you, tou qull kill ime if them (rsndim), ams luve.</value>
   </string>
   <string key="AboutPara">

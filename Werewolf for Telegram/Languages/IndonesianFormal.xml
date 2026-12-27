@@ -831,13 +831,13 @@
     <value>Player {0} telah AFK sebanyak {1} kali selama 24 jam terakhir.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Peran Anda sederhana: Warga Desa, bertahan hidup. Siang hari Anda dapat memilih 1 pemain untuk digantung.</value>
   </string>
   <string key="AboutSeer">
     <value>Anda adalah Seer. Malam hari, Anda bisa memilih salah satu pemain untuk mengetahui perannya. Jaga peran Anda dengan baik: jika terungkap, para Serigala akan mencoba membunuh Anda!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Selamat bersenang-senang! Anda adalah Serigala, pada siang hari Anda berusaha untuk membaur sebagai warga desa dan mencoba untuk memfitnah pemain lain. Setiap malam Anda bisa memakan 1 pemain. /nNote: jika Anda menyerang Pemabuk, Anda akan mabuk dan tidak bisa membunuh pada malam berikutnya. /nJika Anda menyerang Cursed, dia akan menjadi Serigala seperti Anda!</value>
   </string>
   <string key="AboutHarlot">
@@ -852,7 +852,7 @@
   <string key="AboutTraitor">
     <value>Dasar penghianat! Jika Anda bertahan sampai semua Serigala mati, Anda berubah menjadi Serigala, bersiap membunuh pemain lain pada malam hari!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Anda adalah Guardian Angel! Malah hari, Anda dapat memilih 1 pemain untuk dilindungi. Jika Anda melindungi Serigala, 50% kemungkinan Anda akan terbunuh.</value>
   </string>
   <string key="AboutDetective">
@@ -870,22 +870,22 @@
   <string key="AboutCult">
     <value>Sebagai cultist, tujuan kalian adalah menghasut semua pemain (terkecuali serigala) sebagai anggota sekte. Jika semua yang hidup sampai akhir adalah cultist, cultist menang.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Tugas Anda adalah membasmi Cultist, tiap malam Anda akan memburu mereka. Jika mereka mendatangi rumah Anda, mereka mati.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Di awal permainan, pilih seorang panutan hidup. Ketika sang Panutan mati, Anda akan jadi serigala.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Untuk saat ini, Anda adalah warga biasa, namun jika Seer mati, Anda akan menggantikannya.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Anda akan mengetahui siapa Seer sejati (bukan fool)</value>
   </string>
   <string key="AboutMason">
     <value>Peran mason sangat sederhana, mereka saling mengetahui mason lainnya di awal permainan, selebihnya mereka hanya warga desa biasa </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Anda adalah keturunan dari ras yang dapat mengubah bentuk, Anda akan memilih salah satu pemain di awal permainan dan menjadi dirinya jika pemain tersebut tewas.
       Note: Jika pemain yang Anda pilih menjadi cultist dan mati, Anda akan menjadi peran awal dari pemain tersebut. Jika yang Anda pilih adalah wild child dan ia mati, maka Anda akan menjadi wild child dengan pilihan panutan yang sama.
@@ -905,7 +905,7 @@
       Jika cultist menghasutmu, 50 persen Anda akan bergabung dan 50 persen Anda akan menembaknya.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Rumah sakit jiwa? Bukan halangan, Anda kini bebas untuk berkeliaran di desa! Mari kembali ke permainan, Bunuh semua pemain lain! Serial Killer adalah penyendiri dan bukan bagian dari tim mana pun, Anda hanya bisa menang jika Anda adalah pemain terakhir yang hidup. (kecuali lovers) Siapa yang bisa Anda bunuh? SEMUANYA!!</value>
   </string>
   <string key="AboutPara">

@@ -1,6 +1,7 @@
-﻿using Werewolf.Database;
-using System;
+﻿using System;
 using System.Linq;
+using Werewolf.Database;
+using Werewolf.Interfaces;
 using Werewolf.Node.Models;
 
 namespace Werewolf.Node.Extensions
@@ -9,7 +10,7 @@ namespace Werewolf.Node.Extensions
     {
         internal static Player GetPlayer(this WWCoreContext db, Int64 id, String platformName)
         { 
-            return db.Players.FirstOrDefault(x => x.PlatformName == platformName && x.PlatformId == id);
+            return db.Players.FirstOrDefault(x => x.Platform == platformName && x.PlatformId == id);
         }
 
         internal static GamePlayer GetDBGamePlayer(this WWCoreContext db, Int32 gameId, Player player)
@@ -38,6 +39,11 @@ namespace Werewolf.Node.Extensions
             {
                 return null;
             }
+        }
+
+        internal static Group GetChannelGroup(this WWCoreContext db, IChannel channel)
+        {
+            return db.Groups.FirstOrDefault(x => x.Platform == channel.Platform.PlatformName && x.PlatformId == channel.Id);
         }
     }
 }

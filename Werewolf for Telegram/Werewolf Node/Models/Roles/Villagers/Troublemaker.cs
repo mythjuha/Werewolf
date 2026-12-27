@@ -5,18 +5,16 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Troublemaker : PlayerRole
+    internal class TroublemakerGameRole : GameRole<Troublemaker>
     {
-        internal override IRole RoleValue => IRole.Troublemaker;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => null;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => null;
-
-        internal override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (currentPlayer.HasUsedAbility)
                 return;

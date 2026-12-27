@@ -717,13 +717,13 @@
     <string key="IdleCount">
     <value>Il giocatore {0} è stato ucciso per non aver votato {1} volte nelle ultime 24 ore,</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Il tuo ruolo è semplice: sopravvivere. Ogni giorno, avrai l'occasione di linciare le iene! Ma non uccidere le tue sorelle principesse! Vota con attenzione!</value>
   </string>
   <string key="AboutSeer">
     <value>Honolulu arrivo! E invece no... Sei Merlino👳 e il villaggio incantato ha bisogno di te 👳 Ogni notte potrai usare l'higitus figitus abra kazè e farti rivelare il ruolo da un giocatore. Se non vuoi fare la fine del pesce piccolo nel fossato, tieni nascosta la tua presenza agli altri abitanti. Potresti non essere Merlini vero ma Kron, che vede ruoli casuali (anche veri) ma in partita. Se ti scrive Nonna Salice 👁 saprai di essere l'unico e inimitabile Merlino👳 vero!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Ogni notte, potrai decidere di mangiare qualcuno e di giorno dovrai confondere gli altri e non farti linciare! Se almeno la metà dei giocatori in partita sono iene, la partita finisce e vincete. \n Nota: Se attacchi Spugna🍻, dovrai rimanere fermo un turno per riprenderti dalla sbronza! Se attacchi Elsa😾, diventerà una Iena come te!</value>
   </string>
   <string key="AboutHarlot">
@@ -738,7 +738,7 @@
   <string key="AboutTraitor">
     <value>Sei Hans, un bastardo traditore. Se riesci a sopravvivere a lungo e riuscire a uccidere tutte le iene, ti trasformerai in una iena, pronto a uccidere le vecchie alleate principesse di notte! Nota: Finché non ti trasformi, il tuo team è con gli abitanti del villaggio incantato. Ti conviene quindi cercare di uccidere le iene. Se Merlino👳 ti scrutasse, Potrebbe identificarti sia come Iena🐺, sia come Principessa👱.(50% e 50%)</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei il Genio della lampada 👼. Le tue notti d'oriente sono passate da un pezzo. Per un periodo hai provato ad essere uno stand-up comedian ma nessuno capiva le tue battute. Ora, per campare, sei costretto a fare il bodyguard part-time. Ogni notte, puoi scegliere un giocatore da proteggere e salvare. Occhio a non scegliere una iena, altrimenti hai una possibilità su due di rimanerci secco. La Regina di Cuori, invece, ti decapiterà sempre! </value>
   </string>
   <string key="AboutDetective">
@@ -756,22 +756,22 @@
   <string key="AboutCult">
     <value>Come Nano 👤 , il tuo obiettivo è tagliare gli arti di tutti gli altri giocatori (tranne le iene) per farli diventare piccoli come te, e a quel punto non avranno altra scelta che unirsi alla setta di Nani 👤 .. Se a fine partita, tutti i giocatori sono Nani 👤 , vincono. Probabilità di convertire i seguenti ruoli: Dory: 0% finché rimane Dory, è impossibile da convertire \n Merlino👳 40% Merlino👳 è il più difficile da convertire \n Genio 60% Nota: Se protegge qualcuno, non lo troverai in casa \n Elsa😾 60% \n Belle 70% \n Megara 70% Come il Genio, se non è casa, non potrete convertirla \n Merida 50% Avrai il 50% di convertire Merida. Se fallite, C'è il 50% che vi spari.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Il tuo lavoro è uccidere tutti i Nani 👤  e mettere fine alla loro piaga sociale. Se ti visitano, ucciderai il loro ultimo membro e saprai quanti Nani 👤  sono rimasti. Ogni notte potrai visitare un giocatore: se sono Nani 👤 , li ucciderai. Sennò, tornerai a casa, come se nulla fosse successo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Come Simba👶, alla prima notte, sceglierai il tuo genitore. Se morisse, ti trasformerai in una iena. Nota: Finché non ti trasformi, vincerai con le Principesse nel caso tutte le iene morissero.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Per ora, sei una normale Principessa. Nel caso Merlino👳 morisse, ti trasformerai nel suo sostituto. Nota: Se sei in partita, implica che Merlino👳 c'è e non è Kronk.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Ti verrà detto chi è Merlino👳 (quello vero, Kronk). Se morisse e Dory 🐠  oppure Anacleto👁 prendessero il suo posto, ti verrà detto. Una buona tattica è fingersi Merlino👳 e rivelare i ruoli al posto suo.</value>
   </string>
   <string key="AboutMason">
     <value>Il ruolo dei Bambini Sperduti è semplice: sanno chi sono gli altri Bambini Sperduti che partecipano a delle riunioni segrete del villaggio incantato. Se sono da soli, sono delle semplici Principesse.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Puoi scegliere un giocatore a inizio partita, erediti il suo ruolo \n Nota: Se il giocatore viene trasformato in un Nano 👤  prenderai il suo ruolo originale. Tutte le altre regole normali si applicano: se erano Simba👶 e il loro modello è morto, diventerai una Iena. Sennò, erediterai il loro modello.\n I Nani 👤  non possono trasformare Dory (ma possono dopo che Dory cambia ruolo) E - Dory NON può vincere a meno che si sia trasformata. Se a fine partita, Dory non si è trasformata, perde (eccezione: amante).</value>
   </string>
   <string key="AboutCupid">
@@ -780,7 +780,7 @@
   <string key="AboutHunter">
     <value>Un tipo vendicativo, con la freccia pronta. Quando gli altri ti visitano, potrebbero trovarsi morti, visto che la paranoia ti possiede e tu gli scocchi una freccia. \nSe le iene ti attaccano, hai una chance di ucciderne una di loro. Sennò, avrai la chance di scoccare una freccia a qualcuno alla tua morte.\nNota: Per gli attacchi delle iene, la probabilità inizia al 30%. Se c'è una iena, Merida ha il 30% di probabilità di ucciderlo (e sopravvivere). Per ogni iena in più, la probabilità aumenta del 20% (2 Lupi= 50%, 3= 70%). Ciononostante - se ci sono molte iene, mentre potresti ucciderne una, verrai lo stesso accerchiato e ucciso.	\nSe I i Nani 👤  provano a trasformarti, hanno il 50% di probabilità di fallire. Se falliscono, hai il 50% di probabilità di ucciderne uno!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>La Regina di Cuori 🔪  è un giocatore solitario, nel suo proprio team. Può vincere solo se è l'ultimo giocatore vivo (eccezione: amanti). Come Regina di Cuori puoi uccidere CHIUNQUE: iene, Merida 🎯 , Mulan 🔫 , Genio 👼 , qualunque cosa. Se le iene provano ad attaccarti, ne ucciderai una di loro (random) e sopravviverai.</value>
   </string>
   <string key="AboutPara">

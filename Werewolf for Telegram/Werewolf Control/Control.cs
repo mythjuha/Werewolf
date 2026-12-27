@@ -313,14 +313,15 @@ namespace Werewolf.Control
 
             foreach (var dir in Directory.GetDirectories(baseDirectory, "*Node*"))
             {
-                var assemblyPath = Path.Combine(dir, "Werewolf Node.dll");
+                var assemblyPath = Path.Combine(dir, "WerewolfNode.dll");
+
                 if (!File.Exists(assemblyPath))
                     continue;
 
                 var version = AssemblyName.GetAssemblyName(assemblyPath).Version;
                 if (version > currentChoice.Version)
                 {
-                    var appHostName = OperatingSystem.IsWindows() ? "Werewolf Node.exe" : "Werewolf Node";
+                    var appHostName = OperatingSystem.IsWindows() ? "WerewolfNode.exe" : "WerewolfNode";
                     var appHostPath = Path.Combine(dir, appHostName);
                     currentChoice.Path = File.Exists(appHostPath) ? appHostPath : assemblyPath;
                     currentChoice.Version = version;

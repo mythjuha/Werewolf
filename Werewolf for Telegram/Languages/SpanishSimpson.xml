@@ -826,13 +826,13 @@
     <value>El jugador {0} ha sido asesinado por no votar {1} veces en las últimas 24 horas.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tu rol es simple 👱‍♂️: intenta sobrevivir. Cada día tendrás la oportunidad de expulsar a un aliado del Sr.Burns.</value>
   </string>
   <string key="AboutSeer">
     <value>Eres Lisa simpson 👳‍♂️. En este rol, cada noche, deberás elegir a un jugador y se revelará su rol. Saca a la luz tu rol con cuidado: Si revelas que eres un genio, ¡los aliados del Sr.Burns intentarán expulsarte!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>¡Te vas a divertir! Cada día, podrás engañar a los demás jugadores. Y por las noches, ¡elegirás a un jugador para mandarle a tu Mafia! Nota: Si mandas a la mafia a expulsar a Homero Simpson, se beberan la cervezs que sobra y no podrás mandarlos la siguiente noche, ¡ya que estarán durmiendo la mona! Si atacas a Smithers, ¡se convertirá en aliado, ¡como tú! ¡Hurra, amigos!</value>
   </string>
   <string key="AboutHarlot">
@@ -847,7 +847,7 @@
   <string key="AboutTraitor">
     <value>Eres Frank Grimes 🖕, Si te mantienes lo suficiente en la ciudad, cuando los aliados del Sr.Burns hayan sido expulsados, te convertirás en uno, ¡listo para expulsar a tus antiguos aliados cada noche!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>¡Eres Maude Flanders 👼! Cada noche, elegirás un ciudadano para proteger. Ten cuidado si eliges proteger a un aliado del Sr.Burns, tienes un 50% de probabilidades de ser expulsado de la ciudad.</value>
   </string>
   <string key="AboutDetective">
@@ -865,22 +865,22 @@
   <string key="AboutCult">
     <value>Como sectario 👤, tu objetivo es convertir a todos los demás jugadores (excepto a los aliados del Sr.Burns) a tu secta. Si al final de la partida todos los jugadores vivos son sectarios, la secta del lider gana.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>💂‍♂️ Tu trabajo es acabar con los sectarios. Si un sectario te ataca, su miembro más reciente sera expulsado de la ciudad. Cada noche escogerás a que ciudadano vas a «cazar»; si es sectario, sera expulsado.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>👶Al principio del juego, elegirás a alguien para ser tu «modelo a seguir». Si lo expulsan, te convertirás en aliado del Sr.Burns</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>🙇‍♂️Por ahora eres un Springfieldiano corriente. Pero, si expulsan a Lisa Simpson, te convertirás en el nuevo genio del colegio</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>👁 Se te comunicará quien es Lisa Simpson (la de verdad, no Cletus Spuckler).</value>
   </string>
   <string key="AboutMason">
     <value>El trabajo de los Magios 👷‍♂️ es simple: se conocen entre ellos y se coordinan con los ciudadanos. Por lo demás, son simples Springfieldianos.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       🎭 Desde que naciste, siempre ha sido la sombra de Bart. Pero ya no, ahora podras elegir un ciudadano y si es expulsado suplantaras su indentidad y de una vez por todas podras salir del desvan donde llevas encerrado toda la vida.
       Nota: Si el jugador se convierte en Sectario, obtendrás su rol original. Para los demás se aplicarán las reglas normales: si era Bart Simpson y su modelo a seguir está expulsado,te convertirás en aliado del Sr.Burns. Si no, heredarás su modelo a seguir.
@@ -901,7 +901,7 @@
       Si los sectarios intentan convertirte, tienen un 50% de probabilidad de fallar. Si fallan, ¡tú tendrás un 50% de probabilidad de expulsar a uno!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>El manicomio era una idiotez. Menudo chiste. Pero ahora eres libre, estás de vuelta a tus asuntos: ¡matar! Bob Patiño 🔪 conforma su propio equipo individual. Ganará si es el último jugador en pie (excepción: amantes). Como Actoe secundario Bob, podrás matar a CUALQUIERA: Aliado de Burns,Moe Szyslak, El Hombre Pay, Maude Flanders, etc., quien sea. Si los aliados del Sr.Burns te intentan expulsar, matarás a uno de ellos (aleatorio) y sobrevivirás.</value>
   </string>
   <string key="AboutPara">

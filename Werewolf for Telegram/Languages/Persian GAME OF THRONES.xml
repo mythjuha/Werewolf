@@ -885,7 +885,7 @@ HOLD THE DOOR!</value>
 -->
     <value>بازیکن {0} به خاطر رای ندادن مرد. این بار {1}م بود که به خاطر رای ندادن مرد❗️</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>تو وستروسی 👱هستی کار خاصی نداری...فقط این شانس رو داری که لنیستری ها رو به آتیش بکشی</value>
   </string>
   <string key="AboutSeer">
@@ -893,7 +893,7 @@ HOLD THE DOOR!</value>
 
 توجه:لنیستر ها سعی دارن که بکشنت پس مواظب باش لو نری🚫</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>تو لنیستری هستی.هرشب میتونی به یه نفر حمله کنی و اونو بکشی❗️</value>
   </string>
   <string key="AboutHarlot">
@@ -908,7 +908,7 @@ HOLD THE DOOR!</value>
   <string key="AboutTraitor">
     <value>تو لرد بیلیش 🖕 هستی زمانی که همه لنیستر ها بمیرن اونوقت تو به گروه لنیستر ها ملحق میشی تا فرمانروایی رو به دست بیاری❗️❗️</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>تو هودور👼هستی هر شب میتونی از یه نفر در برابر حمله ی لنیستر ها مراقبت کنی...اما اگه از یه لنیستری مراقبت کنی ممکنه بمیری💀</value>
   </string>
   <string key="AboutDetective">
@@ -926,22 +926,22 @@ HOLD THE DOOR!</value>
   <string key="AboutCult">
     <value>تو شاه شب وایت واکر ها(👤) ها هستی در گذشته تو قبلا کشته شدی و حالا به زندگی برگشتی که همه ی افراد رو مثل خودت وایت واکر کنی.تنها راه برد تو اینه که همه ی افراد مثل تو وایت واکر بشن!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>تو بنجن استارک(💂)هستی از وقتی که به اونطرف دیوار رفتی کار تو پیدا کردن وایت واکر ها و کشتن اونا هست!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>تو جیمی لنیستر(👶)هستی یه نفر رو انتخاب میکنی که لنیستر ها برات بکشن.اگه اون فرد کشته بشه تو به لنیستر ها ملحق میشی.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>تو برن استارک (🙇) هستی و کلاغ سه چشم در حال آموزش به تو هست.اما اگر اون بمیره تو کلاغ سه چشم میشی.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>تو جوجن(👁)هستی و کار تو هماهنگی با کلاغ سه چشم واقعی هست.من اسم اون رو به تو خواهم گفت.</value>
   </string>
   <string key="AboutMason">
     <value>تو نایت واچ(👷)هستی از زمانی که به دیوار تبعید شدی به کمک بقیه از دیوار مراقبت میکنی. </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>تو جیکون هاگار🎭 هستی چهره ی یه نفر رو انتخاب میکنی و بعد از مرگ اون فرد تو نقش اون رو میگیری.
 
 نکته: تا وقتی که تبدیل نشده باشی برنده نمیشی مگه اینکه عاشق باشی
@@ -955,7 +955,7 @@ HOLD THE DOOR!</value>
   <string key="AboutHunter">
     <value>تو جان اسنو(🎯)هستی اگه کشته بشی میتونی بعد از مرگ زنده بشی و جون یه نفر رو بگیری!اگه توسط لنیستر ها کشته بشی نمیتونی انتخاب کنی کیو بکشی شاید هم اصلا نتونی اما اگه جور دیگه ای بمیری میتونی انتخاب کنی که چه کسیو بکشی!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>تو رمزی بولتون(🔪)هستی و حتی به پدر و برادرت هم  رحم نکردی و کشتیشون.عادتت اینه قبل اینکه کسیو بکشی زنده زنده پوستشو بکنی!</value>
   </string>
   <string key="AboutPara">

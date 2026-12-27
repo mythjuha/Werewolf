@@ -7,23 +7,21 @@ using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Wolves;
 
 namespace Werewolf.Node.Models.Roles.Wolves
 {
-    internal class Sorcerer : PlayerRole
+    internal class SorcererGameRole : GameRole<Sorcerer>
     {
-        internal override IRole RoleValue => IRole.Sorcerer;
-        internal override Team Team { get; set; } = Team.Wolf;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Sorcerer;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Sorcerer;
-
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             await this.SendBasicQuestion<SeeActionRequest>(game, currentPlayer, playerList, "AskSee");
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Frozen || currentPlayer.Choice <= 0)
                 return;

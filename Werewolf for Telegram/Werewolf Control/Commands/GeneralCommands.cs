@@ -393,51 +393,51 @@ namespace Werewolf.Control
 //            }
 //        }
 
-        [Command(Trigger = "nextgame", Blockable = true, InGroupOnly = true)]
-        public static void NextGame(Update update, string[] args)
-        {
-            var id = update.Message.Chat.Id;
-            using (var db = new WWCoreContext())
-            {
-                var grp = db.Groups.FirstOrDefault(x => x.GroupId == id);
-                if (grp == null)
-                {
-                    grp = MakeDefaultGroup(id, update.Message.Chat.Title, "nextgame");
-                    db.Groups.Add(grp);
-                    db.SaveChanges();
-                }
+        //[Command(Trigger = "nextgame", Blockable = true, InGroupOnly = true)]
+        //public static void NextGame(Update update, string[] args)
+        //{
+        //    var id = update.Message.Chat.Id;
+        //    using (var db = new WWCoreContext())
+        //    {
+        //        var grp = db.Groups.FirstOrDefault(x => x.GroupId == id);
+        //        if (grp == null)
+        //        {
+        //            grp = MakeDefaultGroup(id, update.Message.Chat.Title, "nextgame");
+        //            db.Groups.Add(grp);
+        //            db.SaveChanges();
+        //        }
 
-                //check nodes to see if player is in a game
-                //node = GetPlayerNode(update.Message.From.Id);
-                var game = GetGroupNodeAndGame(update.Message.Chat.Id);
+        //        //check nodes to see if player is in a game
+        //        //node = GetPlayerNode(update.Message.From.Id);
+        //        var game = GetGroupNodeAndGame(update.Message.Chat.Id);
 
-                if (game != null && (game?.Users.Contains(update.Message.From.Id) ?? false) && game?.ChannelId != update.Message.Chat.Id)
-                {
-                    //player is already in a game, and alive
-                    Send(
-                        GetLocaleString("AlreadyInGame", grp.Language ?? "English",
-                            game.ChannelName.ToBold()), update.Message.Chat.Id);
-                    return;
-                }
+        //        if (game != null && (game?.Users.Contains(update.Message.From.Id) ?? false) && game?.ChannelId != update.Message.Chat.Id)
+        //        {
+        //            //player is already in a game, and alive
+        //            Send(
+        //                GetLocaleString("AlreadyInGame", grp.Language ?? "English",
+        //                    game.ChannelName.ToBold()), update.Message.Chat.Id);
+        //            return;
+        //        }
 
-                var button = new InlineKeyboardMarkup(new[] {
-                        InlineKeyboardButton.WithCallbackData(GetLocaleString("Cancel", grp.Language), $"stopwaiting|{id}")
-                    });
-                if (db.NotifyGames.Any(x => x.GroupId == id && x.UserId == update.Message.From.Id))
-                {
-                    Send(GetLocaleString("AlreadyOnWaitList", grp.Language, grp.Name.ToBold()),
-                        update.Message.From.Id, customMenu: button);
-                }
-                else
-                {
-                    db.ExecuteSql(
-                        $"INSERT INTO NotifyGame VALUES ({update.Message.From.Id}, {id})");
-                    db.SaveChanges();
-                    Send(GetLocaleString("AddedToWaitList", grp.Language, grp.Name.ToBold()),
-                        update.Message.From.Id, customMenu: button);
-                }
-            }
-        }
+        //        var button = new InlineKeyboardMarkup(new[] {
+        //                InlineKeyboardButton.WithCallbackData(GetLocaleString("Cancel", grp.Language), $"stopwaiting|{id}")
+        //            });
+        //        if (db.NotifyGames.Any(x => x.GroupId == id && x.UserId == update.Message.From.Id))
+        //        {
+        //            Send(GetLocaleString("AlreadyOnWaitList", grp.Language, grp.Name.ToBold()),
+        //                update.Message.From.Id, customMenu: button);
+        //        }
+        //        else
+        //        {
+        //            db.ExecuteSql(
+        //                $"INSERT INTO NotifyGame VALUES ({update.Message.From.Id}, {id})");
+        //            db.SaveChanges();
+        //            Send(GetLocaleString("AddedToWaitList", grp.Language, grp.Name.ToBold()),
+        //                update.Message.From.Id, customMenu: button);
+        //        }
+        //    }
+        //}
 
         [Command(Trigger = "getlang")]
         public static void GetLang(Update update, string[] args)

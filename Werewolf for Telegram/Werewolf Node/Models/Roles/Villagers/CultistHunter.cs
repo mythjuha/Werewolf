@@ -8,23 +8,21 @@ using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class CultistHunter : PlayerRole
+    internal class CultistHunterGameRole : GameRole<CultistHunter>
     {
-        internal override IRole RoleValue => IRole.CultistHunter;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.CultistHunter;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.CultistHunter;
-
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             await this.SendBasicQuestion<CultistHuntActionRequest>(game, currentPlayer, playerList, "AskHunt");
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if ( currentPlayer.Frozen || currentPlayer.Choice <= 0) //currentPlayer.IsDead // Why are we ignoring IsDead here?
                 return;

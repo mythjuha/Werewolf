@@ -834,13 +834,13 @@ Pemain {0},{1} telah dibunuh kerana tidak mengundi 2 kali dalam 24 jam yang lalu
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-	<string key="AboutVG">
+	<string key="AboutVillager">
 		<value>Tugas anda sangat mudah. Setiap hari, anda berpeluang mengundi untuk membunuh serigala jadian.</value>
 	</string>
 	<string key="AboutSeer">
 		<value>Anda adalah Seer. Dalam peranan ini, setiap malam, anda boleh memilih pemain yang dapat di dedahkan watak mereka kepada anda. Mengaku watak anda dengan bijak: Jika kamu mendedahkan diri Serigala Jadian mungkin akan membunuh kamu!</value>
 	</string>
-	<string key="AboutWw">
+	<string key="AboutWolf">
 		<value>Anda perlu bergembira! Tiap hari, anda akan berpeluang untuk mendukakan pemain lain. Tetapi, pada setiap malam anda akan dapat memilih seorang pemain untuk dibunuh!\n Nota: Jika anda menyerang yang terkena sumpahan, mereka akan menjadi serigala seperti diri kamu! Hooray ada geng!\nJika kamu menyerang pemabuk, kamu sendiri akan menjadi pemabuk, dan kamu tak dapat melakukan serangan pada malam esoknya! (Selalunya, ini bermakna anda tidak dapat menyerang di kemudian hari, tetapi jika Anak Serigala mati dan Pemabuk adalah pilihan anda untuk dimakan, anda tidak boleh membunuh pemain kedua dan anda dapat membunuh di kemudian hari)  </value>
 	</string>
 	<string key="AboutHarlot">
@@ -855,7 +855,7 @@ Pemain {0},{1} telah dibunuh kerana tidak mengundi 2 kali dalam 24 jam yang lalu
 	<string key="AboutTraitor">
 		<value>Anda adalah Pengkhianat. Jika anda terus hidup dan semua Serigala mati, anda pula akan menjadi Serigala jadian.Jadi, bersiap-sedialah untuk membunuh rakan anda!</value>
 	</string>
-	<string key="AboutGA">
+	<string key="AboutGuardianAngel">
 		<value>Anda seorang Dewa Penjaga! Setiap malam, anda boleh memilih pemain untuk dijaga. Namun adan kena berhati-hati - jika anda memilih untuk menjadi pengawal kepada serigala, terdapat 50% kemungkinan anda akan dibunuh.</value>
 	</string>
 	<string key="AboutDetective">
@@ -873,22 +873,22 @@ Pemain {0},{1} telah dibunuh kerana tidak mengundi 2 kali dalam 24 jam yang lalu
 	<string key="AboutCult">
 		<value>Sebagai Ahli Cultist, matlamat anda adalah untuk menukar semua pemain lain (kecuali serigala) kepada agama anda. Jika pada akhir permainan, semua pemain hidup adalah Ahli Cultist, pengamal ajaran sesat itu akan menang.</value>
 	</string>
-	<string key="AboutCH">
+	<string key="AboutCultistHunter">
 		<value>Tugas anda adalah untuk memburu pengamal ajaran sesat iaitu Ahli Cultist. Jika Ahli Cultist menyerang anda, ahli terbaru mereka akan mati. Setiap malam anda boleh mengambil pemain untuk 'diburu' - jika mereka pengamal ajaran sesat, mereka akan mati.</value>
 	</string>
-	<string key="AboutWC">
+	<string key="AboutWildChild">
 		<value>Budak Liar sebenarnya adalah anak serigala, ibu bapanya telah mati dibunuh dan dia dibela oleh seorang penduduk kampung iaitu orang tua angkatnya ataupun "role modelnya" Pada awal permainan, anda akan memilih seseorang untuk menjadi orang tua angkat anda. Jika mereka mati, naluri Serigala Jadian anda akan muncul dan anda menjadi serigala untuk membalas dendam ke atas kematian role model anda.</value>
 	</string>
-	<string key="AboutAppS">
+	<string key="AboutApprenticeSeer">
 		<value>Buat masa ini, anda adalah seorang penduduk biasa. Walau bagaimanapun, jika Seer itu mati, anda akan menjadi Seer yang baru.</value>
 	</string>
-	<string key="AboutBH">
+	<string key="AboutBeholder">
 		<value>Anda akan diberitahu siapa Seer tersebut (yang sebenar, bukan Si Bodoh)</value>
 	</string>
 	<string key="AboutMason">
 		<value>Kerja Buruh adalah mudah -secara am mereka tahu siapa Buruh yang lain. Selain itu, mereka adalah penduduk kampung yang biasa.</value>
 	</string>
-	<string key="AboutDG">
+	<string key="AboutDoppelGanger">
 		<value>
       Keturunan anda mempunyai kemahiran untuk menukar orang lain ... semasa anda tidak mempunyai kebolehan mereka sepenuhnya, anda boleh mengambil pemain pada permulaan permainan. Jika pemain itu mati, anda akan menjadi apa yang mereka jadi.
       Nota: Jika pemain itu ditukar kepada Cult, anda akan mengambil peranan asal mereka. Arahan asal sebelum ini dipakai: Jika mereka Kanak-kanak Liar dan role model mereka mati, anda akan menjadi serigala. Jika tidak, anda akan mewarisi role model mereka.
@@ -908,7 +908,7 @@ Pemain {0},{1} telah dibunuh kerana tidak mengundi 2 kali dalam 24 jam yang lalu
        Jika Cultist cuba untuk mengubah kamu, mereka mempunyai peluang 50% untuk gagal. Jika mereka gagal, anda mempunyai peluang 50% untuk membunuh salah seorang daripada mereka!
     </value>
 	</string>
-	<string key="AboutSK">
+	<string key="AboutSerialKiller">
 		<value>Rumah sakit jiwa tu memang gila. Bodoh . Kamu bebas sekarang,tetapi bisnes seperti biasa - membunuh! Pembunuh bersiri adalam pemain berseorangan. Mereka boleh menang apabila hanya mereka dan seorang penduduk kampung yang tinggal (kecuali: lovers). Sebagai pembunuh bersiri,  kamu boleh bunuh SESIAPA sahaja! - Serigala-serigala jadian, pemburu, penembak, Dewa penjaga atau sesiapa sahaja. Jika serigala cuba membunuh kamu, anda akan terus hidup dan membunuh salah satu daripada kumpulan serigala itu secara rawak</value>
 	</string>
 	<string key="AboutPara">

@@ -664,13 +664,13 @@
 <!--New strings 7th of July-->
     <value>Il giocatore {0} è stato squalificato per non aver combattuto {1} volte nelle ultime 24 ore.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Il tuo ruolo è semplice: restare incolume. Sei solo un allenatore di Pidgey ma anche tu puoi fare la differenza! Vota con attenzione!</value>
   </string>
   <string key="AboutSeer">
     <value>Sei l'allenatore di Alakazam. Ogni notte, potrai scegliere una persona di cui ti fidi poco e  scrutare nella sua mente per capire chi è e quale è il suo Pokémon. Svelati saggiamente: se dici di essere l'allenatore di Alakazam, il Team Rocket farà di tutto per toglierti di mezzo e privarti del tuo Pokémon. Nota: Potresti non essere l'allenatore di Alakazam ma quello di Psyduck, che vede ruoli casuali (anche veri) ma in battaglia. Se ti scrive l'allenatore di Abra, saprai di essere il vero Allenatore di Alakazam.\nRecluta🛴: La si può scrutare come membro del Team Rocket 🚀 o come allenatore di Pidgey 🐥 (50% e 50%).</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Ogni notte, potrai decidere di catturare i Pokémon di qualcuno e di giorno dovrai confondere gli altri e non farti battere! Se almeno la metà degli individui in battaglia sono membri del Team Rocket, la battaglia si conclude e vincete. \n Nota: Se attacchi Nidoking, dovrai rimanere fermo un turno per ristorarti dal veleno! Se attacchi Victreebel, si unirà alla tua causa!</value>
   </string>
   <string key="AboutHarlot">
@@ -685,7 +685,7 @@
   <string key="AboutTraitor">
     <value>Seila recluta del Team Rocket. Te ne stai in disparte, fino al momento giusto, ti conviene lasciar fare il lavoro sporco agli altri, e quando tutte le minacce sono state eliminate, puoi far fuori il membro del TR e prendere il suo posto. Fai attenzione agli altri allenatori, potrebbero sospettare di te. </value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei l'allenatore di Chansey! Ogni notte, potrete prendervi cura di un individuo. Stai attento alle tue scelte però, se scegliessi un membro del TR, avresti il 50% di probabilità di essere messo fuori combattimento. Se scegliessi Gyarados, sareste ridotti in fin di vita, (100% probabilità).</value>
   </string>
   <string key="AboutDetective">
@@ -703,22 +703,22 @@
   <string key="AboutCult">
     <value>Come Pokémon controllato da Mewtwo, il tuo obiettivo è ampliare il tuo esercito, chiunque può farne parte, tranne il TR, Gyarados, e Muk. Se alla fine dello scontro tutti i sopravvissuti saranno Pokémon controllati da Mewtwo, vincerete. \n Probabilità di successo per i seguenti individui: \n Ditto: 0% Finchè rimane Ditto, è impossibile da soggiogare \n Alakazam 40% Non è facile da soggiogare ha una mente molto potente \n Chansey 60% Nota: Se protegge qualcuno, non lo troverai in casa \n Victreebel 60% \n Hunter 70% \n Rattata 70% Come con Chansey, se non è casa, non potrete soggiogarlo \n Scyther 50% Avrai il 50% di soggiogarlo. Se fallite, C'è il 50% che vi metta fuori gioco.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Il tuo lavoro è liberare i Pokémon dal controllo mentale di Mewtwo. Se provassero a soggiogarti, li libereresti dal controllo mentale e potresti sapere quanti altri ce ne sono. Ogni notte potrai visitare qualcuno: se sono pscm di Mewtwo, li libererai. Sennò, tornerai a casa, come se nulla fosse successo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Come Primeape, la prima notte sceglierai l'allenatore da proteggere e nel caso costui fosse messo K.O., tu perderesti il senno e ti uniresti al TR. Se invece l'obiettivo restasse sano e salvo, allora continueresti la tua vita tranquillamente.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Sei l'allenatore di Kadabra, se tu sei in gioco, allora c'è anche Alakazam. Nel caso quest'ultimo fosse sconfitto, Kadabra si evolverà e tu diverresti automaticamente il nuovo allenatore di Alakazam.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Solo tu saprai se l'allenatore di Alakazam è nei paraggi e dove si trova. Se fosse messo fuori gioco e l'allenatore di Ditto oppure l'allenatore di Kadabra prendessero il suo posto, tu lo saprai. Una buona tattica è proteggerlo e celare la sua identità agli altri.</value>
   </string>
   <string key="AboutMason">
     <value>Il ruolo degli allenatori di Kangaskhan è semplice: sanno chi sono gli altri allenatori di Kangaskhan dato che adorano stare in branco, se ce n'è più di uno, si preferisce farli stare insieme. Se sono da soli, sono semplici allenatori.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Prima che lo scontro abbia inizio, potrai scegliere un obiettivo da sostituire. I pscm di Mewtwo non possono soggiogarti perchè Ditto non ha un cervello. Nota: non potrai unirti al vero scontro, finchè non avrai portato a termine la tua missione principale. Se alla fine dello scontro, sarai ancora un l'allenatore di Ditto e il tuo obiettivo non sarà stato messo fuori gioco, non vincerai.</value>
   </string>
   <string key="AboutCupid">
@@ -727,7 +727,7 @@
   <string key="AboutHunter">
     <value>Sei l'allenatore di Scyther. Quando gli altri ti visitano, potrebbero finire fuori combattimento, visto che non sei di molte parole, hai lame al posto delle braccia e sai come usare un Iper Raggio. \nSe il TR ti attacca, hai una chance di mettere fuori gioco, uno di loro. Sennò, avrai la chance di portarne uno con te prima di finire fuori gioco.\nNota: Per gli attacchi del Team Rocket, la probabilità inizia al 30%. Se c'è un membro del TR, Scyther ha il 30% di probabilità di batterlo (e restare in gioco. Per ogni membro del TR in più, la probabilità aumenta del 20% (2 membri del TR= 50%, 3= 70%). Cionostante - se ci sono molti invasori, mentre potresti batterne uno, verrai lo stesso sopraffatto. \nSe I pscm di Mewtwo provano a soggiogarti, hanno il 50% di probabilità di fallire. Se falliscono, visto il tuo caratteraccio, hai il 50% di probabilità di mandarne uno al centro medico!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Gyarados è un Pokémon solitario che odia ogni forma di vita. Può vincere solo se è riuscito a battere tutti. Gyarados può battere chiunque. Se il TR provasse ad attaccarti avrebbero solo il 30% di probabilità di catturarti.</value>
   </string>
   <string key="AboutPara">

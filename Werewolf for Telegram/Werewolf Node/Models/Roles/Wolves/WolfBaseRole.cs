@@ -11,12 +11,38 @@ using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
 using static Werewolf.Commands.SelectionActionRequest;
+using Werewolf.Models;
 
 namespace Werewolf.Node.Models.Roles.Wolves
 {
-    internal abstract class WolfBaseRole : PlayerRole
+    internal abstract class WolfBaseRole<T> : GameRole<T> 
+        where T : PlayerRole, new()
     {
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override String GetRoleInfo(Game game)
+        {
+            var msg = base.GetRoleInfo(game);
+
+            var wolves = game.Players?.Where(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf));
+            
+            if (wolves?.Count() > 1)
+            {
+                if (wolves.Any(x => x.PlayerRole == IRole.SnowWolf))
+                {
+                    msg += " " + LanguageHelper.GetLocaleString("WolfPackSnowList", game.Language, game.FallbackLanguage,
+                        wolves.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
+                        wolves.First(x => x.PlayerRole == IRole.SnowWolf).GetName());
+                }
+                else
+                {
+                    msg += " " + LanguageHelper.GetLocaleString("WolfPackList", game.Language, game.FallbackLanguage,
+                        wolves.Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+                }
+            }
+
+            return msg;
+        }
+
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             if (game.SilverSpread)
                 return; // No werewolf actions when silver was spread by the blacksmith
@@ -48,7 +74,7 @@ namespace Werewolf.Node.Models.Roles.Wolves
             currentPlayer.CurrentQuestion = new QuestionAsked(message, action);
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             // Wolves act a group. Get all wolves and set their action to complete to make sure their action
             // only gets executed once

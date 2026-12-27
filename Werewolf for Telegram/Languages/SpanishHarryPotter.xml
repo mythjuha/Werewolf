@@ -465,11 +465,11 @@ Sin embargo, si intentas encantar a un Mortífago, o alguien que está siendo at
     <!-- 0 - player's name -->
     <!-- 1 - idle count -->
     <value>El Mago {0} no votó y fue muerto por eso {1} veces en las últimas 24 horas.</value>
-  </string><!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016--><string key="AboutVG">
+  </string><!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016--><string key="AboutVillager">
     <value>Usted es un simple mago, condenado a pasar sus días estudiando/dando clases en Hogwarts esperando ser asesinado por los Mortífagos, sus enemigos. Una vez al día puedes votar a alguien para mandar a Azkabán, usa tu voto con sabiduría.</value>
   </string><string key="AboutSeer">
     <value>Usted es el Profesor de Adivinación, el Clarividente, su papel es guiar a Hogwarts en la cruzada contra los Mortífagos. Durante la noche, puedes elegir a alguien para ver, y tener su papel revelado a ti. ¡Utilize su poder con cautela, porque los Mortífagos están locos por matarte!</value>
-  </string><string key="AboutWw">
+  </string><string key="AboutWolf">
     <value>¡¡USTED ES UN MORTÍFAGO!! ¡Qué oportuno! Durante la noche puedes elegir a un mago para torturar y matar, junto con tu clan, los Mortífagos.</value>
   </string><string key="AboutHarlot">
     <value>¡Putón! Usted es Cho Chang, una de las brujas más cortejadas de Hogwarts. Durante la noche, podrás elegir a alguien para encantar con la poción Viritaserum y descubrir si el mago es o no un Mortífago. 
@@ -484,7 +484,7 @@ Sin embargo, si intentas encantar a un Mortífago, o alguien que está siendo at
     <value>¡Usted es Peter Pettigrew, el gran traidor! Por ahora, usted es un animago viviendo clandestinamente como un ratón,
             pero una vez que todos los Mortífagos estén muertos, usted se revelará uno de ellos.
             Si el Profesor de Adivinación o Firenze lo mira, usted puede o no ser identificado por ellos como un Mortífago.</value>
-  </string><string key="AboutGA">
+  </string><string key="AboutGuardianAngel">
     <value>Usted es Lily Potter, y su papel es proteger a Hogwarts. Durante la noche, puedes elegir un mago para proteger, aunque eso signifique perder tu vida.
             Sin embargo, si usted protege a un Mortífago, usted puede tener un destino peor que la muerte.</value>
   </string><string key="AboutDetective">
@@ -499,23 +499,23 @@ Sin embargo, si intentas encantar a un Mortífago, o alguien que está siendo at
     <value>Argus Filch dice que es un mago... Cuando hace un hechizo, nada sucede.</value>
   </string><string key="AboutCult">
     <value>Usted es uno de los Dementores. Durante la noche, podrás elegir a alguien para dar el beso de la muerte y reemplazarlo por un Dementor. Si todos los jugadores restantes al final del juego son reemplazados por Dementores, ¡Ellos vencen!</value>
-  </string><string key="AboutCH">
+  </string><string key="AboutCultistHunter">
     <value>Los Dementores están en Hogwarts tratando de aspirar toda la felicidad y esparcir el miedo y la tristeza, y usted, Remus Lupin, ¡Debe defender la escuela! Durante la noche podrás usar el hechizo patronus para investigar un Mago. Si él (a) es un Dementor, él/ella muere. Si los dementores te atacan, el Dementor más débil morirá.</value>
-  </string><string key="AboutWC">
+  </string><string key="AboutWildChild">
     <value>¡Usted es Draco Malfoy! Elige a alguien para que sea su ejemplo de vida - si él/ella muere o es enviado a Azkaban, el odio te dominará y te unirás a los Mortífagos.</value>
-  </string><string key="AboutAppS">
+  </string><string key="AboutApprenticeSeer">
     <value>Usted es Firenze, Aprendiz de Adivino, y lucha por Hogwarts. Si el profesor de adivinación muere, tomará su lugar como Profesor.</value>
-  </string><string key="AboutBH">
+  </string><string key="AboutBeholder">
     <value>Usted es Ron Weasley, usted sabrá quién es el verdadero Profesor de Adivinación (y no el Argus Filch). ¡Utiliza esto para ayudar a tu equipo, Hogwarts!</value>
   </string><string key="AboutMason">
     <value>Usted es un miembro del Ejército de Dumbledore, una sociedad secreta de Magos que se reunieron para ayudar a Hogwarts contra ataques de Mortífagos. Si hay otros del Ejército, usted sabrá su nombre. De lo contrario, usted será un simple mago.</value>
-  </string><string key="AboutDG">
+  </string><string key="AboutDoppelGanger">
     <value>Usted es Nymphadora Tonks, una metamorfomaga, capaz de modificar su propia apariencia sin el uso de hechizos o pociones. Escoge a un mago y cuando este muere asumes el papel de él en Hogwarts.</value>
   </string><string key="AboutCupid">
     <value>Usted es Luna Lovegood. Enviada a Hogwarts con sus gafas spectrespecs y la poción de la amortentia, usted podrá elegir dos Magos que se amen por el resto del año escolar. Si uno de ellos muere, el otro morirá de tristeza. Después de unir dos pichones, usted puede volver a seguir su vida como un simple Mago.</value>
   </string><string key="AboutHunter">
     <value>¡Eres Harry Potter! Su varita es su amante y está con ella todo el tiempo, hasta duerme con ella. Si mueres, puedes elegir a un mago para matar. Y si los Mortífagos te visitan la noche, no eres alguien que aceptaría morir sin luchar, pero en la oscuridad, no puedes escoger a quién matar.</value>
-  </string><string key="AboutSK">
+  </string><string key="AboutSerialKiller">
     <value>Usted es Gellert Grindelwald, usted está solo y los otros magos no son más que sus juguetes. Cada noche usted puede elegir un jugador para lanzar un Avda Kedavra y añadir a su colección de cuerpos.</value>
   </string><string key="AboutPara">
     <value>Es un desarrollador de este juego, y le gusta a ladrar a la gente. Tal vez se haya quedado mucho tiempo con los lobos... Juntarse con los hombres lobo no es una idea muy buena, ¿verdad?</value>

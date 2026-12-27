@@ -63,5 +63,20 @@ namespace Werewolf.Discord.Commands
             // Why do we have this command?
             await this.ProccessResponse(new PlayerListRequestCommand());
         }
+
+        [SlashCommand("notify", "Notifies you when the next game starts")]
+        public async Task NotifyNextGames()
+        {
+            await this.ProccessResponse(new NotifyNextGameCommand());
+        }
+
+        [SlashCommand("cancelnotify", "Cancels your notification for the next game")]
+        public async Task CancelNotifyNextGames()
+        {
+            await this.ProccessResponse(new NotifyNextGameCommand()
+            {
+                Cancel = true
+            });
+        }
     }
 }

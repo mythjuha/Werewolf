@@ -706,13 +706,13 @@
     <value>Il giocatore {0} è stato scacciato per non aver votato {1} volte. L'ignavia si paga.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Gay=Contadino. Il tuo ruolo è semplice: sopravvivere. Ogni giorno, avrai l'occasione di scacciare gli Omofobi! Vota con attenzione!</value>
   </string>
   <string key="AboutSeer">
     <value>Sei La Gaysha 🧞 (👳). Ogni turno, potrai scegliere un giocatore e conoscere il loro ruolo. Svelati saggiamente: Se dici di essere La Gaysha 🧞 (👳), gli Omofobi proveranno a mangiarti! Nota: Potresti non essere Gaysha 🧞 (👳) ma solo una Falsah 🙊 (🃏), che vede ruoli casuali. Se ti scrive Il Fuorimoda 🧥 (👁), saprai di essere il vero Gaysha 🧞 (👳).\nAttivo Alfa 💪 (🖕): Lo si può scrutare come Omofobo 😠 (🐺) o come Gay 🏳️‍🌈 (👱) (50% e 50%)</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value> Sei un Omofobo. Ogni turno potrai decidere di insultare qualcuno e poi dovrai confondere gli altri e non farti scacciare! Se almeno la metà dei giocatori in serata sono Omofobi, la serata finisce e vincete. \n Nota: Se attacchi Il Palestrato 🏋️‍♂️ (🍻), dovrai rimanere fermo un turno per riprenderti dal suo pugno! Se attacchi l'Etero Curioso 👀 (😾), diventerà un Omofobo come te!</value>
   </string>
   <string key="AboutHarlot">
@@ -727,7 +727,7 @@
   <string key="AboutTraitor">
     <value>Sei L'Attivo Alfa 💪 (🖕). Se se ne vanno tutti gli Omofobi, ti trasformerai in un Omofobo, pronto a rivoltarti contro i tuoi vecchi alleati gay! Nota: finché non diventi Omofobo, il tuo team è con i gay. Ti conviene quindi cercare di mandare via gli Omofobi. Se la Gaysha 🧞 (👳) ti scrutasse, potrebbe identificarti sia come Omofobo 😠 (🐺), sia come Gay 🏳️‍🌈 (👱) (50% e 50%).</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei La Frociarola 💄 (👼)! Ogni turno, potrai proteggere un giocatore. Stai attenta alle tue scelte però, se scegliessi un Omofobo, avrai il 50% di probabilità di essere mandata via. Se scegliessi il Playboy 😏 (🔪), verrai derisa tremendamente e mandata via (100% probabilità)</value>
   </string>
   <string key="AboutDetective">
@@ -745,22 +745,22 @@
   <string key="AboutCult">
     <value>Come Bigotto 🧟 (👤), il tuo obiettivo è convertire tutti i Gay (non gli Omofobi, che ti somigliano) alla religione. Se a fine serata, tutti i giocatori sono Bigotti, Vincono. \n Probabilità di convertire i seguenti ruoli: \n Bisessuale 👨‍👩‍👦 (🎭): 0% Finché rimane Bisessuale 👨‍👩‍👦 (🎭), è impossibile da convertire \n Gaysha 🧞 (👳) 40% La Gaysha 🧞 (👳) è il più difficile da convertire \n Frociarola 💄 (👼) 60% Nota: Se protegge qualcuno, non la troverai \n Etero Curioso 👀 (😾) 60% \n Riservato 🚪 (🕵️) 70% \n Escort 🔞 (💋) 70% Come La Frociarola 💄 (👼), se è appartato con qualcuno, non potrete convertirlo \n Complessata 😓 (🎯)  50% Avrai il 50% di convertire La Complessata 😓 (🎯) . Se fallite, C'è il 50% che vi si appioppi e vi faccia fuggire.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Bestemmiatore 🤬 (💂‍♀️). Il tuo lavoro è estirpare i Bigotti. Se ti visitano, farai fuggire il loro ultimo membro e saprai quanti Bigotti 🧟 (👤) sono rimasti. Ogni turno potrai visitare un giocatore: Se sono Bigotti, li manderai via. Sennò, tornerai a ballare, come se nulla fosse successo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Come Pazzah 🤪 (👶), al primo turno, sceglierai il tuo amichetto del cuore (probabilmente non ricambiato). Se se ne andasse, diventerai in un Omofobo. Nota: finché non ti trasformi, vincerai con i Gay, nel caso tutti i Omofobi uscissero.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Il Twink 👶 (🙇). Per ora, sei un normale ragazzo Gay. Nel caso La Gaysha 🧞 (👳) morisse, diventerai suo sostituto. Nota: Se sei in serata, implica che c'è una vera "Gaysha 🧞 (👳)" in serata.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Il Fuorimoda 🧥 (👁). Ti verrà detto chi è La Gaysha 🧞 (👳) (quello vero, non la Falsah 🙊 (🃏)). Se morisse e il Bisessuale 👨‍👩‍👦 (🎭) oppure il Twink 👶 (🙇) prendessero il suo posto, ti verrà detto. Una buona tattica è fingersi Gaysha 🧞 (👳) e rivelare i ruoli al posto suo.</value>
   </string>
   <string key="AboutMason">
     <value>Il ruolo dei Gay Convinti 💅 (👷) è semplice: sanno chi sono gli altri Gay Convinti 💅 (👷) dato che partecipano alle riunioni segrete per la guida del mondo. Se sono da soli, sono semplici Gay.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Il Bisessuale 👨‍👩‍👦 (🎭) può scegliere un giocatore a inizio serata, ed erediterà il suo ruolo se se ne va. \n Nota: Se il giocatore viene convertito dai Bigotti, prenderai il suo ruolo originale. Tutte le altre regole normali si applicano: se era una Pazzah 🤪 (👶) e il suo modello è Uscito, diventerai un Omofobo. Sennò, erediterai il suo modello.\nI Bigotti 🧟 (👤) non possono convertire il Bisessuale 👨‍👩‍👦 (🎭) (ma possono dopo che il Bisessuale 👨‍👩‍👦 (🎭) cambia ruolo) E - Il Bisessuale 👨‍👩‍👦 (🎭) NON può vincere a meno che si sia trasformato. Se a fine serata, il Bisessuale 👨‍👩‍👦 (🎭) non si è trasformato, perde (eccezione: amante).</value>
   </string>
   <string key="AboutCupid">
@@ -769,7 +769,7 @@
   <string key="AboutHunter">
     <value>La Complessata 😓 (🎯)  pensa che ce l'abbiano tutti con lui. Quando gli altri ti visitano, potrebbero essere costretti ad andarsene, visto che la paranoia ti possiede e gli ammorbi la vita. \nSe gli Omofobi ti attaccano, hai una chance di far scappare via uno di loro. Sennò, avrai la chance di far uscire qualcuno insieme a te.\nNota: Per gli attacchi degli Omofobi, la probabilità inizia al 30%. Se c'è un Omofobo, la Complessata 😓 (🎯)  ha il 30% di probabilità di mandarlo via (e rimanere in serata). Per ogni Omofobo in più, la probabilità aumenta del 20% (2 Omofobi= 50%, 3= 70%). Cionostante - se ci sono molti Omofobi, mentre potresti mandarne via uno, verrai lo stesso accerchiato e te ne andrai.	\nSe I Bigotti 🧟 (👤) provano a convertirti, hanno il 50% di probabilità di fallire. Se falliscono, hai il 50% di probabilità di mandarne via uno!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Il Playboy 😏 (🔪) è un giocatore solitario, nel suo proprio team. Può vincere solo se è l'ultimo a rimanere in serata (eccezione: amanti). Come Playboy 😏 (🔪) sei indistruttibile, puoi mandare via CHIUNQUE: Omofobi, Complessate, Daddy 👨‍💼 (🔫), Frociarole, qualunque cosa. Se Gli Omofobi provano ad attaccarti, ne farai fuori uno di loro (random) e sopravviverai.</value>
   </string>
   <string key="AboutPara">

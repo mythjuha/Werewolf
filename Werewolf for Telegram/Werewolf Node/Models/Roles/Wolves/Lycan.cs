@@ -1,14 +1,12 @@
 ﻿using Werewolf.Enumerations;
+using Werewolf.Models.Roles.Wolves;
 using Werewolf.Node.Enumerations;
 
 namespace Werewolf.Node.Models.Roles.Wolves
 {
-    internal class Lycan : WolfBaseRole
+    internal class LycanGameRole : WolfBaseRole<Lycan>
     {
-        internal override IRole RoleValue => IRole.Lycan;
-        internal override Team Team { get; set; } = Team.Wolf;
-
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Wolves;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Wolves;
     }
 }

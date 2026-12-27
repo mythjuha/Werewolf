@@ -708,13 +708,13 @@ Tsunade Bêbada da Aldeia: Parabéns, você é a Tsunade Bêbada da Aldeia! Voc�
     <value>O jogador {0} não votou e foi morto por isso {1} vezes nas últimas 24 horas.</value>
 	</string>
 
- <string key="AboutVG">
+ <string key="AboutVillager">
     <value>Você é um simples Ninja, condenado a passar seus dias rezando para não haver ataque na Aldeia, porque com certeza você estará entre os mortos. Uma vez por dia você pode votar em alguém pra mandar pra forca, use seu voto com sabedoria!</value>
   </string>
  <string key="AboutSeer">
     <value>Hokage: Você é o Hokage, seu papel é guiar a Aldeia na empreitada contra os Akatsuki e todo o mal que a assombra. Durante o jogo, você pode escolher alguém para 'ver', e ter seu papel revelado a você. Se revele com cautela, porque o lado mal da força está a sua procura!</value>
   </string>
- <string key="AboutWw">
+ <string key="AboutWolf">
     <value>Akatsuki: VOCÊ É UM AKATSUKI!! Bom pra você! Durante a noite você pode escolher alguém para matar, junto com seus compaheiros, os outros membros da Akatsuki!.</value>
   </string>
  <string key="AboutHarlot">
@@ -729,7 +729,7 @@ Tsunade Bêbada da Aldeia: Parabéns, você é a Tsunade Bêbada da Aldeia! Voc�
  <string key="AboutTraitor">
     <value>Você é o traidor! Por enquanto, você é um simples Ninja, mas assim que todos os Akatsuki estiverem mortos, você se transformará em um Akatsuki. Se o Hokage vir você, você pode ou não ser identificado(a) por ela como um Akatsuki.</value>
   </string>
- <string key="AboutGA">
+ <string key="AboutGuardianAngel">
     <value>ocê é a Hinata, gentil e cuidadosa, sempre protegendo quem ama acima de tudo, seu papel é proteger a Aldeia. Durante a noite, você pode escolher alguém para proteger. Porém, se você escolher um Akatsuki, pode acontecer o pior.</value>
   </string>
  <string key="AboutDetective">
@@ -747,22 +747,22 @@ Tsunade Bêbada da Aldeia: Parabéns, você é a Tsunade Bêbada da Aldeia! Voc�
  <string key="AboutCult">
     <value>Membro da Seita Jashin: Você é um Membro da Seita Jashin. Durante sua jornada, você poderá escolher alguém para se juntar a Seita Jashin. Se todos os jogadores restantes ao final do jogo forem da Seita, ela vence!</value>
   </string>
- <string key="AboutCH">
+ <string key="AboutCultistHunter">
     <value> Ibiki, o Interrogador, Seita Jashin está na sua Aldeia tentando converter todo mundo, e você, Ibiki, o Interrogador, deve proteger a Aldeia! Durante a noite você poderá escolher alguém para interrogar. Se ele(a) for da Seita Jashin, ele(a) morre. Caso a Seita Jashin tente te converter, o membro mais recente morre.</value>
   </string>
- <string key="AboutWC">
+ <string key="AboutWildChild">
     <value>Você é o Gaara! Escolha alguém para você 'afeiçoar' - se ele(a) morrer, você se transformará em um Akatsuki.</value>
   </string>
- <string key="AboutAppS">
+ <string key="AboutApprenticeSeer">
     <value>ocê é o Hokage, seu papel é guiar a Aldeia na empreitada contra os Akatsuki e todo o mal que a assombra. Durante o jogo, você pode escolher alguém para 'ver', e ter seu papel revelado a você. Se revele com cautela, porque o lado mal da força está a sua procura!</value>
   </string>
- <string key="AboutBH">
+ <string key="AboutBeholder">
     <value>ocê é o Neji e com seus olhos ajudará a encontrar o Hokage em meio a guerra e não o Danzou, use isso para ajudar a Aldeia!</value>
   </string>
  <string key="AboutMason">
     <value>Você é um Anbu, e participa de uma organização secreta que faz parte. Se houver outros anbus, você saberá quem são. Caso contrário, você será um simples Ninja.</value>
   </string>
- <string key="AboutDG">
+ <string key="AboutDoppelGanger">
     <value>
      Você é o Orochimaru. Tem o poder de assumir qualquer forma que quiser! Escolha um jogador, quando ele morrer você assumirá o papel dele no jogo.
     </value>
@@ -777,7 +777,7 @@ Tsunade Bêbada da Aldeia: Parabéns, você é a Tsunade Bêbada da Aldeia! Voc�
       Você é o Minato! É o seu desejo que todos fiquem bem e é isso o que o torna fiel até a morte! Se você morrer, pode escolher alguém para matar. E se os Akatsuki te visitarem, você não é alguém que aceitaria ir sozinho, seu amor por seu filho, Naruto, e a Aldeia, falará mais alto mesmo em seus últimos momentos de vida.
     </value>
   </string>
- <string key="AboutSK">
+ <string key="AboutSerialKiller">
     <value>Você é o criminoso Obito. Seu time é você mesmo e os outros jogadores não são mais que pedras inconvenientes no seu caminho. Toda noite você pode escolher um jogador para eliminar e diminuir o número de vermes rastejando neste mundo.</value>
   </string>
  <string key="AboutPara">

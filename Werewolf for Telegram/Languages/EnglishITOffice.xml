@@ -707,13 +707,13 @@
 		<value>{0} skipped voting twice in a row. I have fired this idle worker for you.\n{1}</value>
 	</string>
 	<!--New strings 7th of July-->
-	<string key="AboutVG">
+	<string key="AboutVillager">
 		<value>Villagers can only vote in the morning.</value>
 	</string>
 	<string key="AboutSeer">
 		<value>You want to make the company great again, keeping the good worker and fire the bad one. Good news is that, you can access the appraisal of everyone else, and you can check one at lunch.</value>
 	</string>
-	<string key="AboutWw">
+	<string key="AboutWolf">
 		<value>You are just a normal programmer. You don't want to be fired, or least, be the last one. Planting others is the best way to stay til the end.</value>
 	</string>
 	<string key="AboutHarlot">
@@ -728,7 +728,7 @@
 	<string key="AboutTraitor">
 		<value>You are the Popcorn Lover. You enjoy drama, and dramatic life attracts you even more. When all the seniors are gone and the world is filled with peace? That's definitely a hell made of boredom. So you decided to lit the world and watch it burns.</value>
 	</string>
-	<string key="AboutGA">
+	<string key="AboutGuardianAngel">
 		<value>You are the Security Supervisor. You can access other's computer at lunch, to maintain their computer and probrably do some upgrades too. When you are maintaining the computer, no others could do evil things on it.</value>
 	</string>
 	<string key="AboutDetective">
@@ -746,22 +746,22 @@
 	<string key="AboutCult">
 		<value>You are the JAVA Enthusiast. JAVA is the best, so lets the world know. Warning: Haters gonna hate.</value>
 	</string>
-	<string key="AboutCH">
+	<string key="AboutCultistHunter">
 		<value>As the JAVA Destroyer, you have a dream that one day no one would use JAVA for coding. You believe JAVA users exist in the company and they are the true cause of company's struggle. You shall check others' computer at lunch, and report if you find one.</value>
 	</string>
-	<string key="AboutWC">
+	<string key="AboutWildChild">
 		<value>You are the Intern. Pick someone as your dedicated tutor. If he is fired, you go riot and look for vengeance.</value>
 	</string>
-	<string key="AboutAppS">
+	<string key="AboutApprenticeSeer">
 		<value>You are the Management Trainee. You will eventually become a Department Manager when the time comes.</value>
 	</string>
-	<string key="AboutBH">
+	<string key="AboutBeholder">
 		<value>You are the Secretary. You take minutes and send emails, so you know who is the real Department Manager.</value>
 	</string>
 	<string key="AboutMason">
 		<value>Yay, pizza lover! You are one of the Pizza Brothers. You will always go to Dominic's for lunch, with all the pizza lovers in your company.</value>
 	</string>
-	<string key="AboutDG">
+	<string key="AboutDoppelGanger">
 		<value>
 			You are the Freelancer. You can share the workload of someone, learn his way of doing things, and inherit his position if when he is gone.
 		</value>
@@ -776,7 +776,7 @@
 			You are the Blackmail Master. You hold many secrets, darker one especially. Threatening others often returns in your favour.
 		</value>
 	</string>
-	<string key="AboutSK">
+	<string key="AboutSerialKiller">
 		<value>You are the Virus Spreader. Spread some seeds and let it grow. You knock someone's computer down and they are doomed.</value>
 	</string>
 	<string key="AboutPara">

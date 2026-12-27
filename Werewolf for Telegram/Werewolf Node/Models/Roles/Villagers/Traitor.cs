@@ -1,14 +1,12 @@
 ﻿using Werewolf.Enumerations;
+using Werewolf.Models.Roles.Villagers;
 using Werewolf.Node.Enumerations;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Traitor : PlayerRole
+    internal class TraitorGameRole : GameRole<Traitor>
     {
-        internal override IRole RoleValue => IRole.Traitor;
-        internal override Team Team { get; set; } = Team.Village;
-
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => null;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => null;
     }
 }

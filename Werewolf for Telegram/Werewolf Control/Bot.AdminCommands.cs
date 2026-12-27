@@ -20,7 +20,7 @@ namespace Werewolf.Control
         {
 			using var db = new WWCoreContext();
 
-			var grp = db.Groups.FirstOrDefault(o => o.GroupId == command.Channel.Id);
+			var grp = db.Groups.FirstOrDefault(o => o.PlatformId == command.Channel.Id);
 
 			if (grp == null)
 			{
@@ -97,7 +97,7 @@ namespace Werewolf.Control
         {
             using var db = new WWCoreContext();
 
-            var grp = db.Groups.FirstOrDefault(o => o.GroupId == command.Channel.Id);
+            var grp = db.Groups.FirstOrDefault(o => o.PlatformId == command.Channel.Id);
 
             if (grp == null)
             {

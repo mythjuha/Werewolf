@@ -681,13 +681,13 @@
     <value>{0} a été tué pour n'avoir pas voté {1} fois durant les dernières 24 heures.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Votre rôle est simple : tentez de survivre. Tous les jours, vous aurez une chance de lyncher le loup.</value>
   </string>
   <string key="AboutSeer">
     <value>Vous êtes la voyante. Toutes les nuits, vous pouvez choisir de révéler le rôle d'un des joueurs. Mais prudence ! Si vous annoncez aux autres que vous êtes la voyante, les loups voudront vous tuer !</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Que la fête commence ! Vous êtes un loup garou. Toutes les nuits vous pourrez choisir d'attaquer et dévorer un joueur. A noter que si vous attaquez l'alcoolique, vous deviendrez ivre et devrez passer une nuit de repos avec un mal de crâne épouvantable. Si vous attaquez le maudit, il deviendra loup, et rejoindra votre meute. Youpi !</value>
   </string>
   <string key="AboutHarlot">
@@ -702,7 +702,7 @@
   <string key="AboutTraitor">
     <value>Sale traître ! Si vous survivez assez longtemps et que tous les loups viennent à mourir, vous en deviendrez un et pourrez dévorer vos anciens camarades !!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Vous êtes l'ange gardien. Toutes les nuits, choisissez un être à protéger. Mais attention, si vous choisissez de protéger un loup, vous avez 50% de chances d'en mourir !</value>
   </string>
   <string key="AboutDetective">
@@ -720,22 +720,22 @@
   <string key="AboutCult">
     <value>En tant que cultiste, votre but est de convertir tous les autres joueurs (à part les loups) à votre culte. Si tous les joueurs vivants à la fin de la partie font partie du culte, les cultistes gagnent.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Votre job est de traquer les cultistes. S'ils tentent de vous convertir, leur membre le plus récent mourra. De plus, chaque nuit, vous pourrez traquer un joueur et s'il est cultiste, vous le tuerez.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>L'enfant sauvage choisit un autre joueur en début de partie, qui sera son idole. S'il venait à mourir, l'enfant sauvage entrerait dans une rage incontrôlable et deviendrait un loup garou...</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Pour le moment, vous n'êtes qu'un simple villageois. Mais si la voyante venait à mourir, vous prendriez sa place.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>En tant que Tyrannoeil, vous serez prévenu de l'identité du véritable voyant (mais pas de celle du fou). Vous saurez également s'il n'y a pas de voyant.</value>
   </string>
   <string key="AboutMason">
     <value>Le rôle des franc-maçons est très simple : ce sont de simples villageois à ceci près qu'ils savent qui est également franc-maçon.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Vos ancêtres étaient capable de se metamorphoser en quelqu'un d'autre... Vous n'avez pas cette capacité, mais vous pouvez choisir un joueur en début de partie. S'il vient à mourir, vous prendrez son rôle.
       Remarque: S'il était converti au culte, vous recevrez son rôle initial. Toutes les autres règles normales s'appliquent : si vous devenez l'enfant sauvage dont le modèle est mort, vous serez loup. S'il n'est pas mort, vous aurez ce même modèle.
@@ -755,7 +755,7 @@
       Si les cultistes tentent de vous convertir, ils auront 50% de chance de réussir. S'ils échouent vous aurez 50% de chance de tuer l'un d'entre eux !
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Cette asile était sympathique, mais rien ne vaut la liberté. Vous êtes à présent prêt à tuer de nouveau !! Le céréales killer est un joueur solitaire... et gagne s'il est le dernier en vie (sauf amoureux). Vous pouvez tuer tous les joueurs : loups, chasseur, fusiller, ange gardien... Si les loups vous attaquent vous en tuerez un au hasard et survivrez.</value>
   </string>
   <string key="AboutPara">

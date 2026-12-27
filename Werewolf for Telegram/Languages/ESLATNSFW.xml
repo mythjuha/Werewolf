@@ -746,13 +746,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
 -->
-<string key="AboutVG">
+<string key="AboutVillager">
   <value>Tu rol es muy simple - DEBES sobrevivir. Cada día tendrás la oportunidad de linchar al lobo.</value>
 </string>
 <string key="AboutSeer">
   <value>¡Eres el vidente!. Cada noche, podrás seleccionar a un jugador y su rol te será revelado. Pero piensa bien si deberías decirle a los demás, si lo haces, los lobos probablemente tratarán de comerte primero!</value>
 </string>
-<string key="AboutWw">
+<string key="AboutWolf">
   <value>¡Te vas a divertir! Durante el dia, tratarás de engañar a los demas jugadores. Sin embargo, cada noche, ¡Seleccionarás un jugador para matar!\nNota: ¡Si seleccionas al Maldito, se convertirá en un lobo más! ¡Viva, mas amigos!\nSi atacas al Borracho, te emborracharás por tanto alcohol en su sangre y no podrás atacar la siguiente noche pues sufrirás de resaca! (Normalmente, esto significa que no podras atacar la siguiente noche, sin embargo si el Cachorro de lobo muere, podrás matar sólo una vez en su honor; sin resaca serían 2 veces cuando el cachorro muere).</value>
 </string>
 <string key="AboutHarlot">
@@ -767,7 +767,7 @@
 <string key="AboutTraitor">
   <value>¡Eres un maldito traidor!. Si llegas al día en que todos los lobos mueran, te convertirás en un hombre lobo, ¡listo para matar en las noches a quienes eran tus compañeros!</value>
 </string>
-<string key="AboutGA">
+<string key="AboutGuardianAngel">
   <value>Eres el Angel Guardián! Cada noche, podrás seleccionar a un jugador para cuidarlo. Sin embargo sé cuidadoso - si seleccionas cuidar de un lobo, hay un 50% de probabilidad de que seas asesinado.</value>
 </string>
 <string key="AboutDetective">
@@ -785,22 +785,22 @@
 <string key="AboutCult">
   <value>Como cultista, tu objetivo es convertir a otros jugadores (excepto Lobos) a tu culto. si al final del juego, todo los jugadores vivos son cultistas - ¡el culto gana! </value>
 </string>
-<string key="AboutCH">
+<string key="AboutCultistHunter">
   <value>Como Cazador de Cultistas, tu trabajo es cazar al Culto. Si el culto te intenta convertir, su miembro más reciente morirá. Cada noche podrás seleccionar a un jugador para investigar, pero si es cultista, morirá. </value>
 </string>
-<string key="AboutWC">
+<string key="AboutWildChild">
   <value>Al inicio del juego, seleccionarás a otro jugador para que sea tu "modelo a seguir". Si ese jugador muere, te convertirás en un lobo del puro coraje.</value>
 ¿</string>
-<string key="AboutAppS">
+<string key="AboutApprenticeSeer">
   <value>Por ahora, eres un aldeano normal. Pero si el Vidente muere, te convertirás en el nuevo Vidente.</value>
 </string>
-<string key="AboutBH">
+<string key="AboutBeholder">
   <value>Tu papel es saber quien es Vidente (el real, no el Bufón)</value>
 </string>
 <string key="AboutMason">
   <value>El objetivo de un Mason es simple - Saber si hay otros masones. Si no hay, es un simple aldeano.</value>
 </string>
-<string key="AboutDG">
+<string key="AboutDoppelGanger">
   <value>Tus ancestros tenian la habilidad de transformarse en otros... mientras que tu no tienes sus habilidades completas, puedes seleccionar un jugador al inicio del juego. Si el jugador muere, podrás tomar su rol.
 	Nota: Si el jugador es convertido al culto, tu tomarás su rol original. Toda las demas reglas aplican: Si era Niño Salvaje y su modelo a seguir muere, te convertirás en lobo. Si no, sólo heredarás su modelo a seguir.
 	El culto no puede convertir al Doppelgänger (pero pueden hacerlo una vez que haya cambiado de rol). Además - el Doppelgänger NO puede ganar si no se ha transformado. Si al final del juego, el Doppelgänger sigue igual, perderá (La única excepción es si estás flechado y tu pareja gana).</value>
@@ -814,7 +814,7 @@
 	Nota: En cuestion de ataques de lobos, la probabilidad de matar a uno es de 30%. Si es un solo lobo la probabilidad de matarlo es de 30% (Y sobrevivir). Por cada lobo adicional, se aumenta un 20% (2 lobos = 50%, 3 = 70%, etc). Sin embargo - si hay multiples lobos, aunque puedas matar a uno de ellos, seguiras estando en desventaja y morirás.
 	Si el culto intenta convertirte, hay un 50% de probabilidad de que fallen. Si fallan, tienes un 50% de probabilidad de matar a uno de ellos!</value>
 </string>
-<string key="AboutSK">
+<string key="AboutSerialKiller">
   <value>El asilo fue una tonteria. Una broma para ti!. Ahora eres libre, de regreso a lo que de verdad te da placer - ¡Asesinar! el Asesino Serial es un jugador solitario, en su propio equipo. Slo puede ganar si es el último jugador vivo (Excepto si está enamorado). Como el Asesino Serial, puedes matar a QUIEN SEA - Lobos, Cazadores, Justicieros, Angel de la guarda, lo que sea. Si los lobos tratan de atacarte, mataras a uno de ellos (al azar) y sobrevivirás.</value>
 </string>
 <string key="AboutPara">

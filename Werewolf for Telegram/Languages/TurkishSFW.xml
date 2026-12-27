@@ -834,13 +834,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Rolün basit: hayatta kalmaya çalış. Her gün Kurt Adamı linç etmek için bir şansın olacak.</value>
   </string>
   <string key="AboutSeer">
     <value>Sen Gözcü’sün. Bu rolde her gece birini seçebilirsin ve onun rolü sana açıklanır. Rolünü akıllıca oyna: Eğer Gözcü olduğun belli olursa Kurtlar seni yemeye çalışır!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Eğlence başlasın! Hergün, oyuncu arkadaşlarını aldatmaya çalışacaksın. Ancak, her gece, bir oyuncuyu öldürmek için seçeceksin! Not:sarhoşa saldırırsan, sen kendin sarhoş olursun, ve içki sersemliğiyle gelecek gece saldıramazsın! Eğer lanetliye saldırırsan, Onlar da senin gibi kurt olurlar! Haydin arkadaşlar!</value>
   </string>
   <string key="AboutHarlot">
@@ -855,7 +855,7 @@
   <string key="AboutTraitor">
     <value>Sen bir hain, alçaksın. Bütün kurtlar ölene kadar hayatta kalırsan, bir kurt adam olacaksın, ve geceleyin önceki takım arkadaşlarını öldürmeye hazır olacaksın!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sen koruyucu meleksin! Her gece, bir oyuncuyu kollamak için seçebilirsin. Ancak dikkatli ol - eğer bir kurtu kollamak için seçersen, %50 ihtimalle öldürülebilirsin.</value>
   </string>
   <string key="AboutDetective">
@@ -873,22 +873,22 @@
   <string key="AboutCult">
     <value>Tarikat Üyesi olarak senin görevin oyundaki diğer tüm oyuncaları (Kurtlar hariç) Tarikat Üyesi yapmak. Eğer oyunun sonunda yaşayan tüm oyuncular Tarikat Üyesi olursa, Tarikat kazanır.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Senin işin Tarikat Üyesi avlamak. Eğer Tarikatcı sana saldırırsa, en yeni mensupları ölecek. Her gece avlamak için bir oyuncu seçeceksin; eğer Tarikat Üyesi çıkarsa ölecek.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Oyunun başında kendine rol-model birini seçeceksin. Eğer o ölürse, Kurt Adam olacaksın.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Şu anda normal bir köylüsün ama Gözcü ölürse, sen yeni Gözcü olacaksın.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Sana gerçek Gözcü’nün kim olduğu söylenecek. (Gerçek Gözcü, Ahmak değil.)</value>
   </string>
   <string key="AboutMason">
     <value>Mason’un işi basit. Otomatik olarak diğer Mason’ların kim olduğunu bilecek. Bunun dışında basit köylü.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Ataların başkalarının kılığına girebiliyordu… Fakat sen onların tüm gücüne sahip değilsin. Oyunun başında bir oyuncu seç ve o ölürse onun rolüne geçeceksin.
      Not: Eğer oyuncu Tarikatçı olursa sen onun gerçek rolünü alacaksın. Eğer Vahşi Çocuk ise ve rol-modeli ölürse Kurt olursun. Yoksa onun rol-modelini alırsın.
@@ -908,7 +908,7 @@
      Cemaat seni dönüştürmeye çalışırsa %50 kaybetme şansları var. Kaybederlerse %50 şansla onlardan birini öldüreceksin!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Akıl hastanesi zaten sıkıcı bir yerdi. Şaka şaka. Şu anda özgürsün ama her zamanki işine dönmen lazım: öldürmek! Seri Katil kendi takımında yalnız bir oyuncudur. Sadece son kalan oyuncu olursa oyunu kazanır (Aşık olma durumu hariç). Seri Katil olarak herhangi birini öldürebilirsin: kurtlar, avcılar, nişancılar, muhafız melekler her neyse. Kurtlar sana saldırırsa rastgele bir tanesini öldürürsün ve yaşamaya devam edersin.</value>
   </string>
   <string key="AboutPara">

@@ -21,27 +21,27 @@
 
       ROLE LIST -> and some explanations -> HELP ME
       
-/aboutVG - a Villager 👱 _________________________________ a Rebel.
-/aboutWW - a Werewolf 🐺 ___________________________________________________ a Stormtrooper -> the ground forces of the Empire. They may kill one player each night.
+/AboutVillager - a Villager 👱 _________________________________ a Rebel.
+/AboutWolf - a Werewolf 🐺 ___________________________________________________ a Stormtrooper -> the ground forces of the Empire. They may kill one player each night.
 /aboutDrunk the Drunk 🍻 __________________________________________________ Old Ben Kenobi -> His death will buy time for the Rebels.
 /aboutSeer the Seer 👳 __________________________________________ R2D2 -> An Astromech Droid, he may access the central computer to get information about another player.
 /aboutCursed the Cursed 😾 __________________________________________ DJ -> A Codebreaker -> Currently helping the Resistance, but his loyalty will switch if caught by the Empire.
 /aboutHarlot the Harlot 💋 _________________________________________________ Aayla Secura -> A jedi, she checks to see who is a Sith Cultist. However, she will die if she is caught by the Empire.
-/aboutBH the Beholder 👁 _______________________________________________________ C3PO -> He knows the Identity of R2D2
+/AboutBeholder the Beholder 👁 _______________________________________________________ C3PO -> He knows the Identity of R2D2
 /aboutGunner the Gunner 🔫 __________________________________________________ Han Solo -> Han Shoots First.
 /aboutTraitor the Traitor 🖕 ____________________________________________________ Ben Solo -> In the absence of the Empire, he will rise with a terrifying raw power
-/aboutGA - the Guardian Angel 👼 __________________________________________ Chewbacca -> Loyal companion, His presence can scare off the Empire.
+/AboutGuardianAngel - the Guardian Angel 👼 __________________________________________ Chewbacca -> Loyal companion, His presence can scare off the Empire.
 /aboutDetective - the Detective 🕵 _____________________________________________ Jyn Erso -> A spy for the rebellion, she looks for information key to the downfall of the Empire.
-/aboutAppS - the Apprentice Seer 🙇 _________________________________________ BB-8 -> An Astromech, he will access the central computer in place of R2D2 to help his allies. 
+/AboutApprenticeSeer - the Apprentice Seer 🙇 _________________________________________ BB-8 -> An Astromech, he will access the central computer in place of R2D2 to help his allies. 
 /aboutCult - a Cultist 👤 ____________________________________ A Sith Cultist -> A cultist who follows a Sith Lord. They are spreading the Dark Side.
-/aboutCH - the Cultist Hunter 💂 ______________________________________ Qui Gon Jinn -> A Jedi, in his early days, the hunter of Sith Cultist.
-/aboutWC - the Wild Child 👶 _______________________________________________ Asajj Ventress -> A Nightsister, trained in the Jedi way, but switches to the Dark Side after her role model dies.
+/AboutCultistHunter - the Cultist Hunter 💂 ______________________________________ Qui Gon Jinn -> A Jedi, in his early days, the hunter of Sith Cultist.
+/AboutWildChild - the Wild Child 👶 _______________________________________________ Asajj Ventress -> A Nightsister, trained in the Jedi way, but switches to the Dark Side after her role model dies.
 /aboutFool - the Fool 🃏 ____________________________________________ R5D4 aka "Red" -> An Astromech Droid. His systems are faulty, so his information is unreliable.
 /aboutMason - a Mason 👷 ____________________________________ an Ewok -> Ewoks know their fellow Ewoks.
-/aboutDG - the Doppelgänger 🎭 __________________________________ A Changeling -> A shapeshifter, assumes another player's role.
+/AboutDoppelGanger - the Doppelgänger 🎭 __________________________________ A Changeling -> A shapeshifter, assumes another player's role.
 /aboutCupid - Cupid 🏹 _________________________________________________________ A Jawa -> Attaches restraining bolts to two players, binding them to each other.
 /aboutHunter - the Hunter 🎯 _______________________________________________ Baze Malbus -> When he dies, he will fire a heroic shot.
-/aboutSK - the Serial Killer 🔪 ___________________________________________ Darth Vader
+/AboutSerialKiller - the Serial Killer 🔪 ___________________________________________ Darth Vader
 /aboutTanner - the Tanner 👺 ____________________________________ Boba fett
 /aboutMayor - the Mayor 🎖 _____________________________________________________ Luke Skywalker -> He will step up to lead the rebellion against the Empire.
 /aboutPrince - the Prince 👑 ______________________________________________ Princess Leia -> A princess
@@ -865,13 +865,13 @@ I will now assign your roles.</value>
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>a Rebel. 👱 \nYour goal is to survive long enough to see the Empire fall.</value>
   </string>
   <string key="AboutSeer">
     <value>/aboutSeer R2-D2 👳  \nAn Astromech Droid, you may access the central computer to get information about another player.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>A Stormtrooper 🐺 \nYou are ground forces of the Empire. You may kill one player each night.\nNote: If you attack the codebreaker DJ, he will join the empire.\nIf you attack Old Ben Kenobi, his sacrafice will buy a night for the rebels to escape your reach (This means you can't attack the following night.) </value>
   </string>
   <string key="AboutHarlot">
@@ -886,7 +886,7 @@ I will now assign your roles.</value>
   <string key="AboutTraitor">
     <value>Ben Solo 🖕 \nYou are Ben Solo, son of Leia and Han.  You are training in the ways of the force.  However, in the absence of the Empire, You will rise with a terrifying raw power, ready to kill your former teammates!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Chewbacca 👼 \n "Gggggrrrrrr rrrraaaahhh rrrrrrggghhhhnn." You are the most loyal of allies, and your fearsome presence will scare off those who want to kill whomever you protect.</value>
   </string>
   <string key="AboutDetective">
@@ -904,22 +904,22 @@ I will now assign your roles.</value>
   <string key="AboutCult">
     <value>a Sith Cultist 👤 \nAs a Sith cultist, it is your goal to spread the power of the Dark Side and convert all other players to your cult. If at the end of the game, all living players are cultist - the cult wins.  The Empire players have no interest in joining and will kill you if you try to convert them.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Qui Gon Jinn 💂 \nYou are Qui Gon Jinn, a Jedi, and the hunter of Sith Cultists.  If the Sith Cult attacks you, their newest member will die.  Each night you may pick a player to 'hunt' - if they are a Sith cultist, they will die.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Assaj Ventress 👶 \nYou are Assaj Ventress. Raised by the Jedi, you turn to the Dark Side when your role model dies.  At the beginning of the game, you will choose someone to be your 'role model'. If they die, you become a stormtrooper.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>BB-8 🙇 You are BB-8, an Astromech droid, You will help the allies by accessing the central computer in place of R2-D2 if he becomes deactivated. </value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>C-3PO 👁 \n You are C-3PO, a droid programmed for etiquette and protocol, and a constant companion to astromech R2-D2.  You know who is the real R2-D2.</value>
   </string>
   <string key="AboutMason">
     <value>an Ewok. 👷 \nYou are an Ewok.  You will be told the identity of any other Ewoks in your tribe.  Otherwise, you are a simple villager.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       A Changeling 🎭 \nYou are a Shapeshifter, changeling, skin-changer, amorph.  You have have the ability to shift your form, to pose as another.  However, you must wait until they die to assume their form, so not to cause suspicion.  Choose a player, when that player dies, you will take on their role.  If at the end of the game, the Changeling is still the same, they lose (exception: lover)
     </value>
@@ -937,7 +937,7 @@ I will now assign your roles.</value>
       If the Sith cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Darth Vader 🔪 \nYou are Lord Vader. The Death Star plans have been stolen and you will do anything to get them back - killing anyone in your way, even the Empire or the Sith cults.</value>
   </string>
   <string key="AboutPara">

@@ -1,26 +1,21 @@
 ﻿using Werewolf.Database;
-using Werewolf.Enumerations;
-using Werewolf.Helpers;
 using Werewolf.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class GraveDigger : PlayerRole
+    internal class GraveDiggerGameRole : GameRole<GraveDigger>
     {
-        internal override IRole RoleValue => IRole.GraveDigger;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.GraveDigger;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.GraveDigger;
-
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             var diedSinceLastGrave = playerList.Where(x => x.IsDead && x.TimeDied > game.LastGrave && !x.DiedByFleeOrIdle).ToList();
 

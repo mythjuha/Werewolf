@@ -3,21 +3,18 @@ using System.Threading.Tasks;
 
 using Werewolf.Commands.Actions.GameActions;
 using Werewolf.Enumerations;
-
+using Werewolf.Models.Roles.Villagers;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class WildChild : PlayerRole
+    internal class WildChildGameRole : GameRole<WildChild>
     {
-        internal override IRole RoleValue => IRole.WildChild;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => null;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => null;
-
-        internal override async Task SendFirstNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override async Task SendFirstNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             if (game.GameDay != 1)
                 return;

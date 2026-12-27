@@ -755,13 +755,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Ets un miserable pixapí de Barcelona 👱, condemnat a passar la resta dels teus dies respirant aire contaminat i pagant cada cop més pel lloguer del pis [Vilatà].</value>
   </string>
   <string key="AboutSeer">
     <value>Ets la Montse 👳, amiga de la Meritxell. Gràcies a la teva intel·ligència, cada nit pots reunir suficients forces per endevinar el rol d’un dels habitants [Vident].</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>T'ho passaràs bé! Durant el dia has d'intentar enganyar la resta de vilatans. Però, durant la nit, triaràs algú per matar-lo!\nNota: si ataqueu el maleït, es tornarà un llop com vosaltres! Visca!\nSi ataqueu el borratxo, no podreu atacar ningú durant la nit següent perquè estareu de ressaca! (Normalment, això vol dir que no podreu atacar la nit següent, però si el llobató ha estat assassinat i el borratxo era la teva primera opció, no podràs matar el segon jugador, i podràs continuar atacant la nit següent.)</value>
   </string>
   <string key="AboutHarlot">
@@ -776,7 +776,7 @@
   <string key="AboutTraitor">
     <value>Ets la Guillermina, traïdora 🖕! Primer sorties amb el David, i després amb el Lopes… imperdonable! Però, si acaben expulsats, tindràs tu el control. Si la Montse endevina qui ets, potser et veurà com a pixapina o com el que realment ets; una pècora [Traïdor].</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Ets la consciència nacional del Lopes! 👼 Com a bona ànima defensora de la terra, cada nit pots triar protegir un habitant. Però, si tries al David i companyia, tens un 50% de probabilitats d’espanyolitzar-te i que mori el teu esperit català [Àngel guardià].</value>
   </string>
   <string key="AboutDetective">
@@ -794,22 +794,22 @@
   <string key="AboutCult">
     <value>Ets un estudiant de l’Institut del Teatre 👤. Cada nit pots reclutar més joves perquè s’uneixin al mundillo de les arts. Si tots els habitants al final de la partida acabeu sent estudiants, guanyeu [Sectari].</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Ets el Pol Requena, i vols evitar que s’expandeixi el nombre de membres d’estudiants de l’Institut del Teatre 💂. Cada nit pots triat un habitant i, si és un estudiant, serà expulsat. Si els estudiants intenten convertir-te, el seu membre més recent serà expulsat [Caçador de sectaris].</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Ets un dels nens perduts pel Matagalls 👶. Tria un habitant perquè sigui millor monitor que el Lopes, i si qui tries és expulsat, entraràs al clan d’en David i companyia [Nen salvatge].</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Bueeeeno bueeeno bueeno, així que Montse i...Meritxell! Sí, la Meritxell! 🙇. Com que segueixes les passes de la Montse, en el moment que ella sigui expulsada ocuparàs el seu lloc [Aprenent de vident].</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Ets el Senyor Bofarull, i per tant no fas res, només mires 👁. Almenys pots espiar per veure a la Marina… però res més [Observador].</value>
   </string>
   <string key="AboutMason">
     <value>Ets un veí mediocre de l’edifici 👷. Si hi ha altres veïns, sabràs qui són. Sinó, ets un pixapí més [Maçó].</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Ets en Daniel i Gomes 🎭, els dobles del David i el Lopes. Tria un habitant i seràs capaç de convertir-te en ell un cop l’hagin expulsat [Doppelgänger].</value>
   </string>
   <string key="AboutCupid">
@@ -818,7 +818,7 @@
   <string key="AboutHunter">
     <value>Ja poden vigilar amb tu, Carbonell 🎯! No et separes de l’escopeta ni per cagar, així que si t’expulsen pots fer un últim dispar. Si els que vénen a molestar són en David, el Lopes i companyia, pots fer-ne fora un, però després no podràs expulsar a ningú més [Caçador].</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Ets el fantasma de la filla dels Ducs de Casavella 🔪. Passejant cada nit pels carrers de l’Eixample, busques la teva següent víctima a la que espantar i expulsar [Assassí en sèrie].</value>
   </string>
   <string key="AboutIf">

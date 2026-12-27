@@ -826,13 +826,13 @@ Nota: Los enamorados se conocen entre sí, pero no saben sus roles. Si estos son
     <value>El jugador {0} ha sido asesinado por no votar {1} veces en las últimas 24 horas.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Eres un simple Vecino 👨: intenta sobrevivir. Cada día tendrás la oportunidad de linchar a los Secuaces de El Shory o a El Pocastrancas.</value>
   </string>
   <string key="AboutSeer">
     <value>Eres Doña Florinda 👳‍♂️. En este rol, cada noche, deberás elegir a un jugador y se sabrás su rol. No te confíes de la chusma: Si revelas que eres Doña Florinda, ¡Los Secuaces de El Shory o El Pocastrancas intentarán matarte!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Eres Un Secuaz de El Shory 🐺 ¡Te vas a divertir! Cada día, podrás engañar a los demás jugadores. Y por las noches, ¡elegirás a un jugador que matar! Nota: Si atacas a El Señor Barriga, quedarás cansado de cargarlo y no podrás atacar la siguiente noche, ¡ya que estarás durmiendo para reponer energias! Si atacas a El Chompiras, ¡se convertirá en Secuaz de El Shory, ¡como tú! ¡Hurra, amigos!</value>
   </string>
   <string key="AboutHarlot">
@@ -847,7 +847,7 @@ Nota: Los enamorados se conocen entre sí, pero no saben sus roles. Si estos son
   <string key="AboutTraitor">
     <value>Eres El Botija 🖕. Si sobrevives lo suficiente, cuando los Secuaces de El Shory hayan muerto, te convertirás en uno de ellos, ¡listo para matar a tus antiguos aliados cada noche!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>¡Eres Ñoño 😇! Cada noche, elegirás un jugador para proteger. Ten cuidado si eliges proteger a un Secuaz de El Shory, tienes un 50% de probabilidades de morir. Si visitas a El Pocastrancas, moriras al instante.</value>
   </string>
   <string key="AboutDetective">
@@ -865,22 +865,22 @@ Nota: Los enamorados se conocen entre sí, pero no saben sus roles. Si estos son
   <string key="AboutCult">
     <value>Como Alumno Copión 👤, tu objetivo es convertir a todos los demás jugadores (excepto a Los Secuaces de El Shory) a tu grupo. Si al final de la partida todos los jugadores vivos son Alumnos Copiones, tu grupo gana.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Profesor Jirafales 💂‍♂️, tu trabajo es acabar con Los Alumnos Copiones. Si Alumno Copión te ataca, su miembro más reciente morirá. Cada noche escogerás a que jugador vas a «cazar»; si es Alumno Copión, morirá.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>El Tripaseca 👶, Al principio del juego, elegirás a alguien para ser tu «modelo a seguir». Si lo matan, te convertirás en un Secuaz de El Shory.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>La Popis 🙇‍♂️, Por ahora eres un vecino corriente. Pero, si muere Doña Florinda, te convertirás en la nueva Doña Florinda.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Quico 👁️, Se te comunicará quien es Doña Florinda (la de verdad, no el Chaparrón Bonaparte).</value>
   </string>
   <string key="AboutMason">
     <value>El trabajo de los Reporteros 👷‍♂️ es simple: se conocen entre ellos y se coordinan con los vecinos. Por lo demás, son simples vecinos.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       El Chamois 🎭, puedes escoger a alguien al principio de la partida. Si ese jugador muere, tomarás su rol.
       Nota: Si el jugador se convierte en Alumno Copión, obtendrás su rol original. Para los demás se aplicarán las reglas normales: si era El Chamois y su modelo a seguir está muerto, te convertirás en Secuaz de El Shory. Si no, heredarás su modelo a seguir.
@@ -900,7 +900,7 @@ Nota: Los enamorados se conocen entre sí, pero no saben sus roles. Si estos son
       Si Los Alumnos Copiones intentan convertirte, tienen un 50% de probabilidad de fallar. Si fallan, ¡tú tendrás un 50% de probabilidad de matar a uno!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>El Pocastrancas 🗡️, para ti el manicomio era una idiotez. Menudo chiste. Pero ahora eres libre, y puedes volver a hacer lo que más te gusta: ¡matar! El Pocastrancas conforma su propio equipo individual. Ganará si es el último jugador en pie (excepción: amantes). Como El Pocastrancas, podrás matar a cualquiera: Secuaz de El Shory, Marshall, Chapulin Colorado, Ñoño, etc., quien sea. Si los Secuaces de El Shory te atacan, matarás a uno de ellos (aleatorio) y sobrevivirás.</value>
   </string>
   <string key="AboutPara">

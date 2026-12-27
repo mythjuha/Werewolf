@@ -833,13 +833,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Eres un vecino más, tu tarea es sencilla: intenta que no te echen del piso. En cada junta, tendrás la oportunidad de acusar a los Cuesta (o a algún convecino tuyo que te caiga mal).</value>
   </string>
   <string key="AboutSeer">
     <value>Eres Vicenta. Asumirás la dirección de Radio Patio, máximo referente de comunicación intervecinal. Cada noche, irás a cotillear a la casa de alguien para averiguar sus intenciones. Ten cuidado al decidir si salir del anonimato; si revelas tu labor radiopática, ¡intentarán echarte del piso!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>¡Te lo vas a pasar bien! Perteneces al clan de los Cuesta. Cada día podrás decidir echar a alguien de la comunidad. Sin embargo, si intentas echar a Marisa, te liará como siempre en una de sus noches de ludopatía y alcohol y a la noche siguiente no tendrás fuerzas para echar a nadie. Si intentas echar a tu hermana (la chuna), concluirá que lo que necesitas es su ayuda y colaborará contigo activamente.</value>
   </string>
   <string key="AboutHarlot">
@@ -854,7 +854,7 @@
   <string key="AboutTraitor">
     <value>Emilio, ¡portera! Si consigues que no te echen hasta que todos los Cuesta hayan abandonado Desengaño 21, los vengarás y seguirás su legado.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>¡Eres el Guerra! Cada noche, podrás llevarte a un convecino tuyo al ático para protegerlo, pero, ¡ojo!, si eliges proteger a uno de los Cuesta, existe un 50% de posibilidades de que te echen.</value>
   </string>
   <string key="AboutDetective">
@@ -872,22 +872,22 @@
   <string key="AboutCult">
     <value>Como parroquiana, tu objetivo es que todo el mundo acabe escuchando al padre Miguel (salvo los Cuesta). Si al final de la partida, todos los vecinos del edificio son parroquianas, ganarás.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Tu trabajo es espantar a las parroquianas, no las soportas. Si una te intenta vender el último disco del padre Miguel, su parroquiana más nueva se irá espantada de Desengaño 21. Cada noche, puedes elegir ir a casa de alguien a hablarle de ecología y comunismo; si es una parroquiana, se irá espantada.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Eres nueva en la comunidad y ser novia de Emilio no es nada fácil, así que, al empezar la partida, escogerás a alguien para que sea tu confidente. Si echan a dicha persona del edificio, te enfadarás tanto con los vecinos que empezarás a apoyar el régimen cuestista.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Por ahora, eres una vecina más. Sin embargo, si Vicenta no está en el edificio, asumirás su carga radiopática.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Se te contará quién es Vicenta (la verdadera, no Paquito).</value>
   </string>
   <string key="AboutMason">
   </string>
     <value>Tu labor como lesbi es sencilla: sabrás de inmediato quién es lesbi o quién deja de serlo. Por otro, eres una vecina más.</value>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Eres La que se Avecina. Vives del éxito de ANHQV, y cada vez que tienes mala audiencia, retomas algún personaje o algún chiste la serie anterior. Por tanto, cuando el vecino que hayas escogido sea expulsado del edificio, podrás tomar su rol, a ver si tienes un poquito de share.
       Nota: Si el vecino al que eliges empieza a vender discos del padre Miguel, tomarás su papel original, no el de parroquiana. Las demás normas, por tanto, se te aplican: si Rocío y su confidente abandonasen el edificio, pasarías a apoyar a los Cuesta. De no ser así, asumirías su papel.
@@ -907,7 +907,7 @@
       Si una parroquiana intenta venderte discos del padre Miguel, tendrá un 50% de posibilidades de fallar. Si esto sucede, tú tienes un 50% de posibilidades de echar a una del edificio.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>La nueva medicación no te sienta nada bien y, de hecho, has dejado de tomarla, por lo que ahora todo te molesta y puedes echar a tus vecinos de uno en uno. Eres una vecina solitaria, formas tu propio equipo. Solo ganarás si eres la última vecina del edificio o si compartes piso con alguien. Puedes echar A QUIEN QUIERAS. Si los Cuesta intentan echarte, conseguirás echar a uno de ellos (al azar) y seguir en tu pisito.</value>
   </string>
   <string key="AboutPara">

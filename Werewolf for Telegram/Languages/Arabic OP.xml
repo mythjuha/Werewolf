@@ -175,7 +175,7 @@
     <value>كـ ملك الروح، العظمي بروك 🍻، أنت تعرض حرفيًا قلبك وروحك لمجتمع القراصنة! (وحقًا، الجميع يعلم بذلك...). تحتاج المساعدة؟ > /aboutDrunk</value>
   </string>
   <string key="RoleInfoGuardianAngel">
-    <value>أنت طبيب السفينة الوحيد، تشوبر 👼. كل ليلة، يمكنك اختيار لاعب لإنقاذ حياته. ومع ذلك، اذا اخترت إنقاذ البحرية، هناك احتمال بنسبة 50% أنهم سيأسرونك ويعدمونك. تحتاج المساعدة؟ > /aboutGA</value>
+    <value>أنت طبيب السفينة الوحيد، تشوبر 👼. كل ليلة، يمكنك اختيار لاعب لإنقاذ حياته. ومع ذلك، اذا اخترت إنقاذ البحرية، هناك احتمال بنسبة 50% أنهم سيأسرونك ويعدمونك. تحتاج المساعدة؟ > /AboutGuardianAngel</value>
   </string>
   <string key="RoleInfoGunner">
     <value>أنت سيد القناصين، سوغيكينغ (يوسوب) 🔫. لديك أفضل كابوتو (مقلاع) على الإطلاق، لكن لديك طلقتين فقط يمكنك استخدامها للقضاء على عدو. أثناء اليوم، يمكنك إطلاق النار على لاعب آخر. الجميع سيسمع الطلقة، ويعلم أنك الإسطوري سوغيكينغ (وليس من البحرية). تحتاج المساعدة؟ > /aboutGunner</value>
@@ -187,7 +187,7 @@
     <value>حاليًا، ك شيتشيبوكاي 🖕، أ قرصان، لمن عندما يباد جميع جنود البحرية، فستصبح جندي من البحرية، وستحاول القضاء على رفاقك القراصنة. إذا قامت العرافة المتلصصة (روبن) بالتلصص عليك، فربما تتعرف عليك على أنك من البحرية. تحتاج مساعدة؟ > /aboutTraitor</value>
   </string>
   <string key="RoleInfoWolf">
-    <value>أنت جندي من البحرية 🐺!! مبغضي القراصنة. العدالة (絶対的正義) يجب أن تطبق! إختر أي قرصان لتأسره كل ليلة! تحتاج مساعدة؟ > /aboutWW</value>
+    <value>أنت جندي من البحرية 🐺!! مبغضي القراصنة. العدالة (絶対的正義) يجب أن تطبق! إختر أي قرصان لتأسره كل ليلة! تحتاج مساعدة؟ > /AboutWolf</value>
   </string>
   <string key="RoleInfoSeer" >
     <value >أنت روبن 👳، مستخدمة فاكهة زهرة-زهرة. كل ليلة، يمكنك تنفيذ أوجوس فلور على أي قرصان لتكشف هويته الحقيقية. تحتاج مساعدة؟ > /aboutSeer</value>
@@ -199,19 +199,19 @@
     <value >أنت شيراهوشي 👺، البوسيدون. إن تم إطعامك لخزانة دايفي جونز، فستفوز تلقائيًا! لا أحد يجرؤ على رمي بوسيدون لدايفي جونز، داه! حيث ستقوم ملوك البحر بإبادة البحار الأربعة والخط العظيم والخط الأحمر. تحتاج مساعدة؟ > /aboutTanner</value>
   </string>
   <string key="RoleInfoWildChild" >
-    <value >كوبي المسكين 👶,ط، تم اختطافك من قبل قرصان!!! اوه كلا! عندما يأسر القرصان الذي اختطفك أو يقتل. فستنضم للبحرية وتقسم على تقديم كل أولئك القراصنة الملاعين للعدالة! تحتاج مساعدة؟ > /aboutWC</value>
+    <value >كوبي المسكين 👶,ط، تم اختطافك من قبل قرصان!!! اوه كلا! عندما يأسر القرصان الذي اختطفك أو يقتل. فستنضم للبحرية وتقسم على تقديم كل أولئك القراصنة الملاعين للعدالة! تحتاج مساعدة؟ > /AboutWildChild</value>
   </string>
   <string key="RoleInfoBeholder" >
-    <value >أنت سانجي 👁، الطباخ المنحرف -- سوف تراقب باستمرار محبوبتك، والذي يصادف أنها روبن. سيتم إخبارك من هي روبن (الحقيقية) - هذه وظيفتك الوحيدة. الأنر منوط لك بكيف ستحمي محبوبتك من رفاقك القراصنة والبحرية. تحتاج مساعدة؟ > /aboutBH</value>
+    <value >أنت سانجي 👁، الطباخ المنحرف -- سوف تراقب باستمرار محبوبتك، والذي يصادف أنها روبن. سيتم إخبارك من هي روبن (الحقيقية) - هذه وظيفتك الوحيدة. الأنر منوط لك بكيف ستحمي محبوبتك من رفاقك القراصنة والبحرية. تحتاج مساعدة؟ > /AboutBeholder</value>
   </string>
   <string key="RoleInfoApprenticeSeer" >
-    <value >أنت فيفي 🙇، العرافة المتدربة، بديلة روبن (الحقيقية). إذا ماتت روبن (الحقيقية)، فستتمكني من أكل فاكهة زهرة-زهرة وتكتسبين مهارة اوجوس فلور. تحتاج مساعدة؟ > /aboutAppS</value>
+    <value >أنت فيفي 🙇، العرافة المتدربة، بديلة روبن (الحقيقية). إذا ماتت روبن (الحقيقية)، فستتمكني من أكل فاكهة زهرة-زهرة وتكتسبين مهارة اوجوس فلور. تحتاج مساعدة؟ > /AboutApprenticeSeer</value>
   </string>
   <string key="RoleInfoCultist" >
     <value >أنت من فريق اليونكو العظيم 👤. كل ليلة، يمكنك إختيار لاعب لكي تغسل دماغه لينضم لفريق اليونكو. إذا كان جميع اللاعبين الأحياء المتبقين في النهاية جزءٌ من فريق اليونكو، فستفوز. تحتاج مساعدة؟ د > /aboutCult</value>
   </string>
   <string key="RoleInfoCultistHunter" >
-    <value >أنت ملك القراصنة المستقبلي خاصتنا مونكي دي لوفي 💂، تحاول القضاء على كل قرصان من فريق اليونكو كي تمنعهم من غسل دماغ الآخرين! كل ليلة، إختر لاعبًا. إن كان من فريق اليونكو فسيموت. إن حاول فريق اليونكو غسل دماغك، أحدث عضو في الفريق سيموت من من عضب ضربتك غومو غمو نو كونغ غان. تحتاج مساعدة؟ > /aboutCH</value>
+    <value >أنت ملك القراصنة المستقبلي خاصتنا مونكي دي لوفي 💂، تحاول القضاء على كل قرصان من فريق اليونكو كي تمنعهم من غسل دماغ الآخرين! كل ليلة، إختر لاعبًا. إن كان من فريق اليونكو فسيموت. إن حاول فريق اليونكو غسل دماغك، أحدث عضو في الفريق سيموت من من عضب ضربتك غومو غمو نو كونغ غان. تحتاج مساعدة؟ > /AboutCultistHunter</value>
   </string>
   <string key="LynchTime" >
     <!-- 0 - number of seconds -->
@@ -830,13 +830,13 @@ https://teespring.com/stores/werewolf-for-telegram</value>
     <value>حُكم على اللاعب {0} بأن يُطعَّم لدايفي جونز، لعدم التصويت لـ{1} مرات خلال الـ24 ساعة الماضية.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Your role is simple - try to survive. Each day, you will have a chance to sacrifice the marines to Davy Jones Locker.</value>
   </string>
   <string key="AboutSeer">
     <value>You are the Sneaky Seer. In this role, each night, you may choose a player, and have their role revealed to you. Admit to your role wisely: If you reveal you are the sneaky seer, the marines will try to capture you!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>You get to have fun! Each day, you will attempt to decieve your fellow players. However, each night, you will get to pick a player to kill! Note:if you attack the drunk, you yourself will become drunk, and will be unable to attack the next night as you sleep off your hangover! If you attack the cursed, they will become a wolf like yourself! Hooray friends!</value>
   </string>
   <string key="AboutHarlot">
@@ -851,7 +851,7 @@ https://teespring.com/stores/werewolf-for-telegram</value>
   <string key="AboutTraitor">
     <value>You are a traitorous bastard. If you survive long enough for all the wolves to die, you will become a werewolf, ready to kill your former teammates in the night!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are the Guardian Angel! Each night, you may choose a player to watch over. Be careful however - if you choose to watch over a wolf, there is a 50% chance you will be killed.</value>
   </string>
   <string key="AboutDetective">
@@ -869,22 +869,22 @@ https://teespring.com/stores/werewolf-for-telegram</value>
   <string key="AboutCult">
     <value>As a cultist, it is your goal to convert all other players (except wolves) to your cult. If at the end of the game, all living players are cultist - the cult wins</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Your job is to hunt the Cult. If the cult attacks you, their newest member will die. Each night you may pick a player to 'hunt' - if they are a cultist, they will die.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>At the beginning of the game, you will choose someone to be your 'role model'. If they die, you become a werewolf.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>For now, you are a normal villager. However, if the seer dies, you will become the new seer</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You will be told who the seer is (the real one, not the fool)</value>
   </string>
   <string key="AboutMason">
     <value>A mason's job is simple - they automatically know who the other masons are. Otherwise, they are a simple villager.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Your ancestors had the ability to metamorph into others... while you don't have their full abilities, you can pick a player at the start of the game. If that player dies, you will become what they were.
       Note: If the player was converted to cult, you will take on their original role. All other normal rules apply: If they were Wild Child and their role model died, you will become a wolf. Otherwise, you will inherit their role model.
@@ -904,7 +904,7 @@ https://teespring.com/stores/werewolf-for-telegram</value>
       If the cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>That asylum was silly anyways. What a joke. You are free now however, back to business as usual - killing! The serial killer is a lone player, on their own team. They can win only if they are the last player alive (exception: lovers). As the serial killer, you can kill ANYONE - wolves, hunters, gunners, guardian angels, whatever. If the wolves try to attack you, you will kill one of them (random), and live.</value>
   </string>
   <string key="AboutPara">

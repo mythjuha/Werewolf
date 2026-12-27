@@ -10,23 +10,21 @@ using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles;
 
 namespace Werewolf.Node.Models.Roles
 {
-    internal class SerialKiller : PlayerRole
+    internal class SerialKillerGameRole : GameRole<SerialKiller>
     {
-        internal override IRole RoleValue => IRole.SerialKiller;
-        internal override Team Team { get; set; } = Team.SerialKiller;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.SerialKiller;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.SerialKiller;
-
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             await this.SendBasicQuestion<SerialKillerActionRequest>(game, currentPlayer, playerList, "AskKill");
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Frozen || currentPlayer.Choice <= 0)
                 return;

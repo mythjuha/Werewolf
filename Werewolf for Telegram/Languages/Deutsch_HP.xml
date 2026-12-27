@@ -1067,13 +1067,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Als einfacher Muggel 👱 musst du zwar an den regelmäßigen Treffen teilnehmen und auch deine Meinung mit einbringen, bei wem du dunkle Magie vermutest. Du kannst dich aber ganz in Ruhe darauf konzentrieren, zu überleben - das Zaubern überlässt du den anderen.</value>
   </string>
   <string key="AboutSeer">
     <value>Du bist Firenze 👳. Nachts kannst du die Rolle eines Zauberers in Erfahrung bringen - ob du dafür in deine Kristallkugel siehst, Teeblätter liest oder Träume deutest, interessiert ehrlich gesagt in Hogwarts niemanden... Aber Achtung: Gehe weise mit deinem Wissen um. Als Firenze bist du natürlich ein interessantes Angriffsziel - dann nutzt du mit deinem Wissen niemandem mehr! Aber Achtung: Bei Peter Pettigrew bist du dir nicht sicher, ob du ihn richtig erkennst. Dieser Verräter kann dir sowohl als Muggel als auch als Todesser angezeigt werden...</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Du bist ein Todesser 🐺. Während des Tages spionierst du als einfacher Schüler getarnt Hogwarts aus - Vielsafttrank sei Dank! In der Nacht treibst du mit den anderen Anhängern Voldemorts dein Unwesen und kannst einen Zauberer auswählen, den du töten willst.\nAber Obacht! Wenn du dich für die Hauselfe Winky entscheidest, wirst du nicht um einen ihrer Drinks herumkommen - Dann hast du zwar genug Disziplin, um zum täglichen Lynchen zu erscheinen, bist aber nicht mehr in der Lage, in der nächsten Nacht auf die Jagd zu gehen (außerdem vergisst du unter dem Einfluss seiner Tränke den ganzen angestauten Zorn, sollte Bellatrix gestorben sein). Romilda Vane kannst du nur töten, wenn du ihre Verstecke kennst und weißt, in welchem Bett sie die jeweilige Nacht verbringt - das kann bei ihr zuhause oder auch woanders sein. Wenn du versuchst, Draco Malfoy zu töten, wechselt dieser auf deine Seite und begleitet dich von nun an bei deinen Abenteuern. Geh jedoch Sirius lieber aus dem Weg, er ist geübt im Umgang mit seinem Zauberstab und kann ihn im letzten Moment auf dich richten und dich mit in den Tod reißen. Wenn du der einzige Todesser bist, und er es schafft, noch einen Fluch auf dich abzufeuern, dann stirbst nicht nur, Moody überlebt es auch noch knapp. Dein größter Fehler wäre es, zu versuchen, Gellert Grindelwald zu töten. Du bist sowohl seinem Wahnsinn, als auch seinen Waffen nicht gewachsen und schaffst es in 80% der Fälle nicht, ihn zu verletzen, und stirbst dann selbst durch einen geschickten Gegenangriff seinerseits.</value>
   </string>
   <string key="AboutHarlot">
@@ -1088,7 +1088,7 @@
   <string key="AboutTraitor">
     <value>Als Peter Pettigrew, bzw. Wurmschwanz, 🖕 hast du früher gemeinsam mit James Potter, Remus Lupin und Sirius Black zu den Rumtreibern gehört. Du bist jedoch der wahre Verräter, der James verraten hat, während die ganze Welt glaubt, dass das Sirius ist. Der Grund dafür ist, dass du dich als Animagus in eine Ratte (Rons späteres Haustier Krätze) verwandeln kannst und dich damals so "aus dem Staub" gemacht hast, dir noch einen Finger abgeschnitten hast, sodass jeder dachte, Sirius hätte dich komplett verstümmelt, als er am Tatort aufgefunden wurde.\nNun ja, du bist erst einmal glücklich in deiner Rolle, als Guter gesehen zu werden, und wenn die Bösen vernichtet sind, dann wirst du aber definitiv die Seite wechseln und ein Todesser werden.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Du bist Lily Potter 👼. Noch immer suchst du jede Nacht verzweifelt nach deinem Sohn Harry, der sich jedoch unter seinem Tarnumhang vor den Todessern versteckt. Deine mütterliche Liebe ist der größte Schutz, der in der Zaubererwelt möglich ist. Deshalb schickst du deine Liebe jeden Tag zu einem Zauberer und schützt diesen vor den Angriffen der Bösen. Die Todesser (zu 50%) und auch Gellert Grindelwald können allerdings so gar nichts mit deiner schützenden Liebe anfangen - sie würden dich eventuell auffinden und töten, solltest du sie schützen wollen. Deine Liebe erstreckt sich sogar so weit, dass du, falls die nervige Journalistin Rita Kimmkorn bereits einen vernichtenden Artikel über deinen Schützling geschrieben hat, du diesen im Nichts verschwinden lassen wirst...</value>
   </string>
   <string key="AboutDetective">
@@ -1106,22 +1106,22 @@
   <string key="AboutCult">
     <value>Du bist ein Dementor 👤, ein Wesen, das aus Angst entsteht. Du ernährst dich von den schönen Gefühlen der Mitmenschen und kannst ihnen die schlimmste Strafe der Zaubererwelt zufügen: den Kuss eines Dementors. Dies saugt dem Opfer die Seele aus und gilt als schlimmer als der Tod. Durch die dadurch entstehende Angstatmosphäre kannst du in deinem Opfer einen neuen Dementor entstehen lassen, solange es schwach genug ist. Du gewinnst, wenn nur noch Dementoren am Leben sind.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Du bist Remus Lupin 💂. Du bist ein exzellenter Lehrer des Patronus-Zaubers und weißt genau, wie man sich gegen Dementoren schützen kann (🍫). Jede Nacht schickst du deinen Wolfs-Patronus zu einem Zauberer im Spiel. Wenn dieser ein Dementor ist, vernichtest du ihn. Sollten die Dementoren sich dazu entscheiden, sich von deinen guten Gefühlen ernähren zu wollen, so jagst du dem jüngsten Dementor direkt einen Patronus auf den Hals. Das wird dieser nicht überleben...\nEs kann aber auch sein, dass deine Patronus-Zauber komplett sinnlos sind und es tatsächlich gar keinen Dementor im Spiel gibt...</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Geboren im indonesischen Dschungel bist du der Maledictus Nagini 👶. Zu Beginn bist du ein hübsches Mädchen, das sich aufgrund einer Blutverwünschung (vorerst noch willentlich) in eine Schlange verwandeln kann. Du hast im Zirkus Arcanus als Hauptattraktion gedient und bist von dort gemeinsam mit deinem Vorbild geflohen. Wenn dich dein Vorbild verlassen wird, wirst du jedoch eine neue Loyalität suchen... und dich Lord Voldemort anschließen. Dann verlierst du auch die Fähigkeit, dich von der Schlangengestalt zurück zum Menschen zu verwandeln.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Du bist Parvati Patil 🙇. Noch führst du ein einfaches Leben ohne Verpflichtungen, aber das wird sich ändern, sobald Firenze stirbt: dann nimmst du seinen Platz ein, mit den gleichen Rechten und Fähigkeiten wie er! Dass du dabei nicht auffällst, hast du dir schon ein paar seiner Haare geschnappt, sodass du dich mithilfe des Vielsafttranks in ihn verwandeln kannst.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Du bist Lavender Brown 👁! Du weißt nur, ob Firenze in diesem Schuljahr in Hogwarts ist oder ob nicht. Sollte sich jemand die Rolle von Firenze klauen oder aber deine beste Freundin Parvati an seine Stelle treten, so weißt du das natürlich sofort.</value>
   </string>
   <string key="AboutMason">
     <value>Du bist ein Weasley 👷 und lebst im Fuchsbau. Du weißt genau, wer alles zu deiner Familie gehört. Schließlich erkennt ihr Rotschöpfe euch natürlich sofort. Außerdem könnt ihr auch einfach einen Blick auf eure Küchenuhr werfen, dort gibt es schließlich einen Zeiger für jeden von euch! Du weißt nicht viel, außer dass deine Familie von Grund auf lieb ist.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Du bist Nymphadora Vulpecula Tonks 🎭, am liebsten nur Tonks genannt. Als Metamorphmagus kannst du deine Gestalt beliebig ändern. Um das Ganze aber nicht zu kompliziert zu machen, belassen wir es aber bei einem Mal pro Spiel, ja? Als Hufflepuff bist du immer hilfsbereit und bei allen beliebt, trotz deiner trotzigen Art. Am Anfang jedes Schuljahres wählst du einen Zauberer aus, in dessen Rolle du schlüpfst, falls dieser sterben sollte. Falls du bis zum Ende des Spiels noch nicht verwandelt sein solltest, verlierst du - denn auch wenn du an sich lieb bist, möchtest du deine Verwandlungsfähigkeit auf jeden Fall nutzen!</value>
   </string>
   <string key="AboutCupid">
@@ -1130,7 +1130,7 @@
   <string key="AboutHunter">
     <value>Du bist Sirius Black 🎯. Alle halten dich für den Verräter von James Potter, doch eigentlich ist dies Peter Pettigrew. Du gehörst gemeinsam mit James, Remus und Peter zu den Erschaffern der Karte des Rumtreibers. Du hältst dich bedeckt, doch wenn du dennoch abends gewählt werden solltest, möchtest du um jeden Preis noch den echten Verräter mitnehmen und vernichten. Du kannst dann einen Mitzauberer auswählen, den du als deine letzte Tat mit in den Tod reißen wirst. Also wähle weise!\nDu bist teilweise immun gegen Todesser-Angriffe und tötest unter Umständen sogar den Angreifer. Je nach Anzahl Todesser im Spiel ist die Chance dafür, dass du den angreifenden Todesser umbringst, wie folgt: 1 = 30%, 2 = 50%, 3 = 70%, etc. Bei mehr als einem angreifenden Todesser, bringst du allerdings nur einen der Todesser um und die anderen werden dich noch immer umbringen.\nSollten sich die Dementoren dazu entscheiden, sich von deinen Gefühlen ernähren zu wollen, so wirst du zu 50% immun dagegen sein, dein positiver Geist ist einfach zu stark. In diesem Fall wirst du sogar zu 50% den angreifenden Dementor mithilfe eines Patronus-Zaubers vernichten.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Du bist Gellert Grindelwald 🔪! Du giltst als mächtiger als der dunkle Lord, arbeitest aber weitgehend alleine. Die Heiligtümer des Todes faszinieren dich enorm, seitdem du dich damals mit deinem früheren Freund Albus Dumbledore darüber ausgetauscht hast. Um deine Macht auszuweiten, gehst du gerne über Leichen. So würdest du am liebsten alle möglichen Zauberer mit dem Elderstab töten, um am Ende der einzige Überlebende zu sein. Selbst wenn Todesser versuchen sollten, dich anzugreifen, gewinnst du den epischen Kampf in 20% der Fälle.</value>
   </string>
   <string key="AboutPara">

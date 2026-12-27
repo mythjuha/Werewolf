@@ -11,18 +11,29 @@ using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
 using static Werewolf.Commands.SelectionActionRequest;
+using Werewolf.Models.Roles;
 
 namespace Werewolf.Node.Models.Roles
 {
-    internal class Cultist : PlayerRole
+    internal class CultistGameRole : GameRole<Cultist>
     {
-        internal override IRole RoleValue => IRole.Cultist;
-        internal override Team Team { get; set; } = Team.Cult;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Cult;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.Cult;
+        public override String GetRoleInfo(Game game)
+        {
+            var msg = base.GetRoleInfo(game);
 
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+            if (game.Players?.Count(x => x.PlayerRole == IRole.Cultist && !x.IsDead) > 1)
+            {
+                msg += " " + LanguageHelper.GetLocaleString("CultistsList", game.Language, game.FallbackLanguage,
+                    game.Players?.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+            }
+
+            return msg;
+        }
+
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             playerList = playerList.Where(o => o != currentPlayer && !o.IsDead).ToList();
             var others = playerList.Where(o => o.PlayerRole == IRole.Cultist).ToList();
@@ -51,7 +62,7 @@ namespace Werewolf.Node.Models.Roles
             currentPlayer.CurrentQuestion = new QuestionAsked(message, action);
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             var roleGroup = players.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).ToList();
             var voteGroup = roleGroup.Where(x => !x.Frozen).ToList();

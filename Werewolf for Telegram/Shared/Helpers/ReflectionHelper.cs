@@ -23,6 +23,11 @@ namespace Werewolf.Helpers
                     interfaceType.IsAssignableFrom(t));
         }
 
+        public static IEnumerable<Type> GetTypesImplementingAbstract<TAbstract>()
+        {
+            return GetTypesImplementingAbstract(typeof(TAbstract), typeof(TAbstract).Assembly);
+        }
+
         public static IEnumerable<Type> GetTypesImplementingAbstract<TAbstract>(Assembly assembly)
         {
             return GetTypesImplementingAbstract(typeof(TAbstract), assembly);

@@ -8,22 +8,22 @@ using Werewolf.Node.Models.Roles;
 
 namespace Werewolf.Node.Helpers
 {
-    internal class PlayerRoleFactory
+    internal class GameRoleFactory
     {
         private static readonly Dictionary<IRole, Type> _roleTypes;
 
-        static PlayerRoleFactory()
+        static GameRoleFactory()
         {
-            var availableRoles = ReflectionHelper.GetTypesImplementingAbstract<PlayerRole>(Assembly.GetCallingAssembly());
+            var availableRoles = ReflectionHelper.GetTypesImplementingInterface<IGameRole>(Assembly.GetCallingAssembly());
 
             // Better way to get the roles without having to instantiate them first? Maybe use Attributes (on the class) instead
-            _roleTypes = availableRoles.ToDictionary(t => ((PlayerRole)Activator.CreateInstance(t)!).RoleValue, t => t);
+            _roleTypes = availableRoles.ToDictionary(t => ((IGameRole)Activator.CreateInstance(t)!).RoleValue, t => t);
         }
 
-        public static PlayerRole Create(IRole role)
+        public static IGameRole Create(IRole role)
         {
             if (_roleTypes.TryGetValue(role, out var type))
-                return (PlayerRole)Activator.CreateInstance(type)!;
+                return (IGameRole)Activator.CreateInstance(type)!;
 
             throw new ArgumentException($"Unknown role: {role}");
         }

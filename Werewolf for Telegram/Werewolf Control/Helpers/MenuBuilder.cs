@@ -1,12 +1,12 @@
-﻿using Werewolf.Database;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Werewolf.Commands;
-using Werewolf.Commands.Actions.AdminActions;
+using Werewolf.Commands.AdminCommands;
+using Werewolf.Database;
 using Werewolf.Enumerations;
 using Werewolf.Helpers;
 using Werewolf.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Werewolf.Control.Helpers
 {
@@ -16,7 +16,7 @@ namespace Werewolf.Control.Helpers
         {
             using var db = new WWCoreContext();
 
-            var grp = db.Groups.FirstOrDefault(o => o.GroupId == channel.Id);
+            var grp = db.Groups.FirstOrDefault(o => o.PlatformId == channel.Id);
 
             if (grp == null)
                 return null;

@@ -9,23 +9,21 @@ using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Pumkin : PlayerRole
+    internal class PumkinGameRole : GameRole<Pumkin>
     {
-        internal override IRole RoleValue => IRole.Spumpkin;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Pumpkin;
+        public override NightActionOrder? NightActionOrder => null;
 
-        internal override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Pumpkin;
-        internal override NightActionOrder? NightActionOrder => null;
-
-        internal override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             await this.SendBasicQuestion<PumpkinActionRequest>(game, currentPlayer, players, "AskDetonate");
         }
 
-        internal override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice <= 0)
                 return;

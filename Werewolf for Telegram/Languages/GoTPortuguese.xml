@@ -699,13 +699,13 @@
     <value>O jogador {0} não votou e foi morto por isso {1} vezes nas últimas 24 horas.</value>
 	</string>
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Você é um westerosi, condenado a passar seus dias vendo o jogo dos tronos e esperando para ser morto em guerra. Uma vez por dia você pode votar em alguém pra mandar pra forca, use seu voto com sabedoria!</value>
   </string>
   <string key="AboutSeer">
     <value>Você é Ned Stark, seu papel é guiar Westeros na empreitada contra os Lannister.  Durante a noite, você pode escolher alguém para ver, e ter seu papel revelado a você. Você sabe a verdade sobre a legitimidade dos filhos de Robert, então se revele com cautela, porque os Lannister estão loucos pra matar você!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Você é Gregor Clegane!! Bom pra você! Líder do exército Lannister, poucos ousariam mexer com o Montanha. Durante a noite você receberá a ordem de Tywin para escolher alguém para matar, junto com seu exército.</value>
   </string>
   <string key="AboutHarlot">
@@ -720,7 +720,7 @@
   <string key="AboutTraitor">
     <value>Traíííííra!! Você é o lento Walder Frey! Por enquanto, você está por Westeros, mas está apenas esperando o momento oportuno para passar pro lado dos Lannister.  Se o Ned Stark te ver, você pode ou não ser identificado por ele como um aliado dos Lannister.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Você é Catelyn Tully, e seu papel é proteger as pessoas. Durante a noite, você pode escolher alguém para proteger.  Porém, se você escolher um Lannister, pode acontecer o pior.</value>
   </string>
   <string key="AboutDetective">
@@ -738,22 +738,22 @@
   <string key="AboutCult">
     <value>Você é um Homem sem Rosto.  Vindo da Cidade Livre de Bravos, você poderá escolher alguém para levar a Casa do Preto e Branco. Se todos os jogadores restantes ao final do jogo forem Homens sem Rosto, vocês vencem!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Os Homens sem Rosto estão em Westeros tentando converter todo mundo, e você, Arya Stark, é procurada após deixar a Casa do Preto e Branco, portanto deve eliminar todos!  Durante a noite você poderá escolher alguém para inquirir.  Se ele for um Homem sem Rosto, ele morre.  Caso eles te achem, o membro mais recente irá atrás de você e será morto.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Você é uma Criança Rebelde! Escolha alguém para você se 'afeiçoar' - se ele(a) morrer, você se transformará em lobisomem.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é Bran Stark, cuidando de Rickon, Verão e Cão Felpudo.  Caso seu pai morra, você tomará seu lugar como Senhor de Winterfell enquanto Robb está na guerra.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você é Jon Arryn, e saberá por onde anda Ned Stark. Use isso para ajudar Westeros. A semente é forte!</value>
   </string>
   <string key="AboutMason">
     <value>Você é um Patrulheiro da Noite, e seu papel em Westeros é fundamental por guardar a Muralha.  Se houver outros patrulheiros, você saberá quem são.  Caso contrário, será só você e os extensos 500 metros da Muralha.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Você é Jaqen H'ghar. Você é um independente Homem sem Rosto, e pode assumir qualquer forma que quiser! Escolha um jogador, quando ele morrer você pegará o rosto dele.
 	 ATENÇÃO: Se o jogador tiver sido convertido para os Homens sem Rosto, você ainda receberá o papel original dele. Todas as outras regras comuns se aplicam: se ele era o Joffrey e seu Cão já havia morrido, você se tornará do exército Lannister. Caso contrário, você herdará o mesmo Cão que ele havia escolhido.
@@ -773,7 +773,7 @@
       Se os Homens sem Rosto tentarem te converter, eles têm 50% de chance de fracassar. E, se isso acontecer, você tem 50% de chance de matar um de seus membros!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Você é Petyr Baelish. Seu time é você mesmo e os outros jogadores não são mais que seus brinquedinhos. Toda noite você pode escolher um jogador para matar e assim ganhando cada vez mais poder.</value>
   </string>
   <string key="AboutPara">

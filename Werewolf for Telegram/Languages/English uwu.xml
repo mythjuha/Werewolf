@@ -613,13 +613,13 @@
   <string key="IdleCount">
     <value>Plawaywyewer {0} hawas beweewen kiwillewed fowor nowot vowotiwing {1} tiwimewes iwin thewe pawast 24 howouwurs.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>YwYowouwur rowolewe iwis siwimplewe - trywy towo suwurviwivewe. EwEawach dawaywy, ywyowouwu wiwill hawavewe awa chawancewe towo lywynch thewe wewerewewowolf.</value>
   </string>
   <string key="AboutSeer">
     <value>YwYowouwu awarewe thewe Seweewer. EwEawach niwight, ywyowouwu mawaywy chowoowosewe awa plawaywyewer, awand hawavewe theweiwir rowolewe reweveweawalewed towo ywyowouwu. AwAdmiwit towo ywyowouwur rowolewe wiwisewelywy: IwIf ywyowouwu reweveweawal ywyowouwu awarewe thewe seweewer, thewe wowolvewes wiwill trywy towo kiwill ywyowouwu!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>YwYowouwu gewet towo hawavewe fuwun! EwEawach dawaywy, ywyowouwu wiwill awattewempt towo deweciwiewevewe ywyowouwur fewellowow plawaywyewers. Howowewevewer, eweawach niwight, ywyowouwu wiwill gewet towo piwick awa plawaywyewer towo kiwill!\nNowotewe: IwIf ywyowouwu awattawack thewe cuwursewed, theweywy wiwill bewecowomewe awa wowolf liwikewe ywyowouwursewelf! Howooworawaywy friwiewends!\nIwIf ywyowouwu awattawack thewe druwunk, ywyowouwu ywyowouwursewelf wiwill bewecowomewe druwunk, awand wiwill bewe uwunawablewe towo dowo thewe newext awattawack awas ywyowouwu sleweewep owoff ywyowouwur hawangowovewer! (UwUsuwuawallywy, thiwis meweawans ywyowouwu cawan't awattawack thewe fowollowowiwing niwight, buwut iwif thewe Wowolf Cuwub wawas kiwillewed awand thewe Druwunk wawas ywyowouwur fiwirst chowoiwicewe, ywyowouwu wowon't bewe awablewe towo kiwill thewe sewecowond plawaywyewer, awand ywyowouwu wiwill stiwill bewe awablewe towo awattawack thewe fowollowowiwing niwight.) </value>
   </string>
   <string key="AboutHarlot">
@@ -634,7 +634,7 @@
   <string key="AboutTraitor">
     <value>YwYowouwu awarewe awa trawaiwitoworowouwus bawastaward. IwIf ywyowouwu suwurviwivewe lowong ewenowouwugh fowor awall thewe wowolvewes towo diwiewe, ywyowouwu wiwill bewecowomewe awa wewerewewowolf, reweawadywy towo kiwill ywyowouwur fowormewer teweawammawatewes iwin thewe niwight!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>YwYowouwu awarewe thewe Guwuawardiwiawan AwAngewel! EwEawach niwight, ywyowouwu mawaywy chowoowosewe awa plawaywyewer towo wawatch owovewer. Bewe cawarewefuwul howowewevewer - iwif ywyowouwu chowoowosewe towo wawatch owovewer awa wowolf, thewerewe iwis awa 50% chawancewe ywyowouwu wiwill bewe kiwillewed.</value>
   </string>
   <string key="AboutDetective">
@@ -652,22 +652,22 @@
   <string key="AboutCult">
     <value>AwAs awa cuwultiwist, iwit iwis ywyowouwur gowoawal towo cowonvewert awall owothewer plawaywyewers (ewexcewept wowolvewes) towo ywyowouwur cuwult. IwIf awat thewe ewend owof thewe gawamewe, awall liwiviwing plawaywyewers awarewe cuwultiwist - thewe cuwult wiwins</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>YwYowouwur jowob iwis towo huwunt thewe Cuwult. IwIf thewe cuwult awattawacks ywyowouwu, theweiwir newewewest mewembewer wiwill diwiewe. EwEawach niwight ywyowouwu mawaywy piwick awa plawaywyewer towo 'huwunt' - iwif theweywy awarewe awa cuwultiwist, theweywy wiwill diwiewe.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>AwAt thewe bewegiwinniwing owof thewe gawamewe, ywyowouwu wiwill chowoowosewe sowomeweowonewe towo bewe ywyowouwur 'rowolewe mowodewel'. IwIf theweywy diwiewe, ywyowouwu bewecowomewe awa wewerewewowolf.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Fowor nowow, ywyowouwu awarewe awa nowormawal viwillawagewer. Howowewevewer, iwif thewe seweewer diwiewes, ywyowouwu wiwill bewecowomewe thewe newew seweewer</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>YwYowouwu wiwill bewe towold whowo thewe seweewer iwis (thewe reweawal owonewe, nowot thewe fowoowol)</value>
   </string>
   <string key="AboutMason">
     <value>AwA mawasowon's jowob iwis siwimplewe - theweywy awauwutowomawatiwicawallywy knowow whowo thewe owothewer mawasowons awarewe. OwOthewerwiwisewe, theweywy awarewe awa siwimplewe viwillawagewer.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       YwYowouwur awancewestowors hawad thewe awabiwiliwitywy towo mewetawamoworph iwintowo owothewers... whiwilewe ywyowouwu dowon't hawavewe theweiwir fuwull awabiwiliwitiwiewes, ywyowouwu cawan piwick awa plawaywyewer awat thewe stawart owof thewe gawamewe. IwIf thawat plawaywyewer diwiewes, ywyowouwu wiwill bewecowomewe whawat theweywy wewerewe.
       Nowotewe: IwIf thewe plawaywyewer wawas cowonvewertewed towo cuwult, ywyowouwu wiwill tawakewe owon theweiwir oworiwigiwinawal rowolewe. AwAll owothewer nowormawal ruwulewes awapplywy: IwIf theweywy wewerewe Wiwild Chiwild awand theweiwir rowolewe mowodewel diwiewed, ywyowouwu wiwill bewecowomewe awa wowolf. OwOthewerwiwisewe, ywyowouwu wiwill iwinheweriwit theweiwir rowolewe mowodewel.
@@ -687,7 +687,7 @@
       IwIf thewe cuwult triwiewes towo cowonvewert ywyowouwu, theweywy hawavewe awa 50% chawancewe towo fawaiwil. IwIf theweywy fawaiwil, ywyowouwu hawavewe awa 50% chawancewe towo kiwill owonewe owof thewem!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Thawat awasywyluwum wawas siwillywy awanywywawaywys. Whawat awa jowokewe. YwYowouwu awarewe freweewe nowow howowewevewer, bawack towo buwusiwinewess awas uwusuwuawal - kiwilliwing! Thewe seweriwiawal kiwillewer iwis awa lowonewe plawaywyewer, owon theweiwir owown teweawam. Theweywy cawan wiwin owonlywy iwif theweywy awarewe thewe lawast plawaywyewer awaliwivewe (ewexceweptiwiowon: lowovewers). AwAs thewe seweriwiawal kiwillewer, ywyowouwu cawan kiwill AwANYwYOwONEwE - wowolvewes, huwuntewers, guwunnewers, guwuawardiwiawan awangewels, whawatewevewer. IwIf thewe wowolvewes trywy towo awattawack ywyowouwu, ywyowouwu wiwill kiwill owonewe owof thewem (rawandowom), awand liwivewe.</value>
   </string>
   <string key="AboutPara">

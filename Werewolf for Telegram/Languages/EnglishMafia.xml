@@ -712,13 +712,13 @@
     <value>Player {0} has been killed for not voting {1} times in the past 24 hours.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Villager? What do you think we are, some rural hicks? *sips whiskey*\n \nI think you mean Mafia Soldier (Villager) 👱! A simple footsoldier for the Fairview Famiglia, they only take orders from the higher-ups without knowing who they are. Today, they have one mission: doing their best protecting the Godfather from the cops!</value>
   </string>
   <string key="AboutSeer">
     <value>Psst! Not so loud! I won't risk my family for you! *inhales cigars*\n \nThe Torture Technician (Seer) 👳 is one of the most important guy in the Famiglia. Their job is to "extract information" about a citizen's true allegiance, without them knowing, of course. For that reason, they make the most valuable target for the police!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Werewolves? Are you right in your head? *polishes Tommy gun*\n \nThe Police Officer (Werewolf) 🐺 from F.P.D. is just as feral, though. They vow to get rid of mafia in their "beloved" neighborhood, one scum at a time. Every day, they have to blend in with other mafia and try not to be exiled. Each night, they can choose to arrest someone.\nThe rumor is, a Repentant Mafia will surrender and join their ranks if the Police raid their house at night.\nThey still need to watch their steps in front of the Politician. If anything happens to the Politician's spouse, they will guard their funeral the next night and there won't be any chance for a raid.</value>
   </string>
   <string key="AboutHarlot">
@@ -733,7 +733,7 @@
   <string key="AboutTraitor">
     <value>Now don't tell anybody I tell you this... *looks around nervously*\n \nI heard we have a Double Agent (Traitor) 🖕 in our Famiglia. They lay low to hide their true allegiance, but if their cop friends are dead or missing, they will come out and continue the police's work!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>I met an angel once, in that hotel 'round the corner. *sports reminiscing looks*\n \nBut I think you might've heard of the Bouncer (Guardian Angel) 👼 already. Every night, they guard a citizen's house. Between their imposing build and a truck full of knives, pistols, machine guns, and every other weapon conceivable (yes, that include a knife-shooting machine gun... long story), the police won't risk a firefight and will abandon the raid if the Bouncer happened to be guarding their target. However, if they choose to guard a cop's house, there's a 50% chance the cop will notice their truck and arrest them!</value>
   </string>
   <string key="AboutDetective">
@@ -751,22 +751,22 @@
   <string key="AboutCult">
     <value>Ah, I know what you are thinking about... *smiles mischievously*\n \nAs for me, I'm thinking of those Church of Happyology (Cultist) 👤! They say they only want everyone, mafia or not, chill and worship their deity. I say they are embezzling our city's treasury and our Family's wealth.\n \nI actually see one of them visiting someone every other night, recruiting everybody they meet to their little club. The city will be surely gone if everybody follow their lead.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>That bloke huh? They are on our payroll, too... *squints unexpectedly*\n \nThe local IRS Officer (Cult Hunter) 💂 is tasked to battle tax embezzlement by the Feds. The godfather informed them that the Church of Happyology are embezzling tax from the City, so the Agent is in good standing with us... for now.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Aren't you THE wild one, asking all this questions? *hums a sweet tune*\n \nYou remind me of the Idealist (Wild Child) 👶. Always a do-gooder, that kid, never to lose hope on humanity. Even with a scum like me, he tried to make me "mend my ways." Got it from their parents, I suppose. I just hope nothing bad happens to their parent. It's the only thing preventing him to become a police officer, you see.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Ah, the apprentice? Yeah, we got a creepy kid for that. *shudders*\n \nYou know them, the Tech Assistant (Apprentice Seer) 🙇. They never "extract information" by yourself, but if the Technician is nowhere to be found, they will be hired to do the "extracting" as well!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>We don't say their name out loud here... *continues in whispers*\n \nYou see, the Consigliere (Beholder) 👁 is Godfather's right hand man. They employ a "personal advisor" to "extract information". That's the Torture Technician!\n \nThat Gossip poser? They are beneath the Consigliere notice. Likewise for the Assistant, unless the Torture Technician is indisposable and they need another "information extraction" specialist.</value>
   </string>
   <string key="AboutMason">
     <value>Of course I know them. They are good guys. Great even. *grins*\n \nThey are the Caporegime (Mason) 👷, a Mafia Captain! They say they are the only ones at mafia meeting, so they know other Caporegime as well. They don't have their own assistants, though.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>That little thief. That's my third wallet this week. *growls angrily*\n \nI'm talking about the ID Thief (Doppelgänger) 🎭. Starting as a simple pickpocket, they realize that they can easily fool the city into tricking that they are the person in any identity card you have. Of course, they can only use the identity when the original is not in town.\nNote: If the original ID owner was converted to the Church of Happyology, they will take on their original role. All other normal rules apply: If they were the Idealist and their parents disappeared, the Thief will become a police. Otherwise, they will inherit their parents.\nThe Church of Happyology cannot convert the ID Thief (but can after the Thief switches roles). Also - the ID Thief can NOT win unless they have take over a role. If at the end of the game, the ID Thief is still the same, they lose (exception: lover).
     </value>
   </string>
@@ -778,7 +778,7 @@
     <value>Oh yeah, my house is built by them. The best contractor in town. *talks normally*\n \nThey? They are the Construction Worker (Hunter) 🎯. They may look like nothing special, but they know every weakness in every building in the city. The policeman will be incapacitated if they try to raid the Worker's trap-laden house. If they're forced to leave the city, someone's house will pay.\n \nNote: For police attacks, the chance starts at 30%. If there is one police, the Construction Worker has a 30% chance to incapacitate the police officer (and survive). For each additional officers, add 20% (2 polices = 50%, 3 = 70%, etc). However - if there are multiple police officers, while the Worker may kill one of them, they will still be outnumbered and arrested. \nIf the Church of Happyology tries to convert the Construction Worker, they have a 50% chance to fail. If they fail, the Worker have a 50% chance to trap one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>I thought they are only an urban legend... *hunchs instinctively*\n \nThe Kidnapper (Serial Killer) 🔪 is the nightmare of the city. Kidnapping people without demanding any ransom, they do this every night just for giggles. They throw a people in your dungeon every night, and they say perhaps they want to open their own museum later! \n \nThey can win only if they are the last player alive (exception: lovers). As the Kidnapper, they can kidnap ANYONE - Mafia, Police, Bouncer, Pastor, whatever. If the police raid your home, they will kidnap one of them instead (random), and live.</value>
   </string>
   <string key="AboutPara">

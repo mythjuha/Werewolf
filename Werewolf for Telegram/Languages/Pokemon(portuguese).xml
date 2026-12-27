@@ -847,13 +847,13 @@
     <value> O Pokémon de {0} foi mandado para a selva porque ninguém votou {1} vezes nas ultimas 24 horas.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Seu papel é simples - tente sobreviver. Cada dia, você vai ter uma chance de linchar o lobisomem.</value>
   </string>
   <string key="AboutSeer">
     <value>Você é a Vidente. Neste papel, cada noite, Durante a noite, você pode escolher alguém para 'ver', e ter seu papel revelado a você. Se revele com cautela, porque os Lobos estão loucos pra devorar você!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Você tem que se divertir! Cada dia, você irá tentar enganar seu companheiro treinador. Porém, cada noite, você irá ter que escolher um jogador para matar! Note:se você atacar o bêbado, você ficará bêbado, e será incapaz de atacar na próxima noite. Durma fora com sua ressaca! Se você atacar o amaldiçoado, eles irão se tornar um lobo como você! Hmmmmm!</value>
   </string>
   <string key="AboutHarlot">
@@ -868,7 +868,7 @@
   <string key="AboutTraitor">
     <value>Você é o Traidor. Se você sobreviver tempo o suficiente para todos os lobos morrerem, você se tornará um lobo, pronto para matar seus companheiros de noite!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Você é o Anjo da Guardião! Cada noite, você pode escolher um jogador para cuidar. Seja cuidadoso - Se você escolher cuidar um lobo, tem 50% de chance de você ser morto.</value>
   </string>
   <string key="AboutDetective">
@@ -886,22 +886,22 @@
   <string key="AboutCult">
     <value>Como um Membro da Seita, é a sua meta converter todos os outros treinadores (exceto lobos) para o sua Seita. Se no fim do jogo, todos os jogadores sobreviventes forem da Seita - A Seita vence vencem</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Seu trabalho é caçar os Membros da Seita. Se a Seita atacar você, o membro mais novo deles irá morrer. Cada noite você poderá pegar um jogador para ' caçar ' - Se eles forem da Seita, eles irão morrer.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>No início do jogo, você deve escolher alguem para ser seu Mestre. Se ele morrer, você se torna um lobisomem.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Por enquanto, você é só um aldeão. Porém, se a Vidente morrer, você se tornará a nova Vidente.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você será avisado(a) quem é a verdadeira Vidente (não a Trouxa).</value>
   </string>
   <string key="AboutMason">
     <value>O trabalho do maçom é simples - Eles automaticamente sabem quem são os outros maçons. Fora isso, você será apenas um aldeão comum.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Seus ancestrais tinham a habilidade de se transformar em outros... Enquanto você não tem suas habilidades completas, você pode escolher um jogador no início do jogo. Se o jogador morrer, você se transformará nele.
       Nota: Se o jogador se tornar Membro da Seita, você se transformará no papel original dele (antes de ser d Seita). Todas as outras regras normais aplicam-se: Se eles forem a Criança Rebelde e seu Mestre morrerem, você se tornará lobo. De outra forma, você herdará seu Mestre.
@@ -921,7 +921,7 @@
       Se a Seita tentar te converter, eles tem 50% de chance de falhar. Se eles falharem, você tem 50% de chance de matá-los!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Aquele manicômio, era bobo de qualquer maneira. Que piada. Você está livre agora de qualquer maneira, de volta à ativa, ao seu negócio pessoal - matar! O serial killer é um jogador solo, é seu próprio time. Eles só vencem se for o último jogador vivo (exceto: os amantes). Como o serial killer, você pode matar QUALQUER UM- lobos, caçadores, atiradores, anjos da guarda, tanto faz. Se o lobo tentar te atacar, você matará um deles (aleatório) e viver.</value>
   </string>
   <string key="AboutPara">

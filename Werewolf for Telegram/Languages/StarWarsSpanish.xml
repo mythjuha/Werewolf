@@ -461,12 +461,12 @@
     <!-- 0 - player's name -->
     <!-- 1 - idle count -->
     <value>El Padawan {0} no votó y fue muerto por eso {1} veces en las últimas 24 horas.</value>
-  </string><!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016--><string key="AboutVG">
+  </string><!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016--><string key="AboutVillager">
     <value>¡Se ha ejecutado la orden 66! Tu función es simple joven Padwan: tratar de sobrevivir en el templo jedi. Una vez al día puedes votar a alguien para expulsarlo del Templo, usa tu voto con sabiduría.</value>
   </string><string key="AboutSeer">
     <value>El Maestro Yoda ser tu. Gracias a tu gran poder con la fuerza,cada noche, puedes elegir un jugador y saber su verdadera intención.
       Las armas no ganan batallas. Tu mente, poderosa ella es.</value>
-  </string><string key="AboutWw">
+  </string><string key="AboutWolf">
     <value>¡Se ha ejecutado la orden 66! Los Jedi ahora son tu enemigo, cada día, tienes que intentar hacer creer a los jedi que estas de su parte. Sin embargo, cada noche, tú y los demás soldados elegiréis un jedi que asesinar.</value>
   </string><string key="AboutHarlot">
     <value>¡Reina de Naboo! Usted es Padme Amidala. Con sus contactos en el senado galáctico podrás visitar cada noche a otro jugador para ver su identidad. Si no son soldados clones te revelarán su personaje, pero si das con un soldado clon o alguien que está siendo atacado por ellos, te ejecutarán.</value>
@@ -477,7 +477,7 @@
   </string><string key="AboutTraitor">
     <value>Eres Anakin Skywalker. Si sobrevives el tiempo suficiente para que todos los soldados clon mueran, te convertirás al lado oscuro, dispuesto a matar a tus ex compañeros Jedi por la noche!
             Si el Maestro Yoda o Luke Skywalker lo perciben, usted puede o no ser identificado por ellos.</value>
-  </string><string key="AboutGA">
+  </string><string key="AboutGuardianAngel">
     <value>Usted es el Maestro Obi Wan Kenobi, ¡Para todos eres como el ángel de la guarda! Cada noche, puedes elegir un jugador para protegerlo, aunque eso signifique perder tu vida.
             Utiliza la fuerza, medita antes de tomar una decisión ya que si eliges a un soldado clon, usted puede tener un destino peor que la muerte.</value>
   </string><string key="AboutDetective">
@@ -491,23 +491,23 @@
     <value>C3PO.. Crees ser el maestro Yoda y poder elegir a un jugador y saber su rol pero.. cuando eliges ver el rol de alguien por la noche, se te revela un rol al azar.</value>
   </string><string key="AboutCult">
     <value>Como un Caballero de Ren, tu objetivo es convertir a todos los otros jugadores (excepto los soldados clon) a su orden de culto a Darth Vader. Si al final del juego, todos los jugadores de la partida vivos son Caballeros de Ren – La Primera Orden gana.</value>
-  </string><string key="AboutCH">
+  </string><string key="AboutCultistHunter">
     <value>Los Caballeros de Ren estan intentando dominar la galaxia y usted, Rey, ¡Debe defenderla! Durante la noche podrás usarla fuerza para investigar a alguien. Si es un Caballero de Ren, él/ella muere.  Si los caballeros de Ren tratan de convertirte, el último miembro que se unió a la orden de los caballeros de Ren muere.</value>
-  </string><string key="AboutWC">
+  </string><string key="AboutWildChild">
     <value>¡Usted es el Senador Palpatine! Al principio del juego, elegirás a alguien para ser tu “modelo”. Si muere, te convertirás al lado oscuro y asesinarás junto a los soldados clon.</value>
-  </string><string key="AboutAppS">
+  </string><string key="AboutApprenticeSeer">
     <value>Luke Skywalker: Por ahora, eres un padawan normal. Sin embargo, si el Maestro Yoda muere, te convertirás en el nuevo Maestro más poderoso del lado luminoso y podrás elegir a un jugador y saber su rol.</value>
-  </string><string key="AboutBH">
+  </string><string key="AboutBeholder">
     <value>Usted es Jabba el Hutt,Se te revelará mediante tus contactos en Tatooine la identidad del maestro Yoda (y no la del falso Jedi C3PO)</value>
   </string><string key="AboutMason">
     <value>Eres Han Solo o Chewbacca, el trabajo de un Piloto del Halcón Milenario es simple: automáticamente sabes quiénes son los otros pilotos. De lo contrario, eres un simple padawan.</value>
-  </string><string key="AboutDG">
+  </string><string key="AboutDoppelGanger">
     <value>Lando Calrissian. Cambias de bando a tu antojo, puedes elegir a un jugador al principio del juego. Si ese jugador muere, te convertirás en lo que era.</value>
   </string><string key="AboutCupid">
     <value>Controlas todo a tu antojo. Como Snoke, elegirás a dos jugadores al inicio del juego. ¡Estos dos jugadores conectarán su destino mediante la fuerza! Si uno de ellos muere, el otro morirá, si ambos son los dos últimos vivos, ganarán.</value>
   </string><string key="AboutHunter">
     <value>Un asesino que sabe usar el lado oscuro de la fuerza, traicionado por todos, vengativo jugador. Como Darth Maul, tratas de mantenerte a ti mismo. Sin embargo, cuando otros vienen a visitarte, pueden encontrarse muertos, mientras su ira se apodera de ti y los asesina. Si los soldados clon te atacan, tienes la oportunidad de tomar uno de ellos contigo. De lo contrario, si mueres, tendrás la oportunidad de asesinar a alguien contigo.</value>
-  </string><string key="AboutSK">
+  </string><string key="AboutSerialKiller">
     <value>Como el General Grievos eres un jugador solitario, en tu propio equipo. Sólo puedes ganar si es el último jugador vivo. Como General Grievous, puedes matar a CUALQUIERA. Si los solados clon intentan atacarte, matarás a uno de ellos (al azar) y vivirás.</value>
   </string><string key="AboutPara">
     <value>Es un desarrollador de este juego, y le gusta a ladrar a la gente. Tal vez se haya quedado mucho tiempo con los lobos... Juntarse con los hombres lobo no es una idea muy buena, ¿verdad?</value>

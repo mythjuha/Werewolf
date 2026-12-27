@@ -19,7 +19,7 @@
 	07/11/16	- Added String: "DGTransformToAlpha" and "DGTransformToWolfCub" strings
 	04/11/16	- Updated to WWv4.0 （Credits to 中大狼人群組 and @WWFSbot）
 	15/10/16	- Fixed String: minor fixes on below strings
-	14/10/16	- Fixed String: "aboutww" "aboutharlot" "aboutapps" "ABOUTSK" "ROLEINFOWOLF" "RoleInfoApprenticeSeer" "RoleInfoSerialKiller"
+	14/10/16	- Fixed String: "AboutWolf" "aboutharlot" "AboutApprenticeSeer" "AboutSerialKiller" "ROLEINFOWOLF" "RoleInfoApprenticeSeer" "RoleInfoSerialKiller"
 	14/10/16	- Fixed String: "ApprenticeNowSeer" and "BeholderNewSeer"
 	04/10/16	- Added String: "Ping2" string
 	29/09/16	- Fixed String: "aboutHunter" to No one wins [only with SK but not wolves]
@@ -712,13 +712,13 @@
 		<value>喺過去廿四個鐘，【{0}】因為連續兩晚都無投票而俾我殺咗 {1} 次。</value>
 	</string>
 	<!--New strings 7th of July-->
-	<string key="AboutVG">
+	<string key="AboutVillager">
 		<value>【廢村】淨係可以喺黃昏投票嘅時候可以撳制投票。</value>
 	</string>
 	<string key="AboutSeer">
 		<value>【先知】每晚都可以查一個人嘅身份。</value>
 	</string>
-	<string key="AboutWw">
+	<string key="AboutWolf">
 		<value>【狼人】狼群每晚都可以揀一個人黎食，食到最後，生還者入面有一半係狼就贏。不過如果你地揀中咗去食連環殺手，你地就得20%機會殺倒佢，另外有80%機會連殺會反殺其中一隻狼會死。</value>
 	</string>
 	<string key="AboutHarlot">
@@ -733,7 +733,7 @@
 	<string key="AboutTraitor">
 		<value>【叛徒】如果所有狼人死晒而你都未死，你做會變做狼人！</value>
 	</string>
-	<string key="AboutGA">
+	<string key="AboutGuardianAngel">
 		<value>【守護天使】每晚你都可以保護一個人，令到狼人同連環殺手都殺唔到佢。但係如果你去咗守護狼人，你就有 50% 機率會死；去咗守護連環殺手就必死無疑！</value>
 	</string>
 	<string key="AboutDetective">
@@ -751,22 +751,22 @@
 	<string key="AboutCult">
 		<value>【邪教會員】成個教會每晚可以揀一個人拉佢入教（除咗狼人同分身），但係啲人如果唔喺屋企就唔會俾你拉入教。入咗教既人會失去原來既身份。邪教殺手／連環殺手會殺咗你。共濟會員、醉酒佬、旁觀者、槍手、叛徒、學徒先知、野仔、白痴仔、邱比特、皮匠一定會俾你拉入教。其他人入教機率︰先知 40%，獵人 50%，被詛咒嘅人 60%，守護天使 60%，偵探 70%，妓女 70%。如果你拉唔倒獵人入教，佢有 50% 會殺咗你。最後最果無晒狼人同連環殺手，而且全村人都入晒教，咁你就贏喇。</value>
 	</string>
-	<string key="AboutCH">
+	<string key="AboutCultistHunter">
 		<value>【邪教殺手】每晚都可以去人地屋企做家訪，發現邪教會員就會殺咗佢。如果邪教會員黎咗拉你入教，你會殺咗佢地其中一個會員。</value>
 	</string>
-	<string key="AboutWC">
+	<string key="AboutWildChild">
 		<value>【野仔】喺第一晚可以揀一個人做目標。如果你個目標死咗，你就即刻變狼人。佢一日未死，你就一日都仲係村民陣營。</value>
 	</string>
-	<string key="AboutAppS">
+	<string key="AboutApprenticeSeer">
 		<value>【學徒先知】先知死咗或者入咗邪教之後你就上位變先知喇。</value>
 	</string>
-	<string key="AboutBH">
+	<string key="AboutBeholder">
 		<value>【旁觀者】都係一個平凡既村民，唔同嘅係你會知道邊一個係真先知（唔計白痴仔）。</value>
 	</string>
 	<string key="AboutMason">
 		<value>【共濟會成員】都係一堆平凡既村民，唔同嘅係你會知你個共濟會仲有邊幾個同病相憐既成員。</value>
 	</string>
-	<string key="AboutDG">
+	<string key="AboutDoppelGanger">
 		<value>【分身】喺第一晚可以揀一個目標，若然佢死咗，你就會變咗做佢個身份。如果目標係入咗教嘅共濟會成員，你會變做共濟會成員而唔係邪教會員。分身唔會俾人拉入邪教，要變咗身先得。如果分身喺遊戲結束時仲未變到身，就會輸（除非你嘅戀人贏咗）。</value>
 	</string>
 	<string key="AboutCupid">
@@ -777,7 +777,7 @@
 		<value>【獵人】喺臨死之前可以拉一個人陪葬。如果係狼人嚟食你，你有機會反殺狼群嘅其中一個，不過就冇得揀對住邊個開槍。如果得一隻狼嘅話，有 30% 反殺隻狼（並一定存活）。每多一隻狼多 20% （兩狼 50%；三狼 70%）。如果有多過一個狼人，就算你反殺到你都有機會死。如果邪教會員黎拉你入會，佢地有 50% 機率拉唔倒你入會，而你就再會有 50% 機率去殺佢地其中一個。當你同連環殺手成為最後兩個生存者果時，就會一齊輸。
 		</value>
 	</string>
-	<string key="AboutSK">
+	<string key="AboutSerialKiller">
 		<value>【連環殺手】每晚都可以去殺一個，殺晒所有人先會贏（除非戀人）。無論你想殺嘅人喺唔喺屋企，你都會有方法搵倒佢地再殺咗佢。如果狼人黎咗你屋企想殺你，你有20%機會俾佢地食咗，另外有80%機會反殺佢地共中一隻。</value>
 	</string>
 	<string key="AboutPara">

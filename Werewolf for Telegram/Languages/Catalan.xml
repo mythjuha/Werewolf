@@ -4,7 +4,7 @@
   <string key="AboutAlphaWolf">
     <value>Ets el llop alfa ⚡️, l'origen de la maledicció, la font del desastre. Cada nit, hi ha un 20% de possibilitats que mosseguis el menjar de la teva llopada, i s'unirà a vosaltres en lloc de morir!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Ets l'aprenent de vident 🙇. De moment, ets un vilatà normal. Però si la vident mor, et convertiràs en la nova vident.</value>
   </string>
   <string key="AboutArsonist">
@@ -13,13 +13,13 @@
   <string key="AboutAugur">
     <value>Ets l'auguri 🦅. Cada matí, observes els ocells i del seu vol en dedueixes un rol que segur que no és a la partida actual. No et diran mai un rol dues vegades, així que assegura't de fer servir bé aquesta informació!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Ets l'observador 👁. Sabràs qui és la vident (la de debò, no el babau).</value>
   </string>
   <string key="AboutBlacksmith">
     <value>Ets el ferrer ⚒. Al llarg dels anys, cap espasa ni cap navalla t'ha donat tanta satisfacció com les navalles de plata que et van demanar els elfs.\nPotser encara tens una mica de pols de plata. Qui sap? Pot ser que *eviti que els llops mengin aquesta nit* 🤔</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Ets el caçador de sectaris 💂. La teva feina és posar fi a la secta. Si la secta t'ataca, el seu membre més recent morirà. Cada nit pots 'caçar' un jugador: si és sectari, morirà.</value>
   </string>
   <string key="AboutChemist">
@@ -40,7 +40,7 @@
   <string key="AboutDetective">
     <value>Ets un vell detectiu 🕵️. Pots investigar un altre jugador cada dia. Vés amb compte: hi ha un 40% de probabilitats que els llops t'enxampin!</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Ets el doppelgänger 🎭. Els teus avantpassats tenien l'habilitat de transformar-se en altres... tot i que tu no tens totes les seves habilitats, pots triar un jugador al començament de la partida. Si aquest jugador mor, prendràs el seu rol.\nNota: si el jugador havia estat convertit a la secta, prendràs el seu rol original. La resta de regles s'apliquen: si era el nen salvatge i el seu mestre havia mort, et convertiràs en un llop; si no, heretaràs el seu mestre.\nLa secta no pot convertir el doppelgänger (però pot convertir-lo quan ja s'ha transformat). El doppelgänger HA de transformar-se per a poder guanyar: si al final de la partida encara és el doppelgänger, perd (excepte si està enamorat).</value>
   </string>
   <string key="AboutDrunk">
@@ -49,7 +49,7 @@
   <string key="AboutFool">
     <value>Al babau 🃏 se li diu que és la vident... quan tria un jugador durant la nit, se li diu un rol aleatori.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Ets l'àngel guardià 👼! Cada nit pots triar protegir un jugador. Vés amb compte: si tries protegir un llop, hi ha un 50% de probabilitats que moris.</value>
   </string>
   <string key="AboutGraveDigger">
@@ -91,7 +91,7 @@
   <string key="AboutSeer">
     <value>Ets la vident 👳. Cada nit pots triar un jugador i se't revelarà el seu rol. Vés amb compte amb el que diguis: si els llops se n'assabenten, se't voldran cruspir!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>El manicomi era de bojos... Vaja, quin acudit. Ara ets lliure, hora de tornar a la feina: matar! L'assassí en sèrie 🔪 és un jugador solitari, té el seu propi equip. Només pot guanyar si és l'últim jugador viu (excepció: amants). Com a assassí en sèrie, pots matar QUALSEVOL personatge: llops, caçadors, justiciers, àngels guardians, qui sigui. Si els llops proven de matar-te, tu en mataràs un (aleatori) i sobreviuràs.</value>
   </string>
   <string key="AboutSnowWolf">
@@ -112,10 +112,10 @@
   <string key="AboutTroublemaker">
     <value>El cerca-raons 🤯 és l'adolescent problemàtic de la vila. Quan comença a cridar, la vila sencera es descontrola. Per a poder estar tranquils, aquell dia linxaran dues vegades!</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Ets un vilatà 👱. El teu rol és simple: mira de sobreviure. Cada dia tindràs una oportunitat de linxar un llop.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Ets el nen salvatge 👶. Al començament de la partida triaràs el teu mestre. Si mor, et convertiràs en un llop.</value>
   </string>
   <string key="AboutWiseElder">
@@ -127,7 +127,7 @@
   <string key="AboutWolfMan">
     <value>Ets l'home llop 👱🌚. Ets un vilatà, però com que passes la major part del temps als boscos, on hi ha els llops de debò, la vident es confondrà i endevinarà que ets un llop! Oh, no...</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Ets un llop 🐺. T'ho passaràs bé! Durant el dia has de mirar d'enganyar la resta de vilatans. Però durant la nit, triaràs algú per a matar-lo!\nNota: si ataqueu el maleït, es tornarà un llop com vosaltres! Visca!\nSi ataqueu el borratxo, no podreu atacar ningú durant la nit següent perquè estareu de ressaca! (Normalment, això vol dir que no podreu atacar la nit següent, però si el llobató ha estat assassinat i el borratxo era la teva primera opció, no podràs matar el segon jugador, i podràs continuar atacant la nit següent.)</value>
   </string>
   <string key="AddedToWaitList">

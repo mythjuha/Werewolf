@@ -860,13 +860,13 @@
     <value>{1}. Aynan shu son {0} ning o'limlar sonini korsatayabdi ohirigi 24 soatda ovoz bermagani uchun.</value>
   </string>
   <!-- new strings 7 july 2016 -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Villager - Dexqon (oddiy o'yinchi, maqsadi o'yindagi hamma bo'rini o'ldirish)</value>
   </string>
   <string key="AboutSeer">
     <value>Seer - Bashoratchi (tinch fuqaro,har tunda bir kishini rolini anqilashi mumkin)</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Werewolf - aynan tarjimasiga kora «Bo'riga aylanuvchi odam», lekin hozirgi o'yinda shunchaki Bo'ri (o'yinchi, har tunda bir kishini yeb hammani o'ldirish)</value>
   </string>
   <string key="AboutHarlot">
@@ -881,7 +881,7 @@
   <string key="AboutTraitor">
     <value>Traitor - Sotqin (tinch fuqaro,hamma bo'ri o'lganidan so'ng bo'riga aylanadi)</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Guardian Angel - Ximoyalovchi Farishta (tinch fuqaro,har tunda bo'ri yoki qotilni hujumidan himoya qilaoladi;
 agar bo'rini himoya qilsa, 50% uni bo'ri yeb qoyadi;
 agar qotilni himoya qilsa, 100% o'ladi)</value>
@@ -901,26 +901,26 @@ agar qotilni himoya qilsa, 100% o'ladi)</value>
   <string key="AboutCult">
     <value>Cultist - Sektant (o'yinchi, maqsadi bo'rilarni o'ldirib hamma aholini bo'ysundirish)</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Cultist Hunter - Kultistlar ovchisi (tinch fuqaro,tunlari o'yinchilarnikiga boradi;
 Agar u sektantni yoniga borsa uni o'ldiradi;
 Agar sektantlar uni bo'ysundirmoqchi bo'lsa, ularni ohirgi vakilini o'ldiradi)</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Wild Child - Yovvoyi Bola (tinch fuqaro, o'yin boshida o'zining «Namunasi»ni tanlaydi;
 Agarda «Namunasi»» o'lsa u bo'riga aylanadi;
 Agar namunani o'zi tanlamasa, taxminiy odam tanlab beriladi)</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Apprentice Seer - Bashoratchi shogirdi (tinch fuqaro,bashoratchi o'lganidan so'ng bashoratchiga aylanadi)</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Beholder - Guvoh (tinch fuqaro,o'yin boshidanoq kim bashoratchi ekanligini biladi; Bashoratchi o'lganidan so'ng kim bashoratchiga aylanganini ham bila oladi)</value>
   </string>
   <string key="AboutMason">
     <value>Mason - G'isht teruvchi (tinch fuqaro, o'yin boshidanoq ko'pi bilan ikkita g'isht teruvchini taniydi)</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Doppelgänger - Egizak (tinch fuqaro, o'yin boshida tanlagan o'yinchi o'lganidan so'ng uni rolini oladi;
 Agar Egizak hech kimni tanlamasa/ulgurmasa taxminiy o'yinchi tanlanadi;
 Agar Egizak Yovvoyi bola ro'lini olsa uni "Namunasi" u tanlagan odam bolib qoladi;
@@ -937,7 +937,7 @@ Kavboy o'lishidan oldin kimnidir o'zi bilan olib ketaoladi;
 Agar Kavboyga ko'plab bo'rilar hujum qilsa har bir bo'ri uchun 20% ehtimollik o'rtadi;
 Agar sekta Kavboyni bo'ysundirmoqchi bo'lsa, 50% ehtimollikda uni bo'ysundiradi,aks holda ularni ohirgi a'zosi o'ladi)</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Serial Killer - Qotil (o'yinchi, tunda HAR QANDAY o'yinchini o'ldira oladi;
 Agar qotilga bo'rilar hujum qilmoqchi bo'lsa ularning birini o'ldiradi;
 Agar qotildan kimdir habar olsa so'zsiz o'ladi)</value>

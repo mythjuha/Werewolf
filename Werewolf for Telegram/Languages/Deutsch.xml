@@ -1029,14 +1029,14 @@
   <!--If you are translating werewolf in a non-standard mode (eg. Mafia, Pokémon and similar) please put the role and the emoji in front of the string.
   For example in Mafia, AboutMason would be: Caporegime 👷\nYou are a caporegime blah blah-->
   
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Als Dorfbewohner 👱 mag dein Leben vielleicht erst einmal nicht so rosig aussehen - dafür hast du immer eine ruhige Nacht und kannst dich tagsüber in Ruhe auf die Abstimmung vorbereiten, um das Böse auszutreiben.</value>
   </string>
   <string key="AboutSeer">
     <value>Du bist der Seher. 👳
     Nachts kannst du die Rolle eines Spielers in Erfahrung bringen - ob du dafür eine Glaskugel nutzt, Tarotkarten oder die Sache einfach auswürfelst, interessiert ehrlich gesagt im Dorf niemanden... Aber Achtung; gehe weise mit deinem Wissen um. Als Seher bist du natürlich ein interessantes Angriffsziel - dann nutzt du mit deinem Wissen niemandem mehr!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Du bist ein Gestaltwandler - also gewissermaßen. Während des Tages als normaler Bewohner des Dorfes um deine Deckung bemüht, bist du in der Nacht ein Werwolf 🐺 und kannst einen Spieler auswählen, den du töten willst. Aber Obacht! Wenn du dich für den Betrunkenen entscheidest, hast du zwar genug Disziplin, um zum täglichen Lynchen zu erscheinen, bist aber nicht mehr in der Lage, in der nächsten Nacht auf die Jagd zu gehen (außerdem vergisst du in deinem Suff auch den ganzen angestauten Zorn, sollte euer Wolfswelpe gestorben sein). Die Hure kannst du nur töten, wenn du ihren Dienstplan kennst und weißt, wann sie sich entscheidet, die Nacht zuhause zu verbringen. Wenn sie jedoch in der Nacht unterwegs ist, dann findest du nur ein leeres Haus vor und kehrst frustriert von deiner vergeblichen Jagd zurück. Wenn du versuchst, den Verfluchten zu fressen, verwandelt dieser sich auch in einen Werwolf und begleitet dich von nun an bei deinen Abenteuern - geh dem Jäger jedoch lieber aus dem Weg. Er ist geübt im Umgang mit seiner Waffe und kann sie im letzten Moment auf dich richten und dich mit in den Tod reißen. Wenn du der einzige Werwolf bist, und er es schafft, noch einen Schuss auf dich abzufeuern, dann stirbst du nicht nur, der Jäger überlebt es auch noch knapp. Dein größter Fehler wäre es, zu versuchen, den Serienmörder zu fressen. Du bist sowohl seinem Wahnsinn, als auch seinen Waffen nicht gewachsen und schaffst es in 80% der Fälle nicht, ihn zu verletzen und stirbst selber durch einen geschickten Gegenangriff seinerseits.</value>
   </string>
   <string key="AboutHarlot">
@@ -1052,7 +1052,7 @@
   <string key="AboutTraitor">
     <value>Du Verräter! 🖕\nDu bist zwar anfangs ein Dorfbewohner, aber das kann sich jederzeit ändern: eigentlich kannst du die Dummköpfe nämlich gar nicht leiden. Wenn alle Wölfe tot sind, schlüpfst du in dein Wolfskostüm und ziehst dann an ihrer Stelle um die Häuser, um dich an den Dorfbewohnern zu rächen! Du bist zwar sehr gut darin, deinen Hass zu verstecken, aber der Seher kommt dir manchmal doch auf die Schliche - er kann dich zwar als Dorfbewohner sehen, aber auch als Wolf...</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Du bist ein von Gott gesandter Engel 👼, dazu berufen, die bösen Kreaturen aufzuhalten! Jede Nacht kannst du über einen Bewohner wachen, um ihn vor dem Bösen zu schützen - aber gib Acht, nicht jeder will beschützt werden... der Serienmörder hat es gar nicht gerne, und auch der Wolf wird dich nur mit 50%iger Wahrscheinlichkeit am Leben lassen... Dafür schläfst du nachts etwas ruhiger, wenn Kultisten um dein Haus ziehen: durch deine gottgegebenen Kräfte hast du die Chance, sie abzuwehren!</value>
   </string>
   <string key="AboutDetective">
@@ -1070,22 +1070,22 @@
   <string key="AboutCult">
     <value>Du bist ein Kultist 👤 - fashiontechninsch vielleicht nicht ganz auf der Höhe, trotzdem - oder vielleicht gerade deshalb? - bist du relativ erfolgreich: jede Nacht kannst du einen Spieler aussuchen, den du zu deinem Kult bekehren willst; und das ist auch dein Lebensmotto: das ganze Dorf zu bekehren. Wenn am Ende nur noch Kultisten überleben, gewinnt ihr! Aber nicht immer hast du Glück - manche Bewohner sind schwerer zu bekehren als Andere...</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Du bist der Kultjäger 💂, und, selbsternannter Fashionbeauftragter: schwarz ist so out! (Deshalb hasst du auch die Kultisten so.) Jede Nacht kannst du einen deiner Mitbürger besuchen, um ihren Kultstatus zu überprüfen - sollte er dazu gehören, benutze dein Schwert! Natürlich bist du auch gefeit gegen Angriffe aus dem Kult: sollten die Fashionvictims tatsächlich versuchen, dich zu attakieren, stirbt ihr neustes Mitglied.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Du bist das wilde Kind! 👶\nJung und unerfahren, dafür aber rotzfrech. Trotzdem sitzt dein Herz am rechten Fleck und du hast auch ein Vorbild, das du anfangs auswählst und heimlich bewunderst - sollte dein Vorbild sterben, rennst du von zuhause fort und wirst ein Werwolf, um den Tod deiner Ikone zu rächen!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Du bist der Seher-Lehrling! 🙇\nNoch führst du ein einfaches Leben, ohne Verpflichtungen, aber das wird sich ändern, sobald der - echte - Seher stirbt: dann nimmst du seinen Platz ein, mit den gleichen Rechten und Fähigkeiten wie dein Meister!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Du bist der Beobachter! 👁\nUnd nein, an deiner Profession ist nichts Untugendhaftes: du weißt lediglich, wer - und ob - es einen (richtigen) Seher gibt: mit dem Narren gibst du dich erst gar nicht ab!</value>
   </string>
   <string key="AboutMason">
     <value>Nach einem beschwerlichen Leben voller Arbeit hast du das Gefühl, etwas verändern zu wollen und, nach dem Sinn des Lebens suchend, entschließt du dich, ein Freimaurer 👷 zu werden. Dabei stehen für dich vor allem die Ideale Freiheit, Gleichheit und Brüderlichkeit im Mittelpunkt. Da du eine Loge gründest, um dich mit Gleichgesinnten auszutauschen, kennst du auch alle anderen Freimaurer im Spiel. Ansonsten erfüllst du auch weiterhin deine Pflichten als Dorfbewohner und erscheinst jeden Abend zum Lynchen. Durch eure regelmäßigen Treffen erfährst du auch, wenn einer der Euren vom Kult verführt wurde und diesem beitrat.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Du bist der Doppelgänger 🎭 - schon deine Ahnen verstanden sich gut darin, in die Rollen anderer zu schlüpfen: sie waren berühmte Schauspieler, Geheimagenten und Identitätsfälscher. In so einem kleinen Dorf ist es natürlich schwieriger, nicht aufzufallen - deshalb nimmst du die Identität dessen, den du bei deinem Einzug ins Dorf wählst, auch erst nach dessen Tod an. Du schlüpfst vollständig in die Rolle dessen, den du kopierst: hast die gleichen Fähigkeiten, musst allerdings auch mit den Entscheidungen dessen leben: kopierst du das wilde Kind, übernimmst du dessen Vorbild - und wenn dieses schon tot ist, wirst du direkt zum Wolf.\n\nSollten Kultisten im Dorf verkehren, haben sie keine Möglichkeit, den Doppelgänger zu bekehren, bevor er sich nicht verwandelt hat. Außerdem verliert der Kult ein Mitglied, sollte der vom Doppelgänger Kopierte Kultist gewesen sein: der Doppelgänger nimmt dann die urprüngliche Rolle des Toten ein.\n\nAls Doppelgänger ist es dir ganz wichtig, dass das Dorf erkennt, wie gut du deine Profession beherrscht: solange du dich nicht verwandelt hast, kannst du das Spiel auch nicht gewinnen! Wenn das Spiel vorbei ist, und du noch du bist... verlierst du.</value>
   </string>
   <string key="AboutCupid">
@@ -1094,7 +1094,7 @@
   <string key="AboutHunter">
     <value>Im Dorf nur als Jäger 🎯 bekannt.\nDu bist ein nachtragender, mürrischer Kauz, der am liebsten für sich bleibt: die Gesellschaft von anderen kannst du nicht so gut leiden - die sind sowieso alle nur neidisch auf deine Trophäen! Wie auch immer; ohne dein Gewehr gehst du sowieso nicht aus dem Haus. Und überhaupt. Das muss überall mit hin. Beim Duschen ist es, zugegebenermaßen, immer etwas hinderlich - aber du hast genügend schlechte Filme gesehen, um zu wissen, was alles hinter dem Vorhang dadrin auf dich warten kann... aber hier musst du dich ja vor allem gegen Wölfe wappnen: vorsichtshalber schläfst du deshalb immer nur mit einer geladenen Waffe (man erkennt dich im Dorf immer am Abdruck im Gesicht). Wenn die Wölfe dich angreifen, hast du so die Möglichkeit, einen letzten Schuss abzufeuern, bevor du stirbst! (30%-Chance bei einem Wolf, +20% für jeden weiteren) Sollte der Wolf allein sein, überlebst du somit, ansonsten stirbst du zwar, reißt aber einen aus dem verfluchten Pack mit dir!\n\nLeider bist du im Dorf nicht sonderlich beliebt. So kann es kommen, dass du auch am Tag nicht sicher lebst - aber das weißt du ja schon (und hast zum Glück ja auch vorgesorgt, für alle Fälle): wenn dich der Schütze tötet, oder du beim Lynchen stirbt, kannst du dich an einem Spieler deiner Wahl rächen.\n\nUnd überhaupt: wenn irgendwer an deiner Tür steht (Versicherungsvertreter, Postbote, Zeugen Jehovas) bist du ja sowieso schon misstrauisch - aber wenn nachts verschleierte Gestalten um dein Haus schleichen, kann es gut sein, dass deine Paranoia mit dir durchgeht: wenn ein Kultist versucht, dich zu konvertieren, lässt du ihn in der Hälfte der Fälle mit einem Fingerzeig auf deine Waffe wieder laufen, in der anderen Hälfte der Fälle bist du schon am Morgen mit dem falschen Fuß aufgestanden und kannst nicht anders, als ihn zu erschießen.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Meine Güte, das Irrenhaus war vielleicht ein Witz, und die Sicherungsvorkehrungen... dir als Serienmörder 🔪 nicht einmal im Ansatz würdig. Aber jetzt bist du ja zum Glück wieder frei - und hier, in diesem Dorf voller Hinterwäldler wird dich wohl kaum jemand finden... Hinter deinem charmanten Grinsen versteckst du deine wahre Natur: du willst sie einfach nur tot sehen. Alle. Du bist ein Ein-Mann-Team, dein eigener Gefährte: du kannst nur alleine gewinnen (oder mit deinem Partner, sollte es tatsächlich jemand schaffen, dir dein verloren gegangenes Herz zurückzuschenken...) - dafür kannst du aber auch jeden unbehelligt umbringen (natürlich nur, wenn du tagsüber nicht der Dorfabstimmung zum Opfer fällst). Eigentlich sollten die dir ja aber sowieso dankbar sein, immerhin hilfst du ihnen, diese Werwolf-Plage in den Griff zu kriegen: wenn die Wölfe dich angreifen, suchst du dir einen x-beliebigen von ihnen aus und tötest ihn (es sei denn, du bist gerade zu beschäftigt mit deinem eigenen Opfer - mit dem Alter überlebst du solche Attacken nur noch in 80% der Fälle). Überhaupt, nächtliche Besucher sind dir ja lästig, egal welches Ansinnen sie haben... du willst schließlich die Zeit ungestört mit deinem neusten Opfer verbringen! Wer sich also des Nachts an deine Tür verirrt, wird Teil der Show... und stirbt.</value>
   </string>
   <string key="AboutPara">

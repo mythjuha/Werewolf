@@ -89,7 +89,7 @@ public partial class WWCoreContext : DbContext
 
     public virtual DbSet<Language> Languages { get; set; }
 
-    public virtual DbSet<NotifyGame> NotifyGames { get; set; }
+    //public virtual DbSet<NotifyGame> NotifyGames { get; set; }
 
     public virtual DbSet<Player> Players { get; set; }
 
@@ -269,6 +269,29 @@ public partial class WWCoreContext : DbContext
         {
             entity.ToView("v_GroupRanking");
         });
+
+        modelBuilder.Entity<Player>()
+                    .HasMany(p => p.NotifyGroups)
+                    .WithMany(g => g.NotifyPlayers)
+                    .UsingEntity<Dictionary<string, object>>(
+                        "NotifyGame",
+                        r => r.HasOne<Group>()
+                            .WithMany()
+                            .HasForeignKey("GroupId")
+                            .OnDelete(DeleteBehavior.NoAction),
+                        l => l.HasOne<Player>()
+                            .WithMany()
+                            .HasForeignKey("UserId")
+                            .OnDelete(DeleteBehavior.NoAction),
+                        j =>
+                        {
+                            j.ToTable("NotifyGame");
+
+                            j.HasKey("UserId", "GroupId");
+
+                            j.IndexerProperty<int>("UserId");
+                            j.IndexerProperty<int>("GroupId");
+                        });
 
         OnModelCreatingPartial(modelBuilder);
     }

@@ -739,13 +739,13 @@ Hai tradito il Villaggio e sei appena diventato un Nukenin, pronto a scatenare l
 <!--New strings 7th of July-->
     <value>Il Ninja {0} è stato ucciso per non aver votato {1} volte nelle ultime 24 ore,</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Il tuo ruolo è semplice: sopravvivere. Ogni giorno, avrai l'occasione di linciare i Nukenin! Vota con attenzione!</value>
   </string>
   <string key="AboutSeer">
     <value>Sei Shikamaru. Ogni notte, potrai scegliere uno Shinobi e conoscere la sua verà identità. Cerca di non farti scoprire: se dici di essere Shikamaru, o riveli di conoscere le identità di qualche Ninja, i Nukenin potrebbero ucciderti! Nota: potresti non essere Shikamaru ma Maito Gai, che confonde le persone (anche sé stesso) e i ruoli casuali (anche veri) ma presenti in missione. Se ti scrive Temari, saprai di essere veramente Shikamaru.\nSasuke 🖕: lo si può scrutare come Nukenin 🐺 o come Genin della Foglia 👱 (50% e 50%).</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Ogni notte, potrai decidere di uccidere qualcuno mentre di giorno dovrai confonderti fra gli altri e non farti linciare! Se almeno la metà dei giocatori in partita sono Nukenin come te, la partita finisce e voi vincete. \n Nota: se attacchi Rock Lee, dovrai rimanere fermo un turno per riprenderti dalla sbronza! Se attacchi Anko, diventerà una Nukenin come te!</value>
   </string>
   <string key="AboutHarlot">
@@ -760,7 +760,7 @@ Hai tradito il Villaggio e sei appena diventato un Nukenin, pronto a scatenare l
   <string key="AboutTraitor">
     <value>Sei Sasuke, un bastardo traditore. Se riesci a sopravvivere a lungo e riuscire a uccidere tutti i Nukenin, diventerai tu stesso un Nukenin e tradirai il villaggio uccidendo i tuoi vecchi compagni di squadra durante la notte! Nota: finchè non ti trasformi, la tua lealtà appartiene a Konoha. Ti conviene quindi cercare di uccidere i Nukenin. Se Shikamaru dovesse scrutarti, potrebbe identificarti sia come Nukenin 🐺, sia come Genin della Foglia 👱(50% e 50%).</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Sei Tsunade! Ogni notte, potrai proteggere un Ninja a tua scelta. Stai attento a chi proteggi, però! Se scegli un Nukenin, avrai il 50% di probabilità di morire. Se scegli Zabuza, verrai uccisa senza rendertene conto (100% probabilità).</value>
   </string>
   <string key="AboutDetective">
@@ -778,22 +778,22 @@ Hai tradito il Villaggio e sei appena diventato un Nukenin, pronto a scatenare l
   <string key="AboutCult">
     <value>Come Hidan, il jashinista, il tuo obiettivo è convertire tutti gli altri Shinobi (tranne i Nukenin) al culto del Dio Jashin. Se a fine missione tutti i Ninja sono jashinisti, vincono. \n Probabilità di convertire i seguenti personaggi: \n Zetsu 0%: finché non non si trasforma in qualcun altro, è impossibile da convertire \n Shikamaru 40%: Shikamaru è il più difficile da convertire \n Tsunade 60%: se protegge qualcuno, non la troverai in casa \n Anko 60% \n Jiraiya 70% \n Mei 70%: come per Tsunade, se non è casa, non può essere convertita \n Tobirama: 50% di probabilità. Se fallite, c'è il 50% che vi uccida.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Nel ruolo di Asuma, il tuo compito è estirpare i jashinisti. Se ti visitano, ucciderai il loro ultimo adepto e saprai quanti jashinisti sono rimasti. Ogni notte potrai far visita a uno Shinobi: se trovi jashinisti, li ucciderai; in caso contrario tornerai a casa, come se nulla fosse successo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Sei Konohamaru. Durante la prima notte, sceglierai il tuo mentore/modello da seguire. Se morisse, ti trasformerai in un Nukenin. Nota: finché non ti trasformi vincerai con gli Shinobi, nel caso in cui tutti i Nukenin morissero.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Sei Shikadai, il figlio di Shikamaru. Al momento sei un normale Genin della Foglia ma, nel caso in cui Shikamaru morisse, ti trasformerai nel suo sostituto. Nota: se sei in missione, implica che Shikamaru è presente.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Sei Temari e proprio per questo ti verrà detto chi è Shikamaru (quello vero, non Maito Gai che crede di esserlo!). Se Shikamaru dovesse morire e Zetsu oppure Shikadai prendessero il suo posto, ti verrà detto. Una buona tattica è fingersi Shikamaru e rivelare le identità degli Shinobi al posto suo.</value>
   </string>
   <string key="AboutMason">
     <value>Il ruolo degli Anbu è semplice: sanno chi sono gli altri Anbu, dato che partecipano con te alle missioni segrete e speciali del villaggio. Se c'è solo un Anbu, allora è uno Shinobi qualunque.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Sei Zetsu e puoi scegliere uno Shinobi a inizio missione per ereditare il suo ruolo. \n Nota: se il Ninja scelto è stato convertito al jashinismo, prenderai il suo ruolo originale. Tutte le altre regole normali si applicano: se era Konohamaru e il suo modello è morto, diventerai un Nukenin, altrimenti erediterai il suo modello.\nI jashinisti non possono convertire Zetsu, possono farlo soltanto quando Zetsu si è trasformato. Zetsu non può vincere se rimane così com'è. Se a fine partita Zetsu non si è trasformato, perde (l'unica eccezione è se viene legato a qualcuno, in tal caso vincono insieme).</value>
   </string>
   <string key="AboutCupid">
@@ -802,7 +802,7 @@ Hai tradito il Villaggio e sei appena diventato un Nukenin, pronto a scatenare l
   <string key="AboutHunter">
     <value>Un tipo sospettoso, dall'attacco facile. Quando gli altri ti visitano, potrebbero trovarsi morti, visto che potresti scambiarli per Nukenin. \nSe i Nukenin ti attaccano, hai la possibilità di uccidere uno di loro. Potresti avere anche la possibilità di uccidere qualcuno nel momento della tua morte.\nNota: Per gli attacchi da parte dei Nukenin, la probabilità inizia al 30%. Se c'è un solo Nukenin, Tobirama ha il 30% di probabilità di ucciderlo (e sopravvivere!). Per ogni Nukenin in più, la probabilità aumenta del 20% (2 Nukenin= 50%, 3= 70%). Ciononostante, se ci sono molti Nukenin, mentre potresti ucciderne uno, verrai lo stesso accerchiato e ucciso. \nSe i jashinisti provano a convertirti, hanno il 50% di probabilità di fallire. Se falliscono, hai il 50% di probabilità di ucciderne uno!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Zabuza è uno Shinobi solitario, anche se viene impropriamente definito Nukenin. Può vincere solo se è l'ultimo rimasto in vita (eccezione: amanti). Conosciuto anche come Demone della Nebbia, puoi uccidere CHIUNQUE, specialmente i Ninja più forti: Nukenin, Tobirama, Kakashi, Tsunade, qualsiasi Shinobi. Se i Nukenin provano ad attaccarti, ne ucciderai uno di loro (random) e sopravviverai.</value>
   </string>
   <string key="AboutPara">

@@ -527,9 +527,9 @@ namespace Werewolf.Control.Handler
                                 var m = update.Message;
                                 if (m.MigrateFromChatId != 0)
                                 {
-                                    grp = DB.Groups.FirstOrDefault(x => x.GroupId == m.MigrateFromChatId);
+                                    grp = DB.Groups.FirstOrDefault(x => x.PlatformId == m.MigrateFromChatId);
                                     if (grp == null) return;
-                                    grp.GroupId = m.Chat.Id;
+                                    grp.PlatformId = m.Chat.Id;
                                     DB.SaveChanges();
                                     return;
                                 }
@@ -538,7 +538,7 @@ namespace Werewolf.Control.Handler
                                     if (m.LeftChatMember.Id == StaticBot.Me.Id)
                                     {
                                         //removed from group
-                                        var grps = DB.Groups.Where(x => x.GroupId == id);
+                                        var grps = DB.Groups.Where(x => x.PlatformId == id);
                                         if (!grps.Any())
                                         {
                                             return;
@@ -560,13 +560,13 @@ namespace Werewolf.Control.Handler
                                 if (m.NewChatMembers?[0]?.Id == StaticBot.Me.Id)
                                 {
                                     //added to a group
-                                    grp = DB.Groups.FirstOrDefault(x => x.GroupId == id);
+                                    grp = DB.Groups.FirstOrDefault(x => x.PlatformId == id);
                                     if (grp == null)
                                     {
                                         grp = Commands.MakeDefaultGroup(id, update.Message.Chat.Title, "NewChatMember");
                                         DB.Groups.Add(grp);
                                         DB.SaveChanges();
-                                        grp = DB.Groups.FirstOrDefault(x => x.GroupId == id);
+                                        grp = DB.Groups.FirstOrDefault(x => x.PlatformId == id);
                                     }
                                     grp.BotInGroup = true;
                                     grp.UserName = update.Message.Chat.Username;
@@ -971,7 +971,7 @@ namespace Werewolf.Control.Handler
                     //get group and player
                     long groupid = 0;
                     if (args.Length > 1 && long.TryParse(args[1], out groupid))
-                        grp = DB.Groups.FirstOrDefault(x => x.GroupId == groupid);
+                        grp = DB.Groups.FirstOrDefault(x => x.PlatformId == groupid);
                     Player p = DB.Players.FirstOrDefault(x => x.PlatformId == query.From.Id);
 
                     //some variable helpers
@@ -1243,18 +1243,18 @@ namespace Werewolf.Control.Handler
                             DB.SaveChanges();
                             //make the menu
                             var rows = rankings.Select(x => new[] {
-                                InlineKeyboardButton.WithCallbackData(x.Language, $"pf|{grp.GroupId}|{x.Language}|i"),
-                                InlineKeyboardButton.WithCallbackData(x.Show == false ? "â˜‘ï¸" : "âœ…", $"pf|{grp.GroupId}|{x.Language}|t")
+                                InlineKeyboardButton.WithCallbackData(x.Language, $"pf|{grp.PlatformId}|{x.Language}|i"),
+                                InlineKeyboardButton.WithCallbackData(x.Show == false ? "â˜‘ï¸" : "âœ…", $"pf|{grp.PlatformId}|{x.Language}|t")
                             }).ToList();
                             //add a button at the beginning and at the end
                             rows.Insert(0, new[] {
-                                InlineKeyboardButton.WithCallbackData("Global", $"pf|{grp.GroupId}|null|i"),
-                                InlineKeyboardButton.WithCallbackData(grp.Preferred == false ? "â˜‘ï¸" : "âœ…", $"pf|{grp.GroupId}|null|t")
+                                InlineKeyboardButton.WithCallbackData("Global", $"pf|{grp.PlatformId}|null|i"),
+                                InlineKeyboardButton.WithCallbackData(grp.Preferred == false ? "â˜‘ï¸" : "âœ…", $"pf|{grp.PlatformId}|null|t")
                             });
                             rows.Add(new[] { InlineKeyboardButton.WithCallbackData("Done", "done") });
                             //send everything
                             StaticBot.ReplyToCallback(query,
-                                $"{grp.GroupId} | " + (grp.GroupLink == null ? grp.Name : $" <a href=\"{grp.GroupLink}\">{grp.Name}</a>") +
+                                $"{grp.PlatformId} | " + (grp.GroupLink == null ? grp.Name : $" <a href=\"{grp.GroupLink}\">{grp.Name}</a>") +
                                 "\n\nSelect the languages under which the group is allowed to appear in grouplist.\nNote that the first option, if disabled, overrides all the others.",
                                 replyMarkup: new InlineKeyboardMarkup(rows.ToArray()),
                                 parsemode: ParseMode.Html
@@ -1406,7 +1406,7 @@ namespace Werewolf.Control.Handler
 #endregion
 #region Config Commands
                         case "lang":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1437,7 +1437,7 @@ namespace Werewolf.Control.Handler
                             StaticBot.ReplyToCallback(query, GetLocaleString("WhatLang", language, curLang.Base), replyMarkup: menu);
                             break;
                         case "setlang":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1446,7 +1446,7 @@ namespace Werewolf.Control.Handler
                             if (args[3] == "Random" && args[4] == "v")
                             {
                                 if (grp == null) return;
-                                menu = GetConfigSubmenu(grp.GroupId, language, ConfigGroup.GroupSettings);
+                                menu = GetConfigSubmenu(grp.PlatformId, language, ConfigGroup.GroupSettings);
 
                                 var langbase = args[2];
                                 var basefiles = Directory.GetFiles(StaticBot.LanguageDirectory, "*.xml").Select(x => new LangFile(x)).Where(x => x.Base == langbase);
@@ -1538,7 +1538,7 @@ namespace Werewolf.Control.Handler
                         //    DB.SaveChanges();
                         //    break;
                         case "maxplayer":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1558,7 +1558,7 @@ namespace Werewolf.Control.Handler
                                 replyMarkup: menu);
                             break;
                         case "setmaxplayer":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1592,7 +1592,7 @@ namespace Werewolf.Control.Handler
                         //    DB.SaveChanges();
                         //    break;
                         case "mode":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1607,7 +1607,7 @@ namespace Werewolf.Control.Handler
                                 GetLocaleString("GameModeQ", language, grp.Mode), replyMarkup: menu);
                             break;
                         case "setmode":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1620,7 +1620,7 @@ namespace Werewolf.Control.Handler
                             DB.SaveChanges();
                             break;
                         case "endroles":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(query.Message.Chat.Id, query.Message.MessageId).Wait();
                                 return;
@@ -1636,7 +1636,7 @@ namespace Werewolf.Control.Handler
                                 replyMarkup: menu);
                             break;
                         case "setendroles":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1649,7 +1649,7 @@ namespace Werewolf.Control.Handler
                             DB.SaveChanges();
                             break;
                         case "daytimer":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1666,7 +1666,7 @@ namespace Werewolf.Control.Handler
                                 replyMarkup: menu);
                             break;
                         case "setday":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1679,7 +1679,7 @@ namespace Werewolf.Control.Handler
                             DB.SaveChanges();
                             break;
                         case "nighttimer":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1696,7 +1696,7 @@ namespace Werewolf.Control.Handler
                                 replyMarkup: menu);
                             break;
                         case "setnight":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1709,7 +1709,7 @@ namespace Werewolf.Control.Handler
                             DB.SaveChanges();
                             break;
                         case "lynchtimer":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1726,7 +1726,7 @@ namespace Werewolf.Control.Handler
                                 replyMarkup: menu);
                             break;
                         case "setlynch":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1815,7 +1815,7 @@ namespace Werewolf.Control.Handler
                         //    DB.SaveChanges();
                         //    break;
                         case "maxextend":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1832,7 +1832,7 @@ namespace Werewolf.Control.Handler
                                 GetLocaleString("MaxExtendQ", language, Settings.MaxExtend, grp.MaxExtend ?? Settings.MaxExtend), replyMarkup: menu);
                             break;
                         case "setmaxextend":
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -1919,7 +1919,7 @@ namespace Werewolf.Control.Handler
                             if (chosen == GroupConfig.None) break; //always false? on a FirstOrDefault?....  I'll check later. //reny's answer: yep, enum's default is zero, ie GroupConfig.None
                             //TODO we need to call the database method to update the group flags based on current settings (also under TODO)
 
-                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.GroupId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
+                            if (grp != null && !UpdateHelper.IsGroupAdmin(query.From.Id, grp.PlatformId) && !UpdateHelper.IsGlobalAdmin(query.From.Id))
                             {
                                 StaticBot.Api.EditMessageReplyMarkupAsync(chatId: query.Message.Chat.Id, messageId: query.Message.MessageId).Wait();
                                 return;
@@ -2255,7 +2255,7 @@ namespace Werewolf.Control.Handler
 
             using (var db = new WWCoreContext())
             {
-                var grp = db.Groups.FirstOrDefault(x => x.GroupId == id);
+                var grp = db.Groups.FirstOrDefault(x => x.PlatformId == id);
                 var disabledRoles = (IRole)(grp.RoleFlags ?? 0);
 
                 foreach (IRole role in RoleConfigHelper.GetRoles())

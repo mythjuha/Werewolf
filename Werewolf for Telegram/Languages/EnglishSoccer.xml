@@ -825,13 +825,13 @@
 <!--If you are translating werewolf in a non-standard mode (eg. Mafia, Pokémon and similar) please put the role and the emoji in front of the string.-->
     <value>Player {0} has been killed for not voting {1} times in the past 24 hours.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>You are a football player (👱), trying to do your job and play football.</value>
   </string>
   <string key="AboutSeer">
     <value>You are the reporter (👳). Your main goal is to uncover undergoing networks of bullies and offenders, who are trying to win the tournament by cheating.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>You are an offender (🐺). The easiest way to win the tournament is fouling everyone out. Every match you can foul someone and they will be out for the rest of the tournament.</value>
   </string>
   <string key="AboutHarlot">
@@ -846,7 +846,7 @@
   <string key="AboutTraitor">
     <value>You are the looser (🖕)! No one really likes you, you regularly get bad publicity and you want revenge. But as long as offenders are in the competition, you see no reason to step up yourself. Only when they all are out, you will become an offender yourself.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are the goalkeeper (👼). Because your reflexes are super high, you cannot only guard your goal but also one specific player each match. However, if you want to guard an offender, there is a chance he will kick you in the knees. (50%)</value>
   </string>
   <string key="AboutDetective">
@@ -864,22 +864,22 @@
   <string key="AboutCult">
     <value>You are a hooligan (👤). You like violence and pyrotechnics. You can convince other people to do so too until only hooligans are left standing and the tournament is ruined.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>You are the policeman (💂), trying to take care of every match and arresting the hooligans. Every match, you can investigate one person and find out if they are hooligans or not.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>You are the best buddy (👶). You and your best buddy have been playing football together since you are little and lucky, you got into the same team. But if your buddy dies, you see no reason to play fair anymore and join to offenders.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>You are the reporter's assistant (🙇). If the reporter cannot do his job anymore, you will step up and become the reporter yourself.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You are the camera man (👁), faithful assistant of the reporter. Of course, you know the real reporter!</value>
   </string>
   <string key="AboutMason">
     <value>You are a defender (👷). Since defenders stay close to each other, you will know the other defenders, if there are any.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>You are the naked (🎭). You forgot your shirt this tournament but lucky for you, you can choose someone whose shirt you will pick up once he leaves the tournament.</value>
   </string>
   <string key="AboutCupid">
@@ -888,7 +888,7 @@
   <string key="AboutHunter">
     <value>You are the Striker (🎯). Your fast reflexes and speed help you while playing football.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>You are the salty Holland (🔪). Your team didn't qualify for this tournament. Out of anger, you decided to ruin the tournament... For EVERYONE!!!!!!</value>
   </string>
   <string key="AboutPara">

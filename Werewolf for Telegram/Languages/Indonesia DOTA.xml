@@ -851,7 +851,7 @@
     <value>{0} menghilang dua malam berturut-turut, ia telah dikeluarkan dari permainan karena tidak bisa memilih sebanyak {1} kali di 24 jam terakhir. . . .</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Creep rendahan, pergi berperang melawan creep lain setiap hari, menjadi santapan Lycan.
 	Kekuatan tersembunyi yang kamu miliki adalah tidak melakukan apapun.</value>
   </string>
@@ -859,7 +859,7 @@
     <value>Dark Seer, kekuatanmu mengontrol ilusi sangatlah hebat.
 	Kamu bisa memerintah salah satu ilusimu mengikuti pemain yang kamu kehendaki, dan kamu akan tau apa peran pemain yang kamu ikuti.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Sebagai lycan kamu harus memilih pemain untuk menjadi santapan makan malammu.
 	Caramu untuk menang sangatlah mudah, bertahan sampai akhir dan memakan semua creep.</value>
   </string>
@@ -879,7 +879,7 @@
   <string key="AboutTraitor">
     <value>You are a traitorous bastard. If you survive long enough for all the Lycans to die, you will become a Lycan, ready to kill your former teammates in the night!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Omniknight, setiap malam kamu mampu memanggil Guardian Angel untuk melindungi orang yang kamu pilih.
 	Jika, kamu memilih melindungi penjahat besar kemungkinan kamu akan dibunuh.</value>
   </string>
@@ -900,23 +900,23 @@
   <string key="AboutCult">
     <value>Eidolon pemuja Enigma. Dia mempunyai kekuatan untuk merubah semua creep menjadi clone Eidolon, jika semua creep telah menjadi clone enigma kalian menang.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Bounty Hunter, pengumpul hadiah dari para eidolon.
 	Eidolon sangatlah lemah, sehingga disaat kamu mendatangi eidolon kamu akan otomatis membunuhnya dan mendapatkan uang.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>At the beginning of the game, you will choose someone to be your 'protector'. If they die, you'll become a Lycan.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>For now, you are a normal creep. However, if dark seer dies, you will become the new dark seer</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You will be told who the seer is (the real one, not the fool)</value>
   </string>
   <string key="AboutMason">
     <value>A meepos job is simple - they automatically know who the other meepos are. Otherwise, they are a lowly creep.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Your ancestors had the ability to metamorph into others... while you don't have their full abilities, you can pick a player at the start of the game. If that player dies, you will become what they were.
       Note: If the player was converted to cult, you will take on their original role. All other normal rules apply: If they were Wild Child and their role model died, you will become a wolf. Otherwise, you will inherit their role model.
@@ -935,7 +935,7 @@
       If the cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>That asylum was silly anyways. What a joke. You are free now however, back to business as usual - killing! The serial killer is a lone player, on their own team. They can win only if they are the last player alive (exception: lovers). As the serial killer, you can kill ANYONE - wolves, hunters, gunners, guardian angels, whatever. If the wolves try to attack you, you will kill one of them (random), and live.</value>
   </string>
   <string key="AboutPara">

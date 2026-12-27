@@ -691,13 +691,13 @@
     <value>O usuário {0} não votou e foi desconectado por isso {1} vezes nas últimas 24 horas.</value>
 	</string>
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Você é só um inútil que fica curtindo o que os outros fazem. A única coisa que pode fazer é escolher alguém pra tirar do mundo dos mêmes!</value>
   </string>
   <string key="AboutSeer">
     <value>Você é a Cartomante, pela noite você pode invadir sorrateiramente o computador de seus colegas da web, assim, descobrindo o que eles são. Você é do time dos memes.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Você é um Bicho Piruleta, um astro do mundo dos memes mas que deixou a fama subir a cabeça. Agora você e seu bando querem desconectar todos e reinar nesse mundo.</value>
   </string>
   <string key="AboutHarlot">
@@ -712,7 +712,7 @@
   <string key="AboutTraitor">
     <value>Você é o Tiago Abravanel, neto do Silvio Santos. Se todos bichos piruletas acabam por morrer você é contratado pela globo e se revolta contra todos.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Você é o Pedro Bial, quando chegar a noite você pode escolher instalar um anti vírus no computador de uma pessoa, assim ela não poderá ser descontada.</value>
   </string>
   <string key="AboutDetective">
@@ -730,22 +730,22 @@
   <string key="AboutCult">
     <value>Você é um membro da turpe dos portugueses. Como não fazem mêmes bons, vocês tentam converter os outros pra eles pararem de fazer mêmes bons.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Você é o Carlos Alberto de Nóbrega e odeia os portugueses por eles criarem piadas piores que as sua. Toda noite você pode visitar um jogador, se ele for um português, você desliga ele do mundo do memes.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Você é o Dioguinho, o moleque capeta do colégio. Se seu grande exemplo for desligado do mundo dos memes você se descontrola e se torna do lado piruleta da força.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é a Médium, você no momento é só um aprendiz no jogo das cartas. Porém se a Cartomante morrer, você assume o lugar dela e vira a nova Cartomante. Você é do time dos memes.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você é a vizinha bisbilhoteira. Se um dos seus vizinhos for o cartomante você descobrirá. Se algum dos vizinhos quiser dá uma de cartomante depois que ele morrer você tb descobrirá;</value>
   </string>
   <string key="AboutMason">
     <value>Você faz parte de uma sociedade importantíssima, Os Criadores de Meme, se houver outros criadores você saberá.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Você é o Zé pequeno, de acordo com as lendas, você tem o pode de se transformar em quem você escolher, mas primeiro essa pessoa tem que ser descontada.
     </value>
@@ -760,7 +760,7 @@
       Você é o Vegeta, você odeia os bichos piruletas e anda por aí esperando o momento certo de elevar seu poder a mais de 8000 e acerta-los com seu galick-ho, levando um desses malditos vermes.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Você é o Hater, você é um egoísta que não gosta de ninguém e de nenhum Meme que você não tenha feito. O seu objetivo é desconectar todos e reinar sobre o mundo dos Memes.</value>
   </string>
   <string key="AboutPara">

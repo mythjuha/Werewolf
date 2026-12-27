@@ -756,13 +756,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>You are a simple wizard 👱, condemned to spend his days studying / teaching at Hogwarts waiting to be killed by the Death Eaters, his enemies. Once a day you can vote for someone to send to Azkaban, use your vote wisely.</value>
   </string>
   <string key="AboutSeer">
     <value>You are Sybill Trelawney 👳, the Professor of Divination. With your crystal ball, you are able to see the life of a Wizard. Be very wary, however, the Death Eaters will show no mercy when they find you!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>YOU ARE A DEATH EATER 🐺!! Great! During the night you can choose a wizard to torture and kill, along with your clan, the Death Eaters.</value>
   </string>
   <string key="AboutHarlot">
@@ -777,7 +777,7 @@
   <string key="AboutTraitor">
     <value>You are Peter Pettigrew 🖕, the great traitor! For now, you are an animagus living clandestinely like a mouse, but once all the Death Eaters are dead, you will reveal yourself as one of them. If the Divination Professor or Ginny Weasley looks at you, you may or may not be identified by them as a Death Eater.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are Lily J. Potter 👼, and your role is to protect Hogwarts. During the night, you can choose a wizard to protect, even if it means losing your life.
 However, if you protect a Death Eater, you may have a fate worse than death.</value>
   </string>
@@ -796,22 +796,22 @@ However, if you protect a Death Eater, you may have a fate worse than death.</va
   <string key="AboutCult">
     <value>You are one of the Dementors 👤. During the night, you can choose someone to kiss, sucking away all their life force for them to become one of you. If all the remaining players at the end of the game are Dementors, they will rule all over Hogwarts!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>The Dementors are at Hogwarts trying to inhale all happiness and spread fear and sadness, and you, Remus Lupin 💂, must defend the school! During the night you can use the patronus spell to investigate a Wizard. If he (it) is a Dementor, he / she dies. If the dementors attack you, the weaker Dementor will die.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>You are Draco Malfoy 👶! Choose someone to be your awesome life example - if he / she dies or is sent to Azkaban, hatred will dominate you and you will join the Death Eaters.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>You are Ginny Weasley 🙇, the Apprentice of Divination, and fight for Hogwarts. If Sybill Trelawney is no longer, she will take her place as Professor.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You are Ron Weasley 👁. You will know who is the true Professor of Divination (and not Argus Filch). Use this to help your team, Hogwarts!</value>
   </string>
   <string key="AboutMason">
     <value>You are a member of the Dumbledore's Army 👷, a secret society of wizards that came together to defend Hogwarts from Death Eater attacks. If there are others from the Army, you will know their names. Otherwise, you will be a simple wizard.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>You are Nymphadora Tonks 🎭, a metamorphmagus capable of modifying your own appearance without the use of spells or potions. Choose a wizard and when they die, you assume their role at Hogwarts.</value>
   </string>
   <string key="AboutCupid">
@@ -825,7 +825,7 @@ However, if you protect a Death Eater, you may have a fate worse than death.</va
       YOU'RE A WIZARD, HARRY! You are Harry Potter 🎯, a strong Half-Blood Wizard who, for some odd reason, has an obsession with his wand. In your head, you tend to think that everyone is after your wand, so you would cast a spell  to prevent them from getting your wand. If the Death Eaters come after you, you may or may not be able to reverse their Killing Curse, so you may or may not be dead. If you die though, you are allowed to cast your last spell onto someone. Note: For wolf attacks, the chance starts at 30%. If there is one wolf, the hunter has a 30% chance to kill the wolf (and survive). For each additional wolf, add 20% (2 wolves = 50%, 3 = 70%, etc). However - if there are multiple wolves, while you may kill one of them, you will still be outnumbered and killed. If the cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Having escaped Nurmengard, Gellert Grindelwald 🔪 has decided that the world is too boring... Why jail people when you can torture them? To remedy this, he's going to make the world a little more "fun"... And don't talk to him about working together with someone, because the last time he did, well, let's just say his friend ended up jailing him...</value>
   </string>
   <string key="AboutPara">

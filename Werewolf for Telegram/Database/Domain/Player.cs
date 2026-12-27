@@ -12,9 +12,15 @@ public partial class Player //: IUser
     [Key]
     public Int32 Id { get; set; }
 
+    /// <summary>
+    ///  The name of the platform the group belongs too
+    /// </summary>
     [StringLength(20)]
-    [Column("Platform")]
-    public String PlatformName { get; set; }
+    public String Platform { get; set; }
+
+    /// <summary>
+    /// The platform ID of the player
+    /// </summary>
     public Int64 PlatformId { get; set; }
 
     [Required]
@@ -70,5 +76,8 @@ public partial class Player //: IUser
 
     [InverseProperty(nameof(PlayerStat.Player))]
     public virtual ICollection<PlayerStat> PlayerStats { get; set; } = new List<PlayerStat>();
+
+    [InverseProperty(nameof(Group.NotifyPlayers))]
+    public virtual ICollection<Group> NotifyGroups { get; set; } = new List<Group>();
 }
 

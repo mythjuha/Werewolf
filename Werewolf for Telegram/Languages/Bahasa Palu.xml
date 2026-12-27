@@ -882,13 +882,13 @@
   Hhhmmhh pisi po jea</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tugas villager (rakyat biasa jo) sederhana, bakarlota di grup dan ngaku2 te punya cerita biar te disuruh curhat. Tapi jangan juga te ikut ba vote siapa yang curhat biar te namatemo sendiri.</value>
   </string>
   <string key="AboutSeer">
     <value>Abu pantoa nan susupo bisa bapilih dan basusupo peran pemain lain tiap malam dengan modal pantoa tingkat tinggi yang keseringan benar. Usahakan jan sampe ditau orang2 apa kalo ditau, mo dikajar ko pe tundu sama serigala.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Ini sumpah te jelas sekali sebenarnya! Tetau suka sekali bagigit tundunya orang tapi di situ seni nya. Ko gigit semua saja tundunya warga biar namatemo dorang. Pas tinggal kau, menang ngana! Hati-hati dengan pamabo sagero, ko te bisa bagigit tundu seharian. 
   Cari memang yang Panta Putih, apa kalo ko gigit dia bagabung jadi serigala juga. </value>
   </string>
@@ -906,7 +906,7 @@
   <string key="AboutTraitor">
     <value>Tugas Pa-nya-kit adalah bertahan hidup saja di antara warga  sampai seluruh serigala namatemo. Setelah itu, komiu yang ba panyakit berubah jadi serigala.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Preman Pasar Insaf tugasnya pi bagoda cewe eh maksudnya bajaga salah satu pemain dengan sarung bau naga nya. Kalo salah jaga macam bajaga serigala, 50% bisa digigit tundu sama serigala. Bisa nasoe juga.</value>
   </string>
   <string key="AboutDetective">
@@ -925,22 +925,22 @@
   <string key="AboutCult">
     <value>Hidup anggota abu MLM Pemuja Kerang Ajaib! Prospek warga biar baikut ngana mewujudkan mimpi naik kapal pesiar, kalo semuanya berhasil ngana prospek, maka komiu menang!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Anggota abu MLM so tasebar. Tugas mantan anggota MLM yg insaf bacegah meluasnya praktik MLM dengan menghardik mereka satu per satu. Kalo ada anggota Abu MLM datang ke ngana, dia pasti tobat.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Di awal permainan, ko pilih orang yang ko zen akan. Kalo dia namatemo, komiu balabil deng bacaper kong jadi serigala.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Awalnya, komiu cuma anak bawang yang mo belajar basusupo deng pantoa. Tapi, setelah abua pantoa nan susupo namatemo, ngana tiba2 naheba bisa bagantikan abu pantoa nan susupo.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Duta insting mama2 yang paling tau siapa abu pantoa asli dan bukan kw. Gunakan ngana pe insting baik-baik.</value>
   </string>
   <string key="AboutMason">
     <value>Mochi Poci adalah geng yang baku taman sekali. Karena baku taman sekali jadi baku tau juga siapa sesama anggota geng moci poci teh poci.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Abu KW bisa bapilih pemain lain dan ketika pemain tersebut namatemo, dia ambe perannya. Abu MLM tebisa baprospek Abu KW, parcuma. Kalo yang dipilih anak ababil dan yang di zen akan namatemo, komiu jadi serigala yang ba alasan biar te curhat.
     </value>
@@ -957,7 +957,7 @@
   Anggota MLM yang berusaha datang untuk baprospek ngana memiliki kemungkinan 50% gagal. 
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Psikopat Kere adalah Pembunuh kelas kere. Krisis finansial yang bikin dia kere dan menunggaknya utang kosan malah membuatnya menjadi brutal dan abal2, sakide2 bapalak orang. Palak atau tiup tundu siapapun yang kamu mau, maka kamu akan menang.</value>
   </string>
   <string key="AboutPara">

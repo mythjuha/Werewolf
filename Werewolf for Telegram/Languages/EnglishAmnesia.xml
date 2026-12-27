@@ -682,7 +682,7 @@ Last update: 04/03/2021 -->
     <value>Player {0} forgot to vote and has been killed because of it {1} times in the past 24 hours.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>
 	Every player is a villager, able to vote every day to try and lynch the village's enemies (or their own...), but some people are nothing other than villagers! In that case, they won't have any actions for the whole game (other than the lynch vote), and their deaths will only make a difference as another number.
 	
@@ -694,7 +694,7 @@ Last update: 04/03/2021 -->
 	
 	NIGHT ACTIONS, every night!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>
 	 Every night, all wolves in the pack vote to decide who to attack. Not all players should be attacked, though!
 	 The newest wolf in a pack will be killed if the Serial Killer is attacked, and may be killed if the target is the Hunter (30% chance for a sole wolf to die - and not be able to kill the Hunter! - and an additional 20% chance for the newest wolf to die for each additional wolf in the pack!)
@@ -730,7 +730,7 @@ Last update: 04/03/2021 -->
 	
 	NO ACTIONS, until their role changes!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value><!--what's the chance for SK to kill GA? 50% wolf ayylmao-->
 	The Guardian Angel can choose one player each night to protect from attacks, either from wolves or the Serial Killer. However, if they choose to protect one of those they should protect from, they may be killed!
 	
@@ -767,25 +767,25 @@ Last update: 04/03/2021 -->
 	
 	NIGHT ACTIONS, every night!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>
 	The Cultist Hunter has a single job: kill all cultists. Every night, they get to visit a player, who won't feel anything... unless they are a cultist, in which case, the Cultist Hunter will kill them! If the cult chooses to convert the CH, their newest member dies.
 	
 	NIGHT ACTIONS, every night!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>
 	The Wild Child chooses a player as their rolemodel during the first night of the game. Once their role model dies, the Wild Child becomes a werewolf!
 	
 	FIRST NIGHT ACTION, then none until their role changes!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>
 	The Apprentice Seer is just like a villager... Until the Seer dies, in which case, they will become the new Seer!
 	
 	NO ACTIONS, until their role changes!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>
 	The Beholder is just like a villager, but, if there's a Seer in the game, they will be told their name. If the Seer dies and the Apprentice Seer and/or the Doppelgänger become Seer, the Beholder will also be told!
 	
@@ -797,7 +797,7 @@ Last update: 04/03/2021 -->
 	
 	NO ACTIONS, but they do get information!</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       The Doppelgänger chooses a player during the first night of the game. Once they die, the Doppelgänger will become what they were! Unless the player was converted to the cult, the Doppelgänger will become what they were at the time of death! When becoming a Wild Child, the Doppelgänger will inherit their role model. The Doppelgänger cannot be converted to a cultist until they change roles, and will not be able to win (except as a lover) unless they've changed roles!
       
@@ -816,7 +816,7 @@ Last update: 04/03/2021 -->
 	  
 	  NO ACTIONS, until they die!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>
 	The Serial Killer can choose a player every night to attack and kill. They win if they're the last one alive! There's no one that can't be killed by the Serial Killer, and visiting their house isn't a good idea, since everyone who tries will die... Serial Killers can only be killed by being lynched or shot (by the Gunner or the Hunter).
 	

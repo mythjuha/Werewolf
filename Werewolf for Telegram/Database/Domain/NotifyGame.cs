@@ -1,17 +1,17 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
+//using System;
+//using System.Collections.Generic;
+//using System.ComponentModel.DataAnnotations;
+//using System.ComponentModel.DataAnnotations.Schema;
+//using Microsoft.EntityFrameworkCore;
 
-namespace Werewolf.Database;
+//namespace Werewolf.Database;
 
-[Keyless]
-[Table("NotifyGame")]
-public partial class NotifyGame
-{
-    public int UserId { get; set; }
+//[Keyless]
+//[Table("NotifyGame")]
+//public partial class NotifyGame
+//{
+//    public int UserId { get; set; }
 
-    public long GroupId { get; set; }
-}
+//    public long GroupId { get; set; }
+//}
 

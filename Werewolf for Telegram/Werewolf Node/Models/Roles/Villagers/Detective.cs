@@ -1,6 +1,5 @@
 ﻿using Werewolf.Database;
 using Werewolf.Commands.Actions.GameActions.DayActions;
-using Werewolf.Commands.Actions.GameActions.NightActions;
 using Werewolf.Enumerations;
 using Werewolf.Helpers;
 using Werewolf.Interfaces;
@@ -8,27 +7,23 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
-using static Werewolf.Commands.SelectionActionRequest;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class Detective : PlayerRole
+    internal class DetectiveGameRole : GameRole<Detective>
     {
-        internal override IRole RoleValue => IRole.Detective;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Detective;
+        public override NightActionOrder? NightActionOrder => null;
 
-        internal override DayActionOrder? DayActionOrder => Roles.DayActionOrder.Detective;
-        internal override NightActionOrder? NightActionOrder => null;
-
-        internal override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task SendDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             await this.SendBasicQuestion<DetectiveActionRequest>(game, currentPlayer, players, "AskDetect");
         }
 
-        internal override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
+        public override async Task PerformDayAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice <= 0)
                 return;

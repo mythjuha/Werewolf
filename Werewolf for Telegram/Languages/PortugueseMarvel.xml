@@ -637,13 +637,13 @@
     <value>O jogador {0} não votou e foi morto por isso {1} vezes nas últimas 24 horas.</value>
 	</string>
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
   <value >Você é um Herói Veterano, sua força é fundamental para ajudar os heróis na batalha contra os Cavaleiros do Apocalipse, seus inimigos! Sempre que houver uma batalha você será chamado para atacar junto!</value>
   </string>
   <string key="AboutSeer">
     <value>Você é o Telepata, seu papel é guiar a os heróis na empreitada contra os Cavaleiros do Apocalipse.  Durante a noite, você pode escolher alguém para 'ver', e ter seu papel revelado a você. Se revele com cautela, porque os Cavaleiros estão loucos pra eliminar você!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>VOCÊ É UM CAVALEIRO DO APOCALIPSE!! Bom pra você! Durante a noite você pode escolher alguém para matar, junto com seu time, os Cavaleiros.</value>
   </string>
   <string key="AboutHarlot">
@@ -658,7 +658,7 @@
   <string key="AboutTraitor">
     <value>Você é o Loki Laufeyson! Por enquanto você é um herói, mas assim que todos os cavaleiros do apocalipse estiverem mortos, você se juntará a causa do Apocalipse se tornando um cavaleiro. Só Telepata poderá identificar você como um cavaleiro ou não.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Você é o Homem-Aranha, e seu papel é proteger os heróis. Durante a noite, você pode escolher um(a) jogador(a) para proteger.  Porém, se você escolher um cavaleiro, há 50% de chance de ser morto.</value>
   </string>
   <string key="AboutDetective">
@@ -676,22 +676,22 @@
   <string key="AboutCult">
     <value>Você é um agente da Hydra.  Durante a noite, você poderá escolher alguém para recrutar à Hydra. Se todos os jogadores restantes ao final do jogo forem da Hydra, ela vence!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>A Hydra vaga pela cidade recrutando novos membros para sua causa maligna, e você o Capitão América deve proteger a cidade!  Durante a noite você poderá escolher alguém para interrogar.  Se ele(a) for da Hydra, ele(a) morre.  Caso a Hydra tente te recrutar, o membro mais recente morre.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Você é o Bruce Banner! Escolha alguém para ser o seu 'Exemplo'. Se ele morrer, você ficará revoltado, e será facilmente controlado pelos poderes do Apocalipse se tornando um de seus Cavaleiros.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é a Jean Grey, e joga com os heróis.  Caso o verdadeiro Telepata morra, você tomará sua posição de diretor do Instituto Xavier.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você é o Vigia! Você saberá quem é o verdadeiro telepata(e não a Vampira). Use isso para ajudar seu time!</value>
   </string>
   <string key="AboutMason">
     <value>Você é um agente da S.H.I.E.L.D, e participa de uma sociedade secreta que faz parte. Se houver outros agentes, você saberá quem são. Caso contrário, você será um Herói Veterano.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
      Você é a Vampira! Com sua Habilidade de absorção de memórias vocÊ pode copiar os poderes de qualquer um dos johadores apenas ao tocá-los. Escolha de qual personagem você deseja copiar os poderes. Você só poderá usá-los após a morte do personagem escolhido.</value>
   </string>
@@ -704,7 +704,7 @@
     <value>
     Você é o Gavião Arqueiro! Seu arco e flechas combinados com seus olhos de gavião são mortais! Se você morrer, pode escolher alguém para matar. E se os cavaleiros te visitarem a noite, você não é alguém que aceitaria ir sozinho, mas no escuro, você não consegue escolher quem matar.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Eles riem da lei. Os ricos que a compram e a distorcem para seus caprichos. Os outros, que não tem nada a perder, que não se importam consigo mesmos ou com as outras pessoas. Todos aqueles que pensam que estão acima da lei, ou fora da lei, ou além dela. Eles sabem que a lei é boa, pois mantem as pessoas boas na linha. Eles todos riem. Eles riem da lei. Mas eles não riem de mim. Eu sou o Justiceiro, e vou fazer a minha justiça..</value>
   </string>
   <string key="AboutPara">

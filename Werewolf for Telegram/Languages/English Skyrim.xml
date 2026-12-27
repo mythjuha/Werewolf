@@ -1312,7 +1312,7 @@ HELP US STOPPING THE VAMPIRE THREAT."</value>
     For example in Mafia, AboutMason would be:
     Caporegime 👷\nYou are a caporegime blah blah
     -->
-    <string key="AboutVG">
+    <string key="AboutVillager">
         <value>Your role is simple - try to survive. Each day, you will have a chance to lynch someone. Choose wisely!
         </value>
     </string>
@@ -1320,7 +1320,7 @@ HELP US STOPPING THE VAMPIRE THREAT."</value>
         <value>You are the Greybeard. In this role, each night, you may choose a player, and have their role revealed to you. Admit to your role wisely: If you reveal you are the seer, the wolves will try to kill you!
         </value>
     </string>
-    <string key="AboutWw">
+    <string key="AboutWolf">
         <value>You get to have fun! Each day, you will attempt to decieve your fellow players. However, each night, you will get to pick a player to kill! Note:if you attack Sam Guevene, you yourself will become drunk, and will be unable to attack the next night as you sleep off your hangover! If you attack the Dead Dragon, they will become a DRAGON like yourself! Hooray friends!
         </value>
     </string>
@@ -1340,7 +1340,7 @@ HELP US STOPPING THE VAMPIRE THREAT."</value>
         <value>You are a traitorous bastard. Miraak will take the place of the dragons if they all die. You can then kill everyone else!
         </value>
     </string>
-    <string key="AboutGA">
+    <string key="AboutGuardianAngel">
         <value>You are Lydia! Each night, you may choose a player to watch over. Be careful however - if you choose to watch over a dragon, there is a 50% chance you will be killed.
         </value>
     </string>
@@ -1364,26 +1364,26 @@ HELP US STOPPING THE VAMPIRE THREAT."</value>
         <value>As a vampire, it is your goal to convert all other players (except dragons and of course, the Dark Brotherhood) to your covenant. If at the end of the game, all living players are vampires - you can rule the land!
         </value>
     </string>
-    <string key="AboutCH">
+    <string key="AboutCultistHunter">
         <value>Your job is to hunt the vampires. If the vampires attack you, their newest member will die. Each night you may pick a player to 'hunt' - if they are a vampire, they will die.
         </value>
     </string>
-    <string key="AboutWC">
+    <string key="AboutWildChild">
         <value>At the beginning of the game, you will choose someone adopt you. If they die, you will be transformed into a dragon. Don't ask why, it's how magic works.
         </value>
     </string>
-    <string key="AboutAppS">
+    <string key="AboutApprenticeSeer">
         <value>For now, you are a normal peasant. However, if the Greybeard dies, you will become the new Greybeard, because the world NEEDS the Greybeards.
         </value>
     </string>
-    <string key="AboutBH">
+    <string key="AboutBeholder">
         <value>You will be told who the Greybeard is (the real one, not the minstrel)</value>
     </string>
     <string key="AboutMason">
         <value>A Companion's job is simple (I don't think being a mercenary is simple, but...)- they automatically know who the other companions are. Otherwise, they are a simple villager. And oh, you don't get to transform into a wherewolf. Pretty sure it only happens in a different langpack 🤔
         </value>
     </string>
-    <string key="AboutDG">
+    <string key="AboutDoppelGanger">
         <value> You mastered the face sculpting magic... You can pick a player at the start of the game. If that player dies, you will become what they were.  Note: If the player was converted to vampire, you will take on their original role. All other normal rules apply: If they were Lucia and their parents died, you will become a dragon. Otherwise, you will inherit their parents. The vampires cannot transform you (but can after the you switches roles). Also - the Face Sculptor can NOT win unless they have transformed. If at the end of the game, you are still, well, you; you lose (exception: lover)
         </value>
     </string>
@@ -1395,7 +1395,7 @@ HELP US STOPPING THE VAMPIRE THREAT."</value>
         <value> A mad, vindictive player. As the forsworn, you try to keep to yourself. However, when others come to visit you, they may find themselves dead, as your killing impulses are too strong. If the dragons attack you, you have a chance to take one of them with you. Otherwise, if you die, you will get a chance to shoot someone as you die. Note: For dragon attacks, the chance starts at 30%. If there is one dragon, you have a 30% chance to kill them (and survive). For each additional baddie, add 20% (2 dragons = 50%, 3 = 70%, etc). However - if there are multiple dragons, while you may kill one of them, you will still be outnumbered and killed. If the vampires try to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
         </value>
     </string>
-    <string key="AboutSK">
+    <string key="AboutSerialKiller">
         <value>The Night Mother sent you here to wipe them all. You are a lone player, on your own team. The Dark Brotherhood can win only if they are the last player alive (exception: lovers). As a skilled and cold serial killer, you can kill ANYONE - dragons, dragonborns, vampires, chickens, whatever. If the dragons try to attack you, you will kill one of them (random), and live. OP, huh?
         </value>
     </string>

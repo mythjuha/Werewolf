@@ -2,6 +2,18 @@
 
 namespace Werewolf.Commands.AdminCommands
 {
+    public class ToggleRoleAction : CommandActionRequest
+    {
+        public const String ActionId = "ToggleRole";
+        public override String Id => ActionId;
+        public override String Icon { get; }
+
+        public ToggleRoleAction(String roleName, String icon) : base(roleName)
+        {
+            this.Icon = icon;
+        }
+    }
+
     public class ToggleRoleCommand: GameCommand
     {
         public override Boolean InGroupOnly => true;

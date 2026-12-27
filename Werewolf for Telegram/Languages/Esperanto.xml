@@ -145,7 +145,7 @@
     <value>🍻 Vi estas la ebriulo! ...hik!\n\nPliaj informoj: /aboutDrunk (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoGuardianAngel">
-    <value>👼 Vi estas la Gardanĝelo. Ĉiunokte, vi povas elekti ludanton por gardi.\n\nPliaj informoj: /aboutGA (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>👼 Vi estas la Gardanĝelo. Ĉiunokte, vi povas elekti ludanton por gardi.\n\nPliaj informoj: /AboutGuardianAngel (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoGunner">
     <value>🔫 Vi estas la pafisto. Vi havas du kuglojn. Dumtage, vi povas elekti ludanton por pafi. Tamen, se vi faras tion, ĉiuj aŭdas la pafon, kaj ekscias, ke vi estas la pafisto.\n\nPliaj informoj: /aboutGunner (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
@@ -157,31 +157,31 @@
     <value>🖕 Fiulo! Vi nuntempe estas vilaĝano, sed, kiam ĉiuj lupoj mortos, vi iĝos lupo!\n\nPliaj informoj: /aboutTraitor (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoWolf">
-    <value>🐺 VI ESTAS LUPO! Ĉiunokte, vi povas elekti ludanton por manĝi.\n\nPliaj informoj: /aboutWW (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>🐺 VI ESTAS LUPO! Ĉiunokte, vi povas elekti ludanton por manĝi.\n\nPliaj informoj: /AboutWolf (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoSeer">
     <value>👳 Vi estas la divenisto. Ĉiunokte, vi povas elekti ludanton por diveni lian rolon. Vi tamen povus esti la frenezulo!\n\nPliaj informoj: /aboutSeer kaj /aboutFool (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoVillager">
-    <value>👱 Vi estas vilaĝano. Vi faras preskaŭ nenion krom esti manĝata kaj amikiĝi kun bovinoj, kiuj ŝatas muĝi. Eble ankaŭ vi ŝatus muĝi. Mu.\n\nPliaj informoj: /aboutVG (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>👱 Vi estas vilaĝano. Vi faras preskaŭ nenion krom esti manĝata kaj amikiĝi kun bovinoj, kiuj ŝatas muĝi. Eble ankaŭ vi ŝatus muĝi. Mu.\n\nPliaj informoj: /AboutVillager (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoTanner">
     <value>👺 Vi estas la maskulo. Vi volas esti linĉata, kaj tial vi devas igi homojn kredi, ke vi estas lupo. Se vi igas vilaĝanojn linĉi vin, vi venkas!\n\nPliaj informoj: /aboutTanner (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoWildChild">
-    <value>👶 Vi estas la kolera infano. Elektu vian modelon: se li mortos, vi koleriĝos kaj iĝos lupo!\n\nPliaj informoj: /aboutWC (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>👶 Vi estas la kolera infano. Elektu vian modelon: se li mortos, vi koleriĝos kaj iĝos lupo!\n\nPliaj informoj: /AboutWildChild (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoBeholder">
-    <value>👁 Vi estas la observanto. Vi nur ekscios kiu estas la (vera) divenisto. \n\nPliaj informoj: /aboutBH (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)\n\n</value>
+    <value>👁 Vi estas la observanto. Vi nur ekscios kiu estas la (vera) divenisto. \n\nPliaj informoj: /AboutBeholder (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)\n\n</value>
   </string>
   <string key="RoleInfoApprenticeSeer">
-    <value>🙇 Vi estas la divenista ĉeflernanto. Se la divenisto mortos, vi prenos lian oficon kiel divenisto.\n\nPliaj informoj: /aboutAppS (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>🙇 Vi estas la divenista ĉeflernanto. Se la divenisto mortos, vi prenos lian oficon kiel divenisto.\n\nPliaj informoj: /AboutApprenticeSeer (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoCultist">
     <value>👤 Vi estas sektano. Ĉiunokte, vi povas elekti ludanton por sektanigi. Se ĉiuj la supervivantoj estas sektanoj, ili venkas.\n\nPliaj informoj: /aboutCult (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoCultistHunter">
-    <value>💂 Vi estas la sektoĉasisto. Sektanoj estas en la vilaĝo! Ĉiunokte, vi povas elekti ludanton: se li estas sektano, vi mortigas lin.\n\nPliaj informoj: /aboutCH (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>💂 Vi estas la sektoĉasisto. Sektanoj estas en la vilaĝo! Ĉiunokte, vi povas elekti ludanton: se li estas sektano, vi mortigas lin.\n\nPliaj informoj: /AboutCultistHunter (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="LynchTime">
     <value>🌄 La nokto alproksimiĝas, kaj la vilaĝanoj kolektiĝas por decidi kiun linĉi ĉi-vespere...\nĈiuj havas {0} sekundojn por voĉi!
@@ -521,13 +521,13 @@
     <value>🏹 Vi estas Kupido. Vi estis sendita sur la Tero nur kun subvesto, pafarko kaj du sagoj. Elektu du ludantojn: ili sin amos reciproke por ĉiam.\n\nPliaj informoj: /aboutCupid (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoDoppelganger">
-    <value>🎭 Vi estas la legenda Doppelgänger, kies prauloj, laŭ mito, povis sin aliformigi en formon kiun ili volis. Vi heredis kelkajn kapablojn de ili: vi povas elekti ludanton kies rolon vi deprenos de li, kiam li mortos.\n\nPliaj informoj: /aboutDG (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>🎭 Vi estas la legenda Doppelgänger, kies prauloj, laŭ mito, povis sin aliformigi en formon kiun ili volis. Vi heredis kelkajn kapablojn de ili: vi povas elekti ludanton kies rolon vi deprenos de li, kiam li mortos.\n\nPliaj informoj: /AboutDoppelGanger (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoHunter">
     <value>🎯 Vi estas la ĉasisto. Vi ne povas bone dormi, kaj nenial enlitiĝus sen via pafilo... Se iu mortigos vin, dum viaj lastaj momentoj vi povos elekti ludanton por mortigi.\n\nPliaj informoj: /aboutHunter (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="RoleInfoSerialKiller">
-    <value>🔪 Vi estas la murdisto, kiu lastatempe forkuris de frenezulejo. Via celo estas ke ĉiuj aliaj ludantoj mortu. Ĉiunokte, vi povas murdi ludanton kaj aldoni kadavron al via specimeno.\n\nPliaj informoj: /aboutSK (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
+    <value>🔪 Vi estas la murdisto, kiu lastatempe forkuris de frenezulejo. Via celo estas ke ĉiuj aliaj ludantoj mortu. Ĉiunokte, vi povas murdi ludanton kaj aldoni kadavron al via specimeno.\n\nPliaj informoj: /AboutSerialKiller (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
   </string>
   <string key="CupidChosen">
     <value>❤️ Vi enamiĝis. {0} por ĉiam estos en via koro kaj memoro. Se unu el vi mortos, ankaŭ la alia mortos pro sufero; se unu el vi venkos, ankaŭ la alia venkos.\n\nPliaj informoj pri amantoj: /aboutCupid (se tio ne aperas esperante, klaku /setlang kaj agordu esperanton)</value>
@@ -681,7 +681,7 @@
     <value>Dum la lastaj 24 horoj, {0} {1}-foje mortis pro nevoĉado.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>👱 VILAĜANO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Li ne havas specialajn kapablojn. Li simple devas voĉi por linĉi malbonulojn (kaj muĝi kun bovinoj).
   </value>
   </string>
@@ -689,7 +689,7 @@
     <value>👳 DIVENISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Ĉiunokte li divenas la rolon de elektita ludanto.\n\n• Rimarko: La fiulon li vidas kiel lupon, aŭ vilaĝanon, je 50% probablo.\n• Strategiaj konsiloj: Ne diru facile vian rolon: se malbonuloj malkovras ĝin, ili verŝajne volos mortigi vin por ne esti malkovritaj de vi!
   </value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>🐺 LUPO (Lupa teamo)\n\n• Celo: Fari, ke lupoj estu duono de la supervivantoj.\n• Priskribo: Ĉiunokte ili elektas kune, per voĉo, unu ludanton kaj iras ĉe li por mangi lin.\n\n• Rimarko: Lupoj neniam estas pli ol 1/5 de la ludantoj.\n• Rimarkindaj okazoj:\n  - Se ili elektas la ebriulon, ili ebriiĝas kaj ne povos ataki je la sekva nokto.\n  - Se ili elektas la malbeniton, li iĝas lupo.\n  - Se ili elektas la maldeculon, ili manĝas lin nur se la maldeculo restis hejme. Tamen, se ili elektas la saman ludanton ol la maldeculo, ili manĝas ambaŭ.\n  - Se ili elektas ĉasiston, li certe mortos, sed ankaŭ havos probablon mortigi unu lupon (hazarde). Tiu probablo estas 10% + (20% × nombro de lupoj).\n  - Se ili elektas murdiston, ili manĝas lin nur je 20% probablo. Aliokaze, la murdisto murdas unu el ili (hazarde).
   </value>
   </string>
@@ -705,7 +705,7 @@
   <string key="AboutTraitor">
     <value>🖕 FIULO (Vilaĝa/Lupa teamo)\n\n• Celo:\n  - Kiam li estas vilaĝano: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n  - Kiam li estas lupo: Fari, ke lupoj estu duono de la supervivantoj.\n• Priskribo: Komence de la partio, li estas normala vilaĝano. Tamen, kiam ĉiuj lupoj mortas, li iĝas lupo.\n\n• Rimarko: La divenisto vidas lian rolon kiel vilaĝano aŭ lupo, je 50% probablo.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>👼 GARDANĜELO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Ĉiunokte povas elekti ludanton por gardi de lupoj kaj murdisto.\n\n• Rimarkindaj okazoj:\n  - Se li elektas lupon, li estas mortigita je 50% probablo.\n  - Se li elektas murdiston, li certe mortas.</value>
   </string>
   <string key="AboutDetective">
@@ -723,22 +723,22 @@
   <string key="AboutCult">
     <value>👤 SEKTANO (Sekta teamo)\n\n• Celo: Sektanigi ĉiujn vivantajn ludantojn.\n• Priskribo: Ĉiunokte sektanoj elektas kune, per voĉo, unu ludanton kaj iras ĉe li por sektanigi lin.\n\n• Rimarkindaj okazoj:\n  - Se ili elektas la sektoĉasiston, aŭ la murdiston, li mortigos la lastan aniĝinton. Tio ankaŭ okazas se ili elektas lupon kaj la lupoj restis hejme.\n  - Se ili elektas la ĉasiston, kaj ne sukcesas sektanigi lin, li mortigos la lastan aniĝinton je 50% probablo.\n  - Se ili elektas masoniston, la aliaj masonistoj ekscios lian sektaniĝon.\n- Probabloj de aniĝo al sekto:\n     Divenisto: 40%\n     Malbenito: 60%\n     Maldeculo: 70% (nur se restas hejme)\n     Gardanĝelo: 60% (nur se restas hejme)\n     Detektivo: 70%\n     Ĉasisto: 50%\n     Nesektanigeblaj roloj: Lupoj (ne estas hejme), Sektoĉasisto (vd. supren), Doppelgänger, Murdisto (vd. supren).\n     Ĉiuj ceteraj certe aniĝas al sekto: Vilaĝano, Ebriulo, Observanto, Pafisto, Fiulo, Divenista ĉeflernanto, Kolera infano, Frenezulo, Masonisto, Kupido, Vilaĝestro, Princo, Sorĉisto, Forĝisto, Misemulo.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>💂 SEKTOĈASISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Ĉiunokte, li elektas ludanton kaj mortigas lin se li estas sektano.\n\n• Rimarkindaj okazoj:\n  - Se sektano provas sektanigi lin, li mortigos lin.\n  - Se li iras ĉe murdisto, li estas murdata.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>👶 KOLERA INFANO (Vilaĝa/Lupa teamo)\n\n• Celo:\n  - Kiel vilaĝano: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n  - Kiel lupo: Fari, ke lupoj estu duono de la supervivantoj.\n• Priskribo: Komence de la partio, li elektas sian modelon, kaj unue estas normala vilaĝano. Se lia modelo mortos, li koleriĝos kaj iĝos lupo.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>🙇 DIVENISTA ĈEFLERNANTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Komence de la partio, li estas normala vilaĝano. Kiam la divenisto mortas, aŭ iĝas lupo aŭ sektano, li iĝos nova divenisto.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>👁 OBSERVANTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Komence de la partio, li estas sciigata pri kiu estas la divenisto (vera, kaj ne frenezula). Krom tio, li estas normala vilaĝano.\n\n• Rimarko: Observanto ankaŭ ekscios kiam la divenista ĉeflernanto, aŭ la Doppelgänger, iĝos divenisto.\n• Strategiaj konsiloj: Ĉar verŝajne divenisto ne diros sian rolon, kaj ne parolos pri liaj divenoj (alikaze malbonuloj volus mortigi lin), estus bone se vi parolus kun li private, kaj dirus al aliuloj publike kion li diris al vi, sen diri lian nomon.</value>
   </string>
   <string key="AboutMason">
     <value>👷 MASONISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Komence de la partio, li estas sciigata pri kiuj estas la aliaj masonistoj (povas esti ĝis 3 masonistoj entute).\n\n• Rimarko: Se masonisto iĝos sektano aŭ lupo, ĉiuj aliaj masonistoj ekscios.\n• Strategiaj konsiloj: Masonistoj multe utilas ĉar ili povas senkulpigi sin reciproke, kaj pravigas unu la alian.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>🎭 DOPPELGÄNGER (Neŭtrala teamo)\n\n• Celo: Aliformiĝi en alian rolon kaj venki per sia nova rolo.\n• Priskribo: Komence de la partio, li elektas ludanton. Kiam tiu mortos, aŭ iĝos lupo aŭ sektano, li prenos lian rolon. Doppelgänger ne povas venki se li ne aliformiĝas.</value>
   </string>
   <string key="AboutCupid">
@@ -747,7 +747,7 @@
   <string key="AboutHunter">
     <value>🎯 ĈASISTO (Vilaĝa teamo)\n\n• Celo: Linĉi ĉiujn malbonulojn (lupojn, sektanojn, murdiston).\n• Priskribo: Kiam li mortas, li elektas ludanton por pafi.\n\n• Rimarkindaj okazoj:\n  - Se lupoj manĝas lin, li ne povas elekti, sed li mortigos unu (hazardan) lupon je iu probablo. Tiu probablo estas 10% + 20% × (nombro de lupoj).  Alivorte: 1 lupo -> 30%; 2 lupoj -> 50%, 3 lupoj -> 70%, 4 lupoj -> 90%, 5+ lupoj -> 100%.\n  - Se sektanoj ne sukcesas konverti lin, li havos 50% probablo mortigi la lastan aniĝinton al sekto.\n  - Se li kaj murdisto estas la lastaj supervivantoj... mojosaj aferoj okazas :)</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>🔪 MURDISTO (Murdista teamo)\n\n• Celo: Mortigi ĉiujn aliajn ludantojn.\n• Priskribo: Ĉiunokte li povas elekti ludanton (ian ajn) por murdi. Plie, li murdas ĉiun, kiu vizitas lin.\n\n• Rimarkindaj okazoj:\n  - Se li elektas la maldeculon, malsame ol lupoj, li ĉiam murdas la maldeculon, eĉ se tiu ne restis hejme.\n  - Se li kaj la ĉasisto estas la lastaj supervivantoj... mojosaj aferoj okazas :)</value>
   </string>
   <string key="AboutPara">

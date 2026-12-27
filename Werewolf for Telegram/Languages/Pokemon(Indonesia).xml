@@ -846,13 +846,13 @@
     <value>Pokémon {0} telah dilepaskan ke alam liar karena tidak memilih {1} kali secara berturut-turut.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Magikarp 👱 tidak bisa memenangkan battle Pokémon.</value>
   </string>
   <string key="AboutSeer">
     <value>Alakazam 👳 Alakazam bisa menerawang dan mengecek Pokémon yang dimiliki trainer lain.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>TEAM ROCKET 🐺 Bisa memilih trainer untuk diajak battle setiap hari.</value>
   </string>
   <string key="AboutHarlot">
@@ -867,7 +867,7 @@
   <string key="AboutTraitor">
     <value>Weezing 🖕 Trainer baik, tapi apabila semua anggota Team Rocket mati, trainer yang memiliki Weezing akan mengambil alih Team Rocket! Jika Alakazam menerawang trainer yang memiliki Weezing, kemungkinan akan terlihat sebagai anggota Team Rocket.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Mr. Mime 👼 Bisa memilih trainer untuk dilindungi. Akan tetapi, jika Mr. Mime melindungi Team Rocket, ada kemungkinan 50% akan kalah battle Pokémon.</value>
   </string>
   <string key="AboutDetective">
@@ -885,22 +885,22 @@
   <string key="AboutCult">
     <value>Mewtwo 👤 Bisa memilih trainer dan mencoba untuk mengajaknya untuk menjadi Mewtwo. Jika semua Pokémon adalah Mewtwo. Mewtwo menang.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Mew 💂! Bisa membasmi Mewtwo.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Meowth 👶 Pilih senpai. Jika trainer yang dipilih kalah battle Pokémon, trainer itu akan bergabung ke Team Rocket.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Kadabra 🙇 jika Alakazam pingsan, Kadabra akan berevolusi menjadi Alakazam!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Abra 👁 Abra hanya bisa melihat trainer yang memiliki Alakazam - hanya itu kemampuan Abra.</value>
   </string>
   <string key="AboutMason">
     <value>A mason's job is simple - they automatically know who the other masons are. Otherwise, they are a simple villager.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Ditto 🎭 Pilih salah satu trainer. Ketika Pokémonnya pingsan, Ditto akan berubah menjadi Pokémon yang dipilih trainernya dan bergabung ke tim mereka jika mereka punya.</value>
   </string>
   <string key="AboutCupid">
@@ -909,7 +909,7 @@
   <string key="AboutHunter">
     <value>Gengar 🎯. Bisa memenangkan battle melawan Team Rocket dan bisa menyuruh sesuatu sebelum Gengar kabur atau kalah battle.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Dragonite 🔪. Tujuannya adalah untuk memenangkan semua battle Pokémon dan menjadi yang terbaik yang pernah ada.</value>
   </string>
   <string key="AboutPara">

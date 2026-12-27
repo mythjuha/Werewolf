@@ -957,13 +957,13 @@
   -->
     <value>{0} is uit Wakkerdam gezet voor 2 keer niet deelnemen aan het ophangen van verdachte inwoners. Dit heeft {0} wel {1} keer gedaan in de afgelopen 24 uur.</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Het beroep van een Burger is simpel, proberen te overleven. Oh en als het lukt, de kans pakken om een Wolf of Seriemoordenaar op te hangen aan het einde van de dag.</value>
   </string>
   <string key="AboutSeer">
     <value>De Ziener kijkt iedere nacht in zijn/haar kristallen bol en gebruik de tarot kaarten om van 1 van de inwoners te zien welk beroep deze heeft. Als Ziener moet je voorzichtig met je beroep omgaan, want als de Wolven of Seriemoordenaar weten wie de Ziener is, zullen ze deze waarschijnlijk proberen te vermoorden!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>De Wolf moet iedere dag zijn/haar best doen om de inwoners van Wakkerdam te misleiden. 's Nachts echter, kiest deze een inwoner om op te peuzelen!\nNote: Als de Wolf de Vervloekte aanvalt, zal deze ook een Wolf worden!\nAls de Wolf de Dronkenman/vrouw aanvalt, word deze zelf dronken en kan hij/zij de volgende nacht niemand aanvallen. Let op, als het Welpje gestorven is en de eerste keuze van de Wolf was de Dronkenman/vrouw, dan verdwijnt de tweede keuze, maar kun deze de volgende nacht gewoon weer aanvallen!</value>
   </string>
   <string key="AboutHarlot">
@@ -978,7 +978,7 @@
   <string key="AboutTraitor">
     <value>De Verrader heeft als klein kind geleerd iedere avond een drankje van monikskap wortel te drinken, alleen weet hij/zij niet dat dit de Wolf kant onderdrukt. Wanneer de laatste Wolf sterft, valt het kwartje en gooit de verader dit drankje aan de kant! Als nieuwe Weerwolf staat deze dan ook direct klaar om mensen op te peuzelen en zijn/haar gestorven mede Wolven te wraken!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>De Beschermengel mag iedere nacht een inwoner van Wakkerdam kiezen om te beschermen. Als deze echter een Wolf of Seriemoordenaar kiest is er een kans van 50% dat de Beschermengel zelf sterft. Is de inwoner waar de Beschermengel over waakt niet aangevallen? Dan is deze helaas moe voor niets...</value>
   </string>
   <string key="AboutDetective">
@@ -996,22 +996,22 @@
   <string key="AboutCult">
     <value>Sekteleden hebben als doel alle andere inwoners van Wakkerdam bekeren tot hun geloof. Een aantal beroepen zijn hier bestendiger tegen dan anderen. Het spel eindigd wanneer alle levende inwoners van Wakkerdam bekeerd zijn tot het geloof, dan wint dus de Sekte.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>De SekteJager zijn/haar doel is alle gestoorde Sekteleden uitroeien. Iedere nacht bejaagt deze dan ook een inwoner van Wakkerdam om er achter te komen of deze lid is van de Sekte en indien dit het geval is, deze inwoner te vermoorden. Als de Sekte probeert de SekteJager te bekeren, vermoord deze hun nieuwste, nog levende Sektelid.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Het Wilde Kind kiest aan het begin van het spel zijn/haar rolmodel. Zolang deze leeft is het Wilde Kind een bijna schattige Burger en inwoner van Wakkerdam. Als het gekozen rolmodel echter sterft, zal het Wilde Kind veranderen in een Wolf!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>De Leerling Ziener is hard aan het werk om zijn/haar vaardigheden te perfectioneren, want wanneer de Ziener sterft, zal deze de zware taak over moeten nemen.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>De Aanschouwer neemt het leven in Wakkerdam waar. Als enige bonus naast zijn gewone Burgerschap weet deze wie de echte Ziener is. Mocht de Ziener sterven en de Doppelgänger of Leerling Ziener de zware taak overnemen? Dan word de Aanschouwer hierover ingelicht.</value>
   </string>
   <string key="AboutMason">
     <value>De taak van de Vrijmetselaar is simpel. Huisjes bouwen en ontwerpen, daardoor kennen ze elkaar goed en weten ze dus meteen wie de andere Vrijmetselaars zijn!</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Volgens de legendes waren de voorouders van de Doppelgänger gedaanteverwisselaars, daardoor konden ze iedere vorm kiezen die ze wilden. De Doppelgänger heeft hier wel wat van mee gekregen, maar helaas niet alles. Dus deze kiest een inwoner van Wakkerdam en als deze sterft, transformeert de Doppelgänger in deze inwoner en krijgt daarbij zijn/haar beroep. De Doppelgänger kan pas winnen als deze een beroep heeft overgenomen! Tenzij hij/zij in de liefde gekoppeld is aan iemand wiens team wint.</value>
   </string>
   <string key="AboutCupid">
@@ -1022,7 +1022,7 @@
 
 Notitie: Als de Wolven aanvallen heb de Jager bij 1 Wolf 30% kans dat hij/zij deze neerknalt, bij iedere extra wolf komt hier 20% bij. Dus voor 2 wolven is er 50% kans, bij 3 wolven is er 70% kans, etc.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Het gekkenhuis was grappig, een grote grap, voor de Seriemoordenaar dan, maar nu is hij/zij vrij, bezich met waar het hart ligt - moorden! De Seriemoordenaar is de enige in zijn/haar team en kan alleen winnen als laatst levende inwoner of als onderdeel van een verliefd koppe. De Seriemoordenaar is zo goed in moorden dat hij/zij IEDEREEN kan vermoorden! Genieten.</value>
   </string>
   <string key="AboutPara">

@@ -831,13 +831,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Your role is simple - try to survive. You are part of the class and will do everything in your ability to ensure that the class survives. Each day, you will have a chance to lynch the tutor's lackey.</value>
   </string>
   <string key="AboutSeer">
     <value>You are the all seeing eye. You may not seem very outspoken and do not seem to be very into any of the class discussions, but unbeknownst to many you have the uncanny ability to judge a person highly accurately (Yes you judge books by their cover, how do you feel now? - :P). Each night, you may choose a player, and know highly accurately what their role is. Admit to your role wisely: If you reveal you are the the all seeing eye, the tutor's lackeys will try to kill you!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>You get to have fun! Each day, you will attempt to decieve your fellow players. However, each night, you will get to pick a player to kill!\nNote: If you attack the sadist, they will become the tutor's lackey like yourself! Hooray friends!\nIf you attack the blur block, you yourself will become blur, and will be unable to do the next attack as you sleep off your hangover! (Usually, this means you can't attack the following night, but if the cute tutor's lackey was killed and the blur block was your first choice, you won't be able to kill the second player, and you will still be able to attack the following night.) </value>
   </string>
   <string key="AboutHarlot">
@@ -852,7 +852,7 @@
   <string key="AboutTraitor">
     <value>You are a traitorous bastard from a different class, jealous of the best class in the school. You have come into this class to break the class apart! If you survive long enough for all the tutor's lackeys to die, you will become the tutor's lackey, ready to kill your former teammates in the night!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are the eternal guardian - the class scholar! You aim to ensure that everyone is safe and sound regardless of whatever happens. A true good samaritan and highly intelligent. Each night, you may choose a player to watch over. Be careful however - if you choose to watch over the tutor's lackey, there is a 50% chance you will be killed.</value>
   </string>
   <string key="AboutDetective">
@@ -870,22 +870,22 @@
   <string key="AboutCult">
     <value>As a club member, it is your goal to convert all other players (except wolves) to your club. If at the end of the game, all living players are club members - the club wins</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Your job is to break the club. If the club attacks you, their newest member will lose their phones and become useless. Each night you may pick a player to 'hunt' - if they are club members, they will leave the club from being admonished by you.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>At the beginning of the game, you will choose someone to be your 'role model'. If they die, you become the tutor's lackey.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>For now, you are a normal student. However, if the all seeing eye dies, you will become the new all seeing eye</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You will be told who the all seeing eye is (the real one, not the fool)</value>
   </string>
   <string key="AboutMason">
     <value>A werewolf gamer's job is simple - they automatically know who the other gamers are. Otherwise, they are a simple student.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       You are the vampire *DUN DUN DUN*... you come from a long line of vampires each of them sucking blood to survive. However in the recent years you have discovered that if you suck the blood of a dying person you will be able to absorb their life power and you can transform into them. You can pick a player at the start of the game and if that player dies, you will become what they were.
       Note: If the player was converted to club, you will take on their original role. All other normal rules apply: If they were star struck and their role model died, you will become the tutor's lackey. Otherwise, you will inherit their role model.
@@ -905,7 +905,7 @@
       If the club tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>That asylum was silly anyways. What a joke. It's time to rewield your weapons and wreck havoc on the world. Back to business as usual - killing and art! Class killer is a lone player, on their own team. She can win only if they are the last player alive (exception: lovers). As the class killer, you can kill ANYONE - tutor's lackeys, demolitions experts, martial artists, guardians, whatever. If the tutor's lackeys try to attack you, you will kill one of them (random), and live.</value>
   </string>
   <string key="AboutPara">

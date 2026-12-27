@@ -824,13 +824,13 @@
     <value>El pirata {0} ha sido derrotado por no atacar durante las ultimas {1} peleas.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Eres un Pirata Simple👱‍♂️: Tu funcion es intentar encontrar el One Piece. Cada día tendrás la oportunidad de derrotar a un pirata de Kurohige.</value>
   </string>
   <string key="AboutSeer">
     <value>Eres Viola 👳‍♂️. En este rol, cada noche, deberás elegir a un pirata y se revelará su rol mediante tu Clairvoyance.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>¡Te vas a divertir! 🐺 Cada día, podrás engañar a los demás piratas. Y por las noches, ¡elegirás a un pirata para absorberlo en la oscuridad!</value>
   </string>
   <string key="AboutHarlot">
@@ -845,7 +845,7 @@
   <string key="AboutTraitor">
     <value>Eres Shilliew the Rain 🖕, Si te mantienes lo suficiente en Raftel, cuando los piraras de Kurohige hayan sido derrotados, dejaras atras a los marines y te convertiras en uno, ¡listo para derrotar a los demas piratas cada noche!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>¡Eres Portgas D. Ace 👼! Cada noche, elegirás un pirata para proteger. Ten cuidado si eliges proteger a un piraya de Kurohige, tienes un 50% de probabilidades de ser derrotado.</value>
   </string>
   <string key="AboutDetective">
@@ -863,22 +863,22 @@
   <string key="AboutCult">
     <value>Como zombie de Gekko Moria 👤, tu objetivo es robarle la sombra a todos los demas piratas (excepto a los piratas de Kurohige). Si al final de la aventura todos los piratas en pie son zombies, Thiller Bark gana.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>💂‍♂️ Tu sueño es convertirte en el Rey de los Piratas. Si un zombie de Gekko Moria te ataca, su miembro más reciente sera obligado a comer sal. Cada noche escogerás a que pirata vas a invitar a ser tu nakama. Si es un zombie, sera derrotado.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>👶 Al iniciar la busqueda, elegirás a alguien para ser tu señal. Si lo derrotan, te reuniras con los pirataa de Kurohige</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>🙇‍♂️Por ahora eres un pirata normal. Pero, si derrotan a Viola, despertaras tu tercer ojo y podras sustituir su Clarvoyance</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>👁 Sabras quien tiene la Clairvoyance.</value>
   </string>
   <string key="AboutMason">
     <value>El trabajo de la Franky Family 👷‍♂️ es simple: se conocen entre ellos y se coordinan con los mugiwaras.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>🎭 Tienes el poder de la Mane Mane no mi. Podras suplantar a un pirata cuando este sea derrotado.</value>
   </string>
   <string key="AboutCupid">
@@ -888,7 +888,7 @@
   <string key="AboutHunter">
     <value>Eres Roronoa Zoro 🎯. Nunca bajas la guardia, ya que sabes que siempre pueden ser atacados. Si eres derrotado, puedes atacar a alguien con tu Santoryu y dejarlo fuera de combate. Si un pirata de Kurohige te ataca durante la noche, tienes una oportunidad de cortarlo, pero no podrás escoger a quién.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Eres Donquixote Doflamingo 🔪. Hace poco que escapaste de Impel Down, tu objetivo es que todos los demás mueran. Cada noche, puedes usar la Ito Ito no mi para eliminar a alguien.</value>
   </string>
   <string key="AboutPara">

@@ -10,18 +10,40 @@ using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Wolves;
 
 namespace Werewolf.Node.Models.Roles.Wolves
 {
-    internal class SnowWolf : PlayerRole
+    internal class SnowWolfGameRole : GameRole<SnowWolf>
     {
-        internal override IRole RoleValue => IRole.SnowWolf;
-        internal override Team Team { get; set; } = Team.Wolf;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.SnowWolf;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.SnowWolf;
+        public override String GetRoleInfo(Game game)
+        {
+            var msg = base.GetRoleInfo(game);
 
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+            var wolves = game.Players?.Where(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf));
+
+            if (wolves?.Count() > 1)
+            {
+                if (wolves.Any(x => x.PlayerRole == IRole.SnowWolf))
+                {
+                    msg += " " + LanguageHelper.GetLocaleString("WolfPackSnowList", game.Language, game.FallbackLanguage,
+                        wolves.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
+                        wolves.First(x => x.PlayerRole == IRole.SnowWolf).GetName());
+                }
+                else
+                {
+                    msg += " " + LanguageHelper.GetLocaleString("WolfPackList", game.Language, game.FallbackLanguage,
+                        wolves.Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+                }
+            }
+
+            return msg;
+        }
+
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             if (game.SilverSpread)
                 return;
@@ -31,7 +53,7 @@ namespace Werewolf.Node.Models.Roles.Wolves
             await this.SendBasicQuestion<SnowWolfFreezeActionRequest>(game, currentPlayer, targets, "AskFreeze");
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice <= 0)
                 return;

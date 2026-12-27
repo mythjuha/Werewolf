@@ -871,13 +871,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->a
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Villager? What do you think we are, some happy-go-lucky people?\n \nThis is Singapore! You mean sad HDB resident! (Villager) 👱! While you don't really know what your neighbours are up to, you uphold the BRO CODE: don't paotou (whistle-blow) your neighbours! However, there has been talk of the HDB clamping down on "illegal business" and the MLM spreading its wings! You don't want to have no neighbours left, do you, so stop the HDB agents from evicting your neighbours!</value>
   </string>
   <string key="AboutSeer">
     <value>Shhhh! What I do is confidential and highly illegal! *runs a port scanner*\n \nThe Hacktivist (Seer) 👳 is known to pwn networks. Your job of identifying all who threaten your neighbours' illegal activities is so highly-valued that the HDB agents will certainly see you as a prized asset to evict first.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Werewolves? Are you really sure? *takes out a dossier of sales papers*\n \nThe HDB Agent (Werewolf) 🐺  is just as brutal, though. They call it "cleansing the HDB block" of all illegal activity, when they are probably just breaking all the bro codes in the HDB block. \nThe rumor is, a Coward will surrender on first sight of the HDB agents.\nBut HDB agents are not invincible; epic litterbugs and drunkands make them much slower at getting to the heart of all these illegal activities, for they must call the Town Council down to clean up!</value>
   </string>
   <string key="AboutHarlot">
@@ -892,7 +892,7 @@
   <string key="AboutTraitor">
     <value>Jealousy has often resulted in the worst betrayals of the bro code...\n \nI heard we have a Jealous Resident (Traitor) 🖕 in our block. He cannot cook like the makcik, smuggle like the shady NSF or hack like the hacktivist. Going for SkillsFuture did nothing to help him. While there are HDB agents still around he hopes to leverage their enforcement to keep their businesses in check, but when they are all gone he may have to do it himself...</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>In every neighbourhood there is always this auntie who can talk for days on end and never run out of saliva or ammunition...\n \nThat's the 啰哩啰嗦 (Long-Winded) Auntie (Guardian Angel) 👼 already. She learnt from the best of the best! Watching Taiwanese dramas such as 爱 (LOVE) on Channel 8 was indeed useful in sounding like a broken record! Having fine-tuned this skill against any smooth-tongued people such as the MLM or anyone from the government, the 啰哩啰嗦 auntie is in high demand, except that she cannot be in two places at one time...</value>
   </string>
   <string key="AboutDetective">
@@ -910,22 +910,22 @@
   <string key="AboutCult">
     <value>Ah, I know what you are thinking about... those buggers hanging pigs' heads while claiming they come from some financial institution.\n \nThere are people who are Money-Lending Members (MLM) (Cultist) 👤! Well, the residents have illegal enterprises that will never get bank loans, so perhaps it's a great income opportunity to speak to them regarding "easy credit".</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>"The rise in sex scams on WeChat hints that your illegal enterprise, perhaps, should be scamming the scammer"\n \nThe fake Corrupt Practices Investigation Bureau (CPIB) Officer (Cult Hunter) 💂 revels in scaring his fellow residents! He does not really have the tools to catch anyone with syndicates, but a pig's head is a dead giveaway. For some fun, visiting them means a MLM gets so frightened he gladly pays up! If the HDB agents ever catch you... you may well be hit by double charges!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Where do I come from?\n \nThe orphan (Wild Child) 👶 never had a clue of his origins (maybe the rubbish chute). However, if his foster parents suddenly leave, or get evicted, he'll be all alone, and will have to find a job, especially since his fellow neighbours allowed the travesty of making his foster parents leave...</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Ah, the apprentice? The one studying Computer Science at the National University of Singapore?\n \nThe rogue Computer Science student (Apprentice Seer) 🙇 has already managed to perform Anonymous-like defacements as part of his "education". Upon graduation, he will take over the Hacktivist and keep his fellow bros safe! He remembers his Civics and Moral Education class on "gratitude", I suppose!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Shhhh, he's always monitoring data flows...\n \nYou see, the Network Snooper (Beholder) 👁  knows who the real hacktivist; the script kiddie never seems to be able to get past pinging 127.0.0.1.</value>
   </string>
   <string key="AboutMason">
     <value>Beneath the bro code is a deeper code called the "three sisters".\n \nThe Gossip Aunties (Mason) 👷 are always together, sharing the latest juicy gossip about the estate. They gossip about everyone else except themselves, and hence the circle of trust is really just the gossip aunties themselves. </value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>This must be the top student!\n \nI'm talking about the Imitator (Doppelgänger) 🎭. Starting with memorising multiplication tables, he then goes on to memorising the 词语手册 and then onto organic chemistry. Now he's so good; he can essentially live someone's else's life, but that person must first disappear!\nNote: If the original resident was recruited by a MLM, they will take on their original role. All other normal rules apply: If they were the Orphan and their foster parents gone, the Imitator will sign up to be an HDB agent. Otherwise, they will inherit their foster parents.\nThe MLM cannot convince the student to think about money (but can after the Imitator switches roles). Also - the Imitator can NOT win unless they have take over a role. If at the end of the game, the Imitator is still the same, they lose (exception: forced marriage).
     </value>
   </string>
@@ -937,7 +937,7 @@
     <value>Wanna know more about someone's dark past? Look for her! \n \nShe is the tape-recording Auntie (Hunter) 🎯. You may think she is just like any housewife, but she knows every single person's history. If the HDB agents try to evict her, she may have a counter-exposé that will humiliate one of them! If they're forced to leave the HDB flat, there is no loss in spilling the beans on someone else anyway.\n \nNote: For HDB agent evictions, the chance starts at 30%. If there is one HDB agent, the tape-recording auntie has a 30% chance to humiliate the HDB agent and survive. For each additional HDB agent, add 20% (2 HDB agents = 50%, 3 = 70%, etc). However - if there are multiple HDB agents, the HDB agents will select one of their counterparts to be the fall guy, and the auntie will still have to be evicted. \nIf the MLM tries to recruit the tape-recording auntie, they have a 50% chance to fail. If they fail, the auntie has a 50% chance to "borrow" on the contact of the CID to arrest him and his pig's head!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Regardless of race, language or religion, there is always a ghost story or two... \n \nThe one and only PONTIANAK (serial killer) 🔪 used to be human! Since gaining supernatural status, the pontianak has decided to purify the HDB estate, by chasing everyone out! \n \nThey can win only if they are the last player with a HDB flat (exception: forced marriage). If the HDB agents try to harass you to evict you from the flat, you speak so bloody fast that the HDB agents have a four-in-five chance of losing the verbal duel and one of them gets a heart attack instead!</value>
   </string>
   <string key="AboutPara">

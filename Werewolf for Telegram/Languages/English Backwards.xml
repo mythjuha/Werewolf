@@ -827,13 +827,13 @@
   -->
     <value>.sruoh 42 tsap eht ni semit {1} gnitov ton rof dellik neeb sah {0} reyalP</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>.flowerew eht hcnyl ot ecnahc a evah lliw uoy ,yad hcaE .evivrus ot yrt - elpmis si elor ruoY</value>
   </string>
   <string key="AboutSeer">
     <value>!uoy llik ot yrt lliw sevlow eht ,rees eht era uoy laever uoy fI :ylesiw elor ruoy ot timdA .uoy ot delaever elor rieht evah dna ,reyalp a esoohc yam uoy ,thgin hcaE .reeS eht era uoY</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value> (.thgin gniwollof eht kcatta ot elba eb llits lliw uoy dna ,reyalp dnoces eht llik ot elba eb t'now uoy ,eciohc tsrif ruoy saw knurD eht dna dellik saw buC floW eht fi tub ,thgin gniwollof eht kcatta t'nac uoy snaem siht ,yllausU) !revognah ruoy ffo peels uoy sa kcatta txen eht od ot elbanu eb lliw dna ,knurd emoceb lliw flesruoy uoy ,knurd eht kcatta uoy fI\n!sdneirf yarooH !flesruoy ekil flow a emoceb lliw yeht ,desruc eht kcatta uoy fI :etoN\n!llik ot reyalp a kcip ot teg lliw uoy ,thgin hcae ,revewoH .sreyalp wollef ruoy eveiced ot tpmetta lliw uoy ,yad hcaE !nuf evah ot teg uoY</value>
   </string>
   <string key="AboutHarlot">
@@ -848,7 +848,7 @@
   <string key="AboutTraitor">
     <value>!thgin eht ni setammaet remrof ruoy llik ot ydaer ,flowerew a emoceb lliw uoy ,eid ot sevlow eht lla rof hguone gnol evivrus uoy fI .dratsab suorotiart a era uoY</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>.dellik eb lliw uoy ecnahc %05 a si ereht ,flow a revo hctaw ot esoohc uoy fi - revewoh luferac eB .revo hctaw ot reyalp a esoohc yam uoy ,thgin hcaE !legnA naidrauG eht era uoY</value>
   </string>
   <string key="AboutDetective">
@@ -866,22 +866,22 @@
   <string key="AboutCult">
     <value>sniw tluc eht - tsitluc era sreyalp gnivil lla ,emag eht fo dne eht ta fI .tluc ruoy ot (sevlow tpecxe) sreyalp rehto lla trevnoc ot laog ruoy si ti ,tsitluc a sA</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>.eid lliw yeht ,tsitluc a era yeht fi - 'tnuh' ot reyalp a kcip yam uoy thgin hcaE .eid lliw rebmem tsewen rieht ,uoy skcatta tluc eht fI .tluC eht tnuh ot si boj ruoY</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>.flowerew a emoceb uoy ,eid yeht fI .'ledom elor' ruoy eb ot enoemos esoohc lliw uoy ,emag eht fo gninnigeb eht tA</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>rees wen eht emoceb lliw uoy ,seid rees eht fi ,revewoH .regalliv lamron a era uoy ,won roF</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>(loof eht ton ,eno laer eht) si rees eht ohw dlot eb lliw uoY</value>
   </string>
   <string key="AboutMason">
     <value>.regalliv elpmis a era yeht ,esiwrehtO .era snosam rehto eht ohw wonk yllacitamotua yeht - elpmis si boj s'nosam A</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
 (revol :noitpecxe) esol yeht ,emas eht llits si regnägleppoD eht ,emag eht fo dne eht ta fI .demrofsnart evah yeht sselnu niw TON nac regnägleppoD eht - oslA .(selor sehctiws regnagleppod eht retfa nac tub) regnägleppoD eht trevnoc tonnac tluc ehT
 .ledom elor rieht tirehni lliw uoy ,esiwrehtO .flow a emoceb lliw uoy ,deid ledom elor rieht dna dlihC dliW erew yeht fI :ylppa selur lamron rehto llA .elor lanigiro rieht no ekat lliw uoy ,tluc ot detrevnoc saw reyalp eht fI :etoN
@@ -901,7 +901,7 @@
 .eid uoy sa enoemos toohs ot ecnahc a teg lliw uoy ,eid uoy fi ,esiwrehtO .uoy htiw meht fo eno ekat ot ecnahc a evah uoy ,uoy kcatta sevlow eht fI .toohs uoy dna dloh sekat aionarap ruoy sa ,daed sevlesmeht dnif yam yeht ,uoy tisiv ot emoc srehto nehw ,revewoH .flesruoy ot peek ot yrt uoy ,retnuh eht sA .reyalp evitcidniv ,yppah reggirt A
 </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>.evil dna ,(modnar) meht fo eno llik lliw uoy ,uoy kcatta ot yrt sevlow eht fI .revetahw ,slegna naidraug ,srennug ,sretnuh ,sevlow - ENOYNA llik nac uoy ,rellik laires eht sA .(srevol :noitpecxe) evila reyalp tsal eht era yeht fi ylno niw nac yehT .maet nwo rieht no ,reyalp enol a si rellik laires ehT !gnillik - lausu sa ssenisub ot kcab ,revewoh won eerf era uoY .ekoj a tahW .syawyna yllis saw mulysa tahT</value>
   </string>
   <string key="AboutPara">

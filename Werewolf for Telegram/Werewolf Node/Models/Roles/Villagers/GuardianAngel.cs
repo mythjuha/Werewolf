@@ -9,23 +9,21 @@ using System.Threading.Tasks;
 using Werewolf.Node.Enumerations;
 using Werewolf.Node.Extensions;
 using Werewolf.Node.Helpers;
+using Werewolf.Models.Roles.Villagers;
 
 namespace Werewolf.Node.Models.Roles.Villagers
 {
-    internal class GuardianAngel : PlayerRole
+    internal class GuardianAngelGameRole : GameRole<GuardianAngel>
     {
-        internal override IRole RoleValue => IRole.GuardianAngel;
-        internal override Team Team { get; set; } = Team.Village;
+        public override DayActionOrder? DayActionOrder => null;
+        public override NightActionOrder? NightActionOrder => Roles.NightActionOrder.GuardianAngel;
 
-        internal override DayActionOrder? DayActionOrder => null;
-        internal override NightActionOrder? NightActionOrder => Roles.NightActionOrder.GuardianAngel;
-
-        internal override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
+        public override async Task SendNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> playerList)
         {
             await this.SendBasicQuestion<GuardActionRequest>(game, currentPlayer, playerList, "AskGuard");
         }
 
-        internal override async Task NightInitialization(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task NightInitialization(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             if (currentPlayer.IsDead || currentPlayer.Choice <= 0)
                 return;
@@ -33,7 +31,7 @@ namespace Werewolf.Node.Models.Roles.Villagers
             nightData.GuardianAngel = currentPlayer;
         }
 
-        internal override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
+        public override async Task PerformNightAction(Game game, IPlayer currentPlayer, IEnumerable<IPlayer> players, NightData nightData)
         {
             // Only notifies the GA about the impact of his actions, and cleans kerosene. Everything else is handled in the attacker's regions.
 

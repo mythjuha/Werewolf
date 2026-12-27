@@ -843,13 +843,13 @@
   <!--If you are translating werewolf in a non-standard mode (eg. Mafia, Pokémon and similar) please put the role and the emoji in front of the string.-->
     <value>플레이어 {0}님은 24시간동안 {1}번 투표를 하지 않아서 죽으셨답니다</value>
   </string>
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>이 역할은 쉽습니다...님은 그저 살아남는 것과 밤에 투표를 하는 것만 잘하시면 돼요!</value>
   </string>
   <string key="AboutSeer">
     <value>예언자입니다. 이 역할은 매 밤마다, 플레이어를 선택하면, 그(녀)의 역할을 알 수 있을 겁니다. 당신의 역할을 다른 사람한테 바로 말해주지 마세요…늑대들이 당신을 바로 죽일 수도 있으니깐요! </value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>재밌겠네요! 매 밤마다, 다른 플레이어들을 속여서, 한명씩 한명씩 먹는 겁니다! 참고로 만약에 술에 취한 아재을 잡아 먹으면, 당신도 술에 취해서, 그 다음 밤에 공격을 못할 거에요! 만약에 저주 받은 자를 물면, 그(녀)는 늑대로 변할 겁니다! 헤헤…동료닷! (술 가게 아저씨를 잡아 먹으면 그 다음 밤에 공격이 불가능하지만, 만약에 늑대들의 새끼가 죽는다면 두번째 플레이어를 못 죽이고 그 다음 밤에는 다시 공격이 가능해져요.) </value>
   </string>
   <string key="AboutHarlot">
@@ -864,7 +864,7 @@
   <string key="AboutTraitor">
     <value>이런 배신자...모든 늑대가 죽을 때까지 살아남으면, 당신은 늑대인간으로 변해서, 동료들을 죽일거에요!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>수호 천사다! 매 밤마다, 누굴 지킬지 결정합니다. 하지만 조심하세요, 만약에 님이 늑대를 선택한다면 50%에 죽는 확률이 있어요.</value>
   </string>
   <string key="AboutDetective">
@@ -882,22 +882,22 @@
   <string key="AboutCult">
     <value>마녀교도는 다른 플레이어들을 마녀교에 데려오는 것이 목적입니다. 만약에 남은 생존자들이 마녀교도면, 그들이 이깁니다.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>헌터는 마녀교도를 사냥하는 것이 그의. 만약에 마녀교가 당신을 공격하면, 제일 늦게 들어온 멤버가 죽습니다. 매 밤마다 플레이어를 선택해서, 만약에 그(녀)가 마녀교 멤버면, 그(녀)는 죽습니다.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>게임이 시작할 때 당신의 롤 모델이 될 플레이어를 선택한 다음, 선택 받은 자가 죽으면, 당신은 늑대인간으로 변합니다 </value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>마을 사람이랑 다를거 없어요. 하지만, 만약에 예언자가 죽으면, 당신이 그(녀)의 자리를 맡게 됩니다.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>당신에겐 누가 예언자인지 알려드립니다 (광대가 아닌 예언자)</value>
   </string>
   <string key="AboutMason">
     <value>일꾼의 역할은 쉬워요 – 다른 일꾼들의 이름을 알고 있습니다. 그래서 그냥 마을 사람이라고 보시면 됩니다.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
    당신의 선조들은 그들이 원하는 것으로 변할수 있었지만, 당신은 그들의 능력을 완벽하게 못 익혔습니다. 플레이어를 선택하여, 선택 받은자가 죽으면, 그(녀)의 역할을 얻게 됩니다 참고: 마녀교도는 도플갱어를 못 데려갑니다 (역할이 바뀌면 할 수 있지만요). 만약에 도플갱어가 변신을 안 했다면, 게임 끝날 때 그(녀)는 못 이깁니다. (커플 제외)</value>
   </string>
@@ -909,7 +909,7 @@
     <value>
     다른 플레이어가 사냥꾼을 방문하면, 그(녀)는 방문한자를 편집병에 인해 죽일 수 있다. 만약에 늑대가 사냥꾼을 공격할시, 늑대가 죽을 수 있다. 사냥꾼이 죽으면, 다른 플레이어를 선택할 기회가 주여지며, 선택한 자와 함께 저세상으로 떠난다. 참고: 마녀교도 사냥꾼을 50%에 확률로 데려갈 수 있지만, 만약에 그들이 실패하면, 사냥꾼은 50%의 확률로 한명을 죽일 수 있다</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>연쇄 살인마는 솔로 플레이어입니다. 그들은 마지막까지 혼자서 살아남아야 이깁니다(커플 제외). 살인마는 아무나 죽일 수 있습니다 – 늑대, 사냥꾼, 거너, 수호 천사 등등... 만약에 늑대들이 살인마를 공격하면, 늑대들중에 한마리는 죽고, 살인마는 살아남습니다</value>
   </string>
   <string key="AboutPara">

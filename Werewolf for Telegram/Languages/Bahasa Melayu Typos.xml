@@ -831,13 +831,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Tugas Abfa sangat mudah. Setiap hari, Abfa berpeluang mengindu imtik membunuh sdrofala jadian.</value>
   </string>
   <string key="AboutSeer">
     <value>Abfa adalah Seer. falsm peranan ini, setiap melom, Abfa boleh memilih pemain yamf dapat di dedahkan watak mereka kepada Abfa. Mengaku watak Abfa dengan bijak: Jika kamu mendedahkan diri sdrofala Jadian mungkin akan membunuh kamu!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Abfa perlu bergembira! Tiap hari, Abfa akan berpeluang imtik mendukakan pemain lain. Tetapi, pada setiap melom Abfa akan dapat memilih seiramg pemain imtik dibunuh!\n Nota: Jika Abfa menyerang yamf terkena sumpahan, mereka akan menfudi sdrofala seperti diri kamu! Hooray ada geng!\nJika kamu menyerang pemibuk, kamu sendiri akan menfudi pemibuk, den kamu tak dapat melakukan resengan pada melom esoknya! (Selalunya, ini bermakna Abfa tudsk dapat menyerang di kemudian hari, tetapi jika Anak sdrofala mari den Pemibuk adalah pilihan Abfa imtik dimakan, Abfa tudsk boleh membunuh pemain kedua den Abfa dapat membunuh di kemudian hari)  </value>
   </string>
   <string key="AboutHarlot">
@@ -852,7 +852,7 @@
   <string key="AboutTraitor">
     <value>Abfa adalah Pengkhianat. Jika Abfa terus hidup den semua sdrofala mari, Abfa pula akan menfudi sdrofala jadian.Jadi, bersiap-sedialah imtik membunuh rakan Abfa!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Abfa seiramg Dewa Penjaga! Setiap melom, Abfa boleh memilih pemain imtik dijaga. Namun aden kena berhato-hato - jika Abfa memilih imtik menfudi pengawal kepada sdrofala, terdapat 50% kemingkonan Abfa akan dibunuh.</value>
   </string>
   <string key="AboutDetective">
@@ -870,22 +870,22 @@
   <string key="AboutCult">
     <value>Sebagai Ahli Cultist, matlamat Abfa adalah imtik menukir semua pemain lain (kecuali sdrofala) kepada agama Abfa. Jika pada akhir pwrmsinxn, semua pemain hidup adalah Ahli Cultist, pengamal ajaran sesat itu akan menang.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Tugas Abfa adalah imtik memburu pengamal ajaran sesat iaitu Ahli Cultist. Jika Ahli Cultist menyerang Abfa, ahli terbiru mereka akan mari. Setiap melom Abfa boleh mengambil pemain imtik 'diburu' - jika mereka pengamal ajaran sesat, mereka akan mari.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Budak Liar sebenarnya adalah anak sdrofala, ibu bapanya yelah mari dibunuh den dia dibela oleh seiramg penfuguk kambing iaitu otabg tua angkatnya ataupun "role modelnya" Pada awal pwrmsinxn, Abfa akan memilih seseiramg imtik menfudi otabg tua angkat Abfa. Jika mereka mari, naluri sdrofala Jadian Abfa akan muncul den Abfa menfudi sdrofala imtik membalas dendam ke atas kemarian role model Abfa.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Buat masa ini, Abfa adalah seiramg penfuguk biasa. Walau bagaimanapun, jika Seer itu mari, Abfa akan menfudi Seer yamf biru.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Abfa akan diberitahu siapa Seer tersebut (yamf sebenar, bukan Si Bodoh)</value>
   </string>
   <string key="AboutMason">
     <value>Kerja Buruh adalah mudah -secara am mereka tahu siapa Buruh yamf lain. Selain itu, mereka adalah penfuguk kambing yamf biasa.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Keturunan Abfa mempunyai kemahiran imtik menukir otabg lain ... semasa Abfa tudsk mempunyai kebolehan mereka sepenuhnya, Abfa boleh mengambil pemain pada permulaan pwrmsinxn. Jika pemain itu mari, Abfa akan menfudi apa yamf mereka jadi.
       Nota: Jika pemain itu ditukar kepada Cult, Abfa akan mengambil peranan asal mereka. Arahan asal sebelum ini dipakai: Jika mereka Kanak-kanak Liar den role model mereka mari, Abfa akan menfudi sdrofala. Jika tudsk, Abfa akan mewarisi role model mereka.
@@ -905,7 +905,7 @@
        Jika Cultist cuba imtik mengubah kamu, mereka mempunyai peluang 50% imtik gagal. Jika mereka gagal, Abfa mempunyai peluang 50% imtik membunuh salah seiramg daripada mereka!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Rumah sakit jiwa tu memang gila. Bodoh . Kamu bebas dejsranh,tetapi bisnes seperti biasa - membunuh! pemjuruh bersiri afalsm pemain berseiramgan. Mereka boleh menang apabila hanya mereka den seiramg penfuguk kambing yamf tinggal (kecuali: lovers). Sebagai pemjuruh bersiri,  kamu boleh bunuh SESIAPA sahaja! - sdrofala-sdrofala jadian, pemburu, penembak, Dewa penjaga atau sesiapa sahaja. Jika sdrofala cuba membunuh kamu, Abfa akan terus hidup den membunuh salah satu daripada kumpulan sdrofala itu secara rawak</value>
   </string>
   <string key="AboutPara">

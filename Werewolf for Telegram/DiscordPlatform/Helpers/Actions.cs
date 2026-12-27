@@ -7,19 +7,23 @@ namespace Werewolf.Discord.Helpers
 {
     internal class Actions
     {
-        internal static IEnumerable<IMessageComponentProperties> BuildMessageCommands(ActionRequest[] actions)
+        internal static IEnumerable<IMessageComponentProperties> BuildMessageCommands(ActionRequest[] actions, out IEnumerable<CommandActionRequest>? unsentCommandActions)
         {
+            unsentCommandActions = null;
+
             if (actions == null || actions.Length == 0)
                 return Array.Empty<IMessageComponentProperties>();
 
-            var commandActions = BuildCommandActions(actions.OfType<CommandActionRequest>());
+            var commandActions = BuildCommandActions(actions.OfType<CommandActionRequest>(), out unsentCommandActions);
             var optionActions = BuildOptionActions(actions.OfType<SelectionActionRequest>());
 
             return commandActions.Union(optionActions).ToList();
         }
 
-        private static IEnumerable<IMessageComponentProperties> BuildCommandActions(IEnumerable<CommandActionRequest> actions)
+        public static IEnumerable<IMessageComponentProperties> BuildCommandActions(IEnumerable<CommandActionRequest> actions, out IEnumerable<CommandActionRequest>? unsentCommandActions)
         {
+            unsentCommandActions = null;
+
             if (actions == null || !actions.Any())
                 return Array.Empty<IMessageComponentProperties>();
 
@@ -27,9 +31,10 @@ namespace Werewolf.Discord.Helpers
             var currentRow = new ActionRowProperties();
 
             actionRows.Add(currentRow);
-            Int32 rowCounter = 1;
 
+            Int32 rowCounter = 1;
             Int32 actionCounter = 0;
+            Int32 totalActionCounter = 0;
 
             foreach (var action in actions)
             {
@@ -47,9 +52,14 @@ namespace Werewolf.Discord.Helpers
                     actionRows.Add(currentRow);
                 }
 
-                currentRow.AddComponents(new ButtonProperties(String.Join(":", [action.Id, ..(action?.Parameters?.Select(o => o == null ? "NULL" : o) ?? [])]), action.CommandText, action.Icon == null ? null : EmojiProperties.Standard(action.Icon), ButtonStyle.Primary));
+                currentRow.AddComponents(new ButtonProperties(
+                    String.Join(":", [action.Id, ..(action?.Parameters?.Select(o => o == null ? "NULL" : o) ?? [])]), 
+                    action.CommandText, 
+                    String.IsNullOrWhiteSpace(action.Icon) ? null : EmojiProperties.Standard(action.Icon.EnumerateRunes().First().ToString()), 
+                    ButtonStyle.Primary));
 
                 actionCounter++;
+                totalActionCounter++;
 
                 if (action.TerminateCollection)
                 {
@@ -65,6 +75,8 @@ namespace Werewolf.Discord.Helpers
                     continue;
                 }
             }
+
+            unsentCommandActions = actions.Skip(totalActionCounter).ToArray();
 
             return actionRows;
 

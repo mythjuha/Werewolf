@@ -244,7 +244,7 @@ namespace Werewolf.Node
 
                 using (var db = new WWCoreContext())
                 {
-                    this.DbGroup = db.Groups.FirstOrDefault(x => x.GroupId == this.Channel.Id);
+                    this.DbGroup = db.Groups.FirstOrDefault(x => x.PlatformId == this.Channel.Id);
 
                     if (this.DbGroup == null)
                     {
@@ -560,6 +560,9 @@ namespace Werewolf.Node
                 //create new game for database
                 using (var db = new WWCoreContext())
                 {
+                    var grp = db.GetChannelGroup(this.Channel);
+                    db.Entry(grp).Collection(o => o.NotifyPlayers).Load();
+
                     _timeStarted = DateTime.Now;
 
                     var game = new Database.Game
@@ -611,12 +614,9 @@ namespace Werewolf.Node
 
                     DatabaseId = db.Games.Where(x => x.GroupId == this.Channel.Id).OrderByDescending(x => x.Id).FirstOrDefault()?.Id ?? 0;
 
-                    db.ExecuteSql($"DELETE FROM NotifyGame WHERE GroupId = {this.Channel.Id}");
+                    grp.NotifyPlayers.Clear();
+                    db.SaveChanges();
                 }
-
-
-
-                //IsInitializing = false;
 
                 //disable Inconspicuous achievement if less than 20 players
                 if (Players.Count < 20)
@@ -795,7 +795,7 @@ namespace Werewolf.Node
 
                 using (var db = new WWCoreContext())
                 {
-                    var user = db.Players.FirstOrDefault(x => x.PlatformName == u.PlatformName && x.PlatformId == u.PlatformId);
+                    var user = db.Players.FirstOrDefault(x => x.Platform == u.PlatformName && x.PlatformId == u.PlatformId);
 
                     if (user == null)
                     {
@@ -1310,82 +1310,6 @@ namespace Werewolf.Node
             }
         }
 
-        //private void SetRoleAttributes()
-        //{
-        //    foreach (var p in Players)
-        //    {
-        //        SetTeam(p);
-        //    }
-        //}
-
-        //private static void SetTeam(IPlayer p)
-        //{
-        //    switch (p.PlayerRole)
-        //    {
-        //        case IRole.Villager:
-        //        case IRole.Cursed:
-        //        case IRole.Drunk:
-        //        case IRole.Beholder:
-        //        case IRole.ApprenticeSeer:
-        //        case IRole.Traitor:
-        //        case IRole.Mason:
-        //        case IRole.Hunter:
-        //        case IRole.Mayor:
-        //        case IRole.ClumsyGuy:
-        //        case IRole.Prince:
-        //        case IRole.WolfMan:
-        //        case IRole.Pacifist:
-        //        case IRole.WiseElder:
-        //        case IRole.Blacksmith:
-        //        case IRole.Troublemaker:
-        //        case IRole.Fool:
-        //        case IRole.Harlot:
-        //        case IRole.CultistHunter:
-        //        case IRole.Seer:
-        //        case IRole.GuardianAngel:
-        //        case IRole.WildChild:
-        //        case IRole.Cupid:
-        //        case IRole.Sandman:
-        //        case IRole.Oracle:
-        //        case IRole.Chemist:
-        //        case IRole.Detective:
-        //        case IRole.Gunner:
-        //        case IRole.Spumpkin:
-        //        case IRole.Augur:
-        //        case IRole.GraveDigger:
-        //        case IRole.Chef:
-        //        case IRole.Barkeep:
-        //            p.Team = Team.Village;
-        //            break;
-        //        case IRole.Doppelgänger:
-        //        case IRole.Thief:
-        //            p.Team = Team.Thief;
-        //            break;
-        //        case IRole.Sorcerer:
-        //        case IRole.AlphaWolf:
-        //        case IRole.WolfCub:
-        //        case IRole.Wolf:
-        //        case IRole.Lycan:
-        //        case IRole.SnowWolf:
-        //            p.Team = Team.Wolf;
-        //            break;
-        //        case IRole.Tanner:
-        //            p.Team = Team.Tanner;
-        //            break;
-        //        case IRole.Cultist:
-        //            p.Team = Team.Cult;
-        //            break;
-        //        case IRole.SerialKiller:
-        //            p.Team = Team.SerialKiller;
-        //            break;
-        //        case IRole.Arsonist:
-        //            p.Team = Team.Arsonist;
-        //            break;
-        //        default:
-        //            throw new ArgumentOutOfRangeException();
-        //    }
-        //}
-
         private async Task NotifyRoles()
         {
             if (this.Players == null)
@@ -1402,7 +1326,7 @@ namespace Werewolf.Node
                 if (p?.PlayerRole == null)
                     continue;
 
-                var msg = await GetRoleInfo(p.PlayerRole);
+                var msg = p.Role.GetRoleInfo(this); // GetRoleInfo(p.PlayerRole);
 
                 try
                 {
@@ -1432,79 +1356,79 @@ namespace Werewolf.Node
             }
         }
 
-        private async Task<String> GetRoleInfo(IRole role)
-        {
-            try
-            {
-                string msg;
-                switch (role)
-                {
-                    case IRole.Fool:
-                        return this.GetLocaleString("RoleInfoSeer");
-                    case IRole.Beholder:
-                        msg = this.GetLocaleString("RoleInfoBeholder");
-                        var seer = Players?.FirstOrDefault(x => x.PlayerRole == IRole.Seer && !x.IsDead);
-                        if (seer != null)
-                            msg += this.GetLocaleString("BeholderSeer", $"{seer.GetName()}");
-                        else
-                            msg += "  " + this.GetLocaleString("NoSeer");
-                        return msg;
-                    case IRole.Mason:
-                        msg = this.GetLocaleString("RoleInfoMason");
-                        if (Players?.Count(x => x?.PlayerRole == IRole.Mason && !x.IsDead) > 1)
-                        {
-                            msg += " " + this.GetLocaleString("MasonTeam", Players.Where(x => x.PlayerRole == IRole.Mason && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next)).Trim();
-                        }
-                        return msg;
-                    case IRole.Doppelgänger:
-                        return this.GetLocaleString("RoleInfoDoppelganger");
-                    case IRole.Thief:
-                        if (ThiefFull)
-                            return this.GetLocaleString("RoleInfoThiefFull");
-                        else
-                            return this.GetLocaleString("RoleInfoThief");
-                    case IRole.Wolf:
-                    case IRole.WolfCub:
-                    case IRole.AlphaWolf:
-                    case IRole.Lycan:
-                    case IRole.SnowWolf:
-                        msg = this.GetLocaleString($"RoleInfo{role}");
-                        var wolves = Players?.Where(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf));
-                        if (wolves?.Count() > 1)
-                        {
-                            if (wolves.Any(x => x.PlayerRole == IRole.SnowWolf))
-                            {
-                                msg += " " + this.GetLocaleString("WolfPackSnowList",
-                                    wolves.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
-                                    wolves.First(x => x.PlayerRole == IRole.SnowWolf).GetName());
-                            }
-                            else
-                            {
-                                msg += " " + this.GetLocaleString("WolfPackList",
-                                    wolves.Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
-                            }
-                        }
-                        return msg;
-                    case IRole.Cultist:
-                        msg = this.GetLocaleString("RoleInfoCultist");
-                        if (Players?.Count(x => x.PlayerRole == IRole.Cultist && !x.IsDead) > 1)
-                        {
-                            msg += " " + this.GetLocaleString("CultistsList",
-                                Players?.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
-                        }
-                        return msg;
-                    default:
-                        return this.GetLocaleString($"RoleInfo{role}");
-                }
-            }
-            catch (Exception e)
-            {
-                await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage("Error in get role info: \n" + e.Message + "\n" + e.StackTrace));
-                //Send("Error in get role info: \n" + e.Message + "\n" + e.StackTrace, Program.ErrorGroup);
-            }
+        //private async Task<String> GetRoleInfo(IRole role)
+        //{
+        //    try
+        //    {
+        //        string msg;
+        //        switch (role)
+        //        {
+        //            case IRole.Fool:
+        //                return this.GetLocaleString("RoleInfoSeer");
+        //            case IRole.Beholder:
+        //                msg = this.GetLocaleString("RoleInfoBeholder");
+        //                var seer = Players?.FirstOrDefault(x => x.PlayerRole == IRole.Seer && !x.IsDead);
+        //                if (seer != null)
+        //                    msg += this.GetLocaleString("BeholderSeer", $"{seer.GetName()}");
+        //                else
+        //                    msg += "  " + this.GetLocaleString("NoSeer");
+        //                return msg;
+        //            case IRole.Mason:
+        //                msg = this.GetLocaleString("RoleInfoMason");
+        //                if (Players?.Count(x => x?.PlayerRole == IRole.Mason && !x.IsDead) > 1)
+        //                {
+        //                    msg += " " + this.GetLocaleString("MasonTeam", Players.Where(x => x.PlayerRole == IRole.Mason && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next)).Trim();
+        //                }
+        //                return msg;
+        //            case IRole.Doppelgänger:
+        //                return this.GetLocaleString("RoleInfoDoppelganger");
+        //            case IRole.Thief:
+        //                if (ThiefFull)
+        //                    return this.GetLocaleString("RoleInfoThiefFull");
+        //                else
+        //                    return this.GetLocaleString("RoleInfoThief");
+        //            case IRole.Wolf:
+        //            case IRole.WolfCub:
+        //            case IRole.AlphaWolf:
+        //            case IRole.Lycan:
+        //            case IRole.SnowWolf:
+        //                msg = this.GetLocaleString($"RoleInfo{role}");
+        //                var wolves = Players?.Where(x => !x.IsDead && (RoleHelper.WolfRoles.Contains(x.PlayerRole) || x.PlayerRole == IRole.SnowWolf));
+        //                if (wolves?.Count() > 1)
+        //                {
+        //                    if (wolves.Any(x => x.PlayerRole == IRole.SnowWolf))
+        //                    {
+        //                        msg += " " + this.GetLocaleString("WolfPackSnowList",
+        //                            wolves.Where(x => RoleHelper.WolfRoles.Contains(x.PlayerRole)).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next),
+        //                            wolves.First(x => x.PlayerRole == IRole.SnowWolf).GetName());
+        //                    }
+        //                    else
+        //                    {
+        //                        msg += " " + this.GetLocaleString("WolfPackList",
+        //                            wolves.Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+        //                    }
+        //                }
+        //                return msg;
+        //            case IRole.Cultist:
+        //                msg = this.GetLocaleString("RoleInfoCultist");
+        //                if (Players?.Count(x => x.PlayerRole == IRole.Cultist && !x.IsDead) > 1)
+        //                {
+        //                    msg += " " + this.GetLocaleString("CultistsList",
+        //                        Players?.Where(x => x.PlayerRole == IRole.Cultist && !x.IsDead).Select(x => x.GetName()).Aggregate((current, next) => current + ", " + next));
+        //                }
+        //                return msg;
+        //            default:
+        //                return this.GetLocaleString($"RoleInfo{role}");
+        //        }
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        await this.Platform.SendMessageToChannel(this.Platform.ErrorChannel, new GameMessage("Error in get role info: \n" + e.Message + "\n" + e.StackTrace));
+        //        //Send("Error in get role info: \n" + e.Message + "\n" + e.StackTrace, Program.ErrorGroup);
+        //    }
 
-            return "";
-        }
+        //    return "";
+        //}
 
         public async Task CheckRoleChanges(bool checkbitten = false)
         {
@@ -1949,7 +1873,7 @@ namespace Werewolf.Node
                     if (!new[] { IRole.Mason, IRole.Wolf, IRole.AlphaWolf, IRole.WolfCub, IRole.Cultist, IRole.WildChild, IRole.Lycan, IRole.SnowWolf }.Contains(p.PlayerRole))
                     {
                         //tell them their new role
-                        await p.Platform.SendMessageToUser(p.User, new GameMessage(await GetRoleInfo(p.PlayerRole)));
+                        await p.Platform.SendMessageToUser(p.User, new GameMessage(p.Role.GetRoleInfo(this)));
                     }
 
                     switch (p.PlayerRole)
@@ -2082,7 +2006,7 @@ namespace Werewolf.Node
                 #region Thief
                 case TransformationMethod.ThiefSteal:
                     await p.Platform.SendMessageToUser(p.User, new GameMessage(this.GetLocaleString("ThiefStoleRole", roleModel.GetName())));
-                    await p.Platform.SendMessageToUser(p.User, new GameMessage(await GetRoleInfo(p.PlayerRole)));
+                    await p.Platform.SendMessageToUser(p.User, new GameMessage(p.Role.GetRoleInfo(this)));
 
                     switch (p.PlayerRole)
                     {
@@ -2311,8 +2235,6 @@ namespace Werewolf.Node
             }
             return VisitResult.Success;
         }
-
-
         #endregion
 
         #region Cycles
@@ -2879,7 +2801,7 @@ namespace Werewolf.Node
             var originalPlayerRoles = this.Players
                 .Where(o => o.Role.NightActionOrder != null)
                 .OrderBy(o => o.Role.NightActionOrder)
-                .Select(o => new KeyValuePair<IPlayer, PlayerRole>(o, o.Role)).ToList();
+                .Select(o => new KeyValuePair<IPlayer, IGameRole>(o, o.Role)).ToList();
 
             foreach (var playerRole in originalPlayerRoles)
             {

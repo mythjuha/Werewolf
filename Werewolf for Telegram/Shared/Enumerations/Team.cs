@@ -1,4 +1,4 @@
-﻿namespace Werewolf.Node.Enumerations
+﻿namespace Werewolf.Enumerations
 {
     public enum Team
     {

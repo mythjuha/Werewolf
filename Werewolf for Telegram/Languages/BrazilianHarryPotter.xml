@@ -697,13 +697,13 @@
     <value>O Bruxo {0} não votou e foi morto por isso {1} vezes nas últimas 24 horas.</value>
 	</string>
 <!--Novas Strings, feitas dia 07/06/2016. Traduzidas dia 09/06/2016-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Você é um simples bruxo, condenado a passar seus dias estudando/dando aulas em Hogwarts esperando para ser morto pelos Comensais, seus inimigos. Uma vez por dia você pode votar em alguém pra mandar pra Azkaban, use seu voto com sabedoria!</value>
   </string>
   <string key="AboutSeer">
     <value>Você é Professor de Adivinhação, o Clarividente, seu papel é guiar Hogwarts na empreitada contra os Comensais.  Durante a noite, você pode escolher alguém para 'ver', e ter seu papel revelado a você. Se revele com cautela, porque os Comensais da Morte estão loucos pra matar você!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>VOCÊ É UM COMENSAL!! Que oportuno! Durante a noite você pode escolher um bruxo para torturar e matar, junto com seu clã, os Comensais da Morte.</value>
   </string>
   <string key="AboutHarlot">
@@ -718,7 +718,7 @@
   <string key="AboutTraitor">
     <value>Você é Rabicho, o grande traidor! Por enquanto, você é um simples professor, mas assim que todos os Comensais estiverem mortos, você se transformará em um deles.  Se a vidente vir você, você pode ou não ser identificado(a) por ela como Comensal da Morte .</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Você é Lilian Potter , e seu papel é proteger Hogwarts. Durante a noite, você pode escolher um bruxo para proteger, mesmo que isso signifique perder a sua vida.  Porém, se você for proteger um Comensal da Morte, você poderá ter um destino pior que a morte.</value>
   </string>
   <string key="AboutDetective">
@@ -736,22 +736,22 @@
   <string key="AboutCult">
     <value>Você é um dos dementadores.  Durante a noite, você poderá escolher alguém para converter aos Comensais. Se todos os jogadores restantes ao final do jogo forem dos Comensais, eles vencem!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Os Dementadores estão em Hogwarts tentando sugar toda a felicidade e espalhar o medo e tristeza, e você, Remo Lupin, deve defender a escola!  Durante a noite você poderá usar o feitiço do patrono para investigar um Bruxo.  Se ele(a) for um Dementador, ele(a) morre.  Caso os dementadores forem atacar você, o Dementador mais fraco irá morrer.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Você é Draco Malfoy! Escolha alguém para você se 'afeiçoar' - se ele(a) morrer, você se transformará em Comensal da Morte.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Você é Firenze, e joga por Hogwarts.  Caso o Professor de Adivinhação morra, você tomará seu lugar como professor.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Você é Rony Weasley. Você saberá quem é o verdadeiro Professor de Adivinhação (e não o Argus Filch). Use isso para ajudar seu time, Hogwarts!</value>
   </string>
   <string key="AboutMason">
     <value>Você é um membro da Armada de Dumbledore, uma sociedade secreta de Comensais que se reuniu para ajudar Hogwarts contra ataques.  Se houver outros da Armada, você reconhecerá seu nome.  Caso contrário, você será um simples bruxo.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Você é Nymphadora Tonks, uma metamorfomaga, capaz de modificar sua própria aparência sem a utilização de feitiços ou poções. Escolha um jogador, quando ele morrer você assumirá o papel dele em Hogwarts.</value>
   </string>
   <string key="AboutCupid">
@@ -762,7 +762,7 @@
       Você é Olho-Tonto Moody! Sua varinha é a sua amante e você está com ela o tempo todo, até dorme com ela! Se você morrer, pode escolher alguém para matar. E se os Comensais da Morte te visitarem a noite, você não é alguém que aceitaria ir sozinho, mas no escuro, você não consegue escolher quem matar.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Você é Gellert Grindelwald. Seu time é você mesmo e os outros jogadores não são mais que seus brinquedinhos. Toda noite você pode escolher um jogador para matar e adicionar para sua coleção de corpos.</value>
   </string>
   <string key="AboutPara">

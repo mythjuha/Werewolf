@@ -755,13 +755,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Avellana 🌰 \nEl teu rol és simple: intenta sobreviure. Cada setmana tindràs una oportunitat per fer un toc de castells un veterà/na.</value>
   </string>
   <string key="AboutSeer">
     <value>Vent 💨 \nEts el vent. A cada diada pots triar un trempi i se't revelarà el seu rol. Vés amb compte: si els veterans/es se n'assabenten, et voldran llepar!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Veterano 🧍\nT'ho passaràs bé! Durant la setmana has d'intentar enganyar la resta d'avellanes. Però, durant diades, triaràs algú per llepar-lo!\nNota: si llepeu el Coloniavirus 😷 us contagieu i es tornarà un veterà/na com vosaltres!Visca!\nSi llepeu a Comi Beguda 🍻, no podreu llepar a ningú durant la diada següent perquè estareu de ressaca! (Normalment, això vol dir que no podreu atacar la diada següent, però si el Nouvatx ha estat assassinat i Comi Beguda era la teva primera opció, no podràs llepar el segon trempi, i podràs continuar llepant durant la diada següent.)</value>
   </string>
   <string key="AboutHarlot">
@@ -776,7 +776,7 @@
   <string key="AboutTraitor">
     <value>Trempazu 🖕\nEts un Trempazu malparit. Si sobrevius fins que tots els veterans i veteranes no puguin anar a diades, tu et convertiràs en un veterà i podràs llepar els teus antics companys durant diades!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Contrafort 💪\nEts Contrafort! Cada diada pots triar protegir un trempi. Vés amb compte: si tries protegir un veterà, hi ha un 50% de probabilitats que et llepi.</value>
   </string>
   <string key="AboutDetective">
@@ -795,22 +795,22 @@
   <string key="AboutCult">
     <value>Kanalla 👤\nCom a Kanalla, el teu objectiu és convertir tots els altres trempis (excepte els veterans i veteranes) a la secta. Si al final de la partida tots els trempis vius són Kanalla, la secta guanya.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Cap de Troncs 🌴\nLa teva feina és acabar amb la secta Kanalla. Si la secta intenta convertir-te, el seu membre més recent no podrà continuar el tram de diades. Cada nit pots intentar que un trempi passi a terces: si és Kanalla petarà, s'haurà d'anar de la diada amb ambulància i no podrà continuar el tram de diades per lisiat/da.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Enxaneta 🙋\nAl començament del tram de diades triaràs el teu padrí. Si aquesta persona no pot continuar el tram de diades, et convertiràs en veterà/na.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Segon vent 💨💨\nDe moment, ets una avellana normal🌰. Però si el primer vent es lesiona i no pot anar a diades, et convertiràs en el nou primer vent.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Fempinyapp 🍍\nSabràs qui és el primer vent en tot moment (el de debò, no l'agulla).</value>
   </string>
   <string key="AboutMason">
     <value>Cordó obert 🔓\nEls cordons oberts són simples avellanes però, com poden mirar al castell i a la resta de la pinya, saben qui són la resta de cordons oberts.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>Alumne de Secundària 🎭\nEncara estàs a la ESO i vols convertir-te en una cosa més guai. Tria un trempi, i quan aquesta persona no pugui continuar al tram, prendràs el seu rol.\nNota: si el jugador havia estat convertit a la secta kanalla, prendràs el seu rol original. La resta de regles s'apliquen: si era l'enxaneta i el seu padrí no pot anar més a diades, et convertiràs en veterà; si no, heretaràs el seu padrí.\nLa secta kanalla no pot convertir l'alumne de secundaria (però pot convertir-lo quan ja s'ha transformat). L'alumne de secundaria ha de transformar-se per poder guanyar (excepte si el cap de canalla el posa a dosos).</value>
   </string>
   <string key="AboutCupid">
@@ -819,7 +819,7 @@
   <string key="AboutHunter">
     <value>Boirina 🎯\nEts un brevatge destinat a deixar KO a la penya. Si algú altre et visita, pot acabar KO. Si els veterans et llepen, tens l'opció d'endur-te'n un amb tu. Si t'envas del tram de diades d'una altra manera, pots deixar KO a un altre trempi.\nNota: si un vetera t'ataca, la probabilitat de deixar-lo KO comença al 30%. Si hi ha un sol veter, el caçador té un 30% de probabilitats deixar-lo KO (i sobreviure per una altre diada). Per cada veterà addicional, s'hi afegeix un 20% (2 llops = 50%, 3 = 70%, etcètera). Però si hi ha múltiples veterans, encara que KO un, se t'acabaràn igualment perquè et superen en nombre.\nSi la Kanalla t'intenta convertir, hi ha un 50% de probabilitats que no ho aconsegueixi. Llavors, hi ha un 50% de probabilitats que puguis deixar un membre KO per la resta del tram!</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Folreti 🔪\nQue s'ha de cuidar la soca... Vaja, quin acudit. Tu pujes al folre i ho fas el millor que pots i si destrosses uns quants trempis pel camí millor que millor. Ets un jugador solitari, tens el teu propi equip. Només pots guanyar si ets l'últim trempi viu (excepció: dosos). Com a Folreti, pots destrossar a QUALSEVOL personatge: veterans/es, boirina, Queralt del SACU, contraforts, qui sigui. Si els veterans i veteranes t'intenten llpar, tu destrossaràs a un (aleatori) i sobreviuràs.</value>
   </string>
   <string key="AboutPara">

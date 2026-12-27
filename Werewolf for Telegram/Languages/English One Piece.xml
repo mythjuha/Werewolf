@@ -173,7 +173,7 @@
     <value>As soul king, ful of bones Brook 🍻, you literally offer your heart and soul for the pirate community! (and really, everyone knows it...). Need help? > /aboutDrunk</value>
   </string>
   <string key="RoleInfoGuardianAngel">
-    <value>You are the ship’s only doctor, Chopper 👼. Each night, you may choose a player to save their life. However, if you choose a marine to save, there is a 50% chance you will be captured and executed. Need help? > /aboutGA</value>
+    <value>You are the ship’s only doctor, Chopper 👼. Each night, you may choose a player to save their life. However, if you choose a marine to save, there is a 50% chance you will be captured and executed. Need help? > /AboutGuardianAngel</value>
   </string>
   <string key="RoleInfoGunner">
     <value>You are the master sniper, the Sogeking (Usopp) 🔫. You have the best Kabuto (Slingshot) there ever has been made, but only two shots to take down an opponent. During the day, you may choose to shoot another player. Everyone will hear the shots, and know you are the legendary Sogeking (and not a marine). Need help? > /aboutGunner</value>
@@ -185,7 +185,7 @@
     <value>For now, as a Shichibukai 🖕, you are a pirate, but once all the marines are exterminated, you will become a marine yourself, trying to take down the fellow nakama pirates. If the sneaky seer (Robin) sneaks up on you, you may or may not be identified as a marine. Need help? > /aboutTraitor</value>
   </string>
   <string key="RoleInfoWolf">
-    <value>YOU ARE THE MARINE 🐺!! Haters of pirate. Absolute justice (絶対的正義) must be practiced! Choose any pirate to capture each night! Need help? > /aboutWW</value>
+    <value>YOU ARE THE MARINE 🐺!! Haters of pirate. Absolute justice (絶対的正義) must be practiced! Choose any pirate to capture each night! Need help? > /AboutWolf</value>
   </string>
   <string key="RoleInfoSeer" >
     <value >You are Robin 👳, user of Flower-Flower Fruit. Each night, you are able to cast Ojos Fleur on any pirate to check on their true identity. Need help? > /aboutSeer</value>
@@ -197,19 +197,19 @@
     <value >You are Shirahoshi 👺, THE POSEIDON. If you get fed to Davy Jones’ Locker, you win automatically! Nobody dare throw away Poseidon to Davy Jones, duh! As all the seakings will devour the Four Blues, Grand Line and Red Line. Need help? > /aboutTanner</value>
   </string>
   <string key="RoleInfoWildChild" >
-    <value >Poor Coby 👶, you got kidnapped by a pirate!!! Oh no! Once the pirate that kidnaps you got caught or killed. You will join the marines and swear to bring all those darned pirates to justice! Need help? > /aboutWC</value>
+    <value >Poor Coby 👶, you got kidnapped by a pirate!!! Oh no! Once the pirate that kidnaps you got caught or killed. You will join the marines and swear to bring all those darned pirates to justice! Need help? > /AboutWildChild</value>
   </string>
   <string key="RoleInfoBeholder" >
-    <value >You are Sanji 👁, the ero-cook -- you will be on the constant lookout for your love interest, which so happens to be the Robin. You will be told who the (real) Robin is - that is your only function. It is upto you as to how you’re going protect you love interest, from fellow pirates and marines. Need help? > /aboutBH</value>
+    <value >You are Sanji 👁, the ero-cook -- you will be on the constant lookout for your love interest, which so happens to be the Robin. You will be told who the (real) Robin is - that is your only function. It is upto you as to how you’re going protect you love interest, from fellow pirates and marines. Need help? > /AboutBeholder</value>
   </string>
   <string key="RoleInfoApprenticeSeer" >
-    <value >You are Vivi 🙇, the Apprentice seer, a replacement for (real) Robin. If the (real) Robin dies, you will be able to eat the Flower-Flower Fruit and gain the skill of Ojos Fleur. Need help? > /aboutAppS</value>
+    <value >You are Vivi 🙇, the Apprentice seer, a replacement for (real) Robin. If the (real) Robin dies, you will be able to eat the Flower-Flower Fruit and gain the skill of Ojos Fleur. Need help? > /AboutApprenticeSeer</value>
   </string>
   <string key="RoleInfoCultist" >
     <value >You are from the team of the mighty Yonkou 👤. Every night, you may choose a player to brainwash them to join Team Yonkou. If all remaining living players at the end are part of Team Yonkou, you win. Need help? > /aboutCult</value>
   </string>
   <string key="RoleInfoCultistHunter" >
-    <value >You are our very own future Pirate King Monkey D. Luffy 💂, trying to take on every pirate from Team Yonkou from brainwashing others! Each night, choose a player. If they are from Team Yonkou, they die. If the Team Yonkou tries to brainwash you, the team's newest member dies from the wrath of your Gomu Gomu no Kong Gun. Need help? > /aboutCH</value>
+    <value >You are our very own future Pirate King Monkey D. Luffy 💂, trying to take on every pirate from Team Yonkou from brainwashing others! Each night, choose a player. If they are from Team Yonkou, they die. If the Team Yonkou tries to brainwash you, the team's newest member dies from the wrath of your Gomu Gomu no Kong Gun. Need help? > /AboutCultistHunter</value>
   </string>
   <string key="LynchTime" >
     <!-- 0 - number of seconds -->
@@ -831,13 +831,13 @@
     <value>Player {0} has been judged to be fed to Davy Jones, for not voting {1} times in the past 24 hours.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>Your role is simple - try to survive. Each day, you will have a chance to sacrifice the marines to Davy Jones Locker.</value>
   </string>
   <string key="AboutSeer">
     <value>You are the Sneaky Seer. In this role, each night, you may choose a player, and have their role revealed to you. Admit to your role wisely: If you reveal you are the sneaky seer, the marines will try to capture you!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>You get to have fun! Each day, you will attempt to decieve your fellow players. However, each night, you will get to pick a player to kill! Note:if you attack the drunk, you yourself will become drunk, and will be unable to attack the next night as you sleep off your hangover! If you attack the cursed, they will become a wolf like yourself! Hooray friends!</value>
   </string>
   <string key="AboutHarlot">
@@ -852,7 +852,7 @@
   <string key="AboutTraitor">
     <value>You are a traitorous bastard. If you survive long enough for all the wolves to die, you will become a werewolf, ready to kill your former teammates in the night!</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>You are the Guardian Angel! Each night, you may choose a player to watch over. Be careful however - if you choose to watch over a wolf, there is a 50% chance you will be killed.</value>
   </string>
   <string key="AboutDetective">
@@ -870,22 +870,22 @@
   <string key="AboutCult">
     <value>As a cultist, it is your goal to convert all other players (except wolves) to your cult. If at the end of the game, all living players are cultist - the cult wins</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>Your job is to hunt the Cult. If the cult attacks you, their newest member will die. Each night you may pick a player to 'hunt' - if they are a cultist, they will die.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>At the beginning of the game, you will choose someone to be your 'role model'. If they die, you become a werewolf.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>For now, you are a normal villager. However, if the seer dies, you will become the new seer</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>You will be told who the seer is (the real one, not the fool)</value>
   </string>
   <string key="AboutMason">
     <value>A mason's job is simple - they automatically know who the other masons are. Otherwise, they are a simple villager.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
       Your ancestors had the ability to metamorph into others... while you don't have their full abilities, you can pick a player at the start of the game. If that player dies, you will become what they were.
       Note: If the player was converted to cult, you will take on their original role. All other normal rules apply: If they were Wild Child and their role model died, you will become a wolf. Otherwise, you will inherit their role model.
@@ -905,7 +905,7 @@
       If the cult tries to convert you, they have a 50% chance to fail. If they fail, you have a 50% chance to kill one of them!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>That asylum was silly anyways. What a joke. You are free now however, back to business as usual - killing! The serial killer is a lone player, on their own team. They can win only if they are the last player alive (exception: lovers). As the serial killer, you can kill ANYONE - wolves, hunters, gunners, guardian angels, whatever. If the wolves try to attack you, you will kill one of them (random), and live.</value>
   </string>
   <string key="AboutPara">

@@ -838,13 +838,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>یکی از اهالی معمولی روستا که کسی حتی اسمشم نمیدونه، فقط میتونه رای بده.</value>
   </string>
   <string key="AboutSeer">
     <value>سکینه بانو فضول روستا هر شب دم خونه یکی فالگوش وایمیسته تا نقششو بفهمه.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>اراذل ده که هر شب به یکی حمله میکنه، پولاشو میدزده و بعد میکشتش. </value>
   </string>
   <string key="AboutHarlot">
@@ -859,7 +859,7 @@
   <string key="AboutTraitor">
     <value>رجب یکی از اهالی معمولی روستاس، ولی وقتی همه اراذل ده مردن جاشونو میگیری و میتونه اهالی رو بکشه.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>کریم آنجل بچه ناف لس آنجلس. هر شب هوای یکی از اهالی ده رو داره کسی بخواد بکشتش با ضربه کاراته فراریش میده.</value>
   </string>
   <string key="AboutDetective">
@@ -877,22 +877,22 @@
   <string key="AboutCult">
     <value>تو جز انجمن سامورایی هستی که پشت پرده قتل بروسلی بودین. هر شب میری دعوت یکی از روستایی ها ولی اگه بری دعوت شکار و قاتل و گرگ میمیری.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
        <value>حشمت از شاگردای مرحوم بروسلی از چین برگشته و قاتلای بروسلی رو تا این روستا تعقیب کرده. هر شب میره خونه یکی از اهالی که ببینه قاتل بروسلیه یا نه، اگه قاتل بروسلی بود با حرکت معروف بروسلی ضربه اژدها سقطش میکنه.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>علی کوچولو یکی رو به عنوان باباش انتخاب میکنه،وقتی اون بمیره میره جز دسته اراذل اوباش. </value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>ابجی سکینه وقتی که سکینه سقط شه به جاش سکینه میشه.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>ننه سکینه یکی از اهالی معمولی روستا که میدونه سکینه کیه.</value>
   </string>
   <string key="AboutMason">
     <value>مسافر تهرانی از تهران برای سیاحت اینجا اومده، اگه بازم تهرانی تو روستا باشه میشناسنش.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
 تو گوگولی مگولی هستی، شب اول یکی رو به عنوان الگوت انتخاب میکنی
 وقتی سقط شه نقشش مال تو میشه
@@ -910,7 +910,7 @@
 اگه اراذل بهش حمله کنن یکیشونو جر میده ولی نمیتونه انتخاب کنه.
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>اسمال قصاب محل که تو این گرونی گوشت داره ورشکست میشه تصمیم گرفت هر شب یکی از اهالی رو بکشه و صبح گوشتشو تو قصابی بفروشه. </value>
   </string>
   <string key="AboutPara">

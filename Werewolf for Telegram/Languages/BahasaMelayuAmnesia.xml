@@ -681,7 +681,7 @@ translate to Bahasa Melayu by Skyzkillerz-->
     <value>Pemain {0} lupa untuk mengundi dan terbunuh kerana {1} dalam masa 24 jam.</value>
   </string>
   <!--New strings 7th of July-->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>
 	Setiap pemain adalah penduduk kampung, dapat mengundi pada setiap hari untuk menghapuskan musuh mereka(atau diri mereka sendiri),tetapi kebanyakan orang  tiada lain hanyalah penduduk kampung! Kematian mereka hanyalah nombor.
 	
@@ -693,7 +693,7 @@ translate to Bahasa Melayu by Skyzkillerz-->
 	
 	TINDAKAN MALAM, setiap malam!</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>
 	 Pada setiap malam, serigala dalam kawanan akan mengundi siapakah yang perlu diserang. Bukan semua pemain akan diserang!
 	 Serigala yang paling muda akan terbunuh sekiranya mereka menyerang Pembunuh Bersiri, dan mungkin akan terbunuh jika menyerang Pemburu(30% potensi seekor serigala mati – tidak berjaya membunuh Pemburu- dan 20% peluang serigala paling muda dalam kawanan!)
@@ -729,7 +729,7 @@ translate to Bahasa Melayu by Skyzkillerz-->
 	
 	TIADA TINDAKAN, sehingga peranan mereka berubah!
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value><!--what's the chance for SK to kill GA? 50% wolf ayylmao-->
 	Dewa Penyelamat boleh memilih salah seorang daripada pemain setiap malam untuk melindungi daripada serangan, sama ada daripada serigala atau pembunuh bersiri. Walau bagaimanapun, jika mereka memilih untuk melindungi salah seorang daripada (Pembunuh Bersiri, Serigala), mereka boleh dibunuh!
 	
@@ -767,25 +767,25 @@ translate to Bahasa Melayu by Skyzkillerz-->
 	
 	TINDAKAN MALAM, setiap malam!</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>
 	Pumburu ajaran sesat mempunyai tugas: membunuh semua ahli ajaran sesat. Pada setiap malam, mereka akan melawat setiap pemain, jika mereka ahli ajaran sesat mereka akan di bunuh. Jika Ahli ajaran sesat memilih untuk membunuh Pemburu ajaran sesat, ahli terbaru mereka akan mati.
 	
 	TINDAKAN MALAM, setiap malam!</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>
 	Anak liar akan memilih pemain yang akan menjadi contoh, jika model mereka mati, mereka akan menjadi serigala.
 	
 	TINDAKAN MALAM PERTAMA, tiada sehingga terdapat perubahan peranan!</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>
 	Perantis peramal adalah penduduk kampung biasa, sekiranya peramal mati barulah peranan mereka berubah!
 	
 	TIADA TINDAKAN, sehingga berubah peranan!</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>
 	Pemerhati seperti pemain biasa, jika terdapat Peramal, mereka akan diberitahukan nama. Jika Peramal mati, Perantis Peramal akan ganti. Pemerhati tetap akan diberitahu jika berlaku perubahan!
 	
@@ -797,7 +797,7 @@ translate to Bahasa Melayu by Skyzkillerz-->
 	
 	TIADA TINDAKAN, mereka akan mendapat maklumat!</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>
            Keturunan anda mempunyai kemahiran untuk menukar orang lain ... semasa anda tidak mempunyai kebolehan mereka sepenuhnya, anda boleh mengambil pemain pada permulaan permainan. Jika pemain itu mati, anda akan menjadi apa yang mereka jadi.
            Nota: Jika pemain itu ditukar kepada Cult, anda akan mengambil peranan asal mereka. Arahan asal sebelum ini dipakai: Jika mereka Kanak-kanak Liar dan role model mereka mati, anda akan menjadi serigala. Jika tidak, anda akan mewarisi role model mereka.
@@ -823,7 +823,7 @@ translate to Bahasa Melayu by Skyzkillerz-->
 	  TIADA TINDAKAN,sehingga mereka mati!
     </value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>
 	Pembunuh bersiri boleh memilih seorang pemain pada setiap malam untuk di serang dan dibunuh. Mereka akan menang sekiranya mereka dapat bertahan! Tiada seorang pun yang tidak dapat dibunuh oleh Pembunuh Bersiri, melawat rumah mereka bukanlah suatu idea yang baik, semua orang cuba akab mati... Pembunuh Bersiri hanya dapat dibunuh oleh penduduk kampung atau di tembah oleh Penembak atau Pemburu.
 	

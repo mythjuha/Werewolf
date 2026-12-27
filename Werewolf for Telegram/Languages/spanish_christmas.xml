@@ -908,13 +908,13 @@
   For example in Mafia, AboutMason would be:
   Caporegime 👷\nYou are a caporegime blah blah
   -->
-  <string key="AboutVG">
+  <string key="AboutVillager">
     <value>¡Eres un Elfo 👱👱‍♀️ (👱)! Todo lo que quieres hacer es hacer juguetes y hacer felices a todos los niños en Navidad. Cada día, tendrás la oportunidad de destruir a un Hombre de Nieve.</value>
   </string>
   <string key="AboutSeer">
     <value>¡Eres Santa Claus 🎅🏻 (👳)! ¡Jo Jo Jo! Tu trabajo es asegurarse de que la Navidad transcurra sin problemas para todos los niños y niñas. Cada noche tienes la habilidad de encontrar quién es travieso o bueno. No te reveles, porque si los Hombre de Nieve te encuentran, intentarán congelarte.</value>
   </string>
-  <string key="AboutWw">
+  <string key="AboutWolf">
     <value>Eres un malvado Hombre de Nieve ☃️ (🐺)!Tienes poco tiempo de vida antes de que termine el invierno, pero planeas causar caos antes de que te derritas. Cada noche, elegirás un jugador para congelarlo hasta la muerte. Pero ten cuidado, si tratas de congelar a Frank Claus, tus poderes se verán perjudicados. ¡Si tratas de congelar a Presuntuoso, se unirán al Equipo Frost!</value>
   </string>
   <string key="AboutHarlot">
@@ -929,7 +929,7 @@
   <string key="AboutTraitor">
     <value>Eres La Señorita Bastón de Caramelo 🍭 (🖕). ¡Oh, pequeña y desagradable amante de Santa! Estás en el Equipo Santa... por ahora. Santa ha sido malo y no te ha devuelto las llamadas. Entonces puedes simplemente cambiar de lado. Si vives lo suficiente para que mueran todos los Hombres de Nieve, te unirás a Equipo Frost, lista para congelar a quien quieras.</value>
   </string>
-  <string key="AboutGA">
+  <string key="AboutGuardianAngel">
     <value>Eres Jack Skellington, El Rey de la Oscuridad. Visitas el Polo Norte cada invierno después de Halloween para ayudar a Santa. Cada noche, eliges un jugador para protegerse de los malvados Hombres de Nieve. Tenga cuidado porque si elige proteger a uno de ellos, hay un 50% de probabilidades de que lo congelen.</value>
   </string>
   <string key="AboutDetective">
@@ -947,22 +947,22 @@
   <string key="AboutCult">
     <value>¡El No Creyente 👻 (👤), y no crees en Santa Claus! Tu objetivo es convertir a todos los demás jugadores (excepto Hombres de Nieve) en No Creyentes. Si al final del juego, todos los jugadores vivos son No Creyentes, todos estos ganan.</value>
   </string>
-  <string key="AboutCH">
+  <string key="AboutCultistHunter">
     <value>¡Eres el Espíritu de Navidad 🎄 (💂) y tu trabajo es encontrar a los No Creyentes que no creen en Santa Claus! Si los No Creyentes intentan convertirte, su nuevo miembro morirá. Cada noche puedes elegir un jugador para cazar y si no son creyentes, morirán.</value>
   </string>
-  <string key="AboutWC">
+  <string key="AboutWildChild">
     <value>Eres Relámpago 🐃 (👶), ese loco y tonto reno. Al comienzo de cada juego, elegirás a alguien para que sea tu mejor amigo. Si muere, estarás tan molesto y buscarás vengarte en el equipo Frost.</value>
   </string>
-  <string key="AboutAppS">
+  <string key="AboutApprenticeSeer">
     <value>Eres es el Ayudante de Santa 👲 (🙇). Trabajas muy duro para Santa. Como eres tan leal, si Santa muere, te convertirás en el nuevo Santa.</value>
   </string>
-  <string key="AboutBH">
+  <string key="AboutBeholder">
     <value>Eres es la señora Claus 🤶🏻 (👁). Siempre estás detrás de la escena vigilando y horneando las mejores galletas del mundo. Como estás casada con Santa, puedes decir quién es Santa. (el verdadero, no ese tonto Santa del centro comercial)</value>
   </string>
   <string key="AboutMason">
     <value>¡Eres un hombrecito de jengibre 🍞 (👷)! Pasas todos los días construyendo casas de jengibre para tu familia y estás en el Equipo de Santa. Si hay otros, los sabrá.</value>
   </string>
-  <string key="AboutDG">
+  <string key="AboutDoppelGanger">
     <value>¡Eres Prancer 🌟 (🎭)! Tienes un poco de magia navideña adicional en ti. Usted tiene la capacidad de convertirse en otros jugadores. Puedes elegir un jugador al comienzo del juego. Si ese jugador muere, serás lo fue.</value>
   </string>
   <string key="AboutCupid">
@@ -971,7 +971,7 @@
   <string key="AboutHunter">
     <value>¡Eres el Cascanueces 💂 (🎯)! Normalmente estarías pasando el tiempo ensayando para el ballet, pero hay problemas en el Polo Norte. Si los Hombres de Nieve intentan congelarte, tienes la oportunidad de derribar a uno de ellos. Si mueres de otra forma, tendrás la oportunidad de dispararle a alguien cuando mueras.</value>
   </string>
-  <string key="AboutSK">
+  <string key="AboutSerialKiller">
     <value>Oh, eres Krampus 👹 (🔪), estás aquí para castigar a todos los niños que se portan mal. Eres tu propio equipo por lo que haces sonar tus campanas y cadenas oxidadas. Cada noche, podrás elegir un jugador para matarlo. </value>
   </string>
   <string key="AboutPara">
