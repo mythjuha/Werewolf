@@ -32,7 +32,5 @@ namespace Werewolf.Helpers
             throw new DirectoryNotFoundException(
                 $"Could not find a parent directory containing a 'Languages' folder starting from '{startPath}'.");
         }
-
-
     }
 }

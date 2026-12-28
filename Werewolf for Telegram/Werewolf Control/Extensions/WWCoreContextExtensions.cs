@@ -12,7 +12,7 @@ namespace Werewolf.Control.Extensions
         {
             var player = db.Players.FirstOrDefault(x => (x.Platform == null || x.Platform == user.PlatformName) && x.PlatformId == user.PlatformId);
 
-            if (player.Platform == null)
+            if (player != null && player.Platform == null)
             {
                 player.Platform = user.PlatformName;
                 db.SaveChanges();

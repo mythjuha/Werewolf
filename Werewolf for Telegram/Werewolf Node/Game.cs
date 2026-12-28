@@ -1243,7 +1243,9 @@ namespace Werewolf.Node
                 //force roles for testing
                 IRole[] requiredRoles = new IRole[]
                 {
-                    //IRole.Wolf,
+                    IRole.Cupid,
+                    IRole.Wolf,
+                    IRole.Doppelgänger,
                     //IRole.Oracle
                     //IRole.Chef,
                     //IRole.Harlot
@@ -5154,14 +5156,6 @@ namespace Werewolf.Node
 
             await Task.Delay(1000); //sleep to let any clear keyboard messages go through....
 
-            if (this.GameDay == 1)
-            {
-                foreach (var player in Players.Where(x => !x.IsDead))
-                {
-                    await player.Role.SendFirstNightAction(this, player, this.ShufflePlayerList ? this.Players.Shuffle() : this.Players); // This will shuffle the playerlist again and again for every player. This avoids making under the table agreements to always vote the first/last/etc ... player.
-                }
-            }
-
             foreach (var player in Players.Where(x => !x.IsDead))
             {
                 player.CurrentQuestion = null;
@@ -5173,6 +5167,9 @@ namespace Werewolf.Node
                 }
 
                 player.Choice = 0;
+
+                if (this.GameDay == 1)
+                    await player.Role.SendFirstNightAction(this, player, this.ShufflePlayerList ? this.Players.Shuffle() : this.Players); // This will shuffle the playerlist again and again for every player. This avoids making under the table agreements to always vote the first/last/etc ... player.
 
                 await player.Role.SendNightAction(this, player, this.ShufflePlayerList ? this.Players.Shuffle() : this.Players); // This will shuffle the playerlist again and again for every player. This avoids making under the table agreements to always vote the first/last/etc ... player.
             } // alive players foreach

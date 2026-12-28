@@ -59,7 +59,7 @@ namespace Werewolf.Node.Models.Roles
 
         public virtual String GetRoleInfo(Game game)
         {
-            return LanguageHelper.GetLocaleString($"RoleInfo{this.GetType().Name}", game.Language, game.FallbackLanguage);
+            return LanguageHelper.GetLocaleString($"RoleInfo{BaseRole.GetType().Name}", game.Language, game.FallbackLanguage);
         }
 
         public abstract DayActionOrder? DayActionOrder { get; }
